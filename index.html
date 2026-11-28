@@ -41,6 +41,8 @@
   a.card.m:hover{border-color:rgba(177,108,255,.55)}
   a.card.stars:hover{border-color:rgba(62,224,255,.55)}
   a.card.legacy:hover{border-color:rgba(200,168,106,.6)}
+  a.card.music:hover{border-color:rgba(139,124,255,.6)}
+  .logo.grad{background:linear-gradient(135deg,#8b7cff,#4ad9e4);font-size:26px}
   .logo{
     width:58px;height:58px;flex:0 0 58px;border-radius:16px;overflow:hidden;
     background:#0d1424; display:flex;align-items:center;justify-content:center;
@@ -60,10 +62,19 @@
   <div class="wrap">
     <header>
       <h1>Apps</h1>
-      <p>바로 열리는 웹앱 네 개</p>
+      <p>바로 열리는 웹앱 다섯 개</p>
     </header>
 
     <main class="apps">
+      <a class="card music" href="music/">
+        <span class="logo grad">🎧</span>
+        <span class="meta">
+          <span class="name">MUSIC <span class="tag">NEW</span></span>
+          <span class="desc">노래 검색해서 틀고, 15분~3시간 취침 타이머로 자동으로 꺼지는 음악 플레이어</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
       <a class="card zone" href="zone/">
         <span class="logo"><img src="assets/zone-logo.png" alt="ZONE 로고"></span>
         <span class="meta">
