@@ -2245,8 +2245,8 @@
   .boss-art-wrap{display:block; width:100%; height:100%; border-radius:inherit; overflow:hidden; background:#0a0a12}
   .boss-art-wrap svg{display:block; width:100%; height:100%}
   .bpa{display:block; width:100%; height:100%}
-  .boss-por.art .bpor-i{width:76px; height:76px}
-  .boss-por.art.duo .bpor-i{width:58px; height:58px}
+  .boss-por.art .bpor-i{width:92px; height:92px}
+  .boss-por.art.duo .bpor-i{width:64px; height:64px}
   .bu-art.boss-art svg{display:block; width:100%; height:100%}
   .boss-por{display:flex; gap:6px; flex:0 0 auto}
   .bpor-i{position:relative; width:64px; height:64px; border-radius:12px; overflow:hidden; background:#0b0e13;
@@ -8713,51 +8713,56 @@ function portraitSVG(fig, fit, alt) {
     if (kind === 'cerberus') {
       svg = '<svg viewBox="0 0 100 100" aria-label="케로베로스">' +
         '<defs>' +
-        '<radialGradient id="' + u + 'bg" cx="50%" cy="38%" r="75%">' +
-        '<stop offset="0" stop-color="#5a1420"/><stop offset=".65" stop-color="#2a0810"/><stop offset="1" stop-color="#120306"/></radialGradient>' +
-        '<radialGradient id="' + u + 'fur" cx="38%" cy="26%" r="82%">' +
-        '<stop offset="0" stop-color="#6b3040"/><stop offset=".6" stop-color="#3a1622"/><stop offset="1" stop-color="#1c0a10"/></radialGradient>' +
+        '<radialGradient id="' + u + 'bg" cx="50%" cy="34%" r="78%">' +
+        '<stop offset="0" stop-color="#6a1620"/><stop offset=".58" stop-color="#2c0810"/><stop offset="1" stop-color="#100204"/></radialGradient>' +
+        '<radialGradient id="' + u + 'fur" cx="38%" cy="24%" r="86%">' +
+        '<stop offset="0" stop-color="#7a3a48"/><stop offset=".55" stop-color="#3e1622"/><stop offset="1" stop-color="#180810"/></radialGradient>' +
+        '<radialGradient id="' + u + 'fur2" cx="40%" cy="24%" r="86%">' +
+        '<stop offset="0" stop-color="#5a2a36"/><stop offset="1" stop-color="#1c0a12"/></radialGradient>' +
         '<radialGradient id="' + u + 'eye" cx="50%" cy="50%" r="50%">' +
-        '<stop offset="0" stop-color="#fff6d0"/><stop offset=".45" stop-color="#ffd24a"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient>' +
-        '<radialGradient id="' + u + 'fire" cx="50%" cy="80%" r="80%">' +
-        '<stop offset="0" stop-color="#ff9a3a" stop-opacity=".55"/><stop offset="1" stop-color="#ff3a1a" stop-opacity="0"/></radialGradient>' +
+        '<stop offset="0" stop-color="#fffdf0"/><stop offset=".4" stop-color="#ffd24a"/><stop offset="1" stop-color="#ff4a10" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="' + u + 'fire" cx="50%" cy="88%" r="80%">' +
+        '<stop offset="0" stop-color="#ff9a3a" stop-opacity=".5"/><stop offset="1" stop-color="#ff3a1a" stop-opacity="0"/></radialGradient>' +
         '</defs>' +
         '<rect width="100" height="100" fill="url(#' + u + 'bg)"/>' +
-        '<ellipse cx="50" cy="96" rx="46" ry="26" fill="url(#' + u + 'fire)"/>' +
-        /* 뒤통수 · 갈기 */
-        '<path d="M18 60 q6 -30 32 -34 q26 4 32 34 q-6 22 -32 24 q-26 -2 -32 -24 z" fill="#' + '#24101a"/>' +
+        '<ellipse cx="50" cy="98" rx="48" ry="26" fill="url(#' + u + 'fire)"/>' +
+        /* 몸통 · 앞다리 */
+        '<path d="M24 74 q26 -12 52 0 q6 14 0 26 l-52 0 q-6 -12 0 -26 z" fill="#1a0a10"/>' +
+        '<path d="M27 92 l0 6 M40 94 l0 5 M60 94 l0 5 M73 92 l0 6" stroke="#3a1622" stroke-width="3"/>' +
         /* 왼쪽 머리 */
-        '<g transform="translate(30 46) rotate(-16)">' +
-        '<path d="M-13 6 q-2 -14 12 -16 q14 2 13 15 q-1 14 -12 16 q-11 -2 -13 -15 z" fill="url(#' + u + 'fur)"/>' +
-        '<path d="M-13 -3 l-6 -13 l11 5 z" fill="#2a1018"/><path d="M13 -3 l6 -13 l-11 5 z" fill="#2a1018"/>' +
-        '<ellipse cx="-4.5" cy="0" rx="3.6" ry="3.2" fill="url(#' + u + 'eye)"/><circle cx="-4.5" cy="0" r="1.3" fill="#fff8e0"/>' +
-        '<ellipse cx="5.5" cy=".4" rx="3.2" ry="3" fill="url(#' + u + 'eye)"/><circle cx="5.5" cy=".4" r="1.2" fill="#fff8e0"/>' +
-        '<path d="M-7 9 q7 8 15 0 q-3 9 -7.5 9 q-4.5 0 -7.5 -9 z" fill="#12060a"/>' +
-        '<path d="M-5 10 l1.6 5 l1.6 -5 z" fill="#fff"/><path d="M1 10 l1.6 5 l1.6 -5 z" fill="#fff"/>' +
+        '<g transform="translate(25 50) rotate(-24)">' +
+        '<path d="M-12 4 q-1 -13 11 -15 q12 2 12 14 q-1 13 -11 15 q-10 -2 -12 -14 z" fill="url(#' + u + 'fur2)"/>' +
+        '<path d="M-11 -6 l-7 -12 l10 6 z" fill="#1c0a10"/><path d="M11 -6 l7 -12 l-10 6 z" fill="#1c0a10"/>' +
+        '<ellipse cx="-4" cy="-1" rx="3" ry="2.6" fill="url(#' + u + 'eye)"/><circle cx="-4" cy="-1" r="1.1" fill="#fffbe8"/>' +
+        '<ellipse cx="5" cy="-.6" rx="2.8" ry="2.4" fill="url(#' + u + 'eye)"/><circle cx="5" cy="-.6" r="1" fill="#fffbe8"/>' +
+        '<path d="M-7 8 q7 7 14 0 q-3 8 -7 8 q-4 0 -7 -8 z" fill="#0e0408"/>' +
+        '<path d="M-4.6 9 l1.4 4.6 l1.4 -4.6 z" fill="#fff"/><path d="M1.6 9 l1.4 4.6 l1.4 -4.6 z" fill="#fff"/>' +
         '</g>' +
         /* 오른쪽 머리 */
-        '<g transform="translate(70 46) rotate(16)">' +
-        '<path d="M-13 6 q-2 -14 12 -16 q14 2 13 15 q-1 14 -12 16 q-11 -2 -13 -15 z" fill="url(#' + u + 'fur)"/>' +
-        '<path d="M-13 -3 l-6 -13 l11 5 z" fill="#2a1018"/><path d="M13 -3 l6 -13 l-11 5 z" fill="#2a1018"/>' +
-        '<ellipse cx="-4.5" cy="0" rx="3.6" ry="3.2" fill="url(#' + u + 'eye)"/><circle cx="-4.5" cy="0" r="1.3" fill="#fff8e0"/>' +
-        '<ellipse cx="5.5" cy=".4" rx="3.2" ry="3" fill="url(#' + u + 'eye)"/><circle cx="5.5" cy=".4" r="1.2" fill="#fff8e0"/>' +
-        '<path d="M-7 9 q7 8 15 0 q-3 9 -7.5 9 q-4.5 0 -7.5 -9 z" fill="#12060a"/>' +
-        '<path d="M-5 10 l1.6 5 l1.6 -5 z" fill="#fff"/><path d="M1 10 l1.6 5 l1.6 -5 z" fill="#fff"/>' +
+        '<g transform="translate(75 50) rotate(24)">' +
+        '<path d="M-12 4 q-1 -13 11 -15 q12 2 12 14 q-1 13 -11 15 q-10 -2 -12 -14 z" fill="url(#' + u + 'fur2)"/>' +
+        '<path d="M-11 -6 l-7 -12 l10 6 z" fill="#1c0a10"/><path d="M11 -6 l7 -12 l-10 6 z" fill="#1c0a10"/>' +
+        '<ellipse cx="-4" cy="-1" rx="3" ry="2.6" fill="url(#' + u + 'eye)"/><circle cx="-4" cy="-1" r="1.1" fill="#fffbe8"/>' +
+        '<ellipse cx="5" cy="-.6" rx="2.8" ry="2.4" fill="url(#' + u + 'eye)"/><circle cx="5" cy="-.6" r="1" fill="#fffbe8"/>' +
+        '<path d="M-7 8 q7 7 14 0 q-3 8 -7 8 q-4 0 -7 -8 z" fill="#0e0408"/>' +
+        '<path d="M-4.6 9 l1.4 4.6 l1.4 -4.6 z" fill="#fff"/><path d="M1.6 9 l1.4 4.6 l1.4 -4.6 z" fill="#fff"/>' +
         '</g>' +
-        /* 가운데 머리 (가장 크고 정면) */
+        /* 가운데 머리 — 가장 크고 밝다 */
         '<g>' +
-        '<path d="M35 62 q-3 -26 15 -28 q18 2 15 28 q-3 22 -15 24 q-12 -2 -15 -24 z" fill="url(#' + u + 'fur)"/>' +
-        '<path d="M37 36 l-7 -16 l13 7 z" fill="#2a1018"/><path d="M63 36 l7 -16 l-13 7 z" fill="#2a1018"/>' +
-        '<ellipse cx="44" cy="48" rx="4.4" ry="3.8" fill="url(#' + u + 'eye)"/><circle cx="44" cy="48" r="1.6" fill="#fff8e0"/>' +
-        '<ellipse cx="56" cy="48" rx="4.4" ry="3.8" fill="url(#' + u + 'eye)"/><circle cx="56" cy="48" r="1.6" fill="#fff8e0"/>' +
-        '<path d="M46 56 l4 4 l4 -4 l-4 3 z" fill="#3a0a12"/>' +
-        '<path d="M38 64 q12 12 24 0 q-4 14 -12 14 q-8 0 -12 -14 z" fill="#12060a"/>' +
-        '<path d="M41 66 l2.2 7 l2.2 -7 z" fill="#fff"/><path d="M49 66 l2.2 7 l2.2 -7 z" fill="#fff"/>' +
-        '<path d="M55 66 l2.2 7 l2.2 -7 z" fill="#fff" opacity=".9"/>' +
-        /* 목걸이 사슬 */
-        '<path d="M30 80 q20 10 40 0" fill="none" stroke="#8a8a94" stroke-width="2.4" stroke-dasharray="4 3"/>' +
+        '<path d="M33 56 q-1 -24 17 -26 q18 2 17 26 q-1 22 -17 24 q-16 -2 -17 -24 z" fill="url(#' + u + 'fur)"/>' +
+        '<path d="M35 32 l-8 -15 l12 8 z" fill="#24101a"/><path d="M65 32 l8 -15 l-12 8 z" fill="#24101a"/>' +
+        '<ellipse cx="43" cy="44" rx="4.2" ry="3.6" fill="url(#' + u + 'eye)"/><circle cx="43" cy="44" r="1.6" fill="#fffbe8"/>' +
+        '<ellipse cx="57" cy="44" rx="4.2" ry="3.6" fill="url(#' + u + 'eye)"/><circle cx="57" cy="44" r="1.6" fill="#fffbe8"/>' +
+        '<path d="M46 52 l4 3.4 l4 -3.4 l-4 2.6 z" fill="#3a0a12"/>' +
+        '<path d="M37 62 q13 12 26 0 q-4 13 -13 13 q-9 0 -13 -13 z" fill="#0e0408"/>' +
+        '<path d="M40 64 l2.4 7 l2.4 -7 z" fill="#fff"/><path d="M48 64 l2.4 7 l2.4 -7 z" fill="#fff"/><path d="M56 64 l2.4 7 l2.4 -7 z" fill="#fff" opacity=".92"/>' +
+        '<path d="M50 30 q-2 -8 0 -12" stroke="#5a2a36" stroke-width="2.4" fill="none"/>' +
         '</g>' +
+        /* 목걸이 사슬 */
+        '<path d="M20 78 q30 12 60 0" fill="none" stroke="#8a8a94" stroke-width="2.6" stroke-dasharray="4.2 2.6"/>' +
+        '<circle cx="50" cy="84" r="3" fill="#6a6a74"/>' +
         '</svg>';
+
     } else if (kind === 'hades') {
       svg = '<svg viewBox="0 0 100 100" aria-label="하데스">' +
         '<defs>' +
@@ -8954,7 +8959,7 @@ function portraitSVG(fig, fit, alt) {
     { id: 'mod', n: '근대·혁명' },
     { id: 'now', n: '20세기·현대' }
   ];
-  var GROUP_NAME = { anc: '고대·기원전', mid: '삼국·중세', joseon: '조선·대항해', mod: '근대·혁명', now: '20세기·현대', solar: '태양계', space: '우주' };
+  var GROUP_NAME = { anc: '고대·기원전', mid: '삼국·중세', joseon: '조선·대항해', mod: '근대·혁명', now: '20세기·현대', solar: '태양계', space: '우주', heaven: '천국', hell: '지옥' };
   var UNIT_ICON = ['⚔️', '🛡️', '🏹'];
 
   var WARS3 = (typeof window !== 'undefined' && window.WARS3) ? window.WARS3 : [];
@@ -10466,6 +10471,7 @@ function portraitSVG(fig, fit, alt) {
       }
     } else {
       chips = '<span class="btm-chip">' + esc(goal.name) + '</span>';
+      if (m.zone && m.zone !== goal.name) chips += '<span class="btm-chip">' + esc(m.zone) + '</span>';
     }
     if (!chips) chips = '<span class="btm-chip">' + esc(goal.name) + '</span>';
 
@@ -10473,6 +10479,12 @@ function portraitSVG(fig, fit, alt) {
       ? '이 전쟁에서 이기면 <b>' + esc(goal.name) + '</b>가 지도에 내 색으로 남습니다.'
       : '이 전쟁에서 이기면 <b>' + esc(goal.name) + '</b>이(가) 내 영토가 됩니다.';
     var pctNow = regN ? Math.round(ownN / regN * 100) : 0;
+    /* 장별 진행 열 — 1장은 점령 영토, 2~5장은 그 장의 정복 진행률 */
+    var chNow = chapterCleared(goal.chap), chAll = Math.max(1, chapterStages(goal.chap).length);
+    var chPct = Math.round(chNow / chAll * 100);
+    var thirdRow = goal.chap === 'earth'
+      ? '<div class="btm-row"><span>점령 영토</span><b>' + ownN + ' / ' + regN + ' 지역</b></div>'
+      : '<div class="btm-row"><span>장 정복</span><b>' + chNow + ' / ' + chAll + ' 전장</b></div>';
 
     return '<div class="btarget-row">' +
       '<div class="btarget-map" data-chap="' + goal.chap + '">' + art +
@@ -10485,8 +10497,8 @@ function portraitSVG(fig, fit, alt) {
       '<div class="btm-goal">' + esc(goal.name) + '</div>' +
       '<p class="btm-desc">' + desc + '</p>' +
       '<div class="btm-chips">' + chips + '</div>' +
-      '<div class="btm-meter"><i style="width:' + pctNow + '%"></i></div>' +
-      '<div class="btm-row"><span>점령 영토</span><b>' + ownN + ' / ' + regN + ' 지역</b></div>' +
+      '<div class="btm-meter"><i style="width:' + (goal.chap === 'earth' ? pctNow : chPct) + '%"></i></div>' +
+      thirdRow +
       '<div class="btm-row"><span>전장</span><b>STAGE ' + pad2(stage.no) + ' · ' + esc(stage.name) + '</b></div>' +
       '</div></div>';
   }
@@ -13863,12 +13875,16 @@ function portraitSVG(fig, fit, alt) {
     var c = chapterOf(stage);
     if (c === 'solar') return 'solar';
     if (c === 'space') return 'space';
+    if (c === 'heaven') return 'heaven';
+    if (c === 'hell') return 'hell';
     return 'earth';
   }
   var LZ_TH = {
     earth: { sky0: '#0a1520', sky1: '#1a2a36', sky2: '#04070b', acc: '#c8a86a', accRgb: '200,168,106', aRgb: '96,220,180', eRgb: '235,90,80' },
     solar: { sky0: '#1c0703', sky1: '#42190a', sky2: '#0b0503', acc: '#ff9a3c', accRgb: '255,150,60', aRgb: '255,190,110', eRgb: '255,90,60' },
     space: { sky0: '#06040f', sky1: '#160d2c', sky2: '#020106', acc: '#9b7bff', accRgb: '155,123,255', aRgb: '150,170,255', eRgb: '255,110,200' },
+    heaven: { sky0: '#14224a', sky1: '#6a88b8', sky2: '#ffe0a8', acc: '#ffe9b8', accRgb: '255,233,184', aRgb: '160,225,255', eRgb: '255,170,120' },
+    hell:  { sky0: '#22060a', sky1: '#6a1410', sky2: '#140203', acc: '#ff8a4a', accRgb: '255,138,74', aRgb: '255,180,130', eRgb: '255,80,60' },
     tower: { sky0: '#0b0a12', sky1: '#1e1a27', sky2: '#050508', acc: '#ffd60a', accRgb: '255,214,10', aRgb: '255,226,120', eRgb: '255,120,80' },
     boss:  { sky0: '#160306', sky1: '#430a11', sky2: '#0a0204', acc: '#ff3b30', accRgb: '255,59,48', aRgb: '255,170,120', eRgb: '255,70,60' },
     pvp:   { sky0: '#05121a', sky1: '#0e2a3a', sky2: '#03090e', acc: '#6ac8ff', accRgb: '106,200,255', aRgb: '130,235,200', eRgb: '255,120,150' }
@@ -14088,6 +14104,46 @@ function portraitSVG(fig, fit, alt) {
     var sg = g.createLinearGradient(0, 0, 0, H);
     sg.addColorStop(0, th.sky0); sg.addColorStop(0.55, th.sky1); sg.addColorStop(1, th.sky2);
     g.fillStyle = sg; g.fillRect(0, 0, W, H);
+
+    /* ☁️ 천국 — 하늘에서 쏟아지는 빛줄기 + 구름 / 🔥 지옥 — 바닥의 용암 광휘 + 불티 */
+    if (LZ.theme === 'heaven') {
+      var i2, ra;
+      for (i2 = 0; i2 < 9; i2++) {
+        ra = -0.5 + i2 * 0.13;
+        var rx0 = W * 0.5 + Math.cos(ra) * 40, ry0 = -20;
+        var rx1 = W * 0.5 + Math.cos(ra) * (H * 1.5);
+        var lg = g.createLinearGradient(rx0, ry0, rx1, H);
+        lg.addColorStop(0, 'rgba(255,248,214,0.20)');
+        lg.addColorStop(1, 'rgba(255,248,214,0)');
+        g.fillStyle = lg;
+        g.beginPath();
+        g.moveTo(rx0 - 10, ry0); g.lineTo(rx0 + 26, ry0);
+        g.lineTo(rx1 + 60, H); g.lineTo(rx1 - 40, H);
+        g.closePath(); g.fill();
+      }
+      for (i2 = 0; i2 < 7; i2++) {
+        var cx2 = (i2 * 173 + 60) % W, cy2 = H * (0.42 + ((i2 * 37) % 60) / 160);
+        g.fillStyle = 'rgba(255,255,255,0.10)';
+        g.beginPath(); g.ellipse(cx2, cy2, 90 + (i2 % 3) * 40, 14 + (i2 % 2) * 6, 0, 0, 6.2832); g.fill();
+      }
+      var sun = g.createRadialGradient(W * 0.5, -H * 0.35, 10, W * 0.5, -H * 0.35, H * 1.1);
+      sun.addColorStop(0, 'rgba(255,252,235,0.55)');
+      sun.addColorStop(1, 'rgba(255,230,170,0)');
+      g.fillStyle = sun; g.fillRect(0, 0, W, H);
+    } else if (LZ.theme === 'hell') {
+      var lv = g.createRadialGradient(W * 0.5, H * 1.06, 10, W * 0.5, H * 1.06, H * 0.95);
+      lv.addColorStop(0, 'rgba(255,140,50,0.42)');
+      lv.addColorStop(0.45, 'rgba(255,80,20,0.18)');
+      lv.addColorStop(1, 'rgba(180,30,10,0)');
+      g.fillStyle = lv; g.fillRect(0, 0, W, H);
+      var i3;
+      for (i3 = 0; i3 < 46; i3++) {
+        var ex = (i3 * 197 + 33) % W, ey = H * (0.35 + ((i3 * 53) % 62) / 100);
+        var er = i3 % 9 === 0 ? 2.2 : 1.1;
+        g.fillStyle = i3 % 4 === 0 ? 'rgba(255,214,120,' + (0.30 + (i3 % 5) * 0.08) + ')' : 'rgba(255,120,50,' + (0.24 + (i3 % 6) * 0.06) + ')';
+        g.beginPath(); g.arc(ex, ey, er, 0, 6.2832); g.fill();
+      }
+    }
 
     /* 좌우 진영 틴트 */
     var ag = g.createLinearGradient(0, 0, L.side, 0);
