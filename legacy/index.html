@@ -10395,7 +10395,7 @@ function portraitSVG(fig, fit, alt) {
     var map = '<div class="bmap">' + list.map(function (st) {
       var c = b.clear[st.id] || {};
       /* 잠금 — 1장은 앞 스테이지를 깨야 열리고, 만렙 계정은 전 스테이지 바로 입장 */
-      var locked = CHAPTER === 'earth' && !MAXED && !c.cleared && st.no > maxNo;
+      var locked = CHAPTER === 'earth' && !freeMode() && !c.cleared && st.no > maxNo;
       var stars = c.stars || 0;
       var topD = null;
       ['easy', 'normal', 'hard', 'impossible'].forEach(function (k) { if (c.diffs && c.diffs[k]) topD = k; });
@@ -10416,7 +10416,7 @@ function portraitSVG(fig, fit, alt) {
     var foot = '<div class="bmap-foot">' +
       '<button type="button" class="bghost" data-deck="1">⚔️ 출격 덱 편성</button>' +
       '<button type="button" class="bghost tower" data-tower="1">🗼 무한의 탑 ' + (b.towerBest || 0) + '층 도전</button>' +
-      '<p>' + (MAXED ? '🌟 만렙 계정 · 1~5장 전 스테이지를 바로 입장할 수 있습니다.' : '인물은 「오늘의 인물 체크」와 카드팩으로 얻습니다. 제2장~제5장은 바로 도전할 수 있습니다.') + '</p></div>';
+      '<p>' + (freeMode() ? '♾️ 무한·만렙 계정 · 1~5장 전 스테이지를 바로 입장할 수 있습니다.' : '인물은 「오늘의 인물 체크」와 카드팩으로 얻습니다. 제2장~제5장은 바로 도전할 수 있습니다.') + '</p></div>';
 
     $('#bView').innerHTML = grandMapHtml() + head + chapTabs + wmap + tabs + map + foot;
   }
