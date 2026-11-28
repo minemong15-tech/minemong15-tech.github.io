@@ -8798,44 +8798,55 @@ function portraitSVG(fig, fit, alt) {
         '<path d="M70 30 q6 -10 12 0 q-3 -5 -6 -5 q-3 0 -6 5 z" fill="url(#' + u + 'gold)"/>' +
         '</svg>';
     } else {
-      /* 염라대왕 */
+      /* 염라대왕 — 동양 저승의 왕 */
       svg = '<svg viewBox="0 0 100 100" aria-label="염라대왕">' +
         '<defs>' +
-        '<radialGradient id="' + u + 'bg" cx="50%" cy="28%" r="80%">' +
-        '<stop offset="0" stop-color="#4a1428"/><stop offset=".6" stop-color="#240a14"/><stop offset="1" stop-color="#0c0308"/></radialGradient>' +
+        '<radialGradient id="' + u + 'bg" cx="50%" cy="26%" r="82%">' +
+        '<stop offset="0" stop-color="#5a1626"/><stop offset=".58" stop-color="#2a0a12"/><stop offset="1" stop-color="#0c0206"/></radialGradient>' +
         '<linearGradient id="' + u + 'robe" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0" stop-color="#1e4a52"/><stop offset=".55" stop-color="#11333a"/><stop offset="1" stop-color="#08181c"/></linearGradient>' +
+        '<stop offset="0" stop-color="#2a6a72"/><stop offset=".5" stop-color="#164249"/><stop offset="1" stop-color="#0a2228"/></linearGradient>' +
         '<linearGradient id="' + u + 'gold" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#ffeeb0"/><stop offset=".5" stop-color="#d4a83c"/><stop offset="1" stop-color="#8a6414"/></linearGradient>' +
+        '<stop offset="0" stop-color="#fff2bc"/><stop offset=".5" stop-color="#d9ab3c"/><stop offset="1" stop-color="#8a6414"/></linearGradient>' +
         '<radialGradient id="' + u + 'eye" cx="50%" cy="50%" r="50%">' +
-        '<stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#ffd34a"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>' +
+        '<stop offset="0" stop-color="#fffbe8"/><stop offset=".4" stop-color="#ffcf3a"/><stop offset="1" stop-color="#ff5a10" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="' + u + 'smoke" cx="50%" cy="100%" r="70%">' +
+        '<stop offset="0" stop-color="#ff6a1a" stop-opacity=".28"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>' +
         '</defs>' +
         '<rect width="100" height="100" fill="url(#' + u + 'bg)"/>' +
-        '<ellipse cx="50" cy="90" rx="44" ry="22" fill="#ff5a1a" opacity=".16"/>' +
-        /* 관모(쓰개) */
-        '<path d="M28 26 l44 0 l0 6 l-44 0 z" fill="#0e0a10"/>' +
-        '<path d="M34 32 l32 0 l-2 -12 l-28 0 z" fill="#161018"/>' +
-        '<path d="M34 20 l32 0" stroke="url(#' + u + 'gold)" stroke-width="1.4"/>' +
+        '<ellipse cx="50" cy="102" rx="52" ry="26" fill="url(#' + u + 'smoke)"/>' +
+        /* 어깨 · 용포 */
+        '<path d="M50 54 q-26 5 -30 46 l60 0 q-4 -41 -30 -46 z" fill="url(#' + u + 'robe)"/>' +
+        '<path d="M50 56 l0 44" stroke="url(#' + u + 'gold)" stroke-width="2" opacity=".9"/>' +
+        '<path d="M32 62 q18 10 36 0" stroke="url(#' + u + 'gold)" stroke-width="2" fill="none" opacity=".8"/>' +
+        '<circle cx="50" cy="78" r="6" fill="none" stroke="url(#' + u + 'gold)" stroke-width="1.4"/>' +
+        '<path d="M46 78 q4 -4 8 0 q-4 4 -8 0 z" fill="url(#' + u + 'gold)" opacity=".8"/>' +
         /* 얼굴 */
-        '<path d="M50 24 q-13 1 -14 18 q0 14 14 18 q14 -4 14 -18 q-1 -17 -14 -18 z" fill="#c99a72"/>' +
-        '<path d="M36 40 q14 -8 28 0 q-5 10 -14 10 q-9 0 -14 -10 z" fill="#8a5a3a" opacity=".35"/>' +
+        '<path d="M50 26 q-14 1 -15 19 q0 15 15 19 q15 -4 15 -19 q-1 -18 -15 -19 z" fill="#d8a878"/>' +
+        '<path d="M36 42 q14 -7 28 0 q-6 9 -14 9 q-8 0 -14 -9 z" fill="#a8703c" opacity=".28"/>' +
         /* 눈썹 · 눈 */
-        '<path d="M40 36 q5 -3 9 0" stroke="#2a1410" stroke-width="1.8" fill="none"/>' +
-        '<path d="M51 36 q5 -3 9 0" stroke="#2a1410" stroke-width="1.8" fill="none"/>' +
-        '<ellipse cx="44" cy="40" rx="3" ry="2" fill="url(#' + u + 'eye)"/>' +
-        '<ellipse cx="56" cy="40" rx="3" ry="2" fill="url(#' + u + 'eye)"/>' +
-        /* 긴 수염 */
-        '<path d="M42 50 q8 -3 16 0 q-2 16 -8 22 q-6 -6 -8 -22 z" fill="#f2f0e8"/>' +
-        '<path d="M46 50 q4 -2 8 0" stroke="#c9c4b4" stroke-width=".8" fill="none"/>' +
-        /* 용포 */
-        '<path d="M50 58 q-22 4 -26 38 l52 0 q-4 -34 -26 -38 z" fill="url(#' + u + 'robe)"/>' +
-        '<path d="M50 60 l0 34" stroke="url(#' + u + 'gold)" stroke-width="1.6" opacity=".85"/>' +
-        '<circle cx="50" cy="70" r="3.4" fill="none" stroke="url(#' + u + 'gold)" stroke-width="1.2"/>' +
-        '<path d="M38 78 q6 4 8 -2" stroke="url(#' + u + 'gold)" stroke-width="1" fill="none" opacity=".7"/>' +
-        '<path d="M62 78 q-6 4 -8 -2" stroke="url(#' + u + 'gold)" stroke-width="1" fill="none" opacity=".7"/>' +
-        /* 홀(명부를 다스리는 홀) */
-        '<path d="M78 40 l0 50" stroke="url(#' + u + 'gold)" stroke-width="2.2"/>' +
-        '<rect x="73" y="34" width="10" height="8" rx="1.4" fill="url(#' + u + 'gold)"/>' +
+        '<path d="M39 38 q6 -4 10 1" stroke="#241008" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+        '<path d="M51 39 q6 -5 10 -1" stroke="#241008" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="44" cy="43" rx="3.2" ry="2.1" fill="url(#' + u + 'eye)"/>' +
+        '<ellipse cx="56" cy="43" rx="3.2" ry="2.1" fill="url(#' + u + 'eye)"/>' +
+        '<circle cx="44" cy="43" r="1.1" fill="#fff"/><circle cx="56" cy="43" r="1.1" fill="#fff"/>' +
+        /* 코 · 입 */
+        '<path d="M50 46 l0 5" stroke="#a8703c" stroke-width="1.6"/>' +
+        /* 긴 흰 수염 */
+        '<path d="M41 55 q9 -3 18 0 q-3 17 -9 24 q-6 -7 -9 -24 z" fill="#f6f2e6"/>' +
+        '<path d="M45 57 q5 -2 10 0" stroke="#cfc8b6" stroke-width=".9" fill="none"/>' +
+        '<path d="M44 64 q6 2 12 0" stroke="#ded8c8" stroke-width=".7" fill="none"/>' +
+        /* 관모 — 넓은 쓰개 + 양 날개 */
+        '<path d="M31 22 l38 0 l-3 -9 l-32 0 z" fill="#120c14"/>' +
+        '<path d="M30 23 l40 0 l0 5 l-40 0 z" fill="#1c1520"/>' +
+        '<path d="M30 23 q-14 -6 -18 2 q10 2 18 3 z" fill="#120c14"/>' +
+        '<path d="M70 23 q14 -6 18 2 q-10 2 -18 3 z" fill="#120c14"/>' +
+        '<path d="M33 13 l34 0" stroke="url(#' + u + 'gold)" stroke-width="1.6"/>' +
+        '<circle cx="50" cy="9" r="3" fill="url(#' + u + 'gold)"/>' +
+        '<circle cx="50" cy="9" r="1.2" fill="#ff5a3a"/>' +
+        /* 홀 — 명부를 다스리는 지팡이 */
+        '<path d="M80 44 l0 46" stroke="url(#' + u + 'gold)" stroke-width="2.4"/>' +
+        '<rect x="75" y="36" width="10" height="9" rx="1.6" fill="url(#' + u + 'gold)"/>' +
+        '<path d="M78 41 l4 0" stroke="#6a4a10" stroke-width="1"/>' +
         '</svg>';
     }
     return head + svg + '</span>';
@@ -9123,6 +9134,9 @@ function portraitSVG(fig, fit, alt) {
       };
     }
     if (chap === 'solar') {
+      return { verb: '정복', chap: chap, names: [], name: m.zone || stage.name, full: stage.name };
+    }
+    if (chap === 'heaven' || chap === 'hell') {
       return { verb: '정복', chap: chap, names: [], name: m.zone || stage.name, full: stage.name };
     }
     return { verb: '정복', chap: chap, names: [], name: stage.name, full: stage.name };
