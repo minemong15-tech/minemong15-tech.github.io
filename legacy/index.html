@@ -9963,7 +9963,7 @@ function portraitSVG(fig, fit, alt) {
       '<ellipse cx="930" cy="124" rx="170" ry="20" fill="#ffffff" opacity=".16"/>' +
       '</g>';
     /* 천상 신전 실루엣 */
-    g += '<g class="gm-temple" transform="translate(0,-26)" opacity=".72">' +
+    g += '<g class="gm-temple" transform="translate(104,-20) scale(0.8)" opacity=".5">' +
       '<path d="M250 128 L250 96 L330 62 L410 96 L410 128 Z" fill="url(#' + u + 'Temple)"/>' +
       '<path d="M250 96 L330 62 L410 96 L396 100 L330 70 L264 100 Z" fill="#fff4d0" opacity=".8"/>' +
       '<path d="M330 62 L330 40" stroke="url(#' + u + 'Gold)" stroke-width="3"/>' +
@@ -10004,9 +10004,9 @@ function portraitSVG(fig, fit, alt) {
     /* 우주 별가루 (지구 밴드 위쪽) */
     g += '<g opacity=".55">' + starField(70, 23, true) + '</g>';
 
-    /* ── 🔥 지옥 밴드 (260~380) ── */
-    g += '<rect x="0" y="258" width="1000" height="122" fill="url(#' + u + 'Hell)"/>';
-    g += '<ellipse cx="500" cy="300" rx="520" ry="70" fill="#ff5a1a" opacity=".16"/>';
+    /* ── 🔥 지옥 밴드 (276~380) ── */
+    g += '<rect x="0" y="274" width="1000" height="106" fill="url(#' + u + 'Hell)"/>';
+    g += '<ellipse cx="500" cy="312" rx="520" ry="56" fill="#ff5a1a" opacity=".14"/>';
     /* 지옥문 */
     g += '<g class="gm-gate">' +
       '<ellipse cx="500" cy="376" rx="86" ry="58" fill="#ff5a1a" opacity=".28"/>' +
