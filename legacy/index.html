@@ -9908,8 +9908,8 @@ function portraitSVG(fig, fit, alt) {
     var u = 'gm' + (++SVG_SEQ) + '_';
     var defs = '<defs>' +
       '<linearGradient id="' + u + 'Sky" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#0b1430"/><stop offset=".55" stop-color="#2a3f6a"/>' +
-      '<stop offset="1" stop-color="#6a86b8"/></linearGradient>' +
+      '<stop offset="0" stop-color="#152a56"/><stop offset=".45" stop-color="#5a7cb0"/><stop offset=".8" stop-color="#c8d8e8"/>' +
+      '<stop offset="1" stop-color="#ffe6b0"/></linearGradient>' +
       '<linearGradient id="' + u + 'Mid" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="#0d1b2c"/><stop offset=".45" stop-color="#0a1420"/><stop offset="1" stop-color="#2a0e10"/></linearGradient>' +
       '<linearGradient id="' + u + 'Hell" x1="0" y1="0" x2="0" y2="1">' +
@@ -9920,9 +9920,9 @@ function portraitSVG(fig, fit, alt) {
       '<radialGradient id="' + u + 'Halo" cx="50%" cy="50%" r="50%">' +
       '<stop offset="0" stop-color="#fff8d8" stop-opacity=".8"/><stop offset=".55" stop-color="#ffe08a" stop-opacity=".25"/>' +
       '<stop offset="1" stop-color="#ffd06a" stop-opacity="0"/></radialGradient>' +
-      '<radialGradient id="' + u + 'Planet" cx="36%" cy="22%" r="82%">' +
-      '<stop offset="0" stop-color="#6fc8ff"/><stop offset=".42" stop-color="#2a7ac0"/>' +
-      '<stop offset=".78" stop-color="#123a68"/><stop offset="1" stop-color="#06101c"/></radialGradient>' +
+      '<radialGradient id="' + u + 'Planet" cx="38%" cy="16%" r="86%">' +
+      '<stop offset="0" stop-color="#9fe4ff"/><stop offset=".26" stop-color="#4aa8e0"/>' +
+      '<stop offset=".6" stop-color="#1f5f9a"/><stop offset=".86" stop-color="#0d2b48"/><stop offset="1" stop-color="#050c16"/></radialGradient>' +
       '<radialGradient id="' + u + 'Atmo" cx="50%" cy="50%" r="50%">' +
       '<stop offset=".78" stop-color="#7fdcff" stop-opacity="0"/><stop offset=".92" stop-color="#7fdcff" stop-opacity=".45"/>' +
       '<stop offset="1" stop-color="#7fdcff" stop-opacity="0"/></radialGradient>' +
@@ -9941,6 +9941,7 @@ function portraitSVG(fig, fit, alt) {
 
     /* ── ☁️ 천국 밴드 (0~128) ── */
     g += '<rect x="0" y="0" width="1000" height="132" fill="url(#' + u + 'Sky)"/>';
+    g += '<ellipse cx="500" cy="128" rx="620" ry="44" fill="#ffe9b0" opacity=".55"/>';
     g += '<g opacity=".9">' + starField(60, 11, false) + '</g>';
     /* 천국의 문 — 빛의 성문 */
     g += '<circle cx="500" cy="16" r="88" fill="url(#' + u + 'Halo)"/>' +
@@ -9962,15 +9963,19 @@ function portraitSVG(fig, fit, alt) {
       '<ellipse cx="930" cy="124" rx="170" ry="20" fill="#ffffff" opacity=".16"/>' +
       '</g>';
     /* 천상 신전 실루엣 */
-    g += '<g class="gm-temple" opacity=".95">' +
+    g += '<g class="gm-temple" opacity=".96">' +
       '<path d="M250 128 L250 96 L330 62 L410 96 L410 128 Z" fill="url(#' + u + 'Temple)"/>' +
+      '<path d="M250 96 L330 62 L410 96 L396 100 L330 70 L264 100 Z" fill="#fff4d0" opacity=".8"/>' +
       '<path d="M330 62 L330 40" stroke="url(#' + u + 'Gold)" stroke-width="3"/>' +
       '<circle cx="330" cy="36" r="6" fill="#fff8d0"/>' +
+      '<circle cx="330" cy="36" r="14" fill="url(#' + u + 'Halo)"/>' +
       '<path d="M300 128 L300 108 a30 30 0 0 1 60 0 L360 128 Z" fill="#3a2e18"/>' +
-      '<path d="M300 128 L300 108 a30 30 0 0 1 60 0 L360 128 Z" fill="#fff2c0" opacity=".45"/>' +
-      '<path d="M596 128 L596 104 L668 74 L740 104 L740 128 Z" fill="url(#' + u + 'Temple)" opacity=".9"/>' +
+      '<path d="M300 128 L300 108 a30 30 0 0 1 60 0 L360 128 Z" fill="#fff2c0" opacity=".55"/>' +
+      '<path d="M596 128 L596 104 L668 74 L740 104 L740 128 Z" fill="url(#' + u + 'Temple)" opacity=".95"/>' +
+      '<path d="M596 104 L668 74 L740 104 L726 108 L668 82 L610 108 Z" fill="#fff4d0" opacity=".75"/>' +
       '<path d="M668 74 L668 52" stroke="url(#' + u + 'Gold)" stroke-width="2.6"/>' +
       '<circle cx="668" cy="49" r="5" fill="#fff8d0"/>' +
+      '<circle cx="668" cy="49" r="12" fill="url(#' + u + 'Halo)"/>' +
       '</g>';
     /* 떠 있는 섬 */
     g += '<path d="M60 44 q26 -18 62 -14 q26 -12 46 4 q-8 14 -34 16 q-40 6 -74 -6 z" fill="#ffffff" opacity=".3"/>' +
@@ -9983,15 +9988,15 @@ function portraitSVG(fig, fit, alt) {
     /* 대기 광채 */
     g += '<circle cx="' + px + '" cy="' + py + '" r="' + (pr - 3) + '" fill="none" stroke="#9fe4ff" stroke-width="2.4" opacity=".55"/>';
     /* 대륙 */
-    g += '<g class="gm-cont" opacity=".9">' +
-      '<path d="M300 244 q22 -26 54 -22 q30 4 30 22 q0 16 -30 18 q-34 2 -54 -18 z" fill="#3f9a62"/>' +
-      '<path d="M366 232 q26 -12 44 2 q10 10 -8 14 q-28 6 -36 -16 z" fill="#2f7f4c"/>' +
-      '<path d="M520 250 q34 -20 66 -8 q26 10 4 24 q-42 22 -70 -16 z" fill="#3f9a62"/>' +
-      '<path d="M596 226 q30 -10 50 6 q14 14 -10 18 q-34 6 -40 -24 z" fill="#2f7f4c"/>' +
-      '<path d="M760 258 q40 -18 74 0 q20 12 -14 18 q-48 8 -60 -18 z" fill="#3f9a62"/>' +
-      '<path d="M186 262 q30 -14 52 2 q10 12 -16 16 q-38 4 -36 -18 z" fill="#2f7f4c"/>' +
+    g += '<g class="gm-cont" opacity=".95">' +
+      '<path d="M300 244 q22 -26 54 -22 q30 4 30 22 q0 16 -30 18 q-34 2 -54 -18 z" fill="#59b878"/>' +
+      '<path d="M366 232 q26 -12 44 2 q10 10 -8 14 q-28 6 -36 -16 z" fill="#3f9a62"/>' +
+      '<path d="M520 250 q34 -20 66 -8 q26 10 4 24 q-42 22 -70 -16 z" fill="#59b878"/>' +
+      '<path d="M596 226 q30 -10 50 6 q14 14 -10 18 q-34 6 -40 -24 z" fill="#3f9a62"/>' +
+      '<path d="M760 258 q40 -18 74 0 q20 12 -14 18 q-48 8 -60 -18 z" fill="#59b878"/>' +
+      '<path d="M186 262 q30 -14 52 2 q10 12 -16 16 q-38 4 -36 -18 z" fill="#3f9a62"/>' +
       '</g>' +
-      '<g class="gm-cloudw" opacity=".34">' +
+      '<g class="gm-cloudw" opacity=".26">' +
       '<path d="M240 208 q50 -16 96 2 q-30 12 -96 -2 z" fill="#fff"/>' +
       '<path d="M470 194 q60 -14 118 4 q-40 14 -118 -4 z" fill="#fff"/>' +
       '<path d="M660 216 q56 -12 108 6 q-40 12 -108 -6 z" fill="#fff"/>' +
@@ -10004,9 +10009,13 @@ function portraitSVG(fig, fit, alt) {
     g += '<ellipse cx="500" cy="300" rx="520" ry="70" fill="#ff5a1a" opacity=".16"/>';
     /* 지옥문 */
     g += '<g class="gm-gate">' +
-      '<path d="M430 380 L430 330 a76 76 0 0 1 152 0 L582 380 Z" fill="#160607"/>' +
-      '<path d="M448 380 L448 332 a58 58 0 0 1 116 0 L564 380 Z" fill="#ff5a1a" opacity=".35"/>' +
-      '<path d="M430 380 L430 330 a76 76 0 0 1 152 0 L582 380" fill="none" stroke="#4a1a10" stroke-width="6"/>' +
+      '<ellipse cx="500" cy="376" rx="86" ry="58" fill="#ff5a1a" opacity=".28"/>' +
+      '<path d="M424 380 L424 328 a76 76 0 0 1 152 0 L576 380 Z" fill="#170608"/>' +
+      '<path d="M442 380 L442 330 a58 58 0 0 1 116 0 L558 380 Z" fill="#ff6a2a" opacity=".5"/>' +
+      '<path d="M460 380 L460 334 a40 40 0 0 1 80 0 L540 380 Z" fill="#ffd06a" opacity=".45"/>' +
+      '<path d="M424 380 L424 328 a76 76 0 0 1 152 0 L576 380" fill="none" stroke="#2a0c08" stroke-width="7"/>' +
+      '<path d="M424 380 L424 328 a76 76 0 0 1 152 0 L576 380" fill="none" stroke="#ffb060" stroke-width="1.4" opacity=".7"/>' +
+      '<path d="M500 252 l0 14 M492 258 l16 0" stroke="#ffb060" stroke-width="2" opacity=".8"/>' +
       '</g>';
     /* 용암 줄기 */
     g += '<path d="M0 348 q120 -18 240 2 q130 22 260 -2 q140 -22 260 4 q120 22 240 -2 l0 30 l-1000 0 z" fill="url(#' + u + 'Lava)" opacity=".9"/>' +
@@ -10036,10 +10045,10 @@ function portraitSVG(fig, fit, alt) {
       var a1 = P[sg[0]], b1 = P[sg[1]];
       var mx = (a1[0] + b1[0]) / 2, my = (a1[1] + b1[1]) / 2 - 26;
       var d = 'M' + a1[0] + ' ' + a1[1] + ' Q' + mx.toFixed(0) + ' ' + my.toFixed(0) + ' ' + b1[0] + ' ' + b1[1];
-      route += '<path d="' + d + '" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".18" stroke-dasharray="4 6"/>';
+      route += '<path d="' + d + '" fill="none" stroke="#ffffff" stroke-width="2.2" opacity=".3" stroke-dasharray="5 7"/>';
       var frac = chapterCleared(sg[0]) / Math.max(1, chapterStages(sg[0]).length);
       if (frac > 0) {
-        lit += '<path d="' + d + '" fill="none" stroke="' + COL[sg[0]] + '" stroke-width="3" stroke-linecap="round"' +
+        lit += '<path d="' + d + '" fill="none" stroke="' + COL[sg[0]] + '" stroke-width="3.6" stroke-linecap="round"' +
           ' pathLength="100" stroke-dasharray="' + (frac * 100).toFixed(1) + ' 100" opacity=".95"/>';
       }
     });
