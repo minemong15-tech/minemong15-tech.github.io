@@ -10620,7 +10620,7 @@ function portraitSVG(fig, fit, alt) {
      DOM 이 10만 노드가 되고, 스테이지를 누를 때마다 수 초씩 멈췄다.
      처음 20장만 그리고, 목록 끝이 화면에 닿을 때 20장씩 이어 그린다. */
   var BCL_STEP = 20;
-  var BCL_SEQ = 0, BCL_LISTS = {};
+  var BCL_SEQ = 0, BCL_LISTS = {}, BCL_MIN_SHOW = 0;
   function ownedByPower() {
     /* 정렬 비교함수에서 figStats 를 수천 번 다시 계산하면 그 자체가 끊김을 만든다 */
     var arr = ownedFigures(), buf = [], out = [], i;
@@ -10645,7 +10645,7 @@ function portraitSVG(fig, fit, alt) {
   }
   function bclHtml(items, build) {
     var id = 'bcl' + (++BCL_SEQ);
-    var st = { items: items, build: build, shown: Math.min(items.length, BCL_STEP) };
+    var st = { items: items, build: build, shown: Math.min(items.length, Math.max(BCL_STEP, BCL_MIN_SHOW)) };
     BCL_LISTS[id] = st;
     var out = '', i, more = items.length > st.shown;
     for (i = 0; i < st.shown; i++) out += build(items[i]);
@@ -10792,14 +10792,24 @@ function portraitSVG(fig, fit, alt) {
       if (deck.length >= 6) { toast('덱은 최대 6명까지 편성할 수 있습니다'); return; }
       deck.push(id);
     }
+    /* 목록을 다시 그려도 보던 위치·불러온 만큼을 그대로 되살린다 */
+    var box = document.getElementById('bView');
+    var top = box ? box.scrollTop : 0;
+    var shown = document.querySelectorAll('#bView .bcard').length;
     b.deck = deck;
     b.presets[b.preset] = deck.slice();
     saveAll();
     sfx('tap');
-    if (VIEW === 'boss') { renderBossPrep(BOSS_NO); renderBanner(); paintTabs(); return; }
-    if (VIEW === 'pvp') { renderPvp(); renderBanner(); paintTabs(); return; }
-    if (B_STAGE && B_STAGE.isTower) renderTower(); else renderDeck(B_STAGE.id);
+    BCL_MIN_SHOW = shown;
+    if (VIEW === 'boss') renderBossPrep(BOSS_NO);
+    else if (VIEW === 'pvp') renderPvp();
+    else if (B_STAGE && B_STAGE.isTower) renderTower();
+    else renderDeck(B_STAGE.id);
+    BCL_MIN_SHOW = 0;
+    var box2 = document.getElementById('bView');
+    if (box2) box2.scrollTop = top;
     renderBanner();
+    if (VIEW === 'boss' || VIEW === 'pvp') paintTabs();
   }
 
   function grantGift() {
