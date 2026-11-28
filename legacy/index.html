@@ -6567,7 +6567,7 @@
     background:linear-gradient(90deg, rgba(0,0,0,.05), rgba(0,0,0,.72)) }
   .cc-h.r::after{ background:linear-gradient(270deg, rgba(0,0,0,.05), rgba(0,0,0,.72)) }
   .cc-nm{ position:absolute; bottom:8%; left:50%; z-index:3; transform:translateX(-50%) skewX(-8deg);
-    font-family:var(--serif); font-size:clamp(12px,3.1vw,19px); color:#fff; letter-spacing:.03em;
+    font-family:var(--serif); font-size:clamp(15px,4vw,24px); color:#fff; letter-spacing:.06em;
     text-shadow:0 2px 14px rgba(0,0,0,.95); white-space:nowrap; max-width:96%; overflow:hidden; text-overflow:ellipsis }
   .cc-h.l .cc-nm{ left:40% }
   .cc-h.r .cc-nm{ left:60% }
@@ -16131,15 +16131,21 @@ function portraitSVG(fig, fit, alt) {
       ' onerror="this.style.display=&#39;none&#39;">';
     return f ? figArt(f) : '<i class="cc-em">' + (u.icon || '⚡') + '</i>';
   }
+  /* 컷인 이름표는 짧게 — '토르 (아스가르드의 천둥신)' → '토르' */
+  function shortNm(s) {
+    s = String(s || '');
+    var i = s.indexOf('(');
+    return (i > 0 ? s.slice(0, i) : s).trim();
+  }
   function lzComboCut(a, mate, c) {
     var el = lzComboHost();
     if (!el) return;
     el.innerHTML =
       '<span class="cc-bg"></span>' +
       '<div class="cc-h l"><span class="cc-p">' + comboFace(a) + '</span>' +
-        '<i class="cc-nm">' + esc(a.name) + '</i></div>' +
+        '<i class="cc-nm">' + esc(shortNm(a.name)) + '</i></div>' +
       '<div class="cc-h r"><span class="cc-p">' + comboFace(mate) + '</span>' +
-        '<i class="cc-nm">' + esc(mate.name) + '</i></div>' +
+        '<i class="cc-nm">' + esc(shortNm(mate.name)) + '</i></div>' +
       '<span class="cc-seam"></span>' +
       '<div class="cc-mid"><span class="cc-k">JOINT FINISH</span>' +
         '<b class="cc-name">' + c.ico + ' ' + esc(c.n) + '</b>' +
