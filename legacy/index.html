@@ -10284,7 +10284,7 @@ function portraitSVG(fig, fit, alt) {
   }
 
   /* ── web audio ── */
-  var AC = null, SOUND = true;
+  var AC = null, SOUND = true, NOISE_CACHE = {};
   function actx() {
     if (!AC) {
       var C = window.AudioContext || window.webkitAudioContext;
@@ -10313,10 +10313,16 @@ function portraitSVG(fig, fit, alt) {
     if (!SOUND) return;
     var ctx = actx();
     if (!ctx) return;
-    var n = Math.floor(ctx.sampleRate * dur);
-    var buf = ctx.createBuffer(1, n, ctx.sampleRate);
-    var data = buf.getChannelData(0);
-    for (var i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    /* 노이즈 버퍼는 길이별로 한 번만 만든다 — 매 타격마다 48000개 난수를 채우면
+       난전에서 프레임이 튄다. */
+    var buf = NOISE_CACHE[Math.round(dur * 1000)];
+    if (!buf || buf.sampleRate !== ctx.sampleRate) {
+      var n = Math.floor(ctx.sampleRate * dur);
+      buf = ctx.createBuffer(1, n, ctx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      NOISE_CACHE[Math.round(dur * 1000)] = buf;
+    }
     var src = ctx.createBufferSource();
     src.buffer = buf;
     var f = ctx.createBiquadFilter();
@@ -15416,7 +15422,11 @@ function portraitSVG(fig, fit, alt) {
         LZ.fps = Math.round(LZ.accN / Math.max(0.001, LZ.acc));
         LZ.acc = 0; LZ.accN = 0;
         /* 저사양 폰 자동 화질 — 42fps 아래로 떨어지면 딱 한 번 해상도를 내려 프레임을 되찾는다 */
-        if (!LZ.lowQ && LZ.frameN > 90 && LZ.fps < 42) { LZ.lowQ = 1; lzSetDpr(Math.min(1.15, LZ.dpr)); }
+        if (!LZ.lowQ && LZ.frameN > 90 && LZ.fps < 42) {
+          LZ.lowQ = 1; lzSetDpr(Math.min(1.15, LZ.dpr));
+          /* 약한 기기에서는 이력 효과 개수도 줄여 큰 궁극기에서 프레임이 무너지지 않게 */
+          LZ_CAP.part = 14; LZ_CAP.float = 6; LZ_CAP.ring = 4;
+        }
       }
     }
     if (LZ.frames++ % 30 === 0) lzLayout(false);
