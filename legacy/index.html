@@ -7562,6 +7562,432 @@
     .fx-row{gap:16px}
     .fx-row.fw{margin-bottom:46px}
   }
+
+  /* ══════════════════════════════════════════════════════════════
+     ==V2067== 카드팩 입체 리디자인 · 상점/도감/인물 심플화 ·
+               인물 카드 안에서 이펙트(스킨) 바로 장착
+     · 무거운 filter 대신 그라데이션 · 보더 · inset 그림자 · transform 만 사용
+     ══════════════════════════════════════════════════════════════ */
+
+  /* ── 🏪 카드팩 — FIFA/FC 스페셜 팩 스타일 ─────────────────────── */
+  .fpk-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:start}
+  .fpk{
+    position:relative; display:flex; flex-direction:column; gap:6px;
+    padding:9px 9px 10px; border-radius:16px; overflow:hidden;
+    border:1px solid rgba(255,255,255,.10);
+    background:
+      radial-gradient(120% 74% at 50% -8%, color-mix(in srgb, var(--g1,#8fa3bb) 24%, transparent), transparent 64%),
+      linear-gradient(170deg,#151a22,#080b10 74%);
+    box-shadow:0 18px 34px -28px #000, inset 0 1px 0 rgba(255,255,255,.06);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .fpk::after{ /* 금속 테두리 */
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--g1,#8fa3bb) 34%, transparent);
+  }
+  .fpk:hover{transform:translateY(-2px)}
+  .fpk-art{display:none}
+
+  /* 팩 몸체 — 메탈릭 베벨 + 홀로그램 + 사선 광택 */
+  .fpk-foil{
+    position:relative; display:block; width:100%; aspect-ratio:.80; border-radius:11px; overflow:hidden;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.22) 0, rgba(255,255,255,.02) 16%, rgba(0,0,0,.18) 74%, rgba(0,0,0,.52) 100%),
+      linear-gradient(158deg, var(--f1,#33404f) 0%, var(--f2,#1a2330) 48%, var(--f3,#080b11) 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.34),
+      inset 0 2px 0 rgba(255,255,255,.40),
+      inset 0 -4px 8px rgba(0,0,0,.55),
+      inset 2px 0 6px rgba(255,255,255,.07),
+      0 10px 20px -14px rgba(0,0,0,.95);
+  }
+  .fpk-holo{
+    position:absolute; inset:0; pointer-events:none; opacity:.42;
+    background:
+      repeating-linear-gradient(112deg, rgba(255,255,255,.10) 0 1.2px, transparent 1.2px 13px),
+      linear-gradient(115deg, transparent 14%, rgba(255,255,255,.20) 30%, transparent 40%,
+                      rgba(255,255,255,.10) 56%, transparent 68%),
+      radial-gradient(84% 44% at 24% 6%, rgba(255,255,255,.22), transparent 64%);
+  }
+  .fpk-glare{
+    position:absolute; top:-24%; bottom:-24%; left:0; width:44%; pointer-events:none;
+    background:linear-gradient(100deg, transparent 0%, rgba(255,255,255,.06) 24%, rgba(255,255,255,.46) 50%, rgba(255,255,255,.06) 76%, transparent 100%);
+    transform:translateX(-170%) skewX(-14deg);
+    animation:fpkSweep 6.4s ease-in-out infinite;
+  }
+  @keyframes fpkSweep{
+    0%, 68%{transform:translateX(-170%) skewX(-14deg)}
+    100%{transform:translateX(320%) skewX(-14deg)}
+  }
+  /* 중앙 엠블럼 — 3D 크레스트 판 */
+  .fpk-crest{
+    position:absolute; left:50%; top:42%; transform:translate(-50%,-50%);
+    width:66%; aspect-ratio:1; border-radius:50%; display:grid; place-items:center;
+    background:
+      radial-gradient(circle at 34% 26%, rgba(255,255,255,.34), rgba(255,255,255,.05) 44%, transparent 64%),
+      radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--e1,#cfe0f2) 26%, transparent), transparent 72%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.34),
+      inset 0 6px 12px rgba(255,255,255,.10),
+      inset 0 -7px 14px rgba(0,0,0,.45),
+      0 8px 18px -10px rgba(0,0,0,.85);
+  }
+  .fpk-crest::before{
+    content:""; position:absolute; inset:8%; border-radius:50%;
+    border:1px solid rgba(255,255,255,.26);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(0,0,0,.35),
+               0 1px 0 rgba(0,0,0,.35);
+  }
+  .fpk-crest::after{
+    content:""; position:absolute; inset:16%; border-radius:50%; pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.22);
+  }
+  .fpk-em{position:relative; display:grid; place-items:center; width:70%; height:70%; z-index:2}
+  .fpk-em svg{width:100%; height:100%; filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+  .fpk-glyph{font-size:38px; line-height:1; filter:drop-shadow(0 3px 7px rgba(0,0,0,.55))}
+  .fpk-cap{
+    position:absolute; left:0; right:0; bottom:0; z-index:3; padding:16px 2px 5px; text-align:center;
+    font-size:6px; letter-spacing:.2em; font-weight:800; color:#e3e9f2;
+    background:linear-gradient(0deg, rgba(4,6,10,.92), rgba(4,6,10,.55) 54%, transparent);
+    text-shadow:0 1px 3px #000;
+  }
+  /* 팩 아래 글자 — 이름 · 확정 배지 · 구매 */
+  .fpk-n{
+    font-family:var(--serif); font-size:12px; font-weight:700; color:#f6eedb; line-height:1.25;
+    text-align:center; word-break:keep-all;
+  }
+  .fpk-tag{
+    align-self:center; max-width:100%;
+    font-style:normal; font-size:8px; padding:2px 8px; border-radius:999px; white-space:nowrap;
+    border:1px solid rgba(255,255,255,.16); color:#cfc8b4; background:rgba(255,255,255,.05);
+    letter-spacing:.02em;
+  }
+  .fpk-tag.pr{color:#ffe9a8; border-color:rgba(255,214,10,.42); background:rgba(255,214,10,.12)}
+  .fpk-body{display:contents}
+  .fpk-buy{display:flex; gap:5px; margin-top:auto; padding-top:2px}
+  .fpk-btn{
+    flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:0;
+    padding:5px 3px; border-radius:9px; cursor:pointer; font-family:inherit;
+    border:1px solid rgba(200,168,106,.42);
+    background:linear-gradient(180deg,rgba(200,168,106,.20),rgba(200,168,106,.06));
+    color:#f7eed8; transition:transform .12s, box-shadow .18s, border-color .18s;
+  }
+  .fpk-btn b{font-size:10px; font-weight:800; letter-spacing:.01em; line-height:1.3}
+  .fpk-btn small{font-size:8px; color:#cdbf9e; letter-spacing:.01em; line-height:1.3; white-space:nowrap}
+  .fpk-btn:active{transform:translateY(1px)}
+  .fpk-btn[disabled]{opacity:.42; cursor:not-allowed}
+  .fpk-btn.poor small{color:#ffb3a8}
+  .fpk-btn.free{border-color:rgba(120,235,160,.5); background:linear-gradient(180deg,rgba(60,200,120,.22),rgba(60,200,120,.08)); color:#d9ffe6}
+
+  /* 등급 테마 */
+  .fpk.t-basic{--g1:#9fb4cc; --f1:#3a4857; --f2:#1d2632; --f3:#070a0f; --e1:#dceaf8}
+  .fpk.t-hero{--g1:#b06bff; --f1:#4d2d80; --f2:#261439; --f3:#0a0512; --e1:#e0c8ff}
+  .fpk.t-hero .fpk-foil{box-shadow:inset 0 0 0 1px rgba(200,150,255,.5), inset 0 2px 0 rgba(255,255,255,.34), inset 0 -4px 8px rgba(0,0,0,.55), 0 0 22px -12px rgba(168,85,247,.9), 0 10px 20px -14px #000}
+  .fpk.t-legend{--g1:#f7d64f; --f1:#96651a; --f2:#45290a; --f3:#180d02; --e1:#fff2b6}
+  .fpk.t-legend .fpk-foil{box-shadow:inset 0 0 0 1px rgba(255,226,120,.6), inset 0 2px 0 rgba(255,255,255,.36), inset 0 -4px 8px rgba(0,0,0,.55), 0 0 24px -12px rgba(250,204,21,.95), 0 10px 20px -14px #000}
+  .fpk.t-legend .fpk-n{color:#ffeeb6}
+
+  /* ☯ 초월 — 흑백 음양 · 실버 엣지 */
+  .fpk.t-trans{
+    --g1:#ffffff; border-color:rgba(255,255,255,.30);
+    background:radial-gradient(120% 74% at 50% -8%, rgba(255,255,255,.16), transparent 62%), linear-gradient(170deg,#131318,#040406 74%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.10), 0 18px 36px -24px rgba(255,255,255,.5);
+  }
+  .fpk.t-trans::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+  .fpk.t-trans .fpk-foil{
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.30) 0, rgba(255,255,255,.04) 18%, rgba(0,0,0,.16) 76%, rgba(0,0,0,.42) 100%),
+      linear-gradient(101deg, #050506 0 49.5%, #f7f7f7 50.5% 100%);
+    box-shadow:
+      inset 0 0 0 1.6px #eaeaf0,
+      inset 0 0 0 4.5px rgba(18,18,22,.92),
+      inset 0 2px 0 rgba(255,255,255,.7),
+      0 0 26px -8px rgba(255,255,255,.75),
+      0 10px 20px -14px #000;
+  }
+  .fpk.t-trans .fpk-holo{opacity:.30}
+  .fpk.t-trans .fpk-crest{
+    background:
+      radial-gradient(circle at 34% 26%, rgba(255,255,255,.44), rgba(255,255,255,.06) 46%, transparent 66%),
+      radial-gradient(circle, rgba(255,255,255,.14), transparent 74%);
+    box-shadow:
+      inset 0 0 0 1.5px rgba(255,255,255,.95),
+      inset 0 -7px 14px rgba(0,0,0,.30),
+      0 0 22px -6px rgba(255,255,255,.9);
+  }
+  .fpk.t-trans .fpk-em svg{filter:drop-shadow(0 0 8px rgba(255,255,255,.95)) drop-shadow(0 3px 5px rgba(0,0,0,.85))}
+  .fpk.t-trans .fpk-n{color:#ffffff; text-shadow:0 0 14px rgba(255,255,255,.45)}
+  .fpk.t-trans .fpk-tag{color:#fff; border-color:rgba(255,255,255,.6); background:rgba(255,255,255,.14); font-weight:700}
+
+  /* 🔥 불멸 — 주황+노랑 불꽃 · 골드 엣지 */
+  .fpk.t-imm{
+    --g1:#ffb02e; border-color:rgba(255,190,60,.46);
+    grid-column:1/-1; flex-direction:row; align-items:center; gap:11px; padding:10px 11px 11px;
+    background:radial-gradient(120% 78% at 50% -6%, rgba(255,138,0,.34), transparent 62%), linear-gradient(170deg,#2a1408,#0d0503 76%);
+    box-shadow:0 0 0 1px rgba(255,168,40,.22), 0 18px 38px -22px rgba(255,120,20,.95);
+  }
+  .fpk.t-imm::after{box-shadow:inset 0 0 0 1px rgba(255,196,80,.55)}
+  .fpk.t-imm .fpk-foil{
+    width:104px; flex:0 0 104px; align-self:stretch; aspect-ratio:auto;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.30) 0, rgba(255,255,255,.04) 18%, rgba(150,44,0,.30) 76%, rgba(80,18,0,.52) 100%),
+      radial-gradient(58% 42% at 50% 36%, rgba(255,255,220,.62), transparent 68%),
+      linear-gradient(156deg, #ff6a00 0%, #ff8f00 24%, #ffbe00 48%, #ffe45c 66%, #ff5e00 100%);
+    box-shadow:
+      inset 0 0 0 1.6px #ffeaa2,
+      inset 0 0 0 4.5px rgba(126,48,0,.55),
+      inset 0 2px 0 rgba(255,255,255,.6),
+      0 0 30px -6px rgba(255,150,20,.85),
+      0 10px 22px -14px #000;
+  }
+  .fpk.t-imm .fpk-holo{opacity:.35}
+  .fpk.t-imm .fpk-crest{
+    background:
+      radial-gradient(circle at 34% 24%, rgba(255,255,255,.5), rgba(255,140,0,.24) 44%, transparent 66%),
+      radial-gradient(circle at 50% 60%, #4a1200, #1c0600 100%);
+    box-shadow:
+      inset 0 0 0 1.5px #ffd76a,
+      inset 0 -8px 16px rgba(0,0,0,.5),
+      0 0 26px -6px rgba(255,200,60,.95);
+  }
+  .fpk.t-imm .fpk-em svg{filter:drop-shadow(0 0 10px rgba(255,244,190,1)) drop-shadow(0 2px 4px rgba(90,30,0,.75))}
+  .fpk.t-imm .fpk-cap{color:#4a1c00; background:linear-gradient(0deg, rgba(255,214,90,.96), rgba(255,176,40,.45) 56%, transparent); text-shadow:none}
+  .fpk.t-imm .fpk-n{color:#fff6d6; text-shadow:0 0 14px rgba(255,150,20,.75)}
+  .fpk.t-imm .fpk-tag{color:#2a1000; border-color:transparent; background:linear-gradient(100deg,#ffb300,#ffe259); font-weight:800}
+  .fpk.t-imm .fpk-btn{border-color:rgba(255,196,80,.55); background:linear-gradient(180deg,rgba(255,138,0,.26),rgba(255,214,10,.12)); color:#fff8e0}
+  .fpk.t-imm .fpk-btn small{color:#ffe1a8}
+  .fpk-info{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:5px}
+  .fpk-info .fpk-n{text-align:left; font-size:14.5px}
+  .fpk-info .fpk-tag{align-self:flex-start}
+  .fpk-info .fpk-buy{padding-top:2px; max-width:300px}
+  .fpk-info .fpk-btn{padding:6px 4px}
+  /* 불티 · 잉크 입자 */
+  .fpk-spk{position:absolute; inset:0; pointer-events:none; opacity:.9}
+  .fpk.t-imm .fpk-spk{
+    background-image:
+      radial-gradient(1.7px 1.7px at 22% 74%, #fffde0, transparent 72%),
+      radial-gradient(1.3px 1.3px at 70% 84%, #fff3b0, transparent 72%),
+      radial-gradient(1.8px 1.8px at 44% 56%, #fffbd0, transparent 72%),
+      radial-gradient(1.2px 1.2px at 80% 46%, #fff8c8, transparent 72%),
+      radial-gradient(1.5px 1.5px at 30% 38%, #fffbe0, transparent 72%);
+    animation:fpkEmber 3.6s ease-in-out infinite alternate;
+  }
+  .fpk.t-trans .fpk-spk{
+    background-image:
+      radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,.9), transparent 72%),
+      radial-gradient(1.2px 1.2px at 78% 66%, rgba(255,255,255,.75), transparent 72%),
+      radial-gradient(1.4px 1.4px at 62% 22%, rgba(0,0,0,.85), transparent 72%);
+    animation:fpkEmber 4.6s ease-in-out infinite alternate;
+  }
+  @keyframes fpkEmber{0%{opacity:.45; transform:translateY(2px)}100%{opacity:1; transform:translateY(-3px)}}
+  /* 개봉 중 흔들림 */
+  .fpk.opening .fpk-foil{animation:fpkShake .42s ease-in-out 2}
+  @media (prefers-reduced-motion:reduce){
+    .fpk-glare, .fpk-spk{animation:none}
+    .fpk.t-imm .fpk-spk, .fpk.t-trans .fpk-spk{opacity:.7}
+  }
+
+  /* ── 🎟️ 뽑기 창(#mPack) 상단 — 카드팩 미니 패키지 ─────────────── */
+  .pkp{
+    display:flex; align-items:center; gap:10px; margin:0 0 12px; padding:8px 11px; border-radius:14px;
+    border:1px solid rgba(255,255,255,.08);
+    background:linear-gradient(120deg,rgba(200,168,106,.09),rgba(255,255,255,.015));
+  }
+  .pkp-h{display:flex; flex-direction:column; gap:1px; font-size:7px; letter-spacing:.16em; color:#7e7a6d; flex:0 0 auto}
+  .pkp-h b{font-family:var(--serif); font-size:11px; letter-spacing:0; color:var(--gold-hi); font-weight:600}
+  .pkp-row{display:flex; gap:6px; margin-left:auto}
+  .pkp-i{
+    width:40px; display:flex; flex-direction:column; align-items:center; padding:0; border:0;
+    background:none; cursor:pointer; font-family:inherit;
+  }
+  .pkp-i .fpk-foil{
+    width:100%; aspect-ratio:.74; border-radius:7px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.42), inset 0 -3px 6px rgba(0,0,0,.5), 0 5px 10px -6px #000;
+    transition:transform .14s;
+  }
+  .pkp-i .fpk-glare{animation-duration:7.4s}
+  .pkp-i .fpk-crest{width:70%}
+  .pkp-i .fpk-glyph{font-size:16px}
+  .pkp-i .fpk-cap{display:none}
+  .pkp-i:active .fpk-foil{transform:scale(.95)}
+  .pkp-i.t-basic{--f1:#3a4857; --f2:#1d2632; --f3:#070a0f; --e1:#dceaf8}
+  .pkp-i.t-hero{--f1:#4d2d80; --f2:#261439; --f3:#0a0512; --e1:#e0c8ff}
+  .pkp-i.t-legend{--f1:#6f4b12; --f2:#332009; --f3:#120a02; --e1:#ffeeae}
+  .pkp-i.t-trans{--f1:#f2f2f5; --f2:#8e8e96; --f3:#050506; --e1:#ffffff}
+  .pkp-i.t-imm{--f1:#ffb300; --f2:#ffd60a; --f3:#ff5e00; --e1:#fff3b0}
+
+  /* 넓은 화면 — 팩 타일이 과하게 커지지 않게 4열 */
+  @media (min-width:641px){
+    .fpk-list{grid-template-columns:repeat(auto-fill,minmax(184px,1fr)); gap:12px}
+    .fpk.t-imm .fpk-foil{width:124px; flex-basis:124px}
+  }
+
+  /* ── 🏪 상점 — 한눈에 보이는 그리드 ───────────────────────────── */
+  .shop-sec-h{margin:15px 0 8px; align-items:baseline}
+  .shop-sec-h b{font-family:var(--serif); font-size:13px; color:#f3e7cf; font-weight:600}
+  .shop-sec-h .shop-sec-sub{font-size:9.5px; color:var(--muted2); letter-spacing:.02em}
+  .shop-top{margin-bottom:12px; padding:8px 11px}
+  .shop-grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px}
+  .shop-card{border-radius:12px}
+  .shop-card .sc-body{padding:7px 8px 8px}
+  .shop-card .sc-name{font-size:11.5px; margin-top:0}
+  .shop-card .sc-price{margin-top:4px; font-size:11.5px}
+  .shop-card .shop-buy{margin-top:6px; padding:6px 4px; font-size:10px; border-radius:8px}
+  .shop-items{grid-template-columns:1fr; gap:6px}
+  .shop-item{
+    display:grid; grid-template-columns:30px minmax(0,1fr) auto; align-items:center; gap:9px;
+    padding:8px 10px; border-radius:11px; flex-direction:row;
+  }
+  .shop-item .si-fig{display:block; width:30px}
+  .shop-item .si-ph{display:block; width:30px; height:30px; flex:0 0 30px}
+  .shop-item .si-tx{display:block; min-width:0}
+  .shop-item .si-own{display:block; font-size:8.5px; line-height:1.4; color:var(--muted2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .shop-item .si-nm{display:block; font-size:11.5px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .shop-item .si-b{display:block; font-size:9px; line-height:1.4; margin-top:1px}
+  .shop-item .si-b em{display:none}
+  .shop-item .shop-buy{margin:0; width:auto; padding:7px 11px; font-size:10.5px; border-radius:9px; white-space:nowrap}
+  @media (max-width:760px){
+    .shop-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+  }
+  @media (max-width:430px){
+    .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+    .shop-card{display:block}
+    .shop-card .sc-art{width:100%; flex:none; aspect-ratio:1/1.08}
+    .shop-card .sc-body{width:100%}
+    .shop-card .sc-name{font-size:11px}
+    .shop-item{grid-template-columns:26px minmax(0,1fr) auto; gap:7px; padding:7px 9px}
+    .shop-item .si-ph{display:block; width:26px; height:26px; flex:0 0 26px}
+    .shop-item .shop-buy{padding:7px 9px; font-size:10px}
+  }
+
+  /* ── 📖 도감(인물) — 시원하고 간결한 카드 리스트 ─────────────── */
+  .mmf-sheet .sheet-head{margin-bottom:10px}
+  .mmf-sheet .sheet-head h2{font-size:21px}
+  .mfs-tools{gap:8px; margin:0 0 10px}
+  .mfs-tools .arc-filters{
+    flex-wrap:nowrap; overflow-x:auto; margin:0; padding:0 1px 3px; gap:5px;
+    scrollbar-width:none; -ms-overflow-style:none;
+  }
+  .mfs-tools .arc-filters::-webkit-scrollbar{display:none}
+  .mfs-tools .gfchip{flex:0 0 auto; padding:4px 9px; font-size:9.5px}
+  .mfs-list{grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:9px}
+  .mfs-card{padding:9px 11px 9px 12px; gap:10px; border-radius:12px; align-items:center}
+  .mfs-card::before{top:11px; bottom:11px; width:2px}
+  .mfs-ph{width:56px; border-radius:8px}
+  .mfs-name{font-size:13.5px}
+  .mfs-lines{margin-top:4px}
+  .mfs-line{
+    position:relative; display:block; padding-left:9px;
+    font-size:10.5px; line-height:1.55; color:#b3bbc8;
+  }
+  .mfs-line i{display:none}
+  .mfs-line::before{
+    content:""; position:absolute; left:0; top:6.5px; width:3px; height:3px; border-radius:1px;
+    background:rgba(200,168,106,.55);
+  }
+  .mfs-line + .mfs-line{margin-top:1px}
+  .mfs-line.l1{color:#8f98a6}
+  .mfs-line.l1::before{background:rgba(255,255,255,.28)}
+  .mfs-line b{font-weight:600; color:#e8dfcc}
+  .mfs-line em{font-weight:600}
+  .mfs-go{display:none}
+  .mfs-meta{display:flex; align-items:center; gap:5px; margin-top:5px; flex-wrap:wrap}
+  .mfs-meta .mfs-state{font-size:8px; padding:2px 7px}
+  .mfs-top .rarity-chip{font-size:8px; padding:2px 7px; line-height:1.5}
+  @media (max-width:640px){
+    .mfs-list{grid-template-columns:1fr; gap:7px}
+    .mfs-card{padding:8px 9px 8px 11px}
+    .mfs-ph{width:50px}
+    .mfs-name{font-size:13px}
+    .mfs-line{font-size:10px; line-height:1.5}
+  }
+
+  /* ── 👤 인물 카드 상세(#mReader) — 핵심만, 스크롤 부담 ↓ ──────── */
+  .reader-hero{grid-template-columns:118px minmax(0,1fr); gap:14px; margin-bottom:12px; align-items:flex-start}
+  .reader-hero .arch{width:100%; max-width:118px}
+  .reader-hero .rh-quote{grid-column:1/-1; margin-top:2px}
+  .rd-rate{margin-top:8px}
+  .reader-hero h3{font-size:23px; margin-top:6px}
+  .reader-hero .yrs{font-size:10.5px; letter-spacing:.06em; margin-top:4px; color:var(--muted2)}
+  .reader-hero .reader-origin{font-size:10px}
+  .reader-hero .reader-q{font-size:13px; line-height:1.65; margin:6px 0 0}
+  .reader-hero .quote-src{font-size:9px; margin-top:4px}
+  .reader-sec{margin-top:13px; padding-top:11px}
+  .reader-sec h4{font-size:9px; letter-spacing:.16em; margin:0 0 9px}
+  .reader-stats .r-stat-row{gap:6px}
+  .reader-stats .r-stat{padding:8px 6px}
+  .r-skills{gap:5px; margin-top:6px}
+  .r-skill{padding:7px 9px}
+  /* 카드 이펙트(스킨) 장착 */
+  .rd-skinsec{
+    margin-top:13px; padding:11px 12px 12px; border-radius:14px;
+    border:1px solid rgba(200,168,106,.28);
+    background:linear-gradient(160deg, rgba(200,168,106,.10), rgba(255,255,255,.015) 70%);
+  }
+  .rd-skinsec h4{color:#f0dcae; margin-bottom:8px}
+  .rdsk-now{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:8px}
+  .rdsk-eq{
+    display:inline-flex; align-items:center; gap:6px; padding:4px 10px 4px 7px; border-radius:999px;
+    border:1px solid color-mix(in srgb, var(--a1,#c8a86a) 55%, transparent);
+    background:color-mix(in srgb, var(--a1,#c8a86a) 14%, transparent);
+    font-size:11px; color:#f3e7cf; max-width:100%;
+  }
+  .rdsk-eq i{font-style:normal; font-size:13px; line-height:1}
+  .rdsk-eq b{font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:150px}
+  .rdsk-eq em{font-style:normal; font-size:9px; color:var(--gold-hi)}
+  .rdsk-eq.none{color:#8b93a1; border-color:var(--line2); background:rgba(255,255,255,.03)}
+  .rdsk-off, .rdsk-pull{
+    font-family:inherit; font-size:10px; padding:4px 10px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--line2); background:transparent; color:#cbc3b2;
+  }
+  .rdsk-pull{margin-left:auto; border-color:rgba(200,168,106,.45); color:var(--gold-hi); background:rgba(200,168,106,.1)}
+  .rdsk-off:hover{border-color:rgba(255,140,120,.5); color:#ffb3a8}
+  .rdsk-rep{margin-left:auto; font-size:9px; color:var(--muted2)}
+  .rdsk-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(72px,1fr)); gap:6px}
+  .rdsk-i{
+    position:relative; display:flex; flex-direction:column; align-items:center; gap:1px;
+    padding:7px 3px 6px; border-radius:11px; cursor:pointer; font-family:inherit; color:#e9e0cd;
+    border:1px solid color-mix(in srgb, var(--a1,#c8a86a) 30%, transparent);
+    background:linear-gradient(180deg, color-mix(in srgb, var(--a1,#c8a86a) 10%, transparent), rgba(255,255,255,.02));
+    transition:transform .12s, box-shadow .16s, border-color .16s;
+  }
+  .rdsk-i:active{transform:scale(.97)}
+  .rdsk-i.on{
+    border-color:var(--a1,#c8a86a);
+    background:linear-gradient(180deg, color-mix(in srgb, var(--a1,#c8a86a) 26%, transparent), rgba(255,255,255,.03));
+    box-shadow:0 0 0 1px var(--a1,#c8a86a), 0 0 14px -5px var(--a1,#c8a86a);
+  }
+  .rdsk-ic{font-size:17px; line-height:1.15}
+  .rdsk-n{font-size:8.5px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .rdsk-lv{font-size:7.5px; color:#9aa3b1}
+  .rdsk-on{
+    position:absolute; top:-5px; right:-3px; font-size:7px; font-weight:800; padding:1px 4px; border-radius:999px;
+    background:var(--a1,#c8a86a); color:#0a0c10;
+  }
+  .rdsk-on.rep{background:#d8d2c4; color:#0a0c10}
+  .rdsk-hint{margin:8px 0 0; font-size:9px; color:var(--muted2); line-height:1.55}
+  .rdsk-hint b{color:var(--gold-hi)}
+  /* 접히는 긴 이야기 — 필요할 때만 펼친다 */
+  .rd-fold{border-top:1px solid var(--line2); margin-top:13px}
+  .rd-fold > summary{
+    display:flex; align-items:baseline; gap:8px; padding:12px 0 11px; cursor:pointer;
+    list-style:none; font-size:8.5px; letter-spacing:.16em; color:var(--gold-dim); font-weight:600;
+  }
+  .rd-fold > summary::-webkit-details-marker{display:none}
+  .rd-fold > summary b{font-family:var(--serif); font-size:11.5px; letter-spacing:0; color:#e9dfc8; font-weight:600}
+  .rd-fold > summary::after{content:"＋"; margin-left:auto; font-size:12px; letter-spacing:0; color:var(--gold-dim)}
+  .rd-fold[open] > summary::after{content:"－"}
+  .rd-fold > summary:hover{color:var(--gold-hi)}
+  .rd-fold .rfc{padding:2px 0 10px}
+  .rd-sub{font-size:8px; letter-spacing:.2em; color:#7e7a6d; margin:10px 0 7px}
+  .rd-sub:first-child{margin-top:0}
+  @media (max-width:520px){
+    .reader-hero{grid-template-columns:96px minmax(0,1fr); gap:11px}
+    .reader-hero .arch{width:100%; max-width:96px}
+    .reader-hero h3{font-size:20px}
+    .rdsk-grid{grid-template-columns:repeat(auto-fill,minmax(67px,1fr))}
+  }
+
 </style>
 </head>
 
@@ -7901,7 +8327,7 @@
       <div>
         <span class="kicker">ALL FIGURES</span>
         <h2 id="mmfTitle">📖 인물</h2>
-        <p>내가 뽑기 · 도감으로 얻은 모든 인물 <b id="mfsModalCount">0 / 501</b> — 세 줄로 먼저 읽고, 누르면 명언·과정·업적·영상까지 펼쳐집니다.</p>
+        <p><b id="mfsModalCount">0 / 1009</b> · 카드를 누르면 상세</p>
       </div>
       <button class="close" type="button" data-close aria-label="닫기">✕</button>
     </div>
@@ -7934,6 +8360,10 @@
         <p>같은 인물 카드를 5장 모으면 ★1 진화 · ★5가 되면 박물관이 열립니다.</p>
       </div>
       <button class="close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="pkp">
+      <span class="pkp-h"><b>카드팩</b>PACKS</span>
+      <div class="pkp-row" id="pkPackRow"></div>
     </div>
     <button class="relic-entry" type="button" id="packRelicBtn">
       <span class="re-ico">⚔️</span>
@@ -8368,9 +8798,8 @@
   <div class="sheet wide">
     <div class="sheet-head">
       <div>
-        <span class="kicker">MONTHLY SHOP · DAILY LINEUP</span>
-        <h2 id="shopTitle">🏪 이달의 상점</h2>
-        <p>매일 자정(KST)에 라인업이 바뀝니다 · 전설 1 · 레전더리 1 · 초월 1 + 오늘의 전용 아이템</p>
+        <span class="kicker">SHOP</span>
+        <h2 id="shopTitle">🏪 상점</h2>
       </div>
       <button class="close" type="button" data-close aria-label="닫기">✕</button>
     </div>
@@ -8379,14 +8808,12 @@
       <span class="shop-bal">🪙 보유 코인 <b id="shopCoins">0</b></span>
       <span class="shop-reset" id="shopReset">다음 라인업까지 —</span>
     </div>
-    <div class="shop-sec-h"><span class="kicker">CARD PACKS · FC STYLE</span><b>카드팩 개봉</b></div>
+    <div class="shop-sec-h"><b>카드팩</b><span class="shop-sec-sub">사면 바로 개봉 연출</span></div>
     <div class="fpk-list" id="shopPacks"></div>
-    <p class="fpk-note">팩을 사면 <b>피파(FC)식 워크아웃</b> 연출과 함께 카드가 나옵니다 · <b>초월 흑백 음양 팩</b>(흑과 백)과 <b>불멸 황금불꽃 팩</b>(주황+노랑)은 해당 등급 1장 확정입니다 · ♾️ 무한·만렙 계정은 무료.</p>
-    <div class="shop-sec-h"><span class="kicker">TODAY&rsquo;S FIGURES</span><b>전설 · 레전더리 · 초월</b></div>
+    <div class="shop-sec-h"><b>오늘의 인물</b><span class="shop-sec-sub">매일 자정 교체</span></div>
     <div class="shop-grid" id="shopCards"></div>
-    <div class="shop-sec-h"><span class="kicker">TODAY&rsquo;S RELICS</span><b>오늘의 전용 아이템</b></div>
+    <div class="shop-sec-h"><b>오늘의 유물</b></div>
     <div class="shop-items" id="shopItems"></div>
-    <p class="shop-note">구매하면 즉시 카드 또는 아이템이 지급됩니다 · 코인이 부족하면 가격과 보유 코인을 비교해 보세요.</p>
   </div>
 </div>
 
@@ -20005,6 +20432,134 @@ function portraitSVG(fig, fit, alt) {
     } catch (e) { return null; }
   }
 
+  /* 🎨 인물 카드 상세 안에서 바로 이펙트(스킨) 장착 — 왼쪽 독 🎨 스킨 창과 같은 상태(S.skinEq)를 쓴다 */
+  function rdSkinBodyHtml(fid) {
+    var applied = (S.skinEq || {})[fid] || '';
+    var eff = skAppliedId(fid);
+    var d = eff ? skDef(eff) : null;
+    var owned = skOwnedList();
+    var h = '<div class="rdsk-now">';
+    if (d) {
+      var rar = SKIN_RAR[d.rar] || SKIN_RAR.basic;
+      h += '<span class="rdsk-eq" style="--a1:' + rar.c + '"><i>' + d.ic + '</i><b>' + esc(d.n) + '</b><em>Lv.' + skLv(d.id) + '</em></span>';
+      h += applied ? '<button type="button" class="rdsk-off" data-rdsksk="__off">해제</button>'
+                   : '<span class="rdsk-rep">대표 스킨 적용 중</span>';
+    } else {
+      h += '<span class="rdsk-eq none">아직 이펙트 없음</span>';
+    }
+    h += '<button type="button" class="rdsk-pull" data-rdsksk="__pull">🎨 뽑기</button></div>';
+    if (!owned.length) {
+      return h + '<p class="rdsk-hint">보유한 이펙트가 없습니다 · <b>🎨 뽑기</b>로 첫 테두리를 얻어 보세요</p>';
+    }
+    h += '<div class="rdsk-grid">' + owned.map(function (s) {
+      var r = SKIN_RAR[s.rar] || SKIN_RAR.basic;
+      var on = applied === s.id;
+      var isRep = S.skinAll === s.id;
+      return '<button type="button" class="rdsk-i' + (on ? ' on' : '') + '" data-rdsksk="' + s.id + '"' +
+        ' style="--a1:' + r.c + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
+        ' aria-label="' + esc(s.n) + ' Lv.' + skLv(s.id) + (on ? ' 장착 중' : ' 장착') + '">' +
+        '<span class="rdsk-ic">' + s.ic + '</span>' +
+        '<span class="rdsk-n">' + esc(s.n) + '</span>' +
+        '<span class="rdsk-lv">Lv.' + skLv(s.id) + '</span>' +
+        (on ? '<span class="rdsk-on">장착</span>' : (isRep ? '<span class="rdsk-on rep">대표</span>' : '')) + '</button>';
+    }).join('') + '</div>';
+    h += '<p class="rdsk-hint">누르면 이 카드에 바로 장착 · 도감 · 출전 · 전투 카드에 적용 · 같은 것을 다시 누르면 해제</p>';
+    return h;
+  }
+  function rdSkinSync() {
+    var sec = document.querySelector('#mReader [data-rdfid]');
+    var box = document.querySelector('#mReader #rdSkBody');
+    if (!sec || !box) return;
+    box.innerHTML = rdSkinBodyHtml(sec.getAttribute('data-rdfid'));
+  }
+  function rdSkinAct(v) {
+    var sec = document.querySelector('#mReader [data-rdfid]');
+    if (!sec) return;
+    var fid = sec.getAttribute('data-rdfid');
+    var f = byId(fid);
+    if (v === '__pull') { CLOSE_BACK = '#mReader'; skOpen(); return; }
+    if (!S.skinEq || typeof S.skinEq !== 'object') S.skinEq = {};
+    if (v === '__off' || S.skinEq[fid] === v) {
+      if (!S.skinEq[fid]) return;
+      delete S.skinEq[fid];
+      saveState();
+      toast('🎨 <b>' + esc(f ? f.name : '') + '</b> 카드 이펙트를 해제했습니다');
+    } else {
+      if (!skEquipApi(v, fid)) return;
+      var d = skDef(v);
+      toast('🎨 <b>' + esc(d.n) + '</b> → <b>' + esc(f.name) + '</b> 장착 · 도감·출전·전투 카드에 적용', 4200);
+    }
+    rdSkinSync();
+    renderCollection();
+    if (typeof renderMyFigures === 'function' && document.querySelector('#mMyFigures.open')) renderMyFigures();
+    if (typeof renderArchive === 'function' && document.querySelector('#mArchive.open')) renderArchive();
+    try { if (window.LegacyBattle && window.LegacyBattle.refresh) window.LegacyBattle.refresh(); } catch (e) {}
+  }
+
+  /* 🎨 인물 카드 상세 안에서 바로 이펙트(스킨) 장착 — 왼쪽 독 🎨 스킨 창과 같은 상태(S.skinEq)를 쓴다 */
+  function rdSkinBodyHtml(fid) {
+    var applied = (S.skinEq || {})[fid] || '';
+    var eff = skAppliedId(fid);
+    var d = eff ? skDef(eff) : null;
+    var owned = skOwnedList();
+    var h = '<div class="rdsk-now">';
+    if (d) {
+      var rar = SKIN_RAR[d.rar] || SKIN_RAR.basic;
+      h += '<span class="rdsk-eq" style="--a1:' + rar.c + '"><i>' + d.ic + '</i><b>' + esc(d.n) + '</b><em>Lv.' + skLv(d.id) + '</em></span>';
+      h += applied ? '<button type="button" class="rdsk-off" data-rdsksk="__off">해제</button>'
+                   : '<span class="rdsk-rep">대표 스킨 적용 중</span>';
+    } else {
+      h += '<span class="rdsk-eq none">아직 이펙트 없음</span>';
+    }
+    h += '<button type="button" class="rdsk-pull" data-rdsksk="__pull">🎨 뽑기</button></div>';
+    if (!owned.length) {
+      return h + '<p class="rdsk-hint">보유한 이펙트가 없습니다 · <b>🎨 뽑기</b>로 첫 테두리를 얻어 보세요</p>';
+    }
+    h += '<div class="rdsk-grid">' + owned.map(function (s) {
+      var r = SKIN_RAR[s.rar] || SKIN_RAR.basic;
+      var on = applied === s.id;
+      var isRep = S.skinAll === s.id;
+      return '<button type="button" class="rdsk-i' + (on ? ' on' : '') + '" data-rdsksk="' + s.id + '"' +
+        ' style="--a1:' + r.c + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
+        ' aria-label="' + esc(s.n) + ' Lv.' + skLv(s.id) + (on ? ' 장착 중' : ' 장착') + '">' +
+        '<span class="rdsk-ic">' + s.ic + '</span>' +
+        '<span class="rdsk-n">' + esc(s.n) + '</span>' +
+        '<span class="rdsk-lv">Lv.' + skLv(s.id) + '</span>' +
+        (on ? '<span class="rdsk-on">장착</span>' : (isRep ? '<span class="rdsk-on rep">대표</span>' : '')) + '</button>';
+    }).join('') + '</div>';
+    h += '<p class="rdsk-hint">누르면 이 카드에 바로 장착 · 도감 · 출전 · 전투 카드에 적용 · 같은 것을 다시 누르면 해제</p>';
+    return h;
+  }
+  function rdSkinSync() {
+    var sec = document.querySelector('#mReader [data-rdfid]');
+    var box = document.querySelector('#mReader #rdSkBody');
+    if (!sec || !box) return;
+    box.innerHTML = rdSkinBodyHtml(sec.getAttribute('data-rdfid'));
+  }
+  function rdSkinAct(v) {
+    var sec = document.querySelector('#mReader [data-rdfid]');
+    if (!sec) return;
+    var fid = sec.getAttribute('data-rdfid');
+    var f = byId(fid);
+    if (v === '__pull') { CLOSE_BACK = '#mReader'; skOpen(); return; }
+    if (!S.skinEq || typeof S.skinEq !== 'object') S.skinEq = {};
+    if (v === '__off' || S.skinEq[fid] === v) {
+      if (!S.skinEq[fid]) return;
+      delete S.skinEq[fid];
+      saveState();
+      toast('🎨 <b>' + esc(f ? f.name : '') + '</b> 카드 이펙트를 해제했습니다');
+    } else {
+      if (!skEquipApi(v, fid)) return;
+      var d = skDef(v);
+      toast('🎨 <b>' + esc(d.n) + '</b> → <b>' + esc(f.name) + '</b> 장착 · 도감·출전·전투 카드에 적용', 4200);
+    }
+    rdSkinSync();
+    renderCollection();
+    if (typeof renderMyFigures === 'function' && document.querySelector('#mMyFigures.open')) renderMyFigures();
+    if (typeof renderArchive === 'function' && document.querySelector('#mArchive.open')) renderArchive();
+    try { if (window.LegacyBattle && window.LegacyBattle.refresh) window.LegacyBattle.refresh(); } catch (e) {}
+  }
+
   function skPaintWallet() {
     if (!$('#mSkin')) return;
     if ($('#skCoin')) $('#skCoin').textContent = infOn ? '∞' : Number(S.coins || 0).toLocaleString();
@@ -21364,22 +21919,22 @@ function portraitSVG(fig, fit, alt) {
     var c = S.cards[f.id];
     var st = learned[f.id]
       ? '<span class="mfs-state learned">학습 완료</span>'
-      : (c ? '<span class="mfs-state card">카드 보유 ' + (c.n || 1) + '장</span>' : '<span class="mfs-state dex">도감 기록</span>');
-    var l1 = '<b>' + esc(f.title) + '</b> · ' + esc(f.era) + ' · ' + esc(f.years) + ' · ' + esc(f.birthplace);
+      : (c ? '<span class="mfs-state card">카드 ' + (c.n || 1) + '장</span>' : '<span class="mfs-state dex">도감 기록</span>');
+    var l1 = '<b>' + esc(f.title) + '</b> · ' + esc(f.era) + ' · ' + esc(f.years);
     var l2 = (f.feats && f.feats[0])
       ? '<em>' + esc(f.feats[0].t) + '</em>' + esc(f.feats[0].d)
       : esc(f.quote || '');
-    return '<button class="mfs-card ' + gi.cls + awCls(f.id) + skCls(f.id) + '" type="button" data-mfig="' + f.id + '" style="--rc:' + rc + '" aria-label="' + esc(f.name) + ' 더 자세히 보기">' +
+    return '<button class="mfs-card ' + gi.cls + awCls(f.id) + skCls(f.id) + '" type="button" data-mfig="' + f.id + '" style="--rc:' + rc + '" aria-label="' + esc(f.name) + ' 상세 보기">' +
       '<span class="mfs-ph">' + photoHtml(f, { fit: 'slice', alt: f.name + ' 사진' }) + '</span>' +
       '<span class="mfs-body">' +
         '<span class="mfs-top"><b class="mfs-name">' + esc(f.name) + '</b>' +
-          '<span class="' + chipClsOf(gi) + '" style="--rc:' + rc + '">' + gi.name + '</span>' + st + awBadge(f.id) + skChip(f.id) + '</span>' +
+          '<span class="' + chipClsOf(gi) + '" style="--rc:' + rc + '">' + gi.name + '</span>' + skChip(f.id) + '</span>' +
         '<span class="mfs-lines">' +
-          '<span class="mfs-line l1"><i>1</i><span>' + l1 + '</span></span>' +
-          '<span class="mfs-line"><i>2</i><span>' + l2 + '</span></span>' +
-          '<span class="mfs-line"><i>3</i><span>' + myFigLine3(f) + '</span></span>' +
+          '<span class="mfs-line l1"><span>' + l1 + '</span></span>' +
+          '<span class="mfs-line"><span>' + l2 + '</span></span>' +
+          '<span class="mfs-line"><span>' + myFigLine3(f) + '</span></span>' +
         '</span>' +
-        '<span class="mfs-go">자세히 보기 ›</span>' +
+        '<span class="mfs-meta">' + st + awBadge(f.id) + '</span>' +
       '</span></button>';
   }
 
@@ -21512,7 +22067,7 @@ function portraitSVG(fig, fit, alt) {
         '<span class="rt"><em>' + (TYPE_KO[x[2]] || '단일') + '</em>' +
         (x[3] ? ' · 배율 ×' + Number(x[3]).toFixed(2) : '') + '</span></div></div>';
     }).join('') : '<div class="r-skill empty">아직 능력 정보가 없습니다.</div>';
-    return '<div class="reader-sec reader-stats"><h4>⚔️ ATK · ❤️ HP · ✨ 능력</h4>' +
+    return '<div class="reader-sec reader-stats"><h4>⚔️ STATS · 능력치</h4>' +
       '<div class="r-stat-row">' +
         '<div class="r-stat atk"><span>⚔️ 공격력</span><b>' + Math.round(st.atk).toLocaleString() + '</b></div>' +
         '<div class="r-stat hp"><span>❤️ 체력</span><b>' + Math.round(st.hp).toLocaleString() + '</b></div>' +
@@ -21525,33 +22080,43 @@ function portraitSVG(fig, fit, alt) {
     var gi = GRADE_INFO[f.grade] || GRADE_INFO.basic;
     var body = '<div class="reader-hero"><div class="arch">' + photoHtml(f, { big: true, bg: true }) + '</div>' +
       '<div><span class="kicker">' + esc(f.era) + '</span>' +
-      '<div style="margin-top:8px"><span class="' + chipClsOf(gi) + '" style="--rc:' + gradeRc(gi) + '">' + gi.name + '</span></div>' +
+      '<div style="margin-top:6px"><span class="' + chipClsOf(gi) + '" style="--rc:' + gradeRc(gi) + '">' + gi.name + '</span></div>' +
       '<h3>' + esc(f.name) + '</h3>' +
-      '<div class="yrs">' + esc(f.years) + ' <em class="age">' + esc(ageText(f)) + '</em></div>' +
+      '<div class="yrs">' + esc(f.years) + '</div>' +
       '<div><span class="reader-origin"><span class="pin">📍</span><span class="fl">' + esc(f.flag) + '</span> ' + esc(f.birthplace) + '</span></div>' +
-      '<div style="text-align:left">' + rateHtml(f.id) + '</div>' +
-      '<p class="reader-q">“' + esc(f.quote) + '”</p>' +
-      '<div class="quote-src">' + esc(f.src) + '</div></div></div>';
+      '</div>' +
+      '<div class="rh-quote"><p class="reader-q">“' + esc(f.quote) + '”</p>' +
+      '<div class="quote-src">' + esc(f.src) + '</div>' +
+      '<div class="rd-rate">' + rateHtml(f.id) + '</div></div></div>';
     body += statsReaderHtml(f);
+    /* 🎨 카드 이펙트(스킨) — 이 창에서 바로 장착/해제 */
+    body += '<div class="reader-sec rd-skinsec" data-rdfid="' + esc(f.id) + '">' +
+      '<h4>🎨 CARD EFFECT · 카드 이펙트</h4>' +
+      '<div id="rdSkBody">' + rdSkinBodyHtml(f.id) + '</div></div>';
     body += '<div class="reader-sec"><h4>🔥 AWAKENING · 각성</h4>' + awBlock(f.id) + '</div>';
-    body += '<div class="reader-sec"><h4>⚡ JOINT FINISH · 합동 필살기</h4>' + (comboBlock(f.id) || '<p class="cb-none">이 인물만의 합동 필살기 조합은 없습니다.</p>') + '</div>';
     body += '<div class="reader-sec"><h4>EVOLUTION · 카드 진화</h4>' + evoBlock(f.id) + '</div>';
     body += '<div class="reader-sec"><h4>⬆️ LEVEL UP · 레벨업 &amp; 스킬 강화</h4><div id="rdLvl" data-fig="' + esc(f.id) + '">' + lvlPanelHtml(f.id) + '</div></div>';
-    body += '<div class="reader-sec"><h4>⚔️ EXCLUSIVE RELIC · 전용 아이템</h4>' + rdItemsHtml(f.id) + '</div>';
-    body += '<div class="reader-sec"><h4>THE JOURNEY · 과정</h4>' + f.journey.map(function (x) {
-      return '<div class="r-step"><span class="y">' + esc(x.y) + '</span><div><b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p></div></div>';
-    }).join('') + '</div>';
-    body += '<div class="reader-sec"><h4>ACHIEVEMENTS · 업적</h4><ul class="r-feats">' + f.feats.map(function (x) {
-      return '<li><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></li>';
-    }).join('') + '</ul></div>';
-    body += '<div class="reader-sec"><h4>MYTH &amp; FACT · 소문과 사실</h4><div class="rumor-grid">' + rumorCards(f) + '</div></div>';
-    body += '<div class="reader-sec"><h4>WATCH · 영상</h4>' +
+    body += '<div class="reader-sec"><h4>⚔️ RELIC · 전용 아이템</h4>' + rdItemsHtml(f.id) + '</div>';
+    /* 긴 이야기 — 접어 두고 필요할 때만 펼친다 */
+    body += '<details class="rd-fold"><summary><b>📜 과정 · 업적</b><span>JOURNEY · ACHIEVEMENTS</span></summary><div class="rfc">' +
+      '<div class="rd-sub">THE JOURNEY · 과정</div>' +
+      f.journey.map(function (x) {
+        return '<div class="r-step"><span class="y">' + esc(x.y) + '</span><div><b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p></div></div>';
+      }).join('') +
+      '<div class="rd-sub">ACHIEVEMENTS · 업적</div><ul class="r-feats">' + f.feats.map(function (x) {
+        return '<li><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></li>';
+      }).join('') + '</ul></div></details>';
+    body += '<details class="rd-fold"><summary><b>⚡ 합동 필살기</b><span>JOINT FINISH</span></summary><div class="rfc">' +
+      (comboBlock(f.id) || '<p class="cb-none">이 인물만의 합동 필살기 조합은 없습니다.</p>') + '</div></details>';
+    body += '<details class="rd-fold"><summary><b>🗯 소문과 사실</b><span>MYTH &amp; FACT</span></summary><div class="rfc">' +
+      '<div class="rumor-grid">' + rumorCards(f) + '</div></div></details>';
+    body += '<details class="rd-fold"><summary><b>▶ 영상</b><span>WATCH</span></summary><div class="rfc">' +
       (f.video && f.video.videoId
         ? '<div class="video-frame" style="margin-top:0">' + videoEmbed(f) + '</div>' +
           '<div class="video-meta"><b>' + esc(f.video.title) + '</b><span>' + esc(f.video.author) + (f.video.duration ? ' · ' + esc(f.video.duration) : '') + ' · YouTube</span></div>'
         : '<div class="video-poster" style="position:relative;aspect-ratio:16/9;border-radius:12px"><a class="lk" href="' + ytSearch(f) + '" target="_blank" rel="noopener"><span>YOUTUBE</span></a></div>') +
       '<div class="video-actions" style="margin-top:12px"><a class="link-btn primary" href="' + ytSearch(f) + '" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>' +
-      '<a class="link-btn" href="https://ko.wikipedia.org/w/index.php?search=' + encodeURIComponent(f.name) + '" target="_blank" rel="noopener">백과사전</a></div></div>';
+      '<a class="link-btn" href="https://ko.wikipedia.org/w/index.php?search=' + encodeURIComponent(f.name) + '" target="_blank" rel="noopener">백과사전</a></div></div></details>';
     $('#readerBody').innerHTML = body;
     openModal('#mReader');
   }
@@ -21596,6 +22161,8 @@ function portraitSVG(fig, fit, alt) {
       $(back).classList.add('open');
       document.body.style.overflow = 'hidden';
       if (back === '#mPack') { startPackRotate(); refreshPackBal(); }
+      if (back === '#mReader') rdSkinSync();
+      if (back === '#mReader') rdSkinSync();
       if (back === '#mItems') renderItems();
       if (back === '#mMyFigures') renderMyFigures();
       if (back === '#mBattle' && window.LegacyBattle && window.LegacyBattle.refresh) window.LegacyBattle.refresh();
@@ -22377,11 +22944,41 @@ function portraitSVG(fig, fit, alt) {
         '<path d="M50 40c6 8 11 12 11 19a11 11 0 0 1-22 0c0-4 2-6 4-8 0 4 2 6 4 6-2-7 0-12 3-17z" fill="#ff9f00"/>' +
         '</svg>';
     }
-    return '<span style="font-size:34px; line-height:1">' + p.ic + '</span>';
+    if (p.k === 'hero') {
+      return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+        '<path d="M50 13l10.6 24.2 26.4 2.7-19.9 17.6 5.8 25.9L50 70.5 27.1 83.4l5.8-25.9L13 39.9l26.4-2.7z" fill="#f2e4ff" stroke="#8f4dff" stroke-width="3" stroke-linejoin="round"/>' +
+        '<path d="M50 30l6.2 14.2 15.4 1.6-11.6 10.3 3.4 15.1L50 63.7l-13.4 7.5 3.4-15.1-11.6-10.3 15.4-1.6z" fill="#b06bff" opacity=".55"/>' +
+        '</svg>';
+    }
+    if (p.k === 'legend') {
+      return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+        '<path d="M18 68h64l-5.5-34L59 45.5 50 22 41 45.5 23.5 34z" fill="#ffecb0" stroke="#e8a91a" stroke-width="3.4" stroke-linejoin="round"/>' +
+        '<rect x="17" y="70" width="66" height="11" rx="3.5" fill="#ffecb0" stroke="#e8a91a" stroke-width="3.4"/>' +
+        '<circle cx="23.5" cy="33" r="4" fill="#fff8dc" stroke="#e8a91a" stroke-width="2.4"/>' +
+        '<circle cx="50" cy="20" r="4" fill="#fff8dc" stroke="#e8a91a" stroke-width="2.4"/>' +
+        '<circle cx="76.5" cy="33" r="4" fill="#fff8dc" stroke="#e8a91a" stroke-width="2.4"/>' +
+        '</svg>';
+    }
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+      '<rect x="36" y="20" width="40" height="56" rx="6" transform="rotate(-11 56 48)" fill="none" stroke="#a9bdd4" stroke-width="3.4"/>' +
+      '<rect x="26" y="24" width="40" height="56" rx="6" transform="rotate(9 46 52)" fill="rgba(220,234,248,.16)" stroke="#e2eefa" stroke-width="3.4"/>' +
+      '<path d="M46 39l7.5 13-7.5 13-7.5-13z" fill="#eef6ff"/>' +
+      '</svg>';
   }
   function cardPackOf(k) {
     for (var i = 0; i < CARD_PACKS.length; i++) if (CARD_PACKS[i].k === k) return CARD_PACKS[i];
     return null;
+  }
+  /* 팩 봉투 — 메탈릭 베벨 · 홀로그램 · 중앙 크레스트 (FIFA/FC 스페셜 팩) */
+  function fpkFoilHtml(p, small) {
+    return '<span class="fpk-foil">' +
+      '<span class="fpk-holo"></span><span class="fpk-glare"></span>' +
+      (p.pr ? '<span class="fpk-spk"></span>' : '') +
+      '<span class="fpk-crest"><span class="fpk-em">' + packIcon(p) + '</span></span>' +
+      (small ? '' : '<span class="fpk-cap">' +
+        (p.k === 'trans' ? 'BLACK &amp; WHITE' : (p.k === 'imm' ? 'ORANGE &amp; GOLD' : p.en.split(' · ')[0])) +
+        '</span>') +
+      '</span>';
   }
   function renderShopPacks() {
     var box = $('#shopPacks');
@@ -22391,21 +22988,25 @@ function portraitSVG(fig, fit, alt) {
         var poor = !infOn && (S.coins || 0) < s.p;
         return '<button type="button" class="fpk-btn' + (infOn ? ' free' : '') + (poor ? ' poor' : '') +
           '" data-buypack="' + p.k + '" data-size="' + s.n + '">' +
-          '<b>' + s.n + '장 개봉</b>' +
-          '<small>' + (infOn ? '♾️ 무료' : ('🪙 ' + s.p.toLocaleString() + (poor ? ' · 부족' : ''))) + '</small></button>';
+          '<b>' + s.n + '장</b>' +
+          '<small>' + (infOn ? '♾️ 무료' : ('🪙 ' + s.p.toLocaleString())) + '</small></button>';
       }).join('');
-      return '<div class="fpk ' + p.t + '" data-pk="' + p.k + '">' +
-        '<div class="fpk-art"><span class="fpk-sheen"></span>' +
-        '<span class="fpk-em">' + packIcon(p) + '</span>' +
-        '<span class="fpk-cap">' + (p.k === 'trans' ? 'BLACK &amp; WHITE' : (p.k === 'imm' ? 'ORANGE &amp; GOLD' : p.en.split(' · ')[0])) + '</span></div>' +
-        '<div class="fpk-body">' +
-        '<span class="fpk-k">' + esc(p.en) + '</span>' +
-        '<b class="fpk-n">' + esc(p.n) + '</b>' +
-        '<span class="fpk-d">' + esc(p.d) + '</span>' +
-        '<span class="fpk-tags"><i class="fpk-tag' + (p.pr ? ' pr' : '') + '">' + esc(p.tag) + '</i>' +
-        '<i class="fpk-tag">' + p.sizes.map(function (s) { return s.n + '장'; }).join(' · ') + '</i></span>' +
-        '<div class="fpk-buy">' + btns + '</div>' +
-        '</div></div>';
+      var info = '<b class="fpk-n">' + esc(p.n) + '</b>' +
+        '<span class="fpk-tag' + (p.pr ? ' pr' : '') + '">' + esc(p.tag) + '</span>' +
+        '<div class="fpk-buy">' + btns + '</div>';
+      return '<div class="fpk ' + p.t + (p.pr ? ' pr' : '') + '" data-pk="' + p.k + '">' +
+        fpkFoilHtml(p) +
+        (p.k === 'imm' ? '<div class="fpk-info">' + info + '</div>' : info) + '</div>';
+    }).join('');
+  }
+  /* 🎟️ 뽑기 창 상단 — 카드팩 5종 미니 패키지 (누르면 상점의 그 팩으로) */
+  function renderPackStrip() {
+    var row = $('#pkPackRow');
+    if (!row) return;
+    row.innerHTML = CARD_PACKS.map(function (p) {
+      return '<button type="button" class="pkp-i ' + p.t + '" data-pkshop="' + p.k + '"' +
+        ' title="' + esc(p.n) + ' · 상점에서 개봉" aria-label="' + esc(p.n) + ' 상점에서 개봉">' +
+        fpkFoilHtml(p, true) + '</button>';
     }).join('');
   }
   /* 팩 구매 → 뽑기 → 피파 워크아웃 → 카드 공개 (기존 뽑기 연출 그대로) */
@@ -22483,11 +23084,10 @@ function portraitSVG(fig, fit, alt) {
       var poor = !bought && S.coins < sl.price;
       return '<div class="shop-card" style="--rc:' + rc + '">' +
         '<span class="sc-art">' + photoHtml(f, { fit: 'slice' }) + '</span>' +
-        '<span class="sc-body"><span class="sc-grade">' + gi.name + ' · ' + esc(f.era) + '</span>' +
-        '<b class="sc-name ' + textClsOf(gi) + '">' + esc(f.name) + '</b>' +
-        '<span class="sc-price">🪙 ' + sl.price.toLocaleString() + ' <em>코인</em></span>' +
+        '<span class="sc-body"><b class="sc-name ' + textClsOf(gi) + '">' + esc(f.name) + '</b>' +
+        '<span class="sc-price">🪙 ' + sl.price.toLocaleString() + '</span>' +
         '<button type="button" class="shop-buy' + (poor ? ' poor' : '') + '" data-buy="' + sl.key + '"' + (bought ? ' disabled' : '') + '>' +
-        (bought ? '✓ 구매 완료' : (poor ? '코인 부족' : '구매하기')) + '</button></span></div>';
+        (bought ? '구매 완료' : (poor ? '코인 부족' : '구매')) + '</button></span></div>';
     }).join('');
     $('#shopItems').innerHTML = d.items.map(function (sl) {
       var bought = shopBought(d.day, sl.key);
@@ -22496,13 +23096,12 @@ function portraitSVG(fig, fit, alt) {
       var poor = !bought && S.coins < sl.price;
       var sgi = GRADE_INFO[sl.f.grade] || GRADE_INFO.basic, src = gradeRc(sgi);
       return '<div class="shop-item">' +
-        '<span class="si-fig"><span class="si-ph" style="--rc:' + src + '">' + photoHtml(sl.f, { fit: 'slice', alt: sl.f.name }) + '</span>' +
-        '<span class="si-own">' + esc(sl.f.name) + ' 전용' + (own ? ' · 보유 중' : '') + '</span></span>' +
-        '<b class="si-nm">⚔️ ' + esc(sl.it.n) + '</b>' +
-        '<span class="si-b">ATK +' + sl.it.atk + '% · HP +' + sl.it.hp + '%<em>' + esc(sl.it.d) + '</em></span>' +
-        '<span class="sc-price">🪙 ' + sl.price.toLocaleString() + ' <em>코인</em></span>' +
+        '<span class="si-fig"><span class="si-ph" style="--rc:' + src + '">' + photoHtml(sl.f, { fit: 'slice', alt: sl.f.name }) + '</span></span>' +
+        '<span class="si-tx"><b class="si-nm">⚔️ ' + esc(sl.it.n) + '</b>' +
+        '<span class="si-own">' + esc(sl.f.name) + ' 전용' + (own ? ' · 보유' : '') + '</span>' +
+        '<span class="si-b">ATK +' + sl.it.atk + '% · HP +' + sl.it.hp + '%</span></span>' +
         '<button type="button" class="shop-buy' + (poor ? ' poor' : '') + '" data-buy="' + sl.key + '"' + (bought ? ' disabled' : '') + '>' +
-        (bought ? '✓ 구매 완료' : (poor ? '코인 부족' : '구매하기')) + '</button></div>';
+        (bought ? '구매 완료' : '🪙 ' + sl.price.toLocaleString()) + '</button></div>';
     }).join('');
   }
   function updateShopClock() {
@@ -23623,6 +24222,7 @@ function portraitSVG(fig, fit, alt) {
   }
 
   function refreshPackBal() {
+    renderPackStrip();
     if ($('#pkCoins')) $('#pkCoins').textContent = S.coins;
     var pity = S.pity || 0;
     if ($('#pityNum')) $('#pityNum').textContent = pity + ' / ' + PULL_CEIL;
@@ -26068,6 +26668,18 @@ function portraitSVG(fig, fit, alt) {
   if ($('#hubShop')) $('#hubShop').addEventListener('click', openShop);
   if ($('#hubItems')) $('#hubItems').addEventListener('click', function () { openItems(); });
   if ($('#rateBtn')) $('#rateBtn').addEventListener('click', openRates);
+  if ($('#mReader')) $('#mReader').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-rdsksk]') : null;
+    if (!b) return;
+    e.preventDefault();
+    rdSkinAct(b.getAttribute('data-rdsksk'));
+  });
+  if ($('#mReader')) $('#mReader').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-rdsksk]') : null;
+    if (!b) return;
+    e.preventDefault();
+    rdSkinAct(b.getAttribute('data-rdsksk'));
+  });
   if ($('#itemSearch')) $('#itemSearch').addEventListener('input', renderItems);
   $('#roadmapBtn').addEventListener('click', function () { renderRoadmap(); openModal('#mRoadmap'); });
   $('#ftRoadmap').addEventListener('click', function () { renderRoadmap(); openModal('#mRoadmap'); });
