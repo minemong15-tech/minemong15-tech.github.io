@@ -236,6 +236,9 @@
   .rankChip b{font-size:11px;letter-spacing:0;color:#7fffff;text-shadow:0 0 10px rgba(62,242,255,.9);font-style:italic}
   #score{font-size:25px;line-height:1.02}
   .hudRight{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .btnRow{display:flex;align-items:center;gap:5px}
+  .pBtn.snd{width:34px;height:34px;font-size:13px;opacity:.92}
+  .pBtn.snd.off{opacity:.5;color:#ff8a9a;border-color:rgba(255,120,140,.4);background:rgba(40,12,20,.7)}
   .gaugeRow{display:flex;align-items:center;gap:5px;margin-top:5px}
   .gaugeRow .gLbl{font-size:7.5px;font-weight:900;letter-spacing:.06em;color:#5e7d97;flex:0 0 auto}
   .rankGauge{position:relative;flex:1;height:5px;border-radius:99px;overflow:hidden;
@@ -306,7 +309,10 @@
         </div>
         <div class="hudRight">
           <div class="diffTag" id="hudDiff">HARD</div>
-          <button class="pBtn" id="pauseBtn" aria-label="일시정지">❚❚</button>
+          <div class="btnRow">
+            <button class="pBtn snd" id="sndBtn" aria-label="효과음 끄기">🔊</button>
+            <button class="pBtn" id="pauseBtn" aria-label="일시정지">❚❚</button>
+          </div>
         </div>
       </div>
       <div class="gaugeRow">
@@ -473,6 +479,14 @@ const xAt = (lane,f) => W/2 + ((lane+0.5)/LANES - 0.5)*2*hwAt(f);
 
 /* ───────────── audio ───────────── */
 let AC=null, master=null, musicGain=null, sfxGain=null, noiseBuf=null, analyser=null, freqData=null;
+let sfxOn = true;
+try{ sfxOn = localStorage.getItem('rhythm.sfx') !== '0'; }catch(e){}
+function applySfx(){
+  const v = sfxOn ? 0.85 : 0;
+  if(sfxGain) sfxGain.gain.value = v;
+  const b = document.getElementById('sndBtn');
+  if(b){ b.textContent = sfxOn ? '🔊' : '🔇'; b.classList.toggle('off', !sfxOn); b.setAttribute('aria-label', sfxOn?'효과음 끄기':'효과음 켜기'); }
+}
 function ac(){
   if(!AC){
     const A = window.AudioContext || window.webkitAudioContext;
@@ -483,7 +497,7 @@ function ac(){
     analyser.fftSize = 128; analyser.smoothingTimeConstant = 0.72;
     musicGain.connect(analyser); analyser.connect(master);
     freqData = new Uint8Array(analyser.frequencyBinCount);
-    sfxGain = AC.createGain(); sfxGain.gain.value = 0.85; sfxGain.connect(master);
+    sfxGain = AC.createGain(); sfxGain.gain.value = sfxOn ? 0.85 : 0; sfxGain.connect(master);
     const len = Math.floor(AC.sampleRate*0.6);
     noiseBuf = AC.createBuffer(1,len,AC.sampleRate);
     const d = noiseBuf.getChannelData(0);
@@ -498,18 +512,26 @@ function env(g, t, peak, atk, dec){
   p.exponentialRampToValueAtTime(Math.max(0.0002,peak), t+atk);
   p.exponentialRampToValueAtTime(0.0001, t+dec);
 }
+/* 타격음: 주파수가 휘어지는 '피융' 없이 아주 짧은 드라이 클릭만 */
 function hitSound(lane, gold){
-  if(!AC || AC.state!=='running') return;
-  const t = AC.currentTime, a = ac();
-  const o = a.createOscillator(), g = a.createGain();
-  o.type='triangle';
-  o.frequency.setValueAtTime(gold?1760:(1180+lane*110), t);
-  o.frequency.exponentialRampToValueAtTime(gold?880:520, t+0.085);
-  env(g,t, gold?0.30:0.24, 0.004, 0.10);
-  o.connect(g); g.connect(sfxGain); o.start(t); o.stop(t+0.12);
-  const o2 = a.createOscillator(), g2 = a.createGain();
-  o2.type='sine'; o2.frequency.setValueAtTime(gold?2637:2350,t);
-  env(g2,t,0.10,0.002,0.055); o2.connect(g2); g2.connect(sfxGain); o2.start(t); o2.stop(t+0.07);
+  if(!sfxOn || !AC || AC.state!=='running') return;
+  const a = AC, t = a.currentTime;
+  // ① 짧은 노이즈 틱 (밴드패스) — 피치 이동 없음
+  const n = a.createBufferSource(); n.buffer = noiseBuf;
+  const f = a.createBiquadFilter(); f.type='bandpass';
+  f.frequency.setValueAtTime(gold ? 5200 : 4300, t); f.Q.value = 1.2;
+  const g = a.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(gold?0.085:0.065, t+0.0015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+0.022);
+  n.connect(f); f.connect(g); g.connect(sfxGain); n.start(t); n.stop(t+0.028);
+  // ② 아주 여린 고정 주파수 클릭 (글라이드 없음)
+  const o = a.createOscillator(), g2 = a.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(gold?3140:2680, t);
+  g2.gain.setValueAtTime(0.0001, t);
+  g2.gain.linearRampToValueAtTime(gold?0.040:0.030, t+0.001);
+  g2.gain.exponentialRampToValueAtTime(0.0001, t+0.016);
+  o.connect(g2); g2.connect(sfxGain); o.start(t); o.stop(t+0.02);
 }
 function kick(t,v){
   const a=ac(), o=a.createOscillator(), g=a.createGain();
@@ -782,6 +804,12 @@ function closeSheet(){ $('#sheet').classList.add('hidden'); }
 $('#songBtn').onclick = openSheet;
 $('#mClose').onclick = closeSheet;
 $('#pauseBtn').onclick = () => { if(G.mode==='playing') pauseGame(); else if(G.mode==='paused') resumeGame(); };
+$('#sndBtn').onclick = () => {
+  sfxOn = !sfxOn;
+  try{ localStorage.setItem('rhythm.sfx', sfxOn?'1':'0'); }catch(e){}
+  applySfx();
+  toast(sfxOn ? '효과음 켜짐' : '효과음 꺼짐 · 음악은 그대로', 1200);
+};
 
 /* ───────────── 곡 선택 ───────────── */
 function setProgress(p, msg){
@@ -1306,7 +1334,7 @@ function addParticles(lane, res){
 function flashLane(lane){ G.flash[lane] = 1; G.pillar[lane] = 1; }
 function feverName(lv){ return lv>=3?'MAX FEVER':lv===2?'SUPER FEVER':'FEVER'; }
 function feverSound(lv){
-  if(!AC || AC.state!=='running') return;
+  if(!sfxOn || !AC || AC.state!=='running') return;
   const t0=AC.currentTime;
   const seq = lv>=2?[0,4,7,12,16]:[0,4,7,12];
   seq.forEach((semi,i)=>{
@@ -1664,39 +1692,54 @@ function applyTheme(){
 const SPR = { note:{}, glow:{}, pillar:{}, star:{} };
 function noteSprite(kind){
   if(SPR.note[kind]) return SPR.note[kind];
-  const w=256,h=64, c=document.createElement('canvas'); c.width=w; c.height=h;
+  const w=256,h=56, c=document.createElement('canvas'); c.width=w; c.height=h;
   const g=c.getContext('2d');
-  const pal = kind==='gold' ? ['#fffbe6','#ffd24a','#b87000']
-            : kind==='long' ? ['#f4fff9','#5cff9a','#0a9e63']
-            : ['#ffffff','#5cf3ff','#0a86b0'];
+  const pal = kind==='gold' ? ['#fff8d6','#ffd24a','#c28000']
+            : kind==='long' ? ['#eafff5','#5cff9a','#0a9e63']
+            : ['#f4ffff','#6ef0ff','#0b8bb4'];
+  const x0=14, x1=242, y0=9, y1=47, rad=9;
+  // 은은한 글로우
   g.save();
-  g.shadowColor = pal[1]; g.shadowBlur = 10;
-  g.fillStyle = pal[1]; rrPath(g,20,16,216,32,16); g.fill();
+  g.shadowColor = pal[1]; g.shadowBlur = 8;
+  g.fillStyle = pal[1]; rrPath(g,x0,y0,x1-x0,y1-y0,rad); g.fill();
   g.restore();
-  // 양끝 메탈릭 팁
-  for(const tx of [2,226]){
-    const tg=g.createLinearGradient(0,10,0,54);
-    tg.addColorStop(0,'#ffffff'); tg.addColorStop(.32,'#dceff9'); tg.addColorStop(.55,'#7e9cae');
-    tg.addColorStop(.78,'#eaf8ff'); tg.addColorStop(1,'#587082');
-    g.fillStyle=tg; rrPath(g,tx,10,28,44,13); g.fill();
-    g.strokeStyle='rgba(4,16,28,.45)'; g.lineWidth=1.2; rrPath(g,tx,10,28,44,13); g.stroke();
+  // 메탈릭 엔드 캡
+  for(const ex of [2,226]){
+    const tg=g.createLinearGradient(0,y0,0,y1);
+    tg.addColorStop(0,'#ffffff'); tg.addColorStop(.26,'#e8f6fd'); tg.addColorStop(.5,'#8fa9b8');
+    tg.addColorStop(.72,'#f4fcff'); tg.addColorStop(1,'#55707f');
+    g.fillStyle=tg; rrPath(g,ex,y0,28,y1-y0,7); g.fill();
+    g.strokeStyle='rgba(4,16,28,.40)'; g.lineWidth=1; rrPath(g,ex,y0,28,y1-y0,7); g.stroke();
+    // 캡 세로 하이라이트
+    g.fillStyle='rgba(255,255,255,.75)'; g.fillRect(ex+5,y0+5,1.2,y1-y0-10);
   }
-  // 본체 3D 그라데이션
-  const bg=g.createLinearGradient(0,8,0,56);
-  bg.addColorStop(0,'#ffffff'); bg.addColorStop(.16,pal[0]); bg.addColorStop(.48,pal[1]); bg.addColorStop(1,pal[2]);
-  g.fillStyle=bg; rrPath(g,22,10,212,44,18); g.fill();
-  // 내부 코어 라이트
-  const cg=g.createLinearGradient(0,12,0,52);
-  cg.addColorStop(0,'rgba(255,255,255,0)'); cg.addColorStop(.5,'rgba(255,255,255,.85)'); cg.addColorStop(1,'rgba(255,255,255,0)');
-  g.fillStyle=cg; rrPath(g,96,14,64,36,16); g.fill();
-  // 상단 광택
-  const gg=g.createLinearGradient(0,12,0,30);
-  gg.addColorStop(0,'rgba(255,255,255,.96)'); gg.addColorStop(1,'rgba(255,255,255,0)');
-  g.fillStyle=gg; rrPath(g,36,14,184,11,5); g.fill();
-  // 하단 림
-  g.fillStyle='rgba(0,20,40,.20)'; rrPath(g,36,44,184,8,4); g.fill();
+  // 글래스 바디
+  const bg=g.createLinearGradient(0,y0,0,y1);
+  bg.addColorStop(0,'#ffffff'); bg.addColorStop(.13,pal[0]); bg.addColorStop(.44,pal[1]);
+  bg.addColorStop(.84,pal[2]); bg.addColorStop(1,'rgba(6,36,52,.92)');
+  g.fillStyle=bg; rrPath(g,x0+6,y0,x1-x0-12,y1-y0,rad); g.fill();
+  // 내부 유리 코어
+  const cg=g.createLinearGradient(0,y0+4,0,y1-5);
+  cg.addColorStop(0,'rgba(255,255,255,0)'); cg.addColorStop(.40,'rgba(255,255,255,.50)'); cg.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=cg; rrPath(g,x0+20,y0+5,x1-x0-40,y1-y0-10,6); g.fill();
+  // 메탈릭 상단 엣지
+  const eg=g.createLinearGradient(x0,0,x1,0);
+  eg.addColorStop(0,'rgba(255,255,255,0)'); eg.addColorStop(.12,'rgba(255,255,255,.92)');
+  eg.addColorStop(.5,'#ffffff'); eg.addColorStop(.88,'rgba(255,255,255,.92)'); eg.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=eg; rrPath(g,x0+10,y0+1.2,x1-x0-20,2.0,1); g.fill();
+  // 하단 림 셰이드
+  g.fillStyle='rgba(0,20,38,.34)'; rrPath(g,x0+12,y1-3.2,x1-x0-24,2.2,1.1); g.fill();
+  // 얇은 외곽선
+  g.strokeStyle='rgba(225,252,255,.55)'; g.lineWidth=1;
+  rrPath(g,x0+6,y0,x1-x0-12,y1-y0,rad); g.stroke();
+  // 중앙 대각 셰인
+  const sg=g.createLinearGradient(x0,0,x1,0);
+  sg.addColorStop(0,'rgba(255,255,255,0)'); sg.addColorStop(.34,'rgba(255,255,255,.24)');
+  sg.addColorStop(.5,'rgba(255,255,255,.46)'); sg.addColorStop(.66,'rgba(255,255,255,.24)'); sg.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=sg; rrPath(g,x0+18,y0+5.5,x1-x0-36,2.8,1.4); g.fill();
   SPR.note[kind]=c; return c;
 }
+
 function glowSprite(col){
   const key=col[0]+','+col[1]+','+col[2];
   if(SPR.glow[key]) return SPR.glow[key];
@@ -2015,40 +2058,74 @@ function drawField(){
     ctx.restore();
   }
 
-  // 듀얼 레이저 판정선
+  // 슬림 글래스 판정 레일 (프세카식 메탈릭 엣지)
+  const jx0=W/2-geo.hwB, jw=geo.hwB*2;
   ctx.save(); ctx.globalCompositeOperation='lighter';
-  const bg=ctx.createLinearGradient(0,jy-20,0,jy+20);
-  bg.addColorStop(0,cstr(TC[0],0)); bg.addColorStop(.5,cstr(TC[0],.40+0.18*pulse)); bg.addColorStop(1,cstr(TC[0],0));
-  ctx.fillStyle=bg; ctx.fillRect(W/2-geo.hwB,jy-20,geo.hwB*2,40);
-  ctx.globalAlpha=0.85; ctx.fillStyle=TCS[0];
-  ctx.fillRect(W/2-geo.hwB,jy-4.4,geo.hwB*2,1.8);
-  ctx.fillRect(W/2-geo.hwB,jy+2.6,geo.hwB*2,1.8);
-  ctx.globalAlpha=0.95; ctx.fillStyle='#ffffff';
-  ctx.fillRect(W/2-geo.hwB,jy-1.2,geo.hwB*2,2.4);
-  for(let i=0;i<6;i++){
-    const xx=W/2-geo.hwB+((bgT*110+i*geo.hwB*2/6)%(geo.hwB*2));
-    glow(xx,jy,9,TC[0],.40);
+  const bg=ctx.createLinearGradient(0,jy-11,0,jy+11);
+  bg.addColorStop(0,cstr(TC[0],0)); bg.addColorStop(.5,cstr(TC[0],.22+0.14*pulse)); bg.addColorStop(1,cstr(TC[0],0));
+  ctx.fillStyle=bg; ctx.fillRect(jx0,jy-11,jw,22);
+  ctx.globalAlpha=0.42; ctx.fillStyle=TCS[0];
+  ctx.fillRect(jx0,jy-5.4,jw,0.8);
+  ctx.fillRect(jx0,jy+4.6,jw,0.8);
+  ctx.restore();
+
+  // 레일 본체 (얇은 유리 + 상단 메탈 엣지)
+  const railG=ctx.createLinearGradient(0,jy-2.1,0,jy+2.1);
+  railG.addColorStop(0,'rgba(255,255,255,.96)');
+  railG.addColorStop(.38,cstr(TC[0],.92));
+  railG.addColorStop(.62,'rgba(226,255,255,.92)');
+  railG.addColorStop(1,'rgba(6,28,44,.92)');
+  rrPath(ctx,jx0,jy-1.75,jw,3.5,1.75); ctx.fillStyle=railG; ctx.fill();
+  ctx.globalAlpha=.95; ctx.fillStyle='#ffffff';
+  ctx.fillRect(jx0+1,jy-2.35,jw-2,0.9);
+  ctx.globalAlpha=.85; ctx.fillStyle='#ffffff';
+  ctx.fillRect(jx0+1,jy-0.25,jw-2,0.6);
+  ctx.globalAlpha=.5; ctx.fillStyle='#ffffff';
+  ctx.fillRect(jx0+1,jy+1.5,jw-2,0.55);
+  ctx.globalAlpha=1;
+
+  // 레인 경계 틱
+  ctx.save(); ctx.globalAlpha=.5; ctx.fillStyle=TCS[0];
+  for(let i=0;i<=LANES;i++){
+    const xx=W/2+((i/LANES)-.5)*2*geo.hwB;
+    ctx.fillRect(xx-0.5,jy-2.7,1,5.4);
   }
   ctx.restore();
 
-  // 하단 3D 터치 패드
+  // 끝단 윙 + 흐르는 스파크
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  ctx.globalAlpha=.6; ctx.strokeStyle=TCS[0]; ctx.lineWidth=1.1;
+  for(const sgn of [-1,1]){
+    const xx=W/2+sgn*geo.hwB;
+    ctx.beginPath(); ctx.moveTo(xx,jy-0.8); ctx.lineTo(xx-sgn*11,jy-5.4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xx,jy+0.8); ctx.lineTo(xx-sgn*11,jy+5.4); ctx.stroke();
+  }
+  for(let i=0;i<5;i++){
+    const xx=jx0+((bgT*120+i*jw/5)%jw);
+    glow(xx,jy,7,TC[0],.32);
+  }
+  ctx.restore();
+
+  // 하단 슬림 글래스 터치 패드
   for(let lane=0;lane<LANES;lane++){
-    const cx=xAt(lane,0), pw=laneWAt(0)*0.90;
+    const cx=xAt(lane,0), pw=laneWAt(0)*0.88;
     const press=G.pads[lane]||0;
-    const top=jy+7+press*3.5;
-    const ph=42*(1-press*0.16);
+    const top=jy+8+press*3;
+    const ph=33*(1-press*0.14);
     const lg=ctx.createLinearGradient(0,top,0,top+ph);
-    lg.addColorStop(0,cstr(TC[lane%3],.34+0.30*press));
-    lg.addColorStop(.45,cstr(TC[lane%3],.12+0.24*press));
-    lg.addColorStop(1,'rgba(4,10,22,.52)');
-    rrPath(ctx,cx-pw/2,top,pw,ph,9); ctx.fillStyle=lg; ctx.fill();
-    ctx.globalAlpha=0.5+0.4*press; ctx.strokeStyle=cstr(TC[lane%3],.65); ctx.lineWidth=1;
-    rrPath(ctx,cx-pw/2,top,pw,ph,9); ctx.stroke();
-    ctx.globalAlpha=0.55; ctx.fillStyle='rgba(255,255,255,.55)';
-    rrPath(ctx,cx-pw*0.36,top+2.5,pw*0.72,2.2,1.1); ctx.fill();
+    lg.addColorStop(0,cstr(TC[lane%3],.30+0.28*press));
+    lg.addColorStop(.42,cstr(TC[lane%3],.10+0.22*press));
+    lg.addColorStop(1,'rgba(4,10,22,.45)');
+    rrPath(ctx,cx-pw/2,top,pw,ph,7); ctx.fillStyle=lg; ctx.fill();
+    ctx.globalAlpha=0.42+0.38*press; ctx.strokeStyle=cstr(TC[lane%3],.62); ctx.lineWidth=0.9;
+    rrPath(ctx,cx-pw/2,top,pw,ph,7); ctx.stroke();
+    ctx.globalAlpha=0.62; ctx.fillStyle='rgba(255,255,255,.7)';
+    rrPath(ctx,cx-pw*0.34,top+1.8,pw*0.68,1.5,0.75); ctx.fill();
+    ctx.globalAlpha=0.25; ctx.fillStyle='rgba(255,255,255,.5)';
+    rrPath(ctx,cx-pw*0.30,top+ph-3.2,pw*0.60,1.1,0.55); ctx.fill();
     if(press>0.02){
       ctx.save(); ctx.globalCompositeOperation='lighter';
-      glow(cx,top+6,pw*0.55,TC[lane%3],.55*press);
+      glow(cx,top+5,pw*0.5,TC[lane%3],.5*press);
       ctx.restore();
     }
   }
@@ -2101,9 +2178,9 @@ function drawNotes(list, now, demo){
 
     // 헤드
     const spr=noteSprite(n.type);
-    const w=lw*(n.type==='gold'?1.02:0.98), h=w*(n.type==='gold'?0.34:0.30);
+    const w=lw*(n.type==='gold'?1.02:0.98), h=w*(n.type==='gold'?0.245:0.222);
     ctx.save(); ctx.globalCompositeOperation='lighter';
-    glow(x,y,w*0.78,col,(n.type==='gold'?0.55:0.42)*a0);
+    glow(x,y,w*0.66,col,(n.type==='gold'?0.42:0.30)*a0);
     ctx.restore();
 
     if(n.type==='gold'){
@@ -2117,9 +2194,6 @@ function drawNotes(list, now, demo){
 
     ctx.globalAlpha=a0;
     ctx.drawImage(spr,x-w/2,y-h/2,w,h);
-    // 상단 하이라이트 스트릭
-    ctx.globalAlpha=0.5*a0; ctx.fillStyle='#ffffff';
-    rrPath(ctx,x-w*0.30,y-h*0.30,w*0.60,Math.max(1.2,h*0.14),1); ctx.fill();
     ctx.globalAlpha=1;
   }
 }
@@ -2382,6 +2456,7 @@ function resumeGame(){
 resize();
 G.chart = [];
 updateSelUI();
+applySfx();
 (function initSel(){
   SEL.song = {...BUILTIN[0]};
   rebuildChart();
