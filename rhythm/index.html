@@ -1176,7 +1176,7 @@ function releasePointer(e){
   G.holds.delete(e.pointerId);
   if(n.state!==1) return;
   const t = nowT();
-  if(t < n.t + n.dur - 0.14){
+  if(t < n.t + n.dur - 0.25){
     n.state=2; n.broken=true;
     G.combo=0; G.life=clamp(G.life-3,0,100);
     showJudge('BAD'); addParticles(n.lane,'BAD');
@@ -1600,7 +1600,7 @@ window.RHYTHM = {
   laneX(lane){ return xAt(lane, 0); },
   autoPlay(ms){
     const c = cv, holds = new Map();
-    const fire = (type,x,y) => c.dispatchEvent(new PointerEvent(type,{pointerId:777,clientX:x,clientY:y,bubbles:true,cancelable:true,isPrimary:true,pointerType:'touch'}));
+    const fire = (type,x,y,id) => c.dispatchEvent(new PointerEvent(type,{pointerId:id,clientX:x,clientY:y,bubbles:true,cancelable:true,isPrimary:true,pointerType:'touch'}));
     const end = performance.now()+ms;
     return new Promise(done=>{
       const step = ()=>{
@@ -1610,14 +1610,14 @@ window.RHYTHM = {
           const dt = n.t - t;
           if(dt > 0.055) break;
           if(dt > -0.16 && !holds.has(n)){
-            const x = xAt(n.lane,0);
-            fire('pointerdown', x, jy-2);
-            if(n.type==='long') holds.set(n, n.t+n.dur);
-            else fire('pointerup', x, jy-2);
+            const x = xAt(n.lane,0), id = 600 + n.lane;
+            fire('pointerdown', x, jy-2, id);
+            if(n.type==='long') holds.set(n, {until:n.t+n.dur, id});
+            else fire('pointerup', x, jy-2, id);
           }
         }
-        for(const [n,until] of holds){
-          if(t >= until-0.02){ fire('pointerup', xAt(n.lane,0), 10); holds.delete(n); }
+        for(const [n,h] of holds){
+          if(t >= h.until + 0.03){ fire('pointerup', xAt(n.lane,0), 10, h.id); holds.delete(n); }
         }
         if(performance.now() < end) requestAnimationFrame(step); else done(true);
       };
