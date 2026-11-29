@@ -6637,6 +6637,10 @@
   .rn-frow.have .fr-g{ background:rgba(160,150,255,.2); color:#cfd2ff }
   .rn-more{ margin:7px 0 0; font-size:9.5px; color:#6b7280; text-align:center }
 
+  /* 긴 알림(룬 장착·강화·합성)이 화면 밖으로 넘치지 않도록 줄바꿈을 허용한다 */
+  .toast{ display:block; max-width:calc(100vw - 26px); white-space:normal; line-height:1.5;
+    text-align:center; border-radius:18px }
+
   /* ── 뽑기 연출 ── */
   .rn-fx{ position:absolute; inset:0; z-index:3; display:flex; flex-direction:column;
     align-items:center; justify-content:center; gap:16px; overflow:hidden;
