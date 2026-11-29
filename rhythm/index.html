@@ -215,6 +215,10 @@
     <div class="hint">내장곡 · 내 폰 음원 · 제목 검색 모두 자동 채보</div>
   </div>
 
+  <div id="toast" style="position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:40;
+    max-width:86vw;padding:11px 16px;border-radius:14px;background:rgba(12,22,40,.95);border:1px solid rgba(62,242,255,.35);
+    font-size:12px;line-height:1.5;color:#d9f4ff;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;text-align:center"></div>
+
   <div id="pause" class="hidden">
     <div class="pCard">
       <h3>PAUSE</h3>
@@ -286,6 +290,7 @@
       </div>
       <div class="sliderRow"><span class="lbl">배속</span><input type="range" id="speedRange" min="10" max="120" step="5" value="40"><b id="speedVal">4.0x</b></div>
       <div class="sliderRow"><span class="lbl">싱크</span><input type="range" id="syncRange" min="-250" max="250" step="10" value="0"><b id="syncVal">0ms</b></div>
+      <div class="sliderRow hiddenRow" id="bpmRow" style="display:none"><span class="lbl">BPM</span><input type="range" id="bpmRange" min="70" max="200" step="1" value="128"><b id="bpmVal">128</b></div>
       <div class="progWrap hidden" id="progWrap"><div class="pbar"><i id="progBar"></i></div><span id="progTx">0%</span></div>
       <div class="tagline" id="selTag"></div>
     </div>
@@ -654,6 +659,12 @@ function updateSelUI(){
     ? `${s.artist||'알 수 없음'} · BPM ${Math.round(s.bpm||0)} · ${s.kind==='file'?'내 파일':s.kind==='yt'?'YouTube':'내장곡'}`
     : '내장곡 · 내 폰 음원 · 제목 검색';
   $('#selStart').disabled = !SEL.ready;
+  const bpmRow = $('#bpmRow');
+  if(bpmRow){
+    const showBpm = !!(s && s.kind==='yt' && !s.an);
+    bpmRow.style.display = showBpm ? '' : 'none';
+    if(showBpm){ $('#bpmRange').value = Math.round(s.bpm); $('#bpmVal').textContent = Math.round(s.bpm); }
+  }
   $('#titleNow').textContent = s ? `🎵 ${s.title}` : '🎵 노래 를 눌러 곡을 골라';
   $('#hudSong').textContent = s ? `${s.title}` : '—';
   $('#hudDiff').textContent = G.diff;
@@ -894,6 +905,28 @@ function bindSync(){
   apply(0);
 }
 bindSpeed(); bindSync();
+let toastT = null;
+function toast(msg, ms){
+  const t = $('#toast'); t.textContent = msg;
+  t.style.opacity = 1; t.style.transform = 'translate(-50%,0)';
+  clearTimeout(toastT);
+  toastT = setTimeout(()=>{ t.style.opacity = 0; t.style.transform = 'translate(-50%,20px)'; }, ms||2800);
+}
+function bindBpm(){
+  const r = $('#bpmRange');
+  r.oninput = () => {
+    const v = +r.value;
+    $('#bpmVal').textContent = v;
+    if(SEL.song && SEL.song.kind==='yt' && !SEL.song.an){
+      SEL.song.bpm = v;
+      SEL.chart = genGridChart(v, SEL.song.dur, G.diff, SEL.song.seed);
+      SEL.ready = true; G.chart = SEL.chart;
+      $('#selTag').textContent = `BPM ${v} 박자 채보 · 노트 ${SEL.chart.length}개`;
+      updateSelUI();
+    }
+  };
+}
+bindBpm();
 
 document.querySelectorAll('#diffRow button').forEach(b=>{
   b.onclick = ()=>{
@@ -935,6 +968,13 @@ function quitToIdle(){
   updateHUD(true);
 }
 function hideResult(){ $('#result').classList.add('hidden'); }
+function closePauseAndPick(){
+  $('#pause').classList.add('hidden');
+  G.mode = 'idle';
+  $('#title').classList.remove('hide');
+  $('#songBtn').classList.add('pulse');
+  openSheet();
+}
 function showResult(){
   const c = G.counts;
   const total = c.PERFECT+c.GREAT+c.GOOD+c.BAD+c.MISS || 1;
@@ -972,6 +1012,7 @@ function beginGame(song, chart){
     G.clock = 'yt';
     G.songTime = 0; G.startAt = 0;
     G.events=[]; G.evIdx=0;
+    G.ytStall = 0; G.ytStallShown = false; G.ytStarted = false; G.ytWait = 0;
     setupYT(song.vid);
   } else {
     G.clock = 'audio';
@@ -1142,8 +1183,7 @@ function loop(ts){
   if(G.mode==='playing'){
     updateClock(dt);
     updateGame(dt);
-  } else if(G.mode==='idle'){
-    G.demoT += dt;
+  } else if(G.mode==='idle'){    G.demoT += dt;
     const dur = (DEMO && DEMO.end) || 8;
     if(G.demoT > dur + 2) G.demoT = 0.5;
     G.demoParticles = G.demoParticles||[];
@@ -1157,15 +1197,28 @@ function updateClock(dt){
   if(G.clock === 'audio'){
     if(AC) G.songTime = AC.currentTime - G.startAt;
   } else if(G.clock === 'yt'){
-    G.songTime += dt;
-    try{
-      const p = G.yt && G.yt.getCurrentTime ? G.yt.getCurrentTime() : 0;
-      if(p > 0.05){
-        const diff = p - G.songTime;
-        if(Math.abs(diff) > 0.20) G.songTime = p;
-        else G.songTime += diff*0.08;
+    let p = 0;
+    try{ p = G.yt && G.yt.getCurrentTime ? G.yt.getCurrentTime() : 0; }catch(e){ p = 0; }
+    if(!G.ytStarted){
+      G.ytWait = (G.ytWait||0) + dt;
+      if(p > 0.05){ G.ytStarted = true; G.songTime = p; }
+      else {
+        G.songTime = 0;
+        if(G.ytWait > 8 && !G.ytStallShown){
+          G.ytStallShown = true;
+          pauseGame();
+          toast('이 곡은 유튜브 재생이 시작되지 않았어. 다른 곡을 골라 줘.', 4200);
+          setTimeout(()=>{ closePauseAndPick(); }, 900);
+        }
+        return;
       }
-    }catch(e){}
+    }
+    G.songTime += dt;
+    if(p > 0.05){
+      const diff = p - G.songTime;
+      if(Math.abs(diff) > 0.20) G.songTime = p;
+      else G.songTime += diff*0.08;
+    }
   }
 }
 
@@ -1452,6 +1505,14 @@ function drawJudgeCombo(){
     ctx.font='900 40px '+FONT;
     ctx.fillStyle='rgba(190,250,255,0.9)'; ctx.shadowColor='#3ef2ff'; ctx.shadowBlur=24;
     ctx.fillText(String(Math.min(3,Math.max(1,n))), W/2, H*0.55);
+    ctx.restore();
+  }
+  if(G.mode==='playing' && G.clock==='yt' && !G.ytStarted){
+    ctx.save();
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.font='800 13px '+FONT;
+    ctx.fillStyle='rgba(170,220,245,0.9)';
+    ctx.fillText('YouTube 준비 중…', W/2, H*0.55);
     ctx.restore();
   }
 }
