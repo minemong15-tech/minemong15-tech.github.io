@@ -6748,6 +6748,426 @@
   .bsv-next b{font-size:15px}
 }
 
+  /* ==SKIN:V2065== CSS — 스킨·칭호·워크아웃 (patch_v2065.py 가 head.html 에 넣는다) */
+
+  /* ═══════════════════════════════════════════════════════════════
+     🎨 v2065 · 카드 스킨(테두리·아우라) & 🏅 칭호·배지 & 🎬 피파 워크아웃
+     ==SKIN:V2065==
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* ── 카드 스킨 — 테두리 고리 + 바깥 아우라 (카드에 .skx .sk-<id> 를 붙인다) ── */
+  .skx.skx{
+    position:relative;
+    box-shadow:0 0 0 2px var(--a1,#ffd981), 0 0 14px 0 var(--a2,rgba(255,168,40,.85)),
+      inset 0 0 20px -8px var(--a2,rgba(255,168,40,.85));
+    animation:skxAura var(--spd,1.9s) ease-in-out infinite alternate;
+    will-change:box-shadow;
+  }
+  .sk-gold   { --a1:#ffd981; --a2:rgba(255,164,36,.92); --spd:1.55s; animation-name:skxFlame !important }
+  .sk-bolt   { --a1:#b98cff; --a2:rgba(120,60,255,.9);  --spd:2.2s; animation-name:skxBolt !important }
+  .sk-neon   { --a1:#5ef0ff; --a2:rgba(255,62,200,.85); --spd:1.3s; animation-name:skxNeon !important }
+  .sk-halo   { --a1:#fff4d0; --a2:rgba(255,215,122,.9); --spd:2.6s; animation-name:skxHalo !important }
+  .sk-frost  { --a1:#d7f2ff; --a2:rgba(74,168,255,.85); --spd:3.2s; animation-name:skxAura !important }
+  .sk-crimson{ --a1:#ff8f8f; --a2:rgba(161,15,42,.95);  --spd:1.45s; animation-name:skxNeon !important }
+  .sk-aurora { --a1:#8bffcf; --a2:rgba(78,160,255,.9);  --spd:2.4s; animation-name:skxAurora !important }
+  .sk-void   { --a1:#c9b4ff; --a2:rgba(70,20,120,.95);  --spd:2.8s; animation-name:skxVoid !important }
+  .sk-magma  { --a1:#ffb35c; --a2:rgba(255,61,31,.92);  --spd:1.25s; animation-name:skxFlame !important }
+  .sk-blossom{ --a1:#ffd6e6; --a2:rgba(255,143,184,.9); --spd:2.2s; animation-name:skxAura !important }
+  .sk-obsidian{ --a1:#cfd8e6; --a2:rgba(74,85,104,.95); --spd:2.6s; animation-name:skxAura !important }
+  .sk-prism  { --a1:#ff9a9a; --a2:rgba(122,155,255,.92); --spd:2.0s; animation-name:skxRainbow !important }
+  .skx.skx .mfs-name, .skx.skx .bc-body b{ text-shadow:0 0 12px var(--a2) }
+
+  @keyframes skxAura{
+    0%  { box-shadow:0 0 0 2px var(--a1), 0 0 9px 0 var(--a2), inset 0 0 14px -10px var(--a2) }
+    100%{ box-shadow:0 0 0 2px var(--a1), 0 0 26px 3px var(--a2), inset 0 0 26px -6px var(--a2) }
+  }
+  @keyframes skxFlame{
+    0%  { box-shadow:0 0 0 2px var(--a1), 0 0 10px 0 var(--a2), inset 0 -14px 22px -14px var(--a2) }
+    38% { box-shadow:0 0 0 2px var(--a1), 0 0 30px 4px var(--a2), inset 0 -22px 26px -12px var(--a2) }
+    62% { box-shadow:0 0 0 2px var(--a1), 0 0 18px 1px var(--a2), inset 0 -16px 22px -14px var(--a2) }
+    100%{ box-shadow:0 0 0 2px var(--a1), 0 0 34px 6px var(--a2), inset 0 -26px 30px -12px var(--a2) }
+  }
+  @keyframes skxBolt{
+    0%,58%,100%{ box-shadow:0 0 0 2px var(--a1), 0 0 10px 0 var(--a2) }
+    60%,64%{ box-shadow:0 0 0 3px #fff, 0 0 38px 8px var(--a2), inset 0 0 24px -6px var(--a2) }
+    62%{ box-shadow:0 0 0 2px var(--a1), 0 0 16px 2px var(--a2) }
+  }
+  @keyframes skxNeon{
+    0%  { box-shadow:0 0 0 2px var(--a1), 0 0 12px 0 var(--a1), 0 0 24px 2px var(--a2) }
+    100%{ box-shadow:0 0 0 2px var(--a1), 0 0 20px 3px var(--a1), 0 0 44px 8px var(--a2) }
+  }
+  @keyframes skxHalo{
+    0%  { box-shadow:0 0 0 2px var(--a1), 0 0 16px 2px var(--a2), inset 0 0 30px -14px #fff }
+    100%{ box-shadow:0 0 0 2px #fff, 0 0 40px 10px var(--a2), inset 0 0 46px -10px #fff }
+  }
+  @keyframes skxAurora{
+    0%  { box-shadow:0 0 0 2px var(--a1), 0 0 16px 2px var(--a2); filter:hue-rotate(0deg) }
+    100%{ box-shadow:0 0 0 2px var(--a1), 0 0 34px 8px var(--a2); filter:hue-rotate(46deg) }
+  }
+  @keyframes skxVoid{
+    0%  { box-shadow:0 0 0 2px var(--a1), 0 0 12px 0 var(--a2), inset 0 0 34px -12px #6a3aa8 }
+    100%{ box-shadow:0 0 0 2px var(--a1), 0 0 28px 6px var(--a2), inset 0 0 50px -6px #6a3aa8 }
+  }
+  @keyframes skxRainbow{
+    0%  { box-shadow:0 0 0 2px #ff9a9a, 0 0 20px 4px rgba(122,155,255,.9); filter:hue-rotate(0deg) }
+    50% { box-shadow:0 0 0 2px #9affc8, 0 0 28px 6px rgba(255,216,122,.9); filter:hue-rotate(140deg) }
+    100%{ box-shadow:0 0 0 2px #9ab4ff, 0 0 24px 5px rgba(255,143,184,.9); filter:hue-rotate(300deg) }
+  }
+
+  /* 스킨 배지 — 카드 안에 다는 작은 표식 */
+  .sk-chip{
+    display:inline-grid; place-items:center; flex:0 0 auto; width:15px; height:15px; border-radius:5px;
+    font-size:9px; font-style:normal; line-height:1; background:rgba(0,0,0,.5);
+    border:1px solid var(--a1,#ffd981); color:#fff; box-shadow:0 0 24px -14px var(--a1,#ffd981)
+  }
+  .arc-card .sk-chip{ position:absolute; right:7px; top:7px; z-index:3 }
+
+  /* ── 🎨 스킨 창 ── */
+  .sk-sheet{ overflow:auto }
+  .sk-wal{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px }
+  .sk-w{
+    display:flex; align-items:center; gap:6px; flex:1 1 42%; padding:8px 11px; border-radius:11px;
+    border:1px solid var(--line2); background:rgba(255,255,255,.022); font-size:11px; color:#cfc4ad
+  }
+  .sk-w i{ font-style:normal; opacity:.9 }
+  .sk-w b{ font-family:var(--serif); color:#f2e9d8; font-size:14px; letter-spacing:.02em }
+  .sk-w em{ font-style:normal; font-size:8.5px; letter-spacing:.08em; color:#8a93a3 }
+  .sk-pull{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px }
+  .sk-pbtn{
+    display:flex; flex-direction:column; align-items:center; gap:3px; padding:11px 6px; border-radius:13px;
+    border:1px solid rgba(246,230,189,.28); background:linear-gradient(165deg,#171d28,#0b0f16);
+    color:#f4ecdd; font-family:inherit; font-size:12.5px; cursor:pointer; line-height:1.15
+  }
+  .sk-pbtn b{ font-family:var(--serif); font-size:15px; letter-spacing:.02em }
+  .sk-pbtn span{ font-size:9.5px; color:#c9bfa8 }
+  .sk-pbtn i{ font-style:normal; font-size:8px; letter-spacing:.08em; color:#0a0c10; background:#e9c97a; border-radius:999px; padding:1.5px 7px; margin-top:1px }
+  .sk-pbtn.hot{ border-color:rgba(233,201,122,.72); box-shadow:0 0 22px -12px rgba(233,201,122,.9) }
+  .sk-pbtn:disabled{ opacity:.45; cursor:default }
+  .sk-pbtn:active{ transform:scale(.97) }
+  .sk-free{ margin:0 0 14px; font-size:10px; line-height:1.6; color:#8a93a3 }
+  .sk-free b{ color:#e9c97a }
+  .sk-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:10px }
+  .sk-card{
+    position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px 10px;
+    border-radius:14px; border:1px solid var(--line2); background:rgba(255,255,255,.022);
+    font-family:inherit; color:inherit; cursor:pointer; overflow:hidden
+  }
+  .sk-card .sk-em{
+    width:46px; height:46px; border-radius:13px; display:grid; place-items:center; font-size:21px;
+    background:
+      radial-gradient(circle at 32% 26%, var(--a1) 0%, transparent 62%),
+      linear-gradient(150deg, var(--a2), #080a0e 78%);
+    border:1.5px solid var(--a1); box-shadow:0 0 22px -8px var(--a2)
+  }
+  .sk-card .sk-nm{ font-size:10.5px; color:#eee4d2; text-align:center; line-height:1.25 }
+  .sk-card .sk-rt{ font-size:7.5px; letter-spacing:.1em; color:var(--a1) }
+  .sk-card.lock{ opacity:.42; filter:grayscale(.7) }
+  .sk-card .sk-eqm{
+    position:absolute; right:5px; top:5px; font-size:7px; letter-spacing:.06em; padding:1.5px 5px;
+    border-radius:999px; background:#e9c97a; color:#0a0c10
+  }
+  .sk-card .sk-lvb{ position:absolute; left:5px; top:5px; font-size:8px; color:#e9c97a; font-style:normal }
+  .sk-empty{ margin:14px 0 0; font-size:11px; color:#8a93a3; text-align:center; line-height:1.7 }
+
+  .sk-dtop{ display:flex; gap:14px; align-items:center; margin-bottom:14px }
+  .sk-dem{
+    flex:0 0 88px; width:88px; height:88px; border-radius:20px; display:grid; place-items:center; font-size:38px;
+    border:2px solid var(--a1); box-shadow:0 0 40px -10px var(--a2);
+    background:radial-gradient(circle at 34% 26%, var(--a1) 0%, transparent 58%),
+      linear-gradient(150deg, var(--a2), #070a0f 80%)
+  }
+  .sk-dinfo h3{ font-family:var(--serif); font-size:20px; margin:4px 0 2px; color:#f4ecdd }
+  .sk-dinfo .rd-k{ font-size:8.5px; letter-spacing:.16em; color:var(--a1) }
+  .sk-dinfo .rd-en{ font-size:10px; letter-spacing:.14em; color:#8a93a3; margin:0 0 6px }
+  .sk-dinfo p{ margin:0; font-size:11px; line-height:1.6; color:#a9a192 }
+  .sk-dinfo p b{ color:#e9c97a }
+  .sk-lvrow{ display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:10.5px; color:#a9a192 }
+  .sk-lvrow b{ font-family:var(--serif); color:#f0e7d6; font-size:14px }
+  .sk-dots{ display:flex; gap:4px; flex:1 }
+  .sk-dots i{ flex:1; height:5px; border-radius:3px; background:rgba(255,255,255,.1) }
+  .sk-dots i.on{ background:var(--a1); box-shadow:0 0 8px var(--a2) }
+  .sk-act{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px }
+  .sk-go, .sk-uneq{
+    flex:1 1 auto; padding:11px 14px; border-radius:12px; font-family:inherit; font-size:12px; cursor:pointer;
+    border:1px solid rgba(233,201,122,.6); background:linear-gradient(165deg,#231d10,#0d0b07); color:#f7edcf
+  }
+  .sk-go small{ display:block; font-size:9px; color:#c9bfa8; margin-top:2px }
+  .sk-uneq{ border-color:var(--line2); background:rgba(255,255,255,.03); color:#a9a192; flex:0 0 auto }
+  .sk-go:active, .sk-uneq:active{ transform:scale(.98) }
+  .sk-sec h4{ font-family:var(--serif); font-size:13px; margin:0 0 8px; color:#e6dcc6; font-weight:600 }
+  .sk-sec h4 b{ color:#f4ecdd }
+  .sk-eqnow{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 11px; border-radius:10px;
+    border:1px solid var(--line2); background:rgba(255,255,255,.025); font-size:11px; color:#cfc4ad; margin-bottom:8px }
+  .sk-eqnow b{ color:#f2e9d8 }
+  .sk-eqp{ color:#9ad7ff; font-size:11px }
+  .sk-search{ width:100%; font-family:inherit; font-size:11.5px; color:#eae2d2; padding:9px 13px; border-radius:999px;
+    border:1px solid var(--line2); background:rgba(255,255,255,.03); outline:none; margin-bottom:8px }
+  .sk-search:focus{ border-color:rgba(200,168,106,.6); background:rgba(200,168,106,.07) }
+  .sk-eqlist{ display:flex; flex-direction:column; gap:5px; max-height:300px; overflow:auto }
+  .sk-frow{ display:flex; align-items:center; gap:8px; padding:8px 11px; border-radius:10px; cursor:pointer;
+    border:1px solid var(--line2); background:rgba(255,255,255,.02); font-family:inherit; color:#d6cbb6; font-size:11.5px; text-align:left }
+  .sk-frow.have{ border-color:rgba(233,201,122,.55); background:rgba(233,201,122,.08) }
+  .sk-frow .fr-n{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .sk-frow .fr-n em{ font-style:normal; font-size:8px; color:#8a93a3; margin-left:5px }
+  .sk-frow .fr-p{ font-size:9.5px; color:#8a93a3 }
+  .sk-frow .fr-g{ font-size:9.5px; color:#e9c97a }
+  .sk-more{ font-size:9.5px; color:#7d8694; margin:8px 0 0; line-height:1.6 }
+  .sk-back{ margin-bottom:10px; padding:7px 12px; border-radius:999px; border:1px solid var(--line2);
+    background:rgba(255,255,255,.03); color:#cfc4ad; font-family:inherit; font-size:11px; cursor:pointer }
+  .sk-rep{ display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; margin-bottom:12px;
+    border:1px solid rgba(233,201,122,.32); background:rgba(233,201,122,.06); font-size:10.5px; line-height:1.5; color:#c9bfa8 }
+  .sk-rep b{ color:#e9c97a; font-size:11.5px }
+
+  /* 스킨 뽑기 연출 · 결과 */
+  .sk-fx{ position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px; background:rgba(4,6,10,.94); cursor:pointer }
+  .sk-fx[hidden]{ display:none }
+  .skfx-ring{ position:relative; width:132px; height:132px; display:grid; place-items:center }
+  .skfx-ring i{ position:absolute; inset:0; border-radius:50%; border:2px solid rgba(246,230,189,.28); animation:skfxSpin 2.4s linear infinite }
+  .skfx-ring i:nth-child(2){ inset:14px; border-style:dashed; border-color:rgba(246,230,189,.5); animation-duration:3.4s; animation-direction:reverse }
+  .skfx-ring i:nth-child(3){ inset:30px; border-color:rgba(255,215,122,.6); animation-duration:1.6s }
+  .skfx-ring b{ font-size:44px; filter:drop-shadow(0 0 18px rgba(246,230,189,.8)) }
+  @keyframes skfxSpin{ to{ transform:rotate(360deg) } }
+  .skfx-t{ margin:0; font-size:12px; color:#e6dcc6; letter-spacing:.04em; text-align:center; padding:0 20px }
+  .skfx-skip{ font-size:10px; color:#7d8694 }
+  .sk-res{ position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; gap:10px; align-items:center;
+    padding:22px 16px; background:rgba(4,6,10,.97); overflow:auto }
+  .sk-res[hidden]{ display:none }
+  .sk-rtop{ text-align:center }
+  .sk-rtop .rk{ display:block; font-size:8.5px; letter-spacing:.22em; color:#c9a86a }
+  .sk-rtop b{ font-family:var(--serif); font-size:20px; color:#f4ecdd; letter-spacing:.02em }
+  .sk-rgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:9px; width:100% }
+  .sk-rgrid.one{ grid-template-columns:1fr; max-width:210px }
+  .sk-rgrid .sk-card{ animation:skPop .42s cubic-bezier(.2,1.1,.3,1) both }
+  @keyframes skPop{ from{ opacity:0; transform:translateY(10px) scale(.9) } to{ opacity:1; transform:none } }
+  .sk-rfoot{ width:100%; font-size:10.5px; color:#a9a192; text-align:center; line-height:1.6 }
+  .sk-rok{ padding:11px 34px; border-radius:999px; border:1px solid rgba(233,201,122,.7);
+    background:linear-gradient(165deg,#231d10,#0d0b07); color:#f7edcf; font-family:inherit; font-size:13px; cursor:pointer }
+
+  /* ── 🏅 칭호 · 배지 ── */
+  .av-title{
+    display:inline-flex; align-items:center; gap:4px; margin-top:2px; padding:1px 7px; border-radius:999px;
+    font-size:8.5px; letter-spacing:.02em; color:#0b0c10; white-space:nowrap;
+    background:linear-gradient(100deg,#f6dfa2,#e0b463); box-shadow:0 0 12px -4px rgba(233,201,122,.9);
+    max-width:126px; overflow:hidden; text-overflow:ellipsis
+  }
+  .av-title[hidden]{ display:none }
+  .av-title i{ font-style:normal; font-size:9px }
+  .rk-ti{
+    display:inline-flex; align-items:center; gap:3px; margin-left:5px; padding:0 6px; border-radius:999px;
+    font-size:8px; font-style:normal; letter-spacing:.02em; color:#241a06; white-space:nowrap;
+    background:linear-gradient(100deg,#f6dfa2,#dfae5c); vertical-align:middle
+  }
+  .rk-me-who .rk-ti{ font-size:8.5px; padding:1px 7px }
+  /* 칭호를 붙여도 이름이 한 글자씩 세로로 쪼개지지 않게 */
+  .rk-me-who b{ flex-wrap:wrap; row-gap:3px; word-break:keep-all }
+  .rk-me-who b > i{ flex:0 0 auto }
+  .ti-sheet .ti-list{ display:flex; flex-direction:column; gap:8px }
+  .ti-row{
+    display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:13px;
+    border:1px solid var(--line2); background:rgba(255,255,255,.022); --tc:#e9c97a
+  }
+  .ti-row.on{ border-color:rgba(233,201,122,.7); background:rgba(233,201,122,.09); box-shadow:0 0 26px -18px #e9c97a }
+  .ti-row.lock{ opacity:.62 }
+  .ti-bd{
+    flex:0 0 38px; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-size:17px;
+    border:1.5px solid var(--tc); color:#fff;
+    background:radial-gradient(circle at 32% 28%, var(--tc), rgba(0,0,0,.9) 78%)
+  }
+  .ti-mid{ flex:1 1 auto; min-width:0 }
+  .ti-mid b{ display:block; font-family:var(--serif); font-size:13.5px; color:#f2e9d8; font-weight:600; letter-spacing:.01em }
+  .ti-mid em{ font-style:normal; display:block; font-size:8.5px; letter-spacing:.12em; color:var(--tc); margin-top:1px }
+  .ti-mid .ti-d{ display:block; font-size:10px; color:#8a93a3; margin-top:3px; line-height:1.4 }
+  .ti-bar{ display:block; height:4px; border-radius:3px; background:rgba(255,255,255,.09); margin-top:5px; overflow:hidden }
+  .ti-bar i{ display:block; height:100%; background:var(--tc); border-radius:3px }
+  .ti-p{ font-size:9px; color:#7d8694; margin-top:3px; display:block }
+  .ti-go{
+    flex:0 0 auto; padding:8px 12px; border-radius:10px; font-family:inherit; font-size:10.5px; cursor:pointer;
+    border:1px solid rgba(233,201,122,.6); background:linear-gradient(165deg,#231d10,#0d0b07); color:#f7edcf
+  }
+  .ti-go.on{ border-color:var(--line2); background:rgba(255,255,255,.04); color:#a9a192 }
+  .ti-go:disabled{ opacity:.4; cursor:default }
+  .ti-note{ margin-top:14px; font-size:10.5px; line-height:1.7; color:#8a93a3; border-top:1px solid var(--line2); padding-top:12px }
+  .ti-note b{ color:#cfc4ad }
+
+  /* ── 🎬 피파(FC) 워크아웃 ── */
+  .wkout{
+    position:fixed; inset:0; z-index:232; overflow:hidden; color:#f2ead9;
+    background:radial-gradient(ellipse at 50% 118%, #16334a 0%, #070b12 52%, #010204 100%);
+    -webkit-tap-highlight-color:transparent; touch-action:none
+  }
+  .wkout[hidden]{ display:none }
+  .wk-bg{ position:absolute; inset:0; pointer-events:none; overflow:hidden }
+  .wk-crowd{
+    position:absolute; left:0; right:0; top:0; height:54%;
+    background-image:
+      radial-gradient(circle at 50% 112%, rgba(120,190,255,.20), transparent 60%),
+      radial-gradient(circle, rgba(226,238,255,.34) 0 1px, transparent 1.5px),
+      linear-gradient(180deg,#04060a 0%, #0a1018 58%, #05080d 100%);
+    background-size:auto, 10px 10px, auto;
+    background-repeat:no-repeat, repeat, no-repeat;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%, #000 54%, transparent 96%);
+    mask-image:linear-gradient(180deg,#000 0%, #000 54%, transparent 96%);
+    animation:wkCrowd 5.5s ease-in-out infinite alternate
+  }
+  @keyframes wkCrowd{ 0%{ opacity:.72 } 100%{ opacity:1 } }
+  .wk-turf{
+    position:absolute; left:-20%; right:-20%; bottom:-4%; height:46%;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 30px, rgba(0,0,0,.11) 30px 60px),
+      linear-gradient(180deg, rgba(16,58,38,.85) 0%, #08160f 62%, #040806 100%);
+    transform:perspective(560px) rotateX(56deg); transform-origin:50% 100%;
+    box-shadow:0 -18px 50px -10px rgba(90,220,160,.16)
+  }
+  .wk-hz{
+    position:absolute; left:0; right:0; bottom:46%; height:2px;
+    background:linear-gradient(90deg,transparent,rgba(160,220,255,.55),transparent);
+    filter:blur(.6px); opacity:.7
+  }
+  .wk-flood{ position:absolute; top:-14%; width:64%; height:120%; pointer-events:none; opacity:.5;
+    background:conic-gradient(from 168deg at 0% 0%, transparent 0deg, rgba(190,225,255,.30) 6deg, transparent 14deg, transparent 360deg);
+    mix-blend-mode:screen }
+  .wk-flood.l{ left:0 }
+  .wk-flood.r{ right:0; transform:scaleX(-1) }
+  .wkout.go .wk-flood{ animation:wkSweep 3.6s ease-in-out infinite alternate }
+  @keyframes wkSweep{ 0%{ opacity:.25; filter:blur(0) } 100%{ opacity:.7; filter:blur(2px) } }
+  .wk-walker{
+    position:absolute; left:50%; bottom:11%; width:74px; height:152px; transform:translateX(-50%) scale(.72);
+    opacity:0; filter:blur(.35px); pointer-events:none
+  }
+  .wk-walker i, .wk-walker b{ position:absolute; display:block; background:#05080c }
+  .wk-walker .wk-w-head{
+    left:50%; top:0; width:26px; height:26px; margin-left:-13px; border-radius:50%;
+    box-shadow:0 0 26px -4px rgba(130,185,255,.75)
+  }
+  .wk-walker .wk-w-body{
+    left:50%; top:23px; width:36px; height:62px; margin-left:-18px; border-radius:15px 15px 9px 9px;
+    box-shadow:0 0 34px -6px rgba(130,185,255,.85), inset 0 6px 12px -8px rgba(160,205,255,.7)
+  }
+  .wk-walker .wk-w-leg{
+    top:82px; width:13px; height:64px; border-radius:7px; transform-origin:50% 2px;
+  }
+  .wk-walker .wk-w-leg.l{ left:50%; margin-left:-15px; animation:wkStep .66s ease-in-out infinite alternate }
+  .wk-walker .wk-w-leg.r{ left:50%; margin-left:2px; animation:wkStep .66s ease-in-out infinite alternate-reverse }
+  @keyframes wkStep{ from{ transform:rotate(-16deg) } to{ transform:rotate(16deg) } }
+  .wkout.st1 .wk-walker{ animation:wkWalkIn 1.5s ease-out both }
+  @keyframes wkWalkIn{
+    0%{ opacity:0; transform:translateX(-50%) translateY(30px) scale(.5) }
+    40%{ opacity:.85 }
+    100%{ opacity:.9; transform:translateX(-50%) translateY(0) scale(1) }
+  }
+  .wkout.st3 .wk-walker{ animation:none; opacity:0; transition:opacity .3s }
+  .wk-stage{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:12px; padding:74px 18px 92px; text-align:center
+  }
+  .wk-slot{ opacity:0; transform:translateY(18px) scale(.94); transition:opacity .36s ease, transform .36s cubic-bezier(.2,1,.3,1) }
+  .wk-slot.on{ opacity:1; transform:none }
+  .wk-slot-card{ position:relative; display:grid; place-items:center }
+
+  /* 1단계 — 국적 · 시대 · 분야 */
+  .wk-badge{
+    display:flex; align-items:center; gap:8px; padding:7px 15px; border-radius:999px;
+    border:1px solid rgba(190,225,255,.55); background:rgba(9,16,26,.82);
+    box-shadow:0 0 30px -10px rgba(150,200,255,.9), inset 0 1px 0 rgba(255,255,255,.1);
+    font-size:11.5px; letter-spacing:.02em; color:#dbe8f6
+  }
+  .wk-badge .wk-flag{ font-size:19px; line-height:1; filter:drop-shadow(0 0 8px rgba(190,225,255,.7)) }
+  .wk-badge span{ display:flex; align-items:baseline; gap:6px }
+  .wk-badge b{ font-family:var(--serif); font-size:12.5px; color:#f4f7fb; font-weight:600 }
+  .wk-badge i{ font-style:normal; font-size:8.5px; letter-spacing:.16em; color:#8fb6d8 }
+  .wk-badge .wk-sep{ width:1px; height:14px; background:rgba(190,225,255,.32) }
+
+  /* 2단계 — 등급 · 포지션 */
+  .wk-grade{ display:flex; flex-direction:column; align-items:center; gap:4px }
+  .wk-grade b{
+    font-family:var(--serif); font-size:clamp(30px,9vw,42px); letter-spacing:.06em; line-height:1;
+    color:var(--wc,#f6e6bd); text-shadow:0 0 22px var(--wc,#f6e6bd), 0 0 52px rgba(255,215,140,.55)
+  }
+  .wk-grade i{
+    font-style:normal; font-size:10px; letter-spacing:.24em; color:#dfe9f5;
+    border:1px solid rgba(190,225,255,.45); border-radius:999px; padding:3px 11px; background:rgba(9,16,26,.8)
+  }
+  .wk-grade em{ font-style:normal; font-size:9px; letter-spacing:.2em; color:#8fb6d8 }
+
+  /* 3단계 — 인물 카드 등장 */
+  .wk-burst{
+    position:absolute; left:50%; top:50%; width:150vmax; height:150vmax; transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,236,190,.55) 12%, rgba(255,200,120,.18) 28%, transparent 56%);
+    opacity:0; pointer-events:none; mix-blend-mode:screen
+  }
+  .wkout.burst .wk-burst{ animation:wkBurst .9s ease-out both }
+  @keyframes wkBurst{ 0%{ opacity:0; transform:translate(-50%,-50%) scale(.2) } 12%{ opacity:1 } 100%{ opacity:0; transform:translate(-50%,-50%) scale(1) } }
+  .wk-rays{
+    position:absolute; left:50%; top:50%; width:132vmax; height:132vmax; transform:translate(-50%,-50%);
+    background:repeating-conic-gradient(from 0deg, rgba(255,242,205,.55) 0 2.4deg, transparent 2.4deg 17deg);
+    -webkit-mask-image:radial-gradient(circle, transparent 20%, #000 30%, #000 58%, transparent 76%);
+    mask-image:radial-gradient(circle, transparent 20%, #000 30%, #000 58%, transparent 76%);
+    opacity:.42; mix-blend-mode:screen; animation:wkSpin 26s linear infinite
+  }
+  @keyframes wkSpin{ to{ transform:translate(-50%,-50%) rotate(360deg) } }
+  .wk-card{
+    position:relative; width:min(70vw,286px); aspect-ratio:3/4.05; border-radius:16px; overflow:hidden;
+    border:2px solid var(--wc,#f6e6bd); background:#080b11;
+    box-shadow:0 0 0 3px rgba(0,0,0,.55), 0 0 60px -6px var(--wc,#f6e6bd), 0 30px 60px -30px #000;
+    display:flex; flex-direction:column; justify-content:flex-end
+  }
+  .wk-slot-card.on .wk-card{ animation:wkWalk .68s cubic-bezier(.16,1.15,.3,1) both }
+  @keyframes wkWalk{
+    0%{ opacity:0; transform:scale(.52) translateY(46px) rotate(-3deg) }
+    58%{ opacity:1; transform:scale(1.07) translateY(-8px) rotate(1deg) }
+    100%{ opacity:1; transform:scale(1) translateY(0) rotate(0) }
+  }
+  .wk-ph{ position:absolute; inset:0; z-index:0; display:block }
+  .wk-ph img, .wk-ph svg{ width:100%; height:100%; object-fit:cover; display:block }
+  .wk-ph::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(2,4,8,.55) 0%, transparent 26%, transparent 46%, rgba(2,4,8,.72) 74%, rgba(2,4,8,.95) 100%)
+  }
+  .wk-ovr{
+    position:absolute; left:10px; top:10px; z-index:4; display:flex; flex-direction:column; align-items:center;
+    padding:6px 11px; border-radius:10px; background:rgba(3,5,9,.9);
+    border:1.5px solid var(--wc,#f6e6bd); box-shadow:0 0 22px -6px var(--wc,#f6e6bd)
+  }
+  .wk-ovr b{ font-family:var(--serif); font-size:26px; line-height:1; color:#fff; text-shadow:0 0 14px var(--wc,#f6e6bd) }
+  .wk-ovr em{ font-style:normal; font-size:7px; letter-spacing:.22em; color:#cfd8e6; margin-top:2px }
+  .wk-info{ position:relative; z-index:2; padding:0 12px 12px; text-align:left }
+  .wk-info .wk-nm{ display:block; font-family:var(--serif); font-size:clamp(19px,5.6vw,23px); color:#fff; letter-spacing:.01em;
+    text-shadow:0 2px 18px rgba(0,0,0,.8), 0 0 26px var(--wc,#f6e6bd) }
+  .wk-info .wk-en{ display:block; font-size:8.5px; letter-spacing:.18em; color:#c8d4e2; margin-top:2px }
+  .wk-stats{ display:flex; gap:6px; margin-top:8px }
+  .wk-stats i{
+    flex:1 1 0; font-style:normal; display:flex; flex-direction:column; align-items:center; gap:1px;
+    padding:5px 4px; border-radius:8px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+    font-size:8px; letter-spacing:.1em; color:#b9c6d6
+  }
+  .wk-stats i b{ font-family:var(--serif); font-size:13.5px; color:#fff; letter-spacing:.02em }
+  .wk-card.wk-skin-card{ display:grid; place-items:center;
+    background:radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--wc,#f6e6bd) 55%, #0a0d13) 0%,
+      var(--wc,#f6e6bd) 26%, #0a0d13 72%) }
+  .wk-card.wk-skin-card .wk-ph{ display:grid; place-items:center }
+  .wk-skin-em{ font-size:96px; line-height:1; filter:drop-shadow(0 0 30px var(--wc)) drop-shadow(0 0 8px rgba(0,0,0,.8)) }
+  .wk-card.wk-skin-card .wk-info{ position:absolute; left:0; right:0; bottom:0; text-align:center }
+  .wk-card.wk-skin-card .wk-info .wk-nm{ font-size:clamp(20px,5.8vw,25px) }
+  .wk-tag{ position:absolute; right:10px; top:12px; z-index:3; max-width:56%; font-size:7.5px; letter-spacing:.18em;
+    color:#dbe8f6; text-align:right; line-height:1.4; text-shadow:0 1px 6px rgba(0,0,0,.9) }
+  .wk-skip{
+    position:absolute; right:12px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:5;
+    padding:8px 14px; border-radius:999px; border:1px solid rgba(246,230,189,.45);
+    background:rgba(8,12,18,.86); color:#f6e6bd; font-family:inherit; font-size:11px; cursor:pointer
+  }
+  .wk-tip{
+    position:absolute; left:0; right:0; bottom:calc(24px + env(safe-area-inset-bottom,0px)); z-index:4;
+    margin:0; text-align:center; font-size:9px; letter-spacing:.06em; color:#6f7c8c
+  }
+  @media (max-width:420px){
+    .wk-stage{ padding:66px 14px 84px; gap:10px }
+    .wk-card{ width:min(74vw,272px) }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .wk-rays, .wkout.go .wk-flood, .skx.skx{ animation:none }
+  }
+
 </style>
 </head>
 
@@ -6759,7 +7179,8 @@
     <div class="topmini-in">
       <button class="avatar-btn" id="avatarBtn" type="button" aria-label="내 프로필 · 이름·나이·사진 수정" title="내 프로필">
         <span class="av-img" id="avatarImg">L</span>
-        <span class="av-meta"><b id="avName">게스트</b><i id="avAgeLabel"></i></span>
+        <span class="av-meta"><b id="avName">게스트</b><i id="avAgeLabel"></i>
+          <span class="av-title" id="avTitle" hidden></span></span>
       </button>
       <span class="tm-hi">MY CHRONICLE</span>
       <div class="tm-cur">
@@ -7697,6 +8118,7 @@
       <button class="av-act" id="avCamera" type="button"><span class="av-ico">📷</span><b>사진 찍기</b><i>카메라로 바로 찍기</i></button>
       <button class="av-act" id="avAlbum" type="button"><span class="av-ico">🖼️</span><b>앨범에서 선택</b><i>저장된 사진 고르기</i></button>
       <button class="av-act ghost" id="avReset" type="button"><span class="av-ico">🗑️</span><b>기본으로 되돌리기</b><i>처음 상태로</i></button>
+      <button class="av-act" id="avTitles" type="button"><span class="av-ico">🏅</span><b>칭호 · 배지</b><i>업적으로 해금 · 장착</i></button>
     </div>
     <input id="avCamInput" type="file" accept="image/*" capture="user" hidden>
     <input id="avAlbumInput" type="file" accept="image/*" hidden>
@@ -7704,6 +8126,55 @@
 </div>
 
 <datalist id="figNames"></datalist>
+
+<!-- ==SKIN:V2065== 피파(FC) 워크아웃 연출 -->
+<div class="wkout" id="wkout" hidden aria-hidden="true">
+  <div class="wk-bg">
+    <span class="wk-crowd"></span>
+    <span class="wk-flood l"></span>
+    <span class="wk-flood r"></span>
+    <span class="wk-hz"></span>
+    <span class="wk-turf"></span>
+    <span class="wk-walker"><i class="wk-w-head"></i><i class="wk-w-body"></i><b class="wk-w-leg l"></b><b class="wk-w-leg r"></b></span>
+  </div>
+  <div class="wk-stage">
+    <div class="wk-slot" id="wkS1">
+      <div class="wk-badge">
+        <span class="wk-flag" id="wkFlag">🇰🇷</span>
+        <span><b id="wkEra">시대</b><i id="wkYears">—</i></span>
+        <span class="wk-sep"></span>
+        <span><b id="wkField">분야</b><i id="wkFieldEn">FIELD</i></span>
+      </div>
+    </div>
+    <div class="wk-slot wk-slot-grade" id="wkS2">
+      <div class="wk-grade">
+        <em id="wkGradeEn">GRADE</em>
+        <b id="wkGrade">전설</b>
+        <i id="wkRole">⚔️ 근접 돌격</i>
+      </div>
+    </div>
+    <div class="wk-slot wk-slot-card" id="wkS3">
+      <div class="wk-burst" aria-hidden="true"></div>
+      <div class="wk-rays" aria-hidden="true"></div>
+      <div class="wk-card" id="wkCard">
+        <span class="wk-tag" id="wkTag">LEGACY WALKOUT</span>
+        <span class="wk-ph" id="wkPhoto"></span>
+        <span class="wk-ovr"><b id="wkOvr">0</b><em id="wkOvrLb">OVR</em></span>
+        <span class="wk-info">
+          <span class="wk-nm" id="wkName">이름</span>
+          <span class="wk-en" id="wkEn">NAME</span>
+          <span class="wk-stats">
+            <i><span id="wkLab1">⚔️ ATK</span><b id="wkAtk">0</b></i>
+            <i><span id="wkLab2">❤️ HP</span><b id="wkHp">0</b></i>
+            <i><span id="wkLab3">✦ LV</span><b id="wkLv">1</b></i>
+          </span>
+        </span>
+      </div>
+    </div>
+  </div>
+  <button class="wk-skip" id="wkSkip" type="button">⏭️ 건너뛰기</button>
+  <p class="wk-tip">화면을 누르면 바로 넘어갑니다</p>
+</div>
 
 <!-- 초월 소환 연출 · 3막 (암전 → 마법진 → 강림) -->
 <div class="summon" id="summon" hidden aria-hidden="true">
@@ -8007,6 +8478,12 @@
     <span class="edn-dock-lb">룬</span>
     <b class="edn-state rn" id="rnState">0</b>
   </button>
+<!-- ==SKIN:V2065== 스킨 독 버튼 -->
+  <button class="edn-dock-btn sk-dock" id="sdSkin" type="button" aria-label="카드 스킨 열기" title="스킨 · 테두리·아우라 뽑기 / 장착">
+    <span class="edn-dock-ic" aria-hidden="true">🎨</span>
+    <span class="edn-dock-lb">스킨</span>
+    <b class="edn-state sk" id="skState">0</b>
+  </button>
 </div>
 
 <!-- ==RUNE:V2063== 룬 창 -->
@@ -8062,6 +8539,76 @@
 </div>
 
 <!-- 🧭 역사 원정 파견 -->
+<!-- ==SKIN:V2065== 스킨 창 -->
+<!-- 🎨 카드 스킨 — 테두리·아우라 뽑기 · 장착 -->
+<div class="modal" id="mSkin" role="dialog" aria-modal="true" aria-labelledby="skTitle">
+  <div class="sheet wide sk-sheet">
+    <div class="sheet-head">
+      <div>
+        <span class="kicker">CARD ATELIER · SKIN</span>
+        <h2 id="skTitle">🎨 카드 스킨</h2>
+        <p>카드에 입히는 <b>특수 테두리 · 아우라</b> 12종. 스킨도 <b>뽑기</b>로 얻고, 원하는 인물에게 장착하면 <b>도감 · 출전 · 전투 카드</b>에 그대로 나타납니다.</p>
+      </div>
+      <button class="close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+
+    <div class="sk-wal">
+      <span class="sk-w"><i>🪙</i><b id="skCoin">0</b><em>코인</em></span>
+      <span class="sk-w"><i>🎟️</i><b id="skTicket">0</b><em>뽑기권</em></span>
+      <span class="sk-w"><i>🎨</i><b id="skOwn">0 / 12</b><em>보유 스킨</em></span>
+    </div>
+
+    <div class="sk-pull" id="skPull">
+      <button type="button" class="sk-pbtn" data-skpull="1"><b>1회</b><span id="skC1">🪙 260</span></button>
+      <button type="button" class="sk-pbtn" data-skpull="5"><b>5회</b><span id="skC5">🪙 1,150</span></button>
+      <button type="button" class="sk-pbtn hot" data-skpull="10"><b>10회</b><span id="skC10">🪙 2,200</span><i>희귀+ 보장</i></button>
+    </div>
+    <p class="sk-free" id="skFree">🎟️ 스킨 뽑기권이 있으면 코인보다 먼저 씁니다 · 매일 자정에 무료 <b>2장</b>이 채워집니다 · 중복 스킨은 <b>Lv +1</b>(최고 Lv.5)되고, 만렙 중복은 🪙 400으로 바뀝니다</p>
+
+    <div id="skGridWrap">
+      <div class="sk-grid" id="skGrid"></div>
+      <p class="sk-empty" id="skEmpty" hidden>아직 스킨이 없습니다. 위의 <b>스킨 뽑기</b>로 첫 테두리를 얻어 보세요.</p>
+    </div>
+
+    <div id="skDetail" hidden>
+      <button type="button" class="sk-back" id="skBack">‹ 스킨 목록</button>
+      <div id="skDetailBody"></div>
+    </div>
+  </div>
+
+  <div class="sk-fx" id="skFx" hidden>
+    <div class="skfx-ring"><i></i><i></i><i></i><b id="skFxCore">🎨</b></div>
+    <p class="skfx-t" id="skFxT">카드 테두리를 뽑는 중…</p>
+    <span class="skfx-skip">화면을 누르면 바로 결과</span>
+  </div>
+
+  <div class="sk-res" id="skRes" hidden>
+    <div class="sk-rtop"><span class="rk" id="skResK">SKIN SUMMON</span><b id="skResT">스킨 결과</b></div>
+    <div class="sk-rgrid" id="skResGrid"></div>
+    <div class="sk-rfoot"><span id="skResFoot"></span></div>
+    <button type="button" class="sk-rok" id="skResOk">확인</button>
+  </div>
+</div>
+
+<!-- ==SKIN:V2065== 칭호 · 배지 창 -->
+<!-- 🏅 칭호 & 프로필 배지 — 업적으로 해금 · 장착 -->
+<div class="modal" id="mTitles" role="dialog" aria-modal="true" aria-labelledby="tiTitle">
+  <div class="sheet wide ti-sheet">
+    <div class="sheet-head">
+      <div>
+        <span class="kicker">HONOURS · TITLES</span>
+        <h2 id="tiTitle">🏅 칭호 · 배지</h2>
+        <p>업적과 기록을 달성하면 <b>칭호와 프로필 배지</b>가 열립니다. 장착한 칭호는 <b>상단 내 프로필</b>과 <b>🏆 순위표의 내 이름 옆</b>에 표시됩니다.</p>
+      </div>
+      <button class="close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sk-rep"><i aria-hidden="true">🏅</i><span>지금 장착 · <b id="tiNow">아직 장착한 칭호가 없습니다</b></span></div>
+    <div class="ti-list" id="tiList"></div>
+    <p class="ti-note" id="tiNote">칭호는 한 번에 하나만 장착할 수 있습니다 · <b>칭호 해제</b>를 누르면 아무 칭호도 표시되지 않습니다 · 순위 코드(<b>LGCR1</b>)에도 칭호가 함께 담겨 친구 순위표에 그대로 보입니다.</p>
+  </div>
+</div>
+
+
 <div class="modal" id="mExp" role="dialog" aria-modal="true" aria-labelledby="expTitle">
   <div class="sheet wide">
     <div class="sheet-head">
@@ -10956,11 +11503,17 @@ function portraitSVG(fig, fit, alt) {
     for (i = 0; i < buf.length; i++) out.push(buf[i][1]);
     return out;
   }
+  function skClsOf(id) {
+    try { return (window.LegacySkins && window.LegacySkins.cls) ? window.LegacySkins.cls(id) : ''; } catch (e) { return ''; }
+  }
+  function skColorOf(id) {
+    try { return (window.LegacySkins && window.LegacySkins.color) ? (window.LegacySkins.color(id) || '') : ''; } catch (e) { return ''; }
+  }
   function bcardHtml(f, on, withLv) {
     var st = figStats(f);
     var gi = CTX.grade[f.grade] || CTX.grade.basic;
     var rc = gi.color === 'rainbow' ? '#ecd9a8' : gi.color;
-    return '<button type="button" class="bcard' + (on ? ' on' : '') + ' ' + gi.cls + '" data-pick-fig="' + f.id + '" style="--rc:' + rc + '">' +
+    return '<button type="button" class="bcard' + (on ? ' on' : '') + ' ' + gi.cls + skClsOf(f.id) + '" data-pick-fig="' + f.id + '" style="--rc:' + rc + '">' +
       '<span class="bc-badge">' + gi.name + (st.star ? ' ★' + st.star : '') + '</span>' +
       '<span class="bc-art">' + figArt(f) + '</span>' +
       '<span class="bc-body"><b>' + esc(f.name) + '</b>' +
@@ -11036,7 +11589,7 @@ function portraitSVG(fig, fit, alt) {
       if (f) {
         var st = figStats(f);
         var se = synApplyStats(st, deckSyn);
-        slots += '<button type="button" class="bslot on" data-unpick="' + f.id + '">' +
+        slots += '<button type="button" class="bslot on' + skClsOf(f.id) + '" data-unpick="' + f.id + '">' +
           '<span class="bslot-art">' + figArt(f) + '</span>' +
           '<span class="bslot-nm">' + esc(f.name) + '</span>' +
           '<span class="bslot-st">HP ' + se.hp + ' · ATK ' + se.atk +
@@ -15070,7 +15623,9 @@ function portraitSVG(fig, fit, alt) {
     var dpr = LZ.dpr;
     var pw = Math.max(8, Math.round(c.w * dpr));
     var ph = Math.max(8, Math.round(c.h * dpr));
-    var key = pw + 'x' + ph;
+    /* 🎨 장착 스킨이 있으면 카드 그림도 스킨 색 테두리로 다시 굽는다 */
+    var _sf = lzFig(u), _skc = (_sf && u.side === 'a') ? skColorOf(_sf.id) : '';
+    var key = pw + 'x' + ph + (_skc ? '|' + _skc : '');
     if (c.spr && c.spr.key === key) return c.spr.canvas;
     /* 처음 8명의 스프라이트를 한 프레임에 모두 구우면 시작이 0.3~1초 멈춘다.
        프레임당 2장씩 나눠 굽고, 그 전에는 어두운 카드 실루엣으로 그린다. */
@@ -15158,6 +15713,18 @@ function portraitSVG(fig, fit, alt) {
     /* 테두리 */
     var lw = Math.max(1.5, W * 0.026);
     var rc = u.side === 'a' ? lzGradeRc(u) : (u.boss ? '#ff8a70' : 'rgba(255,110,90,0.92)');
+    if (_skc) rc = _skc;
+    if (_skc) {
+      /* 🎨 스킨 아우라 — 카드 바깥으로 번지는 빛 */
+      g.save();
+      g.shadowColor = _skc;
+      g.shadowBlur = Math.max(8, W * 0.16);
+      lzRound(g, lw * 2.2, lw * 2.2, W - lw * 4.4, H - lw * 4.4, r * 0.9);
+      g.lineWidth = lw * 1.5;
+      g.strokeStyle = _skc;
+      g.stroke();
+      g.restore();
+    }
     lzRound(g, lw / 2, lw / 2, W - lw, H - lw, r);
     g.lineWidth = lw;
     g.strokeStyle = rc;
@@ -18431,6 +18998,991 @@ function portraitSVG(fig, fit, alt) {
     open: runeOpen, pull: runePull, levelUp: runeLevelUp, equip: runeEquipApi, board: renderRuneGrid
   };
 
+        /* ==SKIN:V2065== 지우지 마세요 — 패치 스크립트의 중복 삽입 방지 표식 */
+  /* ══════════════════════════════════════════════════════════════════════
+     🎨 카드 스킨 · 🏅 칭호·배지 · 🎬 피파(FC) 워크아웃 — 2026-11-29 · v2065
+
+     · 스킨 12종(테두리·아우라)을 뽑기(1/5/10)로 얻어 인물 카드에 장착한다.
+       장착한 스킨은 도감 · 인물 · 출전 · 전투(카드 스프라이트)에 실제로 그려진다.
+       인물별 장착 + '대표 스킨'(장착이 없는 카드 전체) 두 가지.
+     · 칭호 15종 — 업적·기록으로 해금, 하나만 장착. 상단 프로필과 🏆 순위표 이름 옆,
+       LGCR1 친구 코드에 함께 담긴다.
+     · 피파 워크아웃 — 국적/시대 → 등급/포지션 → 인물 카드 등장 3단계. 탭·건너뛰기 지원.
+     ══════════════════════════════════════════════════════════════════════ */
+
+  /* ── 🎨 스킨 정의 ───────────────────────────────────────────── */
+  var SKIN_RAR = {
+    basic: { n: '일반', c: '#cfd8e6', o: 0 },
+    rare: { n: '희귀', c: '#7fd0ff', o: 1 },
+    epic: { n: '영웅', c: '#b98cff', o: 2 },
+    legend: { n: '전설', c: '#ffd981', o: 3 },
+    myth: { n: '신화', c: '#ff9ad0', o: 4 }
+  };
+  var SKIN_RATE = [
+    { g: 'basic', p: 34 }, { g: 'rare', p: 28 }, { g: 'epic', p: 20 },
+    { g: 'legend', p: 13 }, { g: 'myth', p: 5 }
+  ];
+  var SKIN_MAX = 5;
+  var SKIN_COIN = 260, SKIN_COIN5 = 1150, SKIN_COIN10 = 2200;
+  var SKIN_FREE = 2;
+  var SKIN_PITY = 20;
+  var SKIN_DUP_COIN = 400;
+
+  var SKINS = [
+    { id: 'gold', n: '황금 불꽃', en: 'GOLDEN FLAME', rar: 'epic', ic: '🔥',
+      d: '황금빛 불꽃이 카드 테두리를 타고 오릅니다' },
+    { id: 'bolt', n: '암흑 번개', en: 'SHADOW BOLT', rar: 'legend', ic: '⚡',
+      d: '보랏빛 번개가 어둠을 가르며 카드를 감쌉니다' },
+    { id: 'neon', n: '사이버 네온', en: 'CYBER NEON', rar: 'epic', ic: '🟣',
+      d: '시안·마젠타 네온이 카드 둘레에서 맥동합니다' },
+    { id: 'halo', n: '천상의 후광', en: 'CELESTIAL HALO', rar: 'legend', ic: '😇',
+      d: '금빛 후광이 인물 뒤로 둥글게 번집니다' },
+    { id: 'frost', n: '빙결 서리', en: 'FROSTBITE', rar: 'rare', ic: '❄️',
+      d: '푸른 서리 결정이 테두리에 천천히 맺힙니다' },
+    { id: 'crimson', n: '진홍 혈광', en: 'CRIMSON AURA', rar: 'rare', ic: '🩸',
+      d: '핏빛 광휘가 위험하게 일렁입니다' },
+    { id: 'aurora', n: '에덴 오로라', en: 'EDEN AURORA', rar: 'myth', ic: '🌿',
+      d: '에덴의 초록·청록 오로라가 카드 위로 흐릅니다' },
+    { id: 'void', n: '심연의 공허', en: 'VOID ABYSS', rar: 'myth', ic: '🕳️',
+      d: '빛을 삼키는 심연이 카드 뒤에서 숨쉽니다' },
+    { id: 'magma', n: '용암 분출', en: 'MAGMA CORE', rar: 'epic', ic: '🌋',
+      d: '갈라진 용암이 테두리를 붉게 밝힙니다' },
+    { id: 'blossom', n: '봄벚꽃', en: 'SERENE BLOSSOM', rar: 'rare', ic: '🌸',
+      d: '흩날리는 벚꽃잎이 부드럽게 감돕니다' },
+    { id: 'obsidian', n: '흑요석', en: 'OBSIDIAN', rar: 'basic', ic: '🪨',
+      d: '검은 유리 같은 광택이 카드를 감쌉니다' },
+    { id: 'prism', n: '프리즘', en: 'PRISM', rar: 'myth', ic: '💎',
+      d: '일곱 빛깔 프리즘이 테두리에서 회전합니다' }
+  ];
+  var SKIN_ORDER = ['myth', 'legend', 'epic', 'rare', 'basic'];
+
+  var SK_SEL = null, SK_Q = '', SK_BUSY = false, SK_FX_DONE = false;
+  var SK_TIMERS = [], SK_LAST = null, SK_LAST_N = 1, SK_LAST_BEST = 'basic';
+
+  function skDef(id) {
+    for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i];
+    return null;
+  }
+  function skLv(id) {
+    var v = (S.skins && S.skins[id]) | 0;
+    return v < 0 ? 0 : (v > SKIN_MAX ? SKIN_MAX : v);
+  }
+  function skOwnedCount() {
+    var n = 0;
+    for (var i = 0; i < SKINS.length; i++) if (skLv(SKINS[i].id) > 0) n++;
+    return n;
+  }
+  function skOwnedList() { return SKINS.filter(function (d) { return skLv(d.id) > 0; }); }
+  function skVar(d) {
+    var r = SKIN_RAR[d.rar] || SKIN_RAR.basic;
+    return '--a1:' + r.c + ';--a2:' + r.c + '99';
+  }
+  function skHolderOf(sid) {
+    var eq = S.skinEq || {};
+    for (var k in eq) if (Object.prototype.hasOwnProperty.call(eq, k) && eq[k] === sid) return k;
+    return null;
+  }
+  /* 인물에게 실제로 적용되는 스킨 — 인물 장착 → 대표 스킨 순서 */
+  function skAppliedId(fid) {
+    var eq = S.skinEq || {};
+    if (eq[fid] && skLv(eq[fid]) > 0) return eq[fid];
+    if (S.skinAll && skLv(S.skinAll) > 0) return S.skinAll;
+    return '';
+  }
+  function skApplied(fid) {
+    var id = skAppliedId(fid);
+    return id ? skDef(id) : null;
+  }
+  function skCls(fid) {
+    var id = skAppliedId(fid);
+    return id ? ' skx sk-' + id : '';
+  }
+  function skChip(fid) {
+    var d = skApplied(fid);
+    if (!d) return '';
+    var r = SKIN_RAR[d.rar] || SKIN_RAR.basic;
+    return '<i class="sk-chip" style="--a1:' + r.c + '" title="스킨 · ' + esc(d.n) + '">' + d.ic + '</i>';
+  }
+  function skRepLabel() {
+    var d = skDef(S.skinAll);
+    return d ? d.n : '없음';
+  }
+
+  /* ── 뽑기 ─────────────────────────────────────────────────── */
+  function skCostOf(n) { return n >= 10 ? SKIN_COIN10 : (n === 5 ? SKIN_COIN5 : SKIN_COIN); }
+  function skPickOf(g) {
+    var pool = SKINS.filter(function (d) { return d.rar === g; });
+    if (!pool.length) pool = SKINS;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function skRollDef() {
+    if ((S.skinPity | 0) >= SKIN_PITY - 1) {
+      S.skinPity = 0;
+      return skPickOf(Math.random() < 0.8 ? 'legend' : 'myth');
+    }
+    var r = Math.random() * 100, acc = 0, g = 'basic', i;
+    for (i = 0; i < SKIN_RATE.length; i++) {
+      acc += SKIN_RATE[i].p;
+      if (r < acc) { g = SKIN_RATE[i].g; break; }
+    }
+    if (g === 'legend' || g === 'myth') S.skinPity = 0;
+    else S.skinPity = (S.skinPity | 0) + 1;
+    return skPickOf(g);
+  }
+  function skApply(def) {
+    if (!S.skins || typeof S.skins !== 'object') S.skins = {};
+    var had = skLv(def.id), dup = had > 0, coin = 0;
+    if (!dup) S.skins[def.id] = 1;
+    else if (had < SKIN_MAX) S.skins[def.id] = had + 1;
+    else coin = SKIN_DUP_COIN;
+    if (coin) S.coins = (S.coins || 0) + coin;
+    return { def: def, dup: dup, lv: S.skins[def.id], coin: coin };
+  }
+  function skGrantAll(n) {
+    var defs = [], i;
+    for (i = 0; i < n; i++) defs.push(skRollDef());
+    if (n >= 10) {
+      var up = defs.some(function (d) { return d.rar !== 'basic'; });
+      if (!up) defs[n - 1] = skPickOf('rare');
+    }
+    return defs.map(skApply);
+  }
+  /* 코인 → 스킨 뽑기권 → 🎟️ 뽑기권 순서로 낸다 */
+  function skPay(n) {
+    if (infOn) return { ok: true, coin: 0, ticket: 0, skin: 0 };
+    if ((S.skinT | 0) >= n) { S.skinT = (S.skinT | 0) - n; return { ok: true, coin: 0, ticket: 0, skin: n }; }
+    var cost = skCostOf(n);
+    if ((S.tickets || 0) >= n) { S.tickets -= n; return { ok: true, coin: 0, ticket: n, skin: 0 }; }
+    if ((S.coins || 0) >= cost) { S.coins -= cost; return { ok: true, coin: cost, ticket: 0, skin: 0 }; }
+    return { ok: false, coin: cost, ticket: n, skin: n };
+  }
+  function skPayLabel(n) {
+    if (infOn) return '♾️ 무료';
+    if ((S.skinT | 0) >= n) return '🎟️ ' + n + '장';
+    if ((S.tickets || 0) >= n) return '🎟️ ' + n + '장';
+    return '🪙 ' + skCostOf(n).toLocaleString();
+  }
+
+  function skFxClear() {
+    for (var i = 0; i < SK_TIMERS.length; i++) clearTimeout(SK_TIMERS[i]);
+    SK_TIMERS = [];
+  }
+  function skFxReset() {
+    skFxClear();
+    SK_BUSY = false; SK_FX_DONE = false;
+    if ($('#skFx')) $('#skFx').hidden = true;
+    if ($('#skRes')) $('#skRes').hidden = true;
+  }
+
+  function skPull(n) {
+    if (SK_BUSY) return;
+    if (!(n === 1 || n === 5 || n === 10)) n = 1;
+    var pay = skPay(n);
+    if (!pay.ok) {
+      toast('🎨 스킨을 뽑으려면 🪙 코인 <b>' + pay.coin.toLocaleString() + '</b> 또는 🎟️ 뽑기권 <b>' + pay.ticket + '장</b>이 필요합니다');
+      return;
+    }
+    var res = skGrantAll(n);
+    saveState();
+    renderCollection();
+    skPaintWallet();
+    renderSkGrid();
+    var best = 0;
+    res.forEach(function (r) {
+      var o = (SKIN_RAR[r.def.rar] || SKIN_RAR.basic).o;
+      if (o > best) best = o;
+    });
+    SK_LAST = res; SK_LAST_N = n; SK_LAST_BEST = SKIN_ORDER[best] || 'basic';
+    SK_BUSY = true; SK_FX_DONE = false;
+    var fx = $('#skFx'), resEl = $('#skRes');
+    if (!fx || !resEl) { SK_BUSY = false; return; }
+    resEl.hidden = true;
+    fx.hidden = false;
+    if ($('#skFxCore')) $('#skFxCore').textContent = best >= 3 ? '✨' : (best >= 1 ? '🎨' : '🪨');
+    if ($('#skFxT')) {
+      $('#skFxT').innerHTML = '카드 테두리를 뽑는 중… <b>' +
+        (pay.skin || pay.ticket ? '🎟️ ' + (pay.skin || pay.ticket) + '장' : (infOn ? '♾️ 무료' : '🪙 ' + pay.coin.toLocaleString())) + '</b>';
+    }
+    try { if (typeof relicFxSound === 'function') relicFxSound('open'); } catch (e) {}
+    SK_TIMERS.push(setTimeout(function () { skShowResult(); }, 900 + (n >= 10 ? 240 : (n === 5 ? 120 : 0))));
+  }
+
+  function skCardHtml(d, o) {
+    o = o || {};
+    var lv = (o.lv == null) ? skLv(d.id) : o.lv;
+    var rar = SKIN_RAR[d.rar] || SKIN_RAR.basic;
+    var holder = lv ? skHolderOf(d.id) : null;
+    return '<button type="button" class="sk-card' + (lv ? '' : ' lock') + '"' +
+      (o.noOpen ? '' : ' data-skin="' + d.id + '"') +
+      ' style="--a1:' + rar.c + ';--a2:' + rar.c + '99' + (o.delay ? ';animation-delay:' + o.delay + 'ms' : '') + '">' +
+      '<b class="sk-lvb">' + (lv ? 'Lv' + lv : '?') + '</b>' +
+      (holder ? '<span class="sk-eqm">장착</span>' : (S.skinAll === d.id ? '<span class="sk-eqm">대표</span>' : '')) +
+      '<span class="sk-em">' + (lv ? d.ic : '🔒') + '</span>' +
+      '<b class="sk-nm">' + (lv ? esc(d.n) : '???') + '</b>' +
+      '<span class="sk-rt">' + rar.n + '</span>' +
+      '</button>';
+  }
+
+  function skShowResult() {
+    if (!SK_BUSY || SK_FX_DONE) return;
+    SK_FX_DONE = true;
+    var fx = $('#skFx'), resEl = $('#skRes');
+    if (fx) fx.hidden = true;
+    if (!resEl || !SK_LAST) { SK_BUSY = false; return; }
+    var res = SK_LAST, n = SK_LAST_N, best = SK_LAST_BEST;
+    var grid = $('#skResGrid');
+    if (grid) {
+      grid.className = 'sk-rgrid' + (n === 1 ? ' one' : '');
+      grid.innerHTML = res.map(function (r, i) {
+        return skCardHtml(r.def, { lv: r.lv, noOpen: true, delay: i * 45 });
+      }).join('');
+    }
+    var news = res.filter(function (r) { return !r.dup; }).length;
+    var refund = res.reduce(function (a, r) { return a + (r.coin || 0); }, 0);
+    var o = (SKIN_RAR[best] || SKIN_RAR.basic).o;
+    if ($('#skResK')) $('#skResK').textContent = o >= 4 ? 'MYTHIC SKIN' : (o >= 3 ? 'LEGENDARY SKIN' : 'SKIN SUMMON');
+    if ($('#skResT')) $('#skResT').textContent = o >= 4 ? '신화 스킨 강림!' : (o >= 3 ? '전설 스킨 강림!' : '스킨 결과');
+    if ($('#skResFoot')) {
+      $('#skResFoot').innerHTML = '🆕 새 스킨 <b>' + news + '</b> · 🔁 중복 <b>' + (n - news) + '</b> (중복은 Lv +1)' +
+        (refund ? ' · 🪙 +' + refund.toLocaleString() : '');
+    }
+    resEl.hidden = false;
+    resEl.scrollTop = 0;
+    if (o >= 3) { try { confetti(); } catch (e) {} }
+    try { if (typeof relicFxSound === 'function') relicFxSound('done'); } catch (e) {}
+    /* 최고 등급 스킨이 영웅 이상이면 워크아웃으로 한 번 더 보여 준다 */
+    var bestRes = null;
+    res.forEach(function (r) {
+      if (!bestRes || (SKIN_RAR[r.def.rar] || SKIN_RAR.basic).o > (SKIN_RAR[bestRes.def.rar] || SKIN_RAR.basic).o) bestRes = r;
+    });
+    if (bestRes && (SKIN_RAR[bestRes.def.rar] || SKIN_RAR.basic).o >= 2) {
+      walkoutShow({ mode: 'skin', def: bestRes.def, lv: bestRes.lv, dup: bestRes.dup, fresh: !bestRes.dup }, function () {});
+    }
+  }
+
+  function skResClose(silent) {
+    skFxClear();
+    SK_BUSY = false; SK_FX_DONE = false;
+    if ($('#skFx')) $('#skFx').hidden = true;
+    if ($('#skRes')) $('#skRes').hidden = true;
+    if (!silent) { skPaintWallet(); renderSkGrid(); if (SK_SEL) skRenderDetail(); }
+  }
+
+  /* ── 장착 ─────────────────────────────────────────────────── */
+  function skEquipApi(sid, fid) {
+    if (!skDef(sid) || !skLv(sid) || !byId(fid)) return false;
+    if (!S.skinEq || typeof S.skinEq !== 'object') S.skinEq = {};
+    var prev = skHolderOf(sid);
+    if (prev && prev !== fid) delete S.skinEq[prev];
+    S.skinEq[fid] = sid;
+    saveState();
+    return true;
+  }
+  function skSetRep(sid) {
+    if (sid && (!skDef(sid) || !skLv(sid))) return false;
+    S.skinAll = sid || '';
+    saveState();
+    return true;
+  }
+  function skUnequip(sid) {
+    var holder = skHolderOf(sid);
+    if (!holder) return false;
+    delete S.skinEq[holder];
+    saveState();
+    return true;
+  }
+  function skFigurePower(fid) {
+    try {
+      var st = window.LegacyBattle && window.LegacyBattle.statsOf ? window.LegacyBattle.statsOf(fid) : null;
+      return st ? st.power : null;
+    } catch (e) { return null; }
+  }
+
+  function skPaintWallet() {
+    if (!$('#mSkin')) return;
+    if ($('#skCoin')) $('#skCoin').textContent = infOn ? '∞' : Number(S.coins || 0).toLocaleString();
+    if ($('#skTicket')) $('#skTicket').textContent = infOn ? '∞' : ((S.skinT | 0) + (S.tickets || 0));
+    if ($('#skOwn')) $('#skOwn').textContent = skOwnedCount() + ' / ' + SKINS.length;
+    var t = (S.skinT | 0) + (S.tickets || 0), c = S.coins || 0;
+    [1, 5, 10].forEach(function (n) {
+      var el = $('#skC' + n);
+      if (!el) return;
+      el.innerHTML = skPayLabel(n);
+      var btn = el.parentNode;
+      if (btn && btn.getAttribute) {
+        var can = infOn || t >= n || c >= skCostOf(n);
+        if (can) btn.removeAttribute('disabled');
+        else btn.setAttribute('disabled', 'disabled');
+      }
+    });
+  }
+
+  function renderSkGrid() {
+    var grid = $('#skGrid');
+    if (!grid) return;
+    var rank = {};
+    SKIN_ORDER.forEach(function (g, i) { rank[g] = i; });
+    var owned = [], locked = [];
+    SKINS.forEach(function (d) { (skLv(d.id) > 0 ? owned : locked).push(d); });
+    owned.sort(function (a, b) {
+      var r = rank[a.rar] - rank[b.rar];
+      if (r) return r;
+      var l = skLv(b.id) - skLv(a.id);
+      if (l) return l;
+      return a.n < b.n ? -1 : (a.n > b.n ? 1 : 0);
+    });
+    locked.sort(function (a, b) { return rank[a.rar] - rank[b.rar]; });
+    grid.innerHTML = owned.concat(locked).map(function (d) { return skCardHtml(d, {}); }).join('');
+    if ($('#skEmpty')) $('#skEmpty').hidden = owned.length > 0;
+  }
+
+  function skRenderDetail() {
+    var d = skDef(SK_SEL), body = $('#skDetailBody');
+    if (!d || !body) return;
+    var lv = skLv(d.id), rar = SKIN_RAR[d.rar] || SKIN_RAR.basic, maxed = lv >= SKIN_MAX;
+    var holder = skHolderOf(d.id), hf = holder ? byId(holder) : null;
+    var isRep = S.skinAll === d.id;
+    var h = '';
+    h += '<div class="sk-dtop" style="--a1:' + rar.c + ';--a2:' + rar.c + '99">';
+    h += '<div class="sk-dem">' + d.ic + '</div>';
+    h += '<div class="sk-dinfo">';
+    h += '<span class="rd-k">' + rar.n + ' SKIN</span>';
+    h += '<h3>' + esc(d.n) + '</h3>';
+    h += '<p class="rd-en">' + esc(d.en) + '</p>';
+    h += '<p>' + esc(d.d) + '<br>도감 · 인물 · 출전 · 전투 카드에 <b>테두리와 아우라</b>가 함께 그려집니다</p>';
+    h += '</div></div>';
+
+    h += '<div class="sk-lvrow" style="--a1:' + rar.c + '"><b>Lv.' + lv + '</b><div class="sk-dots">';
+    for (var i = 1; i <= SKIN_MAX; i++) h += '<i class="' + (i <= lv ? 'on' : '') + '"></i>';
+    h += '</div><span>' + lv + ' / ' + SKIN_MAX + ' · 중복 +1</span></div>';
+
+    h += '<div class="sk-act">';
+    h += '<button type="button" class="sk-go" data-skrep="' + d.id + '">' + (isRep ? '🎨 대표 스킨 해제' : '🎨 대표 스킨으로 — 모든 카드에') + '</button>';
+    if (holder) h += '<button type="button" class="sk-uneq" data-skuneq="1">장착 해제</button>';
+    h += '</div>';
+
+    h += '<div class="sk-sec"><h4>👤 장착 — <b>' +
+      (holder && hf ? esc(hf.name) : '아직 아무도 장착하지 않음') + '</b></h4>';
+    if (holder && hf) {
+      var p = skFigurePower(hf.id);
+      h += '<div class="sk-eqnow" style="--a1:' + rar.c + '"><span><b>' + esc(hf.name) + '</b> · ' + esc(d.n) + '</span>' +
+        '<span class="sk-eqp">💠 ' + (p == null ? '—' : Number(p).toLocaleString()) + '</span></div>';
+    }
+    h += '<input id="skEqSearch" class="sk-search" type="text" placeholder="🔍 인물 이름 검색 · 장착할 인물" autocomplete="off" spellcheck="false" value="' + esc(SK_Q) + '">';
+    h += '<div class="sk-eqlist" id="skEqList"></div>';
+    h += '<p class="sk-more" id="skEqMore"></p></div>';
+    body.innerHTML = h;
+    skRenderEqList();
+  }
+
+  function skRenderEqList() {
+    var d = skDef(SK_SEL), list = $('#skEqList');
+    if (!d || !list) return;
+    var q = SK_Q;
+    var owned = {}, rows = [];
+    Object.keys(S.cards || {}).forEach(function (id) {
+      var c = S.cards[id];
+      if (c && c.n > 0) owned[id] = 1;
+    });
+    (S.log || []).forEach(function (x) { if (x && x.id) owned[x.id] = 1; });
+    Object.keys(owned).forEach(function (id) {
+      var f = byId(id);
+      if (!f) return;
+      if (q && String(f.name).toLowerCase().indexOf(q) < 0) return;
+      rows.push({ f: f, own: 1 });
+    });
+    if (q) {
+      for (var i = 0; i < FIGURES.length && rows.length < 400; i++) {
+        var f2 = FIGURES[i];
+        if (owned[f2.id]) continue;
+        if (String(f2.name).toLowerCase().indexOf(q) < 0) continue;
+        rows.push({ f: f2, own: 0 });
+      }
+    }
+    var pw = {}, LIM = 30;
+    if (rows.length <= 120) {
+      rows.forEach(function (r) { pw[r.f.id] = skFigurePower(r.f.id); });
+      rows.sort(function (a, b) {
+        if (a.own !== b.own) return b.own - a.own;
+        return (pw[b.f.id] || 0) - (pw[a.f.id] || 0);
+      });
+    } else {
+      rows.sort(function (a, b) {
+        if (a.own !== b.own) return b.own - a.own;
+        return a.f.name < b.f.name ? -1 : (a.f.name > b.f.name ? 1 : 0);
+      });
+    }
+    var show = rows.slice(0, LIM);
+    show.forEach(function (r) { if (pw[r.f.id] == null) pw[r.f.id] = skFigurePower(r.f.id); });
+    list.innerHTML = show.map(function (r) {
+      var f = r.f, cur = skHolderOf(d.id) === f.id;
+      var own = (S.skinEq || {})[f.id];
+      return '<button type="button" class="sk-frow' + (cur ? ' have' : '') + '" data-skeq="' + f.id + '">' +
+        '<span class="fr-n">' + esc(f.name) + (own && own !== d.id ? '<em>' + esc((skDef(own) || {}).n || '') + '</em>' : '') +
+        (r.own ? '' : '<em>미보유</em>') + '</span>' +
+        '<span class="fr-p">💠 ' + (pw[f.id] == null ? '—' : Number(pw[f.id]).toLocaleString()) + '</span>' +
+        '<span class="fr-g">' + (cur ? '장착 중' : '장착') + '</span></button>';
+    }).join('') || '<p class="sk-more">장착할 인물이 없습니다 · 인물을 먼저 모아 주세요</p>';
+    var more = $('#skEqMore');
+    if (!more) return;
+    if (!rows.length) more.textContent = '보유 인물이 없습니다 · 뽑기로 인물을 먼저 얻으면 장착할 수 있습니다';
+    else if (rows.length > LIM) more.textContent = '인물 ' + rows.length + '명 중 상위 ' + LIM + '명 · 검색으로 나머지를 찾으세요';
+    else more.textContent = '보유 인물 ' + rows.filter(function (r) { return r.own; }).length + '명 · 대표 스킨(' + skRepLabel() + ')과 함께 쓰면 모든 카드에 적용됩니다';
+  }
+
+  function skOpen() {
+    skDailyTickets();
+    skFxReset();
+    SK_SEL = null; SK_Q = '';
+    var sh = $('#mSkin .sheet');
+    if (sh) sh.classList.remove('sk-det');
+    if ($('#skGridWrap')) $('#skGridWrap').hidden = false;
+    if ($('#skDetail')) $('#skDetail').hidden = true;
+    skPaintWallet();
+    renderSkGrid();
+    openModal('#mSkin');
+  }
+  function skBackToGrid() {
+    SK_SEL = null; SK_Q = '';
+    if ($('#skGridWrap')) $('#skGridWrap').hidden = false;
+    if ($('#skDetail')) $('#skDetail').hidden = true;
+    renderSkGrid();
+  }
+  function skOpenDetail(sid) {
+    var d = skDef(sid);
+    if (!d) return;
+    if (!skLv(sid)) { toast('🎨 아직 얻지 못한 스킨입니다 · 뽑기로 먼저 획득하세요'); return; }
+    SK_SEL = sid; SK_Q = '';
+    skRenderDetail();
+    if ($('#skGridWrap')) $('#skGridWrap').hidden = true;
+    if ($('#skDetail')) $('#skDetail').hidden = false;
+    var sh = $('#mSkin .sheet');
+    if (sh) sh.scrollTop = 0;
+  }
+  function skDoEquip(fid) {
+    var d = skDef(SK_SEL), f = byId(fid);
+    if (!d || !f) return;
+    if (skHolderOf(d.id) === fid) { toast('🎨 <b>' + esc(f.name) + '</b>에게 이미 장착되어 있습니다'); return; }
+    skEquipApi(d.id, fid);
+    skRenderDetail(); renderSkGrid(); renderCollection();
+    if (typeof renderMyFigures === 'function') renderMyFigures();
+    if (typeof renderArchive === 'function') renderArchive();
+    toast('🎨 <b>' + esc(d.n) + '</b> → <b>' + esc(f.name) + '</b> 장착 · 도감·출전·전투 카드에 적용', 4200);
+  }
+  function skDoUnequip() {
+    var d = skDef(SK_SEL);
+    if (!d) return;
+    var holder = skHolderOf(d.id);
+    if (!holder) { toast('장착 중인 인물이 없습니다'); return; }
+    var f = byId(holder);
+    skUnequip(d.id);
+    skRenderDetail(); renderSkGrid(); renderCollection();
+    if (typeof renderMyFigures === 'function') renderMyFigures();
+    if (typeof renderArchive === 'function') renderArchive();
+    toast('🎨 <b>' + esc(d.n) + '</b> 장착을 해제했습니다' + (f ? ' (' + esc(f.name) + ')' : ''));
+  }
+  function skDoRep(sid) {
+    var d = skDef(sid);
+    if (!d) return;
+    var on = S.skinAll === sid;
+    skSetRep(on ? '' : sid);
+    skRenderDetail(); renderSkGrid(); renderCollection();
+    if (typeof renderMyFigures === 'function') renderMyFigures();
+    if (typeof renderArchive === 'function') renderArchive();
+    toast(on ? '🎨 대표 스킨을 해제했습니다' : '🎨 <b>' + esc(d.n) + '</b>을(를) <b>대표 스킨</b>으로 · 장착이 없는 모든 카드에 적용');
+  }
+
+  function skDailyTickets() {
+    var dk = kstKey();
+    if (S.skinDay === dk) return;
+    S.skinDay = dk;
+    S.skinT = (S.skinT | 0) + SKIN_FREE;
+    saveState();
+  }
+  function paintSkinDock() {
+    var b = $('#sdSkin');
+    if (!b) return;
+    var n = skOwnedCount();
+    var st = $('#skState');
+    if (st) {
+      st.textContent = String(n);
+      st.className = 'edn-state sk' + (n > 0 ? ' open' : '');
+    }
+    b.classList.toggle('on', n > 0);
+  }
+  function skBind() {
+    if ($('#sdSkin')) {
+      $('#sdSkin').addEventListener('click', function () {
+        if (HAP && HAP.touch) HAP.touch();
+        skOpen();
+      });
+    }
+    var m = $('#mSkin');
+    if (!m) return;
+    m.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#skRes')) return;
+      var fx = t.closest('#skFx');
+      if (fx) { skShowResult(); return; }
+      var pb = t.closest('[data-skpull]');
+      if (pb) { skPull(parseInt(pb.getAttribute('data-skpull'), 10) || 1); return; }
+      var rep = t.closest('[data-skrep]');
+      if (rep) { skDoRep(rep.getAttribute('data-skrep')); return; }
+      var un = t.closest('[data-skuneq]');
+      if (un) { skDoUnequip(); return; }
+      var eq = t.closest('[data-skeq]');
+      if (eq) { skDoEquip(eq.getAttribute('data-skeq')); return; }
+      var card = t.closest('[data-skin]');
+      if (card) { skOpenDetail(card.getAttribute('data-skin')); return; }
+    });
+    m.addEventListener('input', function (e) {
+      var t = e.target;
+      if (t && t.id === 'skEqSearch') {
+        SK_Q = String(t.value || '').trim().toLowerCase();
+        skRenderEqList();
+      }
+    });
+    if ($('#skBack')) $('#skBack').addEventListener('click', skBackToGrid);
+    if ($('#skResOk')) $('#skResOk').addEventListener('click', function () { skResClose(); });
+    if ($('#skRes')) $('#skRes').addEventListener('click', function (e) { if (e.target === this) skResClose(); });
+  }
+
+  /* ── 🏅 칭호 · 프로필 배지 ─────────────────────────────────── */
+  function tiCampaignN() {
+    return chapterClearedN('earth') + chapterClearedN('solar') + chapterClearedN('space') +
+      chapterClearedN('heaven') + chapterClearedN('hell');
+  }
+  var TITLEDEFS = [
+    { id: 'eden', n: '에덴 강림자', en: 'EDEN DESCENDANT', ic: '🌿', c: '#8bffcf',
+      d: '에덴 등급 인물을 보유', p: function () { return [Math.min(gradeOwned('eden'), 1), 1]; } },
+    { id: 'survivor', n: '서바이벌 정복자', en: 'SURVIVAL CONQUEROR', ic: '🌊', c: '#7fd0ff',
+      d: '무한 서바이벌 20웨이브 돌파', p: function () { return [Math.min(survivalBest(), 20), 20]; } },
+    { id: 'runemaster', n: '룬 마스터', en: 'RUNE MASTER', ic: '🔮', c: '#b98cff',
+      d: '룬 10종 보유', p: function () { return [Math.min(runeOwnedCount(), 10), 10]; } },
+    { id: 'thousand', n: '1,000인 수집가', en: 'THOUSAND COLLECTOR', ic: '📖', c: '#e9c97a',
+      d: '도감 1,000명 등록', p: function () { return [Math.min(ownedN(), 1000), 1000]; } },
+    { id: 'wargod', n: '전쟁의 신', en: 'GOD OF WAR', ic: '⚔️', c: '#ff8f8f',
+      d: '전장 200곳 정복 (전 5장)', p: function () { return [Math.min(tiCampaignN(), 200), 200]; } },
+    { id: 'immortal', n: '불멸의 계승자', en: 'IMMORTAL HEIR', ic: '🔥', c: '#ffd60a',
+      d: '불멸 등급 인물 보유', p: function () { return [Math.min(gradeOwned('immortal'), 1), 1]; } },
+    { id: 'heaven', n: '천상의 군주', en: 'LORD OF HEAVEN', ic: '☁️', c: '#cfe3ff',
+      d: '제4장 천국 50전장 정복', p: function () { return [chapterClearedN('heaven'), 50]; } },
+    { id: 'hellfire', n: '저승의 정복자', en: 'HELL CONQUEROR', ic: '🔥', c: '#ff7a5c',
+      d: '제5장 지옥 50전장 정복', p: function () { return [chapterClearedN('hell'), 50]; } },
+    { id: 'tower', n: '탑의 정점', en: 'TOWER APEX', ic: '🗼', c: '#9ad7ff',
+      d: '무한의 탑 30층 돌파', p: function () { return [Math.min(towerBest(), 30), 30]; } },
+    { id: 'raider', n: '보스 헌터', en: 'BOSS HUNTER', ic: '🐉', c: '#ffb35c',
+      d: '보스 레이드 30단계 격파', p: function () { return [Math.min(bossTopCleared(), 30), 30]; } },
+    { id: 'arena', n: '아레나 챔피언', en: 'ARENA CHAMPION', ic: '🏟️', c: '#8bffcf',
+      d: '친구 대결 10승', p: function () { return [Math.min(pvpWins(), 10), 10]; } },
+    { id: 'relic', n: '유물 수집가', en: 'RELIC KEEPER', ic: '🏺', c: '#d8c39a',
+      d: '전용 아이템 20종 보유', p: function () { return [Math.min(relicN(), 20), 20]; } },
+    { id: 'starmax', n: '★10 극점', en: 'STAR APEX', ic: '💫', c: '#ffd981',
+      d: '인물을 ★10까지 진화', p: function () { return [Math.min(bestStar(), 10), 10]; } },
+    { id: 'skincol', n: '스킨 컬렉터', en: 'SKIN COLLECTOR', ic: '🎨', c: '#ff9ad0',
+      d: '카드 스킨 8종 보유', p: function () { return [Math.min(skOwnedCount(), 8), 8]; } },
+    { id: 'sage', n: '만렙의 현자', en: 'MAX SAGE', ic: '🏔️', c: '#cfe3ff',
+      d: '인물을 Lv.50까지', p: function () { return [Math.min(figLvTop(), 50), 50]; } }
+  ];
+
+  function tiDef(id) {
+    for (var i = 0; i < TITLEDEFS.length; i++) if (TITLEDEFS[i].id === id) return TITLEDEFS[i];
+    return null;
+  }
+  function tiFree() { return !!(MAXED && S.titleFree); }
+  function tiProgress(d) {
+    var p;
+    try { p = d.p(); } catch (e) { p = [0, 1]; }
+    var cur = Math.max(0, Math.min(p[0], p[1]));
+    return { cur: cur, goal: p[1] || 1, pct: Math.round(Math.min(1, (p[1] ? p[0] / p[1] : 1)) * 100) };
+  }
+  function tiUnlocked(d) { return tiFree() || tiProgress(d).cur >= tiProgress(d).goal; }
+  function tiEquipped() {
+    var d = tiDef(S.titleEq);
+    return (d && tiUnlocked(d)) ? d : null;
+  }
+  function tiEquip(id) {
+    var d = tiDef(id);
+    if (!d) return false;
+    if (!tiUnlocked(d)) return false;
+    S.titleEq = d.id;
+    saveState();
+    return true;
+  }
+  function tiUnequip() {
+    S.titleEq = '';
+    saveState();
+  }
+  function tiChip(id) {
+    var d = tiDef(id);
+    if (!d) return '';
+    return '<i class="rk-ti" style="background:linear-gradient(100deg,' + d.c + ',#0e1016 190%)">' +
+      d.ic + ' ' + esc(d.n) + '</i>';
+  }
+  /* 상단 내 프로필 — 이름 아래 칭호 배지 */
+  function paintTitleChip() {
+    var el = document.getElementById('avTitle');
+    if (!el) return;
+    var d = tiEquipped();
+    if (!d) { el.hidden = true; el.innerHTML = ''; }
+    else {
+      el.hidden = false;
+      el.innerHTML = '<i aria-hidden="true">' + d.ic + '</i>' + esc(d.n);
+      el.setAttribute('title', '칭호 · ' + d.n + ' (' + d.en + ')');
+    }
+  }
+  function renderTitles() {
+    var list = document.getElementById('tiList');
+    if (!list) return;
+    var now = tiEquipped();
+    if (document.getElementById('tiNow')) {
+      document.getElementById('tiNow').textContent = now ? (now.ic + ' ' + now.n) : '아직 장착한 칭호가 없습니다';
+    }
+    var rows = TITLEDEFS.slice().sort(function (a, b) {
+      var ua = tiUnlocked(a) ? 0 : 1, ub = tiUnlocked(b) ? 0 : 1;
+      if (ua !== ub) return ua - ub;
+      return tiProgress(b).pct - tiProgress(a).pct;
+    });
+    list.innerHTML = rows.map(function (d) {
+      var pr = tiProgress(d), on = tiUnlocked(d), eq = now && now.id === d.id;
+      var act = eq
+        ? '<button type="button" class="ti-go on" data-tiuneq="1">장착 해제</button>'
+        : (on ? '<button type="button" class="ti-go" data-tieq="' + d.id + '">장착</button>'
+              : '<button type="button" class="ti-go" disabled>잠금</button>');
+      return '<div class="ti-row' + (eq ? ' on' : '') + (on ? '' : ' lock') + '" style="--tc:' + d.c + '">' +
+        '<span class="ti-bd">' + (on ? d.ic : '🔒') + '</span>' +
+        '<div class="ti-mid"><b>' + esc(d.n) + '</b><em>' + esc(d.en) + '</em>' +
+        '<span class="ti-d">' + esc(d.d) + '</span>' +
+        '<span class="ti-bar"><i style="width:' + pr.pct + '%"></i></span>' +
+        '<span class="ti-p">' + (on ? (tiFree() && pr.cur < pr.goal ? '🌟 만렙 계정 · 체험 해금' : '달성 · 배지 해금') :
+          Number(pr.cur).toLocaleString() + ' / ' + Number(pr.goal).toLocaleString()) + '</span></div>' +
+        act + '</div>';
+    }).join('');
+  }
+  function openTitles() {
+    CLOSE_BACK = document.getElementById('mAvatar') ? '#mAvatar' : null;
+    renderTitles();
+    openModal('#mTitles');
+  }
+  function tiBind() {
+    var m = document.getElementById('mTitles');
+    if (!m) return;
+    m.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var eq = t.closest('[data-tieq]');
+      if (eq) {
+        var d = tiDef(eq.getAttribute('data-tieq'));
+        if (!d) return;
+        if (!tiEquip(d.id)) { toast('🏅 아직 달성하지 못한 칭호입니다'); return; }
+        renderTitles(); paintTitleChip();
+        toast('🏅 칭호 <b>' + esc(d.n) + '</b> 장착 · 프로필과 순위표에 표시됩니다');
+        return;
+      }
+      var un = t.closest('[data-tiuneq]');
+      if (un) { tiUnequip(); renderTitles(); paintTitleChip(); toast('🏅 칭호를 해제했습니다'); return; }
+    });
+    if (document.getElementById('avTitles')) {
+      document.getElementById('avTitles').addEventListener('click', openTitles);
+    }
+  }
+
+  /* ── 🎬 피파(FC) 워크아웃 ─────────────────────────────────── */
+  var WK = { on: false, timers: [], done: null, t0: 0, prevOverflow: '', pending: null };
+  var WK_QUEUE = [];
+  var WK_ROLE = {
+    war: '⚔️ 근접 돌격', king: '👑 지휘관', marvel: '⚔️ 근접 돌격', science: '🏹 원거리 사격',
+    explore: '🏹 원거리 사격', game: '🏹 원거리 사격', biz: '🏹 원거리 사격', book: '📖 지식 지원',
+    music: '🔮 마법 지원', art: '🔮 마법 지원', film: '🔮 마법 지원', mind: '🔮 마법 지원',
+    football: '🏃 질풍 속공', sports: '🏃 질풍 속공', free: '✊ 민권 투사', beast: '🐾 야성', eden: '🌿 신격'
+  };
+  var WK_TIMES = { s1: 430, s2: 1260, s3: 2120, end: 5000 };
+
+  function wkFieldOf(f) {
+    var k = (window.SYNERGY_MAP && f) ? (SYNERGY_MAP[f.id] || [])[0] : '';
+    var nm = '', en = '';
+    var G = window.SYNERGY_GROUPS || [];
+    for (var i = 0; i < G.length; i++) {
+      if (G[i].k === k) { nm = (G[i].i ? G[i].i + ' ' : '') + (G[i].n || ''); en = String(G[i].k || '').toUpperCase(); }
+    }
+    if (!nm) { nm = f.era || '인물'; en = 'LEGACY'; }
+    return { k: k, n: nm, en: en, role: WK_ROLE[k] || '⚔️ 근접 돌격' };
+  }
+  function wkSound(stage) {
+    try {
+      if (typeof pfSoundOff === 'function' && pfSoundOff()) return;
+      var ctx = audioCtxGet();
+      if (!ctx) return;
+      var t0 = ctx.currentTime;
+      if (stage === 1) {
+        [196, 261.63, 329.63].forEach(function (fr, i) {
+          var o = ctx.createOscillator(), g = ctx.createGain(), st = t0 + i * 0.07;
+          o.type = 'triangle'; o.frequency.setValueAtTime(fr, st);
+          g.gain.setValueAtTime(0.0001, st);
+          g.gain.exponentialRampToValueAtTime(0.05, st + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, st + 0.5);
+          o.connect(g); g.connect(ctx.destination); o.start(st); o.stop(st + 0.54);
+        });
+      } else if (stage === 2) {
+        var o2 = ctx.createOscillator(), g2 = ctx.createGain();
+        o2.type = 'sawtooth';
+        o2.frequency.setValueAtTime(120, t0);
+        o2.frequency.exponentialRampToValueAtTime(880, t0 + 0.55);
+        g2.gain.setValueAtTime(0.0001, t0);
+        g2.gain.exponentialRampToValueAtTime(0.05, t0 + 0.12);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.66);
+        o2.connect(g2); g2.connect(ctx.destination); o2.start(t0); o2.stop(t0 + 0.7);
+      } else {
+        var b = ctx.createOscillator(), bg = ctx.createGain();
+        b.type = 'sine'; b.frequency.setValueAtTime(160, t0);
+        b.frequency.exponentialRampToValueAtTime(42, t0 + 0.62);
+        bg.gain.setValueAtTime(0.0001, t0);
+        bg.gain.exponentialRampToValueAtTime(0.22, t0 + 0.03);
+        bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.8);
+        b.connect(bg); bg.connect(ctx.destination); b.start(t0); b.stop(t0 + 0.84);
+        [261.63, 329.63, 392, 523.25, 659.25].forEach(function (fr, i) {
+          var oo = ctx.createOscillator(), gg = ctx.createGain(), st = t0 + 0.02 + i * 0.05;
+          oo.type = 'triangle'; oo.frequency.setValueAtTime(fr, st);
+          gg.gain.setValueAtTime(0.0001, st);
+          gg.gain.exponentialRampToValueAtTime(0.09, st + 0.03);
+          gg.gain.exponentialRampToValueAtTime(0.0001, st + 1.15);
+          oo.connect(gg); gg.connect(ctx.destination); oo.start(st); oo.stop(st + 1.2);
+        });
+      }
+    } catch (e) {}
+  }
+
+  function wkClearTimers() {
+    for (var i = 0; i < WK.timers.length; i++) clearTimeout(WK.timers[i]);
+    WK.timers = [];
+  }
+  /* 탭 — 아직 3단계가 아니면 마지막 카드 등장으로 건너뛰고, 이미 카드가 떴으면 닫는다 */
+  function wkJumpFinal() {
+    var el = document.getElementById('wkout');
+    if (!el || !WK.on) return;
+    wkClearTimers();
+    el.classList.add('st1', 'st3', 'burst');
+    var s1 = document.getElementById('wkS1'), s2 = document.getElementById('wkS2'), s3 = document.getElementById('wkS3');
+    if (s1) s1.classList.add('on');
+    if (s2) s2.classList.add('on');
+    if (s3) s3.classList.add('on');
+    wkSound(3);
+    try { HAP.hit({ pat: HAP.summon, el: '#wkout .wk-stage', lv: 5, ms: 420 }); } catch (e) {}
+    WK.timers.push(setTimeout(function () {
+      if (!WK.on) return;
+      walkoutClose();
+    }, 1500));
+  }
+  function wkTap() {
+    if (!WK.on) return;
+    if (Date.now() - WK.t0 < 260) return;
+    var el = document.getElementById('wkout');
+    if (el && el.classList.contains('st3')) { walkoutClose(); return; }
+    wkJumpFinal();
+  }
+  function wkBind() {
+    var el = document.getElementById('wkout');
+    if (!el) return;
+    el.addEventListener('pointerdown', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('#wkSkip')) return;
+      e.preventDefault();
+      wkTap();
+    });
+    if (document.getElementById('wkSkip')) {
+      document.getElementById('wkSkip').addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        walkoutClose();
+      });
+    }
+  }
+  function wkWanted(r, count) {
+    if (!r || !r.f) return false;
+    var rank = GRADE_RANK[r.f.grade] || 0;
+    count = count || 1;
+    if (count >= 10) return rank >= 8;
+    if (count >= 5) return rank >= 6;
+    return rank >= 5 || (r.isNew && rank >= 3);
+  }
+  function walkoutClose() {
+    var el = document.getElementById('wkout');
+    if (!el || !WK.on) return;
+    WK.on = false;
+    wkClearTimers();
+    el.classList.remove('on', 'go', 'st1', 'st3', 'burst');
+    el.hidden = true;
+    document.body.style.overflow = WK.prevOverflow || '';
+    var cb = WK.done;
+    WK.done = null;
+    if (cb) cb();
+  }
+  function wkSkip() {
+    if (!WK.on) return;
+    walkoutClose();
+  }
+
+  /* opt: { mode:'fig', r:{f,isNew,star} } 또는 { mode:'skin', def, lv, fresh } */
+  function walkoutShow(opt, done) {
+    var el = document.getElementById('wkout');
+    if (!el || !opt) { if (done) done(); return; }
+    walkoutClose();
+    WK.on = true;
+    WK.done = done || null;
+    WK.prevOverflow = document.body.style.overflow || '';
+    document.body.style.overflow = 'hidden';
+    WK.t0 = Date.now();
+    el.hidden = false;
+    el.className = 'wkout on';
+
+    var s1 = document.getElementById('wkS1'), s2 = document.getElementById('wkS2'), s3 = document.getElementById('wkS3');
+    if (s1) s1.className = 'wk-slot';
+    if (s2) s2.className = 'wk-slot wk-slot-grade';
+    if (s3) s3.className = 'wk-slot wk-slot-card';
+    var card = document.getElementById('wkCard');
+    if (card) card.className = 'wk-card';
+
+    if (opt.mode === 'skin') {
+      var d = opt.def, rar = SKIN_RAR[d.rar] || SKIN_RAR.basic;
+      if (card) card.className = 'wk-card wk-skin-card';
+      if (document.getElementById('wkFlag')) document.getElementById('wkFlag').textContent = '🎨';
+      if (document.getElementById('wkEra')) document.getElementById('wkEra').textContent = '카드 스킨';
+      if (document.getElementById('wkYears')) document.getElementById('wkYears').textContent = rar.n + ' SKIN';
+      if (document.getElementById('wkField')) document.getElementById('wkField').textContent = '테두리 · 아우라';
+      if (document.getElementById('wkFieldEn')) document.getElementById('wkFieldEn').textContent = 'CARD ATELIER';
+      if (document.getElementById('wkGradeEn')) document.getElementById('wkGradeEn').textContent = rar.n.toUpperCase() + ' SKIN';
+      if (document.getElementById('wkGrade')) document.getElementById('wkGrade').textContent = d.n;
+      if (document.getElementById('wkRole')) document.getElementById('wkRole').textContent = opt.dup ? 'Lv.' + opt.lv + ' 강화' : '✨ NEW SKIN';
+      if (document.getElementById('wkTag')) document.getElementById('wkTag').textContent = 'SKIN WALKOUT';
+      if (document.getElementById('wkPhoto')) document.getElementById('wkPhoto').innerHTML = '<span class="wk-skin-em">' + d.ic + '</span>';
+      if (document.getElementById('wkOvr')) document.getElementById('wkOvr').textContent = 'Lv' + (opt.lv || 1);
+      if (document.getElementById('wkOvrLb')) document.getElementById('wkOvrLb').textContent = 'SKIN';
+      if (document.getElementById('wkName')) document.getElementById('wkName').textContent = d.n;
+      if (document.getElementById('wkEn')) document.getElementById('wkEn').textContent = d.en;
+      if (document.getElementById('wkLab1')) document.getElementById('wkLab1').textContent = '🎨 등급';
+      if (document.getElementById('wkLab2')) document.getElementById('wkLab2').textContent = '✦ LV';
+      if (document.getElementById('wkLab3')) document.getElementById('wkLab3').textContent = '🔁 중복';
+      if (document.getElementById('wkAtk')) document.getElementById('wkAtk').textContent = rar.n;
+      if (document.getElementById('wkHp')) document.getElementById('wkHp').textContent = String(opt.lv || 1);
+      if (document.getElementById('wkLv')) document.getElementById('wkLv').textContent = (opt.lv || 1) >= SKIN_MAX ? 'MAX' : '+' + ((opt.lv || 1) - 1);
+      if (card) card.style.setProperty('--wc', rar.c);
+    } else {
+      var r = opt.r, f = r.f;
+      var gi = GRADE_INFO[f.grade] || GRADE_INFO.basic;
+      var rc = gradeRc(gi);
+      var fld = wkFieldOf(f);
+      var st = null;
+      try { st = window.LegacyBattle && window.LegacyBattle.statsOf ? window.LegacyBattle.statsOf(f.id) : null; } catch (e) { st = null; }
+      if (document.getElementById('wkFlag')) document.getElementById('wkFlag').textContent = f.flag || '🏳️';
+      if (document.getElementById('wkEra')) document.getElementById('wkEra').textContent = f.era || '—';
+      if (document.getElementById('wkYears')) document.getElementById('wkYears').textContent = f.years || '';
+      if (document.getElementById('wkField')) document.getElementById('wkField').textContent = fld.n;
+      if (document.getElementById('wkFieldEn')) document.getElementById('wkFieldEn').textContent = fld.en;
+      if (document.getElementById('wkGradeEn')) document.getElementById('wkGradeEn').textContent = gi.en;
+      if (document.getElementById('wkGrade')) document.getElementById('wkGrade').textContent = gi.name;
+      if (document.getElementById('wkRole')) document.getElementById('wkRole').textContent = (r.isNew ? '✨ NEW · ' : '') + fld.role;
+      if (document.getElementById('wkTag')) document.getElementById('wkTag').textContent = r.isNew ? 'NEW SIGNING · LEGACY' : 'LEGACY WALKOUT';
+      if (document.getElementById('wkPhoto')) {
+        document.getElementById('wkPhoto').innerHTML = photoHtml(f, { fit: 'slice', eager: true, big: true, alt: f.name + ' 워크아웃' });
+      }
+      if (document.getElementById('wkOvrLb')) document.getElementById('wkOvrLb').textContent = 'OVR';
+      if (document.getElementById('wkLab1')) document.getElementById('wkLab1').textContent = '⚔️ ATK';
+      if (document.getElementById('wkLab2')) document.getElementById('wkLab2').textContent = '❤️ HP';
+      if (document.getElementById('wkLab3')) document.getElementById('wkLab3').textContent = '✦ LV';
+      if (document.getElementById('wkOvr')) document.getElementById('wkOvr').textContent = st ? Math.round(st.power || 0).toLocaleString() : '—';
+      if (document.getElementById('wkName')) document.getElementById('wkName').textContent = f.name;
+      if (document.getElementById('wkEn')) document.getElementById('wkEn').textContent = (f.en || '') + ' · ' + (f.title || '');
+      if (document.getElementById('wkAtk')) document.getElementById('wkAtk').textContent = st ? Math.round(st.atk).toLocaleString() : '—';
+      if (document.getElementById('wkHp')) document.getElementById('wkHp').textContent = st ? Math.round(st.hp).toLocaleString() : '—';
+      if (document.getElementById('wkLv')) document.getElementById('wkLv').textContent = String(st ? (st.lv || 1) : 1);
+      if (card) card.style.setProperty('--wc', rc);
+    }
+    var s2el = document.getElementById('wkS2');
+    if (s2el) s2el.style.setProperty('--wc', card ? (card.style.getPropertyValue('--wc') || '#f6e6bd') : '#f6e6bd');
+
+    WK.timers.push(setTimeout(function () {
+      if (!WK.on) return;
+      el.classList.add('go', 'st1');
+      wkSound(1);
+    }, 60));
+    WK.timers.push(setTimeout(function () {
+      if (!WK.on) return;
+      if (s1) s1.classList.add('on');
+      wkSound(1);
+    }, WK_TIMES.s1));
+    WK.timers.push(setTimeout(function () {
+      if (!WK.on) return;
+      if (s2) s2.classList.add('on');
+      wkSound(2);
+      try { HAP.hit({ pat: HAP.summon, el: '#wkout .wk-stage', lv: 3, ms: 260 }); } catch (e) {}
+    }, WK_TIMES.s2));
+    WK.timers.push(setTimeout(function () {
+      if (!WK.on) return;
+      el.classList.add('st3', 'burst');
+      if (s3) s3.classList.add('on');
+      wkSound(3);
+      try { HAP.hit({ pat: HAP.summon, el: '#wkout .wk-stage', lv: 5, ms: 460 }); } catch (e) {}
+    }, WK_TIMES.s3));
+    WK.timers.push(setTimeout(function () {
+      if (!WK.on) return;
+      walkoutClose();
+    }, WK_TIMES.end));
+  }
+  /* 뽑기 → 워크아웃 → 결과 카드 순차 공개 */
+  function walkoutThen(r, count, done) {
+    if (!wkWanted(r, count)) { if (done) done(); return; }
+    walkoutShow({ mode: 'fig', r: r }, done);
+  }
+
+  window.LegacySkins = {
+    list: SKINS, max: SKIN_MAX, rates: SKIN_RATE, def: skDef, lv: skLv, owned: skOwnedCount,
+    applied: skAppliedId, cls: skCls, chip: skChip, rep: function () { return S.skinAll || ''; },
+    color: function (fid) { var d = skApplied(fid); return d ? ((SKIN_RAR[d.rar] || SKIN_RAR.basic).c) : ''; },
+    power: skFigurePower, tickets: function () { return S.skinT | 0; },
+    pull: skPull, equip: skEquipApi, setRep: skSetRep, open: skOpen
+  };
+  window.LegacyTitles = {
+    list: TITLEDEFS, def: tiDef, unlocked: tiUnlocked, progress: tiProgress, equipped: tiEquipped,
+    equip: tiEquip, unequip: tiUnequip, chip: tiChip, open: openTitles, render: renderTitles,
+    paint: paintTitleChip
+  };
+  window.LegacyWalkout = {
+    show: walkoutShow, then: walkoutThen, close: walkoutClose, wanted: wkWanted,
+    times: WK_TIMES, state: function () { return { on: WK.on, at: WK.t0 }; },
+    /* 검증용 — 다음 sqStart(결과 카드 공개) 앞에 워크아웃을 예약한다 */
+    queue: function (r, n) { WK_QUEUE.push({ r: r, n: n || 1 }); },
+    tap: wkTap, jump: wkJumpFinal, skip: wkSkip,
+    queued: function () { return WK_QUEUE.length; }
+  };
+
+  if (!S.skins || typeof S.skins !== 'object') S.skins = {};
+  if (!S.skinEq || typeof S.skinEq !== 'object') S.skinEq = {};
+  if (typeof S.skinAll !== 'string') S.skinAll = '';
+  if (typeof S.skinT !== 'number' || !isFinite(S.skinT)) S.skinT = 0;
+  if (typeof S.skinPity !== 'number' || !isFinite(S.skinPity) || S.skinPity < 0) S.skinPity = 0;
+  if (typeof S.titleEq !== 'string') S.titleEq = '';
+  /* 🌟 만렙 계정 — 스킨 12종 체험 + 모든 칭호 해금 + 대표 스킨·칭호 미리 장착 */
+  if (MAXED && !S.skinSeed) {
+    SKINS.forEach(function (d, i) { S.skins[d.id] = 1 + (i % SKIN_MAX); });
+    ['gold', 'bolt', 'halo', 'aurora', 'prism'].forEach(function (id) { if (S.skins[id]) S.skins[id] = SKIN_MAX; });
+    S.skinEq = S.skinEq || {};
+    S.skinEq['yi-sunsin'] = 'gold';
+    S.skinEq['zeus'] = 'bolt';
+    S.skinEq['hel-myth'] = 'void';
+    S.skinAll = 'gold';
+    S.skinT = 99;
+    S.titleFree = 1;
+    S.titleEq = 'eden';
+    S.skinSeed = 1;
+    saveState();
+  }
+  skBind();
+  tiBind();
+  wkBind();
+  skDailyTickets();
+  paintSkinDock();
+  paintTitleChip();
   function saveState() {
     if (DEMO) return;
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
@@ -18884,8 +20436,8 @@ function portraitSVG(fig, fit, alt) {
       var st = c ? (c.star || 0) : 0, fr = c ? fragOf(c) : 0;
       var ready = canEvolve(f.id);
       var evo = c ? '<span class="evo-mini' + (ready ? ' ready' : '') + '"' + (ready ? ' data-evolve="' + f.id + '" role="button" tabindex="0"' : '') + '>★' + st + ' · ' + (st >= MAX_STAR ? 'MAX' : fr + '/5') + (ready ? ' ✨' : '') + '</span>' : '';
-      return '<button class="arc-card ' + gi.cls + awCls(f.id) + '" type="button" data-fig="' + f.id + '">' +
-        '<span class="arc-badge">' + gi.name + '</span>' + awBadge(f.id) +
+      return '<button class="arc-card ' + gi.cls + awCls(f.id) + skCls(f.id) + '" type="button" data-fig="' + f.id + '">' +
+        '<span class="arc-badge">' + gi.name + '</span>' + awBadge(f.id) + skChip(f.id) +
         '<span class="ph">' + photoHtml(f, { fit: 'slice' }) + '</span>' +
         '<span class="body"><b>' + esc(f.name) + '</b><p>' + esc(f.title) + '</p>' + arcStatLine(f) +
         '<span class="when">' + (d ? d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) : '합성 재료 · 도감 유지') + (m.n > 1 ? ' · ' + m.n + '회' : '') + (S.ratings[f.id] ? '<span class="rt">★' + S.ratings[f.id] + '</span>' : '') + '</span>' + evo + '</span></button>';
@@ -18897,8 +20449,8 @@ function portraitSVG(fig, fit, alt) {
       var st = c ? (c.star || 0) : 0, fr = c ? fragOf(c) : 0;
       var ready = canEvolve(f.id);
       var evo = c ? '<span class="evo-mini' + (ready ? ' ready' : '') + '"' + (ready ? ' data-evolve="' + f.id + '" role="button" tabindex="0"' : '') + '>★' + st + ' · ' + (st >= MAX_STAR ? 'MAX' : fr + '/5') + (ready ? ' ✨' : '') + '</span>' : '';
-      return '<button class="arc-card met ' + gi.cls + awCls(f.id) + '" type="button" data-fig="' + f.id + '">' +
-        '<span class="arc-badge">카드 보유</span>' + awBadge(f.id) +
+      return '<button class="arc-card met ' + gi.cls + awCls(f.id) + skCls(f.id) + '" type="button" data-fig="' + f.id + '">' +
+        '<span class="arc-badge">카드 보유</span>' + awBadge(f.id) + skChip(f.id) +
         '<span class="ph">' + photoHtml(f, { fit: 'slice' }) + '</span>' +
         '<span class="body"><b>' + esc(f.name) + '</b><p>' + esc(f.title) + '</p>' + arcStatLine(f) +
         '<span class="when">' + (c ? '카드 ' + (c.n || 1) + '장 · 아직 미학습' : '합성 재료 · 아직 미학습') + (S.ratings[f.id] ? '<span class="rt">★' + S.ratings[f.id] + '</span>' : '') + '</span>' + evo + '</span></button>';
@@ -19110,11 +20662,11 @@ function portraitSVG(fig, fit, alt) {
     var l2 = (f.feats && f.feats[0])
       ? '<em>' + esc(f.feats[0].t) + '</em>' + esc(f.feats[0].d)
       : esc(f.quote || '');
-    return '<button class="mfs-card ' + gi.cls + awCls(f.id) + '" type="button" data-mfig="' + f.id + '" style="--rc:' + rc + '" aria-label="' + esc(f.name) + ' 더 자세히 보기">' +
+    return '<button class="mfs-card ' + gi.cls + awCls(f.id) + skCls(f.id) + '" type="button" data-mfig="' + f.id + '" style="--rc:' + rc + '" aria-label="' + esc(f.name) + ' 더 자세히 보기">' +
       '<span class="mfs-ph">' + photoHtml(f, { fit: 'slice', alt: f.name + ' 사진' }) + '</span>' +
       '<span class="mfs-body">' +
         '<span class="mfs-top"><b class="mfs-name">' + esc(f.name) + '</b>' +
-          '<span class="' + chipClsOf(gi) + '" style="--rc:' + rc + '">' + gi.name + '</span>' + st + awBadge(f.id) + '</span>' +
+          '<span class="' + chipClsOf(gi) + '" style="--rc:' + rc + '">' + gi.name + '</span>' + st + awBadge(f.id) + skChip(f.id) + '</span>' +
         '<span class="mfs-lines">' +
           '<span class="mfs-line l1"><i>1</i><span>' + l1 + '</span></span>' +
           '<span class="mfs-line"><i>2</i><span>' + l2 + '</span></span>' +
@@ -19691,6 +21243,7 @@ function portraitSVG(fig, fit, alt) {
     $('#xpNum').textContent = S.xp;
     if (typeof paintEdenDock === 'function') paintEdenDock();
     if (typeof paintRuneDock === 'function') paintRuneDock();
+    if (typeof paintSkinDock === 'function') paintSkinDock();
     if ($('#gemNum')) $('#gemNum').textContent = S.gems || 0;
     $('#cardNum').textContent = ownedCount() + ' / ' + N;
     var tn = $('#ticketNum');
@@ -19727,6 +21280,7 @@ function portraitSVG(fig, fit, alt) {
   /* 상단 미니 프로필 — 사진 옆에 이름 · 나이 */
   function paintProfile() {
     paintAvatar();
+    if (typeof paintTitleChip === 'function') paintTitleChip();
     var n = userName(), a = userAge();
     var btn = $('#avatarBtn');
     if ($('#avName')) $('#avName').textContent = n || '게스트';
@@ -21161,7 +22715,7 @@ function portraitSVG(fig, fit, alt) {
     var rc = gradeRc(gi);
     var stars = starHtml(r.star);
     var label = r.isNew ? '✨ NEW · 처음 얻은 인물' : (r.ready ? '✨ 진화 가능 ' + r.frag + '/' + FRAG_PER_STAR : '+' + r.frag + ' / ' + FRAG_PER_STAR);
-    return '<article class="pcard ' + gi.cls + (r.isNew ? ' new' : '') + (isMono(gi) ? ' mono' : '') + (seq ? ' sq-w' : '') + '" style="--rc:' + rc + ';' + (seq ? '' : ' animation-delay:' + (i * 0.09).toFixed(2) + 's') + '">' +
+    return '<article class="pcard ' + gi.cls + skCls(r.f.id) + (r.isNew ? ' new' : '') + (isMono(gi) ? ' mono' : '') + (seq ? ' sq-w' : '') + '" style="--rc:' + rc + ';' + (seq ? '' : ' animation-delay:' + (i * 0.09).toFixed(2) + 's') + '">' +
       '<span class="tagline">' + (r.isNew ? '✨ NEW' : gi.name) + '</span>' +
       '<span class="ph">' + photoHtml(r.f, { fit: 'slice', eager: true }) + '</span>' +
       '<span class="pbody"><b class="' + textClsOf(gi) + '">' + esc(r.f.name) + '</b>' +
@@ -22118,6 +23672,12 @@ function portraitSVG(fig, fit, alt) {
   }
 
   function sqStart(data, done) {
+    /* 🎬 피파 워크아웃이 예약돼 있으면 먼저 재생하고, 끝난 뒤 카드 공개를 이어간다 */
+    if (WK_QUEUE && WK_QUEUE.length) {
+      var _wq = WK_QUEUE.shift();
+      walkoutThen(_wq.r, _wq.n, function () { sqStart(data, done); });
+      return;
+    }
     var wrap = $('#reveal');
     if (!wrap || !data || !data.length) { if (done) done(); return; }
     sqReset();
@@ -22347,6 +23907,7 @@ function portraitSVG(fig, fit, alt) {
       return;
     }
 
+    WK_QUEUE.push({ r: bestR, n: count });
     playPullFx(bestR, function () {
       sqStart(dres, function () {
         showPulled(bestR.f);
@@ -24853,7 +26414,7 @@ function portraitSVG(fig, fit, alt) {
     return {
       n: userName() || '게스트', a: userAge(), e: rkEmoji(),
       d: ownedCount(), t: parseFloat(towerBest()) || 0, b: bossClearedN(), s: survivalBest(),
-      p: rkDeckPower(), c: achDone(), m: ACCOUNT, mine: true
+      p: rkDeckPower(), c: achDone(), m: ACCOUNT, ti: (S.titleEq || ''), mine: true
     };
   }
   function rkMy() { if (!RK_MY) RK_MY = rkMyStats(); return RK_MY; }
@@ -24881,7 +26442,7 @@ function portraitSVG(fig, fit, alt) {
     var m = rkMy();
     return rkMakeCode({
       v: 1, n: m.n, a: m.a, e: m.e, d: m.d, t: m.t, b: m.b, s: m.s || 0, p: m.p,
-      c: m.c, m: m.m, at: Date.now()
+      c: m.c, m: m.m, ti: (m.ti || ''), at: Date.now()
     });
   }
   /* 공백만 지우고 접두사만 대문자로 맞춘다 — 본문(대소문자)은 그대로 둬야 검증이 맞는다 */
@@ -24913,6 +26474,7 @@ function portraitSVG(fig, fit, alt) {
         n: name, a: num(o.a, 120), e: String(o.e || '🦁').slice(0, 8),
         d: num(o.d, 3000), t: num(o.t, 9999), b: num(o.b, 50), s: num(o.s, 99999), p: num(o.p, 999999),
         c: num(o.c, 500), m: (o.m === 'vip' || o.m === 'fresh' || o.m === 'max') ? o.m : 'normal',
+        ti: (typeof tiDef === 'function' && tiDef(String(o.ti || ''))) ? String(o.ti) : '',
         at: num(o.at, 9999999999999)
       }
     };
@@ -24935,7 +26497,7 @@ function portraitSVG(fig, fit, alt) {
   function rkAllRows(my) {
     var rows = [my];
     rkFriends().forEach(function (f) {
-      rows.push({ n: f.n, a: f.a, e: f.e, d: f.d, t: f.t, b: f.b, s: f.s, p: f.p, c: f.c, m: f.m, fid: f.n + '|' + f.at });
+      rows.push({ n: f.n, a: f.a, e: f.e, d: f.d, t: f.t, b: f.b, s: f.s, p: f.p, c: f.c, m: f.m, ti: f.ti, fid: f.n + '|' + f.at });
     });
     RK_RIVALS.forEach(function (r) {
       rows.push({ n: r.n, e: r.e, d: r.d, t: r.t, b: r.b, s: r.s || Math.round(r.t * 1.2), p: r.p, c: r.c, m: 'normal', ai: true, tier: r.tier });
@@ -24986,8 +26548,9 @@ function portraitSVG(fig, fit, alt) {
   function rkRowHtml(o, i, tab) {
     var cls = 'rk-row' + (o.mine ? ' me' : '');
     if (RK_JUST && o.fid && o.fid.indexOf(RK_JUST) === 0) cls += ' just';
-    var bd = '<i class="rk-bd ' + rkBdCls(o.m) + '">' + (o.m === 'vip' ? '♾️ 무한' : (o.m === 'fresh' ? '🌱 생처음' : '👤 일반')) + '</i>';
+    var bd = '<i class="rk-bd ' + rkBdCls(o.m) + '">' + (o.m === 'vip' ? '♾️ 무한' : (o.m === 'fresh' ? '🌱 생처음' : (o.m === 'max' ? '🌟 만렙' : '👤 일반'))) + '</i>';
     var nameBits = '<span class="rk-nm">' + esc(o.n) + '</span>';
+    if (o.ti) nameBits += tiChip(o.ti);
     if (o.ai) nameBits += '<i class="rk-bd ai">AI</i>';
     else if (o.fid) nameBits += '<i class="rk-bd friend">친구</i>';
     else nameBits += bd;
@@ -25026,7 +26589,7 @@ function portraitSVG(fig, fit, alt) {
         '<span class="rk-me-pos"><b>#' + rank + '</b><em>' + rkMetricLb(tab) + ' ' + total + '명 중</em></span>' +
         avHtml +
         '<span class="rk-me-who"><b>' + esc(m.n) + ' <i class="rk-bd ' + rkBdCls(m.m) + '">' + (m.m === 'vip' ? '♾️ 무한' : (m.m === 'max' ? '🌟 만렙' : (m.m === 'fresh' ? '🌱 생처음' : '👤 일반'))) + '</i></b>' +
-        '<em>' + (m.a ? m.a + '세 · ' : '') + rkShortMode(m.m) + ' 계정' + (m.n === '게스트' ? ' · 이름을 정하면 코드를 만들 수 있습니다' : '') + '</em></span>' +
+        '<em>' + (m.a ? m.a + '세 · ' : '') + rkShortMode(m.m) + ' 계정' + (m.n === '게스트' ? ' · 이름을 정하면 코드를 만들 수 있습니다' : '') + (m.ti ? ' ' + tiChip(m.ti) : '') + '</em></span>' +
         '<span class="rk-me-score"><b>' + rkNum(rkScore(m)) + '</b><em>종합 점수</em></span>' +
       '</div>' +
       '<div class="rk-me-break">' + bk + '</div>' +
