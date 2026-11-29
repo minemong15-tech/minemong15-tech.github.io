@@ -7168,6 +7168,380 @@
     .wk-rays, .wkout.go .wk-flood, .skx.skx{ animation:none }
   }
 
+  /* ==FIFA:V2066== CSS — ⚽ 피파식 스쿼드 빌딩(덱 편성) · 🏪 상점 카드팩 (patch_v2066.py 가 head.html 에 넣는다) */
+
+  /* ═══════════════════════════════════════════════════════════════
+     ⚽ v2066 · FC 스타일 스쿼드 빌딩
+        초록 잔디 피치 + 6 포지션 슬롯(전열 3 · 후열 3) + 선수 카드(방패형)
+        + 케미스트리 라인 + 팀 총 OVR
+     ═══════════════════════════════════════════════════════════════ */
+  .fx-squad{--fx-rc:#cbd5e1; position:relative; margin:0 0 14px}
+  .fx-head{
+    display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap;
+    padding:12px 2px 10px; border-bottom:1px solid var(--line2); margin-bottom:12px;
+  }
+  .fx-ovr{min-width:0}
+  .fx-ovr em{display:block; font-style:normal; font-size:8px; letter-spacing:.26em; color:var(--gold); opacity:.9}
+  .fx-ovr b{
+    display:block; font-family:var(--serif); font-size:32px; line-height:1.02; font-weight:700;
+    color:#fff4d6; letter-spacing:-.01em; text-shadow:0 0 22px rgba(255,206,110,.45), 0 2px 0 #3a2c14;
+    font-variant-numeric:tabular-nums;
+  }
+  .fx-ovr i{display:block; font-style:normal; font-size:9px; letter-spacing:.14em; color:#8d8778; margin-top:3px}
+  .fx-meta{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:2px}
+  .fx-form{
+    display:inline-flex; align-items:baseline; gap:5px; padding:4px 9px; border-radius:8px;
+    border:1px solid rgba(200,168,106,.3); background:rgba(200,168,106,.07);
+    font-size:9.5px; color:#b9b09a; letter-spacing:.06em;
+  }
+  .fx-form b{font-family:var(--serif); font-size:14px; color:var(--gold-hi); letter-spacing:.12em}
+  .fx-chem{
+    display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border-radius:8px;
+    border:1px solid rgba(90,220,140,.3); background:rgba(60,200,120,.08);
+    font-size:9.5px; color:#8fd8ab; letter-spacing:.06em;
+  }
+  .fx-chem b{font-family:var(--serif); font-size:13px; color:#8bffb9}
+  .fx-chem s{display:block; width:52px; height:3px; border-radius:2px; background:rgba(255,255,255,.14); overflow:hidden; text-decoration:none}
+  .fx-chem s i{display:block; height:100%; background:linear-gradient(90deg,#39d98a,#8bffb9); box-shadow:0 0 8px rgba(80,255,160,.8)}
+  .fx-start{
+    margin-left:auto; padding:10px 18px; border-radius:10px; cursor:pointer;
+    border:1px solid rgba(200,168,106,.6); color:#1a1206; font-weight:800; font-size:12.5px;
+    font-family:inherit; letter-spacing:.02em;
+    background:linear-gradient(160deg,#f6dfa8,#c8a86a 60%,#a8863f);
+    box-shadow:0 0 26px -10px rgba(255,206,110,.9), 0 8px 18px -12px #000;
+    transition:transform .15s, box-shadow .2s;
+  }
+  .fx-start:active{transform:translateY(1px) scale(.994)}
+  .fx-start[disabled]{
+    cursor:not-allowed; color:#6f6a5e; background:rgba(255,255,255,.05);
+    border-color:rgba(255,255,255,.1); box-shadow:none;
+  }
+
+  /* ── 잔디 피치 ── */
+  .fx-pitch{
+    position:relative; border-radius:14px; overflow:hidden; padding:30px 12px 22px;
+    border:1px solid rgba(122,190,132,.26);
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 32px, rgba(0,0,0,.06) 32px 64px),
+      radial-gradient(120% 78% at 50% 0%, #3d8043 0%, #2a6231 55%, #1b4524 100%);
+    box-shadow:inset 0 0 70px rgba(0,0,0,.5), 0 20px 44px -30px #000;
+  }
+  .fx-pitch::after{ /* 스타디움 조명 */
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(60% 34% at 50% 0%, rgba(255,255,255,.16), transparent 70%),
+      radial-gradient(70% 40% at 50% 100%, rgba(0,0,0,.34), transparent 72%);
+  }
+  .fx-mark{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.5}
+  .fx-link{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1}
+  .fx-link .lk{stroke:rgba(255,255,255,.3); stroke-width:2.4; stroke-dasharray:4 5; fill:none; stroke-linecap:round}
+  .fx-link .lk.hot{stroke:#ffd76a; stroke-width:3; stroke-dasharray:none; filter:drop-shadow(0 0 5px rgba(255,215,106,1))}
+  .fx-link .lk.mid{stroke:rgba(160,235,255,.6); stroke-width:2.2; stroke-dasharray:none}
+  .fx-row{position:relative; z-index:2; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+  .fx-row.fw{margin-bottom:48px}
+  .fx-row + .fx-row{margin-top:0}
+
+  /* ── 선수 카드 (방패형) ── */
+  .fx-card{
+    position:relative; display:block; width:100%; aspect-ratio:.8; padding:0; margin:0;
+    border:0; background:none; color:inherit; font-family:inherit; cursor:pointer;
+    -webkit-tap-highlight-color:transparent; filter:drop-shadow(0 8px 12px rgba(0,0,0,.5));
+  }
+  .fx-card::before{ /* 등급색 테두리 */
+    content:""; position:absolute; inset:0; z-index:0;
+    clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%);
+    background:linear-gradient(158deg,var(--fx-rc) 0%,rgba(255,255,255,.62) 34%,var(--fx-rc) 62%,rgba(0,0,0,.5) 100%);
+  }
+  .fx-card .fx-in{
+    position:absolute; inset:2px; z-index:1; overflow:hidden;
+    clip-path:polygon(0 0,100% 0,100% 85.4%,50% 99.4%,0 85.4%);
+    background:linear-gradient(178deg,#1a2029 0%,#0b0f15 62%,#05070a 100%);
+    display:block;
+  }
+  .fx-card .fx-ph{position:absolute; inset:0; display:block; overflow:hidden; background:#0a0d12}
+  .fx-card .fx-ph .ph-img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center;
+    filter:saturate(1.04) contrast(1.04);
+  }
+  .fx-card .fx-ph .ph-svg{position:absolute; inset:0; width:100%; height:100%}
+  .fx-card .fx-ph::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(0,0,0,.34) 0%, transparent 30%, rgba(3,5,8,.35) 58%, rgba(3,5,8,.94) 88%);
+  }
+  /* OVR 배지 */
+  .fx-card .fx-ovr2{
+    position:absolute; left:4px; top:3px; z-index:3; display:block; text-align:center;
+    padding:1px 5px 2px; border-radius:5px; background:rgba(4,6,10,.72);
+    border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(2px);
+  }
+  .fx-card .fx-ovr2 b{
+    display:block; font-family:var(--serif); font-size:15px; line-height:1; color:#fff6df;
+    font-variant-numeric:tabular-nums; text-shadow:0 0 8px rgba(255,210,120,.6);
+  }
+  .fx-card .fx-ovr2 i{display:block; font-style:normal; font-size:6.5px; letter-spacing:.16em; color:#b9ad8d; margin-top:1px}
+  /* 등급 칩 */
+  .fx-card .fx-gr{
+    position:absolute; right:3px; top:4px; z-index:3; max-width:58%;
+    padding:1px 5px; border-radius:4px; font-size:6.5px; letter-spacing:.08em; font-weight:800;
+    color:#08090c; background:var(--fx-rc); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    box-shadow:0 0 10px -2px var(--fx-rc);
+  }
+  /* 이름·포지션 플레이트 */
+  .fx-card .fx-plate{
+    position:absolute; left:0; right:0; bottom:12%; z-index:3; display:block;
+    padding:0 4px 3px; text-align:center;
+  }
+  .fx-card .fx-plate b{
+    display:block; font-family:var(--serif); font-size:11px; font-weight:700; color:#fdf6e6;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.25;
+    text-shadow:0 1px 4px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.7);
+  }
+  .fx-card .fx-plate span{display:block; font-size:6px; letter-spacing:.08em; color:#d8cfb4; opacity:.88; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  /* 포지션 코드 */
+  .fx-card .fx-pos{
+    position:absolute; left:50%; top:5px; transform:translateX(-50%); z-index:3;
+    font-size:7px; letter-spacing:.14em; font-weight:800; color:#fff; opacity:.92;
+    padding:1px 4px; border-radius:4px; background:rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.16);
+  }
+  .fx-card .fx-skx{position:absolute; right:3px; bottom:16%; z-index:4; font-size:8px; font-style:normal}
+  /* 케미 활성 — 금빛 링 */
+  .fx-card.hot::before{background:linear-gradient(158deg,#ffe9a8,#fff 40%,#ffcf5c 66%,#7a5a12 100%)}
+  .fx-card.on-slot::before{background:linear-gradient(158deg,#9ef0ff,#fff 42%,#58c8ff 70%,#123a52 100%)}
+  .fx-card.on-slot{transform:translateY(-2px)}
+
+  /* 빈 자리 */
+  .fx-card.empty::before{background:linear-gradient(158deg,rgba(255,255,255,.28),rgba(255,255,255,.07) 60%,rgba(0,0,0,.35))}
+  .fx-card.empty .fx-in{background:repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 6px, rgba(0,0,0,.18) 6px 12px)}
+  .fx-card.empty .fx-plus{
+    position:absolute; left:0; right:0; top:32%; text-align:center; font-size:24px; color:rgba(255,255,255,.45);
+    font-weight:300; line-height:1;
+  }
+  .fx-card.empty .fx-plate b{color:#cfe0d2; opacity:.8; font-size:10px}
+  .fx-card.empty .fx-plate span{color:#95a897}
+
+  /* 슬롯 액션 바 */
+  .fx-slotbar{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px;
+    padding:9px 11px; border-radius:11px; border:1px solid rgba(200,168,106,.42);
+    background:linear-gradient(180deg, rgba(200,168,106,.14), rgba(200,168,106,.05));
+    box-shadow:0 10px 26px -20px #000;
+  }
+  .fx-slotbar[hidden]{display:none}
+  .fx-slotbar .fx-sb-t{font-size:10.5px; color:#efe3c6; flex:1 1 130px; min-width:0}
+  .fx-slotbar .fx-sb-t b{color:var(--gold-hi)}
+  .fx-sb-btn{
+    padding:6px 12px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:10.5px; font-weight:700;
+    border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:#f2ead8;
+  }
+  .fx-sb-btn.go{border-color:rgba(120,220,255,.5); background:rgba(60,190,255,.16); color:#d8f3ff}
+  .fx-sb-btn.del{border-color:rgba(255,120,120,.45); background:rgba(255,80,80,.12); color:#ffd6d6}
+  .fx-sb-btn:active{transform:translateY(1px)}
+
+  /* 보유 인물 목록 — 슬롯 선택 안내 */
+  .fx-pickhint{
+    display:flex; align-items:center; gap:8px; margin:0 0 9px; padding:8px 11px; border-radius:10px;
+    border:1px dashed rgba(120,220,255,.5); background:rgba(60,190,255,.08);
+    font-size:10.5px; color:#cdeeff;
+  }
+  .fx-pickhint b{color:#8fe4ff}
+  .fx-deck-wrap{display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); gap:18px; align-items:start}
+  .fx-deck-side .bsec-h{margin-top:0}
+
+  /* ── 좁은 화면 — 피치를 한 줄로 크게 ── */
+  @media (max-width:900px){
+    .fx-deck-wrap{grid-template-columns:minmax(0,1fr); gap:14px}
+  }
+  @media (max-width:640px){
+    .fx-ovr b{font-size:26px}
+    .fx-head{gap:9px; padding:8px 0 8px}
+    .fx-start{padding:8px 12px; font-size:11.5px; margin-left:auto}
+    .fx-pitch{padding:22px 9px 16px; border-radius:12px}
+    .fx-row{gap:10px}
+    .fx-row.fw{margin-bottom:34px}
+    .fx-card .fx-plate b{font-size:9px}
+    .fx-card .fx-plate span{font-size:6px}
+    .fx-card .fx-ovr2 b{font-size:12.5px}
+    .fx-card .fx-ovr2 i{font-size:5.5px}
+    .fx-card .fx-gr{font-size:6px; padding:1px 4px}
+    .fx-card .fx-pos{font-size:6px; top:3px}
+    .fx-chem s{width:38px}
+    .fx-slotbar{margin-top:8px; padding:8px 9px}
+    .fx-slotbar .fx-sb-t{font-size:9.5px}
+    .fx-sb-btn{padding:5px 9px; font-size:9.5px}
+  }
+  @media (max-width:380px){
+    .fx-row{gap:6px}
+    .fx-card .fx-plate b{font-size:8.5px}
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     🏪 v2066 · 상점 카드팩 — 초월=흑백 음양 / 불멸=주황+노랑 불꽃
+     ═══════════════════════════════════════════════════════════════ */
+  .fpk-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px}
+  .fpk{
+    position:relative; display:flex; gap:11px; padding:11px; border-radius:13px; overflow:hidden;
+    border:1px solid rgba(255,255,255,.09); background:linear-gradient(168deg,#12161d,#0a0d12);
+    box-shadow:0 16px 30px -26px #000;
+  }
+  .fpk::before{ /* 왼쪽 색 띠 */
+    content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--pk1,#3b4250);
+  }
+  .fpk-art{
+    position:relative; flex:0 0 84px; width:84px; height:112px; border-radius:9px; overflow:hidden;
+    display:grid; place-items:center;
+  }
+  .fpk-art .fpk-sheen{
+    position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(104deg,transparent 38%,rgba(255,255,255,.35) 50%,transparent 62%);
+    transform:translateX(-120%);
+  }
+  .fpk:hover .fpk-sheen{animation:fpkSheen 1.1s ease-out}
+  @keyframes fpkSheen{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+  .fpk-art .fpk-em{position:relative; z-index:2; width:56px; height:56px; display:grid; place-items:center}
+  .fpk-art .fpk-em svg{width:100%; height:100%; filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+  .fpk-art .fpk-cap{
+    position:absolute; left:0; right:0; bottom:0; z-index:3; padding:3px 0 4px; text-align:center;
+    font-size:6.5px; letter-spacing:.16em; font-weight:800;
+  }
+  .fpk-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px}
+  .fpk-k{font-size:7px; letter-spacing:.18em; color:#8a8577}
+  .fpk-n{font-family:var(--serif); font-size:13.5px; font-weight:700; color:#f6eedb; line-height:1.25; word-break:keep-all}
+  .fpk-d{font-size:9.5px; color:#8e8a7d; line-height:1.5; word-break:keep-all}
+  .fpk-tags{display:flex; gap:4px; flex-wrap:wrap; margin:2px 0 1px}
+  .fpk-tag{
+    font-style:normal; font-size:8px; padding:1.5px 6px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.14); color:#cfc8b4; background:rgba(255,255,255,.05); letter-spacing:.02em;
+  }
+  .fpk-tag.pr{color:#ffe9a8; border-color:rgba(255,214,10,.4); background:rgba(255,214,10,.1)}
+  .fpk-buy{display:flex; gap:6px; margin-top:auto; padding-top:6px; flex-wrap:wrap}
+  .fpk-btn{
+    flex:1 1 46%; min-width:0; display:flex; flex-direction:column; align-items:center; gap:0;
+    padding:6px 4px; border-radius:8px; cursor:pointer; font-family:inherit;
+    border:1px solid rgba(200,168,106,.45); background:linear-gradient(180deg,rgba(200,168,106,.2),rgba(200,168,106,.07));
+    color:#f7eed8; transition:transform .12s, box-shadow .18s, border-color .18s;
+  }
+  .fpk-btn b{font-size:10.5px; font-weight:800; letter-spacing:.01em}
+  .fpk-btn small{font-size:8.5px; color:#cdbf9e; letter-spacing:.02em; margin-top:1px}
+  .fpk-btn:active{transform:translateY(1px)}
+  .fpk-btn[disabled]{opacity:.42; cursor:not-allowed; filter:grayscale(.5)}
+  .fpk-btn.poor small{color:#ffb3a8}
+  .fpk-btn.free{border-color:rgba(120,235,160,.5); background:linear-gradient(180deg,rgba(60,200,120,.22),rgba(60,200,120,.08)); color:#d9ffe6}
+
+  /* 테마 — 기본·영웅·전설 */
+  .fpk.t-basic{--pk1:#8fa3bb}
+  .fpk.t-basic .fpk-art{background:radial-gradient(70% 60% at 50% 30%,#3a4656,#161c25 80%); box-shadow:inset 0 0 0 1px rgba(200,214,232,.5)}
+  .fpk.t-basic .fpk-cap{color:#d7e2ef; background:linear-gradient(0deg,rgba(6,9,14,.85),transparent)}
+  .fpk.t-hero{--pk1:#a855f7}
+  .fpk.t-hero .fpk-art{background:radial-gradient(70% 60% at 50% 30%,#4a2a78,#1b1030 82%); box-shadow:inset 0 0 0 1.4px rgba(190,140,255,.7),0 0 22px -8px rgba(168,85,247,.9)}
+  .fpk.t-hero .fpk-cap{color:#e2ccff; background:linear-gradient(0deg,rgba(12,6,22,.85),transparent)}
+  .fpk.t-legend{--pk1:#facc15}
+  .fpk.t-legend .fpk-art{
+    background:radial-gradient(70% 60% at 50% 30%,#6b4a12,#241604 82%);
+    box-shadow:inset 0 0 0 1.4px rgba(255,225,120,.75),0 0 22px -8px rgba(250,204,21,.95);
+  }
+  .fpk.t-legend .fpk-cap{color:#ffeeb0; background:linear-gradient(0deg,rgba(18,10,2,.85),transparent)}
+
+  /* ☯ 초월 — 흑백 음양 */
+  .fpk.t-trans{
+    --pk1:#fff; border-color:rgba(255,255,255,.28); background:linear-gradient(168deg,#101012,#040405 70%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.14), 0 14px 34px -22px #fff;
+  }
+  .fpk.t-trans .fpk-art{
+    background:linear-gradient(103deg,#000 0 49.4%,#f6f6f6 50.6% 100%);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9), 0 0 26px -6px rgba(255,255,255,.85);
+  }
+  .fpk.t-trans .fpk-art::after{ /* 음양 주변 잉크 번짐 */
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(52% 44% at 50% 44%, rgba(255,255,255,.22), transparent 70%);
+  }
+  .fpk.t-trans .fpk-em svg{filter:drop-shadow(0 0 8px rgba(255,255,255,.92)) drop-shadow(0 2px 4px rgba(0,0,0,.8))}
+  .fpk.t-trans .fpk-cap{color:#fff; background:linear-gradient(0deg,rgba(0,0,0,.9),transparent); text-shadow:0 0 8px #fff}
+  .fpk.t-trans .fpk-n{color:#fff; text-shadow:0 0 16px rgba(255,255,255,.5)}
+  .fpk.t-trans .fpk-tag{color:#fff; border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.12)}
+
+  /* 🔥 불멸 — 주황 + 노랑 불꽃 */
+  .fpk.t-imm{
+    --pk1:#ff8a00; border-color:rgba(255,168,40,.42);
+    background:linear-gradient(168deg,#26120a,#0d0503 72%);
+    box-shadow:0 0 0 1px rgba(255,168,40,.22), 0 16px 36px -24px rgba(255,120,20,.9);
+  }
+  .fpk.t-imm .fpk-art{
+    background:
+      radial-gradient(64% 46% at 50% 96%, rgba(255,255,210,.95), rgba(255,214,10,.5) 40%, transparent 74%),
+      linear-gradient(168deg,#ff7a00 0%,#ff9f00 34%,#ffd60a 62%,#ff5e00 100%);
+    box-shadow:inset 0 0 0 1.5px rgba(255,244,180,.95), 0 0 26px -4px rgba(255,138,0,.95), 0 0 46px -12px rgba(255,214,10,.95);
+  }
+  .fpk.t-imm .fpk-art::before{ /* 불티 */
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:
+      radial-gradient(1.7px 1.7px at 24% 78%, #fffde0, transparent 72%),
+      radial-gradient(1.4px 1.4px at 68% 88%, #fff3b0, transparent 72%),
+      radial-gradient(1.9px 1.9px at 44% 62%, #fffbcc, transparent 72%),
+      radial-gradient(1.3px 1.3px at 80% 54%, #fff8c8, transparent 72%),
+      radial-gradient(1.6px 1.6px at 32% 44%, #fffbe0, transparent 72%);
+    animation:fpkEmber 3.4s ease-in-out infinite alternate;
+  }
+  @keyframes fpkEmber{0%{opacity:.5; transform:translateY(2px)}100%{opacity:1; transform:translateY(-3px)}}
+  .fpk.t-imm .fpk-em svg{filter:drop-shadow(0 0 10px rgba(255,240,160,1)) drop-shadow(0 2px 4px rgba(120,40,0,.7))}
+  .fpk.t-imm .fpk-cap{color:#fff6cc; background:linear-gradient(0deg,rgba(40,12,0,.85),transparent); text-shadow:0 0 8px rgba(255,140,20,1)}
+  .fpk.t-imm .fpk-n{color:#fff8d8; text-shadow:0 0 16px rgba(255,150,20,.9)}
+  .fpk.t-imm .fpk-tag{color:#1d0a00; border-color:rgba(255,240,170,.9); background:linear-gradient(100deg,#ff9500,#ffd60a); font-weight:800}
+  .fpk.t-imm .fpk-btn{border-color:rgba(255,168,40,.6); background:linear-gradient(180deg,rgba(255,138,0,.3),rgba(255,214,10,.14)); color:#fff8e0}
+  .fpk.t-imm .fpk-btn small{color:#ffe1a8}
+
+  /* 개봉 중 — 팩 흔들림 */
+  .fpk.opening{animation:fpkShake .4s ease-in-out 2}
+  @keyframes fpkShake{
+    0%,100%{transform:translateX(0) rotate(0)}
+    25%{transform:translateX(-3px) rotate(-.6deg)}
+    75%{transform:translateX(3px) rotate(.6deg)}
+  }
+  .fpk-note{margin:9px 0 0; font-size:9.5px; color:#7e7a6d; line-height:1.65}
+  .fpk-note b{color:#cfc4a8}
+
+  @media (max-width:900px){
+    .fpk-list{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:640px){
+    .fpk{padding:9px; gap:9px; border-radius:12px}
+    .fpk-art{flex-basis:74px; width:74px; height:100px}
+    .fpk-art .fpk-em{width:46px; height:46px}
+    .fpk-n{font-size:12.5px}
+    .fpk-d{font-size:9px}
+    .fpk-btn b{font-size:10px}
+    .fpk-btn small{font-size:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .fpk-art .fpk-sheen, .fpk.t-imm .fpk-art::before, .fpk.opening{animation:none!important}
+  }
+
+  /* 불멸 테마 — 카드/연출의 주홍(#ff2d55)을 주황(#ff7a18)으로 : 주황+노랑 통일 */
+  .arc-card.r-immortal{
+    background-image:
+      linear-gradient(180deg,#241009 0%,#120604 55%,#080302 100%),
+      linear-gradient(112deg,#ffd60a 0%,#ff7a18 18%,#fff7cc 36%,#ffd60a 52%,#ff7a18 72%,#fff7cc 88%,#ffd60a 100%);
+    box-shadow:0 0 0 1px rgba(255,214,10,.32), 0 0 22px -4px rgba(255,122,24,.85), 0 0 48px -14px rgba(255,214,10,.95), 0 18px 34px -22px #000;
+  }
+  .arc-card.r-immortal:hover, .arc-card.r-immortal:focus-visible{
+    box-shadow:0 0 0 1.6px rgba(255,247,204,.92), 0 0 26px -2px rgba(255,122,24,1), 0 0 58px -6px rgba(255,214,10,1), 0 20px 40px -22px #000;
+  }
+  .arc-card.r-immortal .arc-badge{
+    background:linear-gradient(100deg,#ff7a18,#ffd60a 52%,#fff7cc 72%,#ff7a18);
+  }
+  .arc-card.r-immortal .arc-badge{box-shadow:0 0 12px rgba(255,122,24,.95), 0 0 24px rgba(255,214,10,.7)}
+  .arc-card.r-immortal .body::before{
+    background-image:
+      radial-gradient(1.6px 1.6px at 18% 28%,#fff7cc,transparent 72%),
+      radial-gradient(1.3px 1.3px at 71% 16%,#ffd60a,transparent 72%),
+      radial-gradient(1.5px 1.5px at 43% 76%,#ff7a18,transparent 72%);
+  }
+  .pcard.r-immortal .tagline{background:linear-gradient(100deg,#ff7a18,#ffd60a 55%,#fff7cc)}
+  .pcard.r-immortal .pbody b{color:#fff7cc; text-shadow:0 1px 0 #7a2c00, 0 0 9px rgba(255,138,24,.9)}
+  .exhibit.r-immortal:hover .case{box-shadow:0 0 0 1.5px rgba(255,247,204,.8), 0 0 58px -6px rgba(255,122,24,1), inset 0 0 40px rgba(0,0,0,.6)}
+  .exhibit.r-immortal .spot{background:radial-gradient(ellipse at 50% 0%, rgba(255,150,30,.62), transparent 70%)}
+  .exhibit.r-immortal .cap{color:#fff2c9; text-shadow:0 0 10px rgba(255,122,24,.85)}
+  .bcard.r-immortal .bc-badge{background:linear-gradient(100deg,#ff7a18,#ffd60a)}
+  .bcard.r-immortal .bc-name{color:#fff7cc; text-shadow:0 0 9px rgba(255,138,24,.85)}
 </style>
 </head>
 
@@ -7777,7 +8151,7 @@
       <div class="fu-pool" id="fsPool"></div>
       <div class="fu-sec"><span class="kicker">IMMORTAL 9</span><b id="fsCount">불멸 0 / 9</b></div>
       <div class="fu-owned" id="fsOwned"></div>
-      <p class="fu-note">불멸은 카드팩에서 나오지 않습니다 · 오직 이 합성으로만 만날 수 있습니다. (성공 5% · 실패 시 재료 2장 소멸)</p>
+      <p class="fu-note">불멸은 <b>일반 카드팩</b>에서 나오지 않습니다 · 🏪 상점의 <b>불멸 황금불꽃 팩</b> 또는 이 합성(5%)으로 만날 수 있습니다. (실패 시 재료 2장 소멸)</p>
     </div>
     <div class="fu-body" id="fuOvl" hidden>
       <div class="fu-slots three">
@@ -7964,7 +8338,7 @@
       <li><b>뽑기 방식</b> — 1회·5회·10회 모두 등급 확률표대로 한 장씩 <b>독립적으로</b> 뽑습니다.</li>
       <li><b>👑 프리미엄 고확률</b> — 1회 🎟️10 · 5회 🎟️50 · 10회 🎟️100. 기본 등급이 나오지 않고 신화·모멘·페이드·전설·리젠·초월이 대폭 늘었습니다.</li>
       <li><b>50회 초월 천장</b> — 초월이 나오지 않으면 50회째 뽑기에서 <b>초월 1장</b>이 확정됩니다. 일반·프리미엄 뽑기가 같은 카운터를 함께 채웁니다. (1회 +1 · 5회 +5 · 10회 +10)</li>
-      <li><b>불멸 합성 5%</b> — 불멸은 어느 카드팩에도 나오지 않습니다. 초월 2명을 합성하면 5% 확률로 불멸 1명이 강림합니다.</li>
+      <li><b>불멸 — 팩 · 합성</b> — 일반 뽑기에는 불멸이 나오지 않습니다. 🏪 상점의 <b>불멸 황금불꽃 팩</b>에서 확정으로, 또는 초월 2명을 합성하면 5% 확률로 불멸 1명이 강림합니다.</li>
     </ul>
   </div>
 </div>
@@ -7985,6 +8359,9 @@
       <span class="shop-bal">🪙 보유 코인 <b id="shopCoins">0</b></span>
       <span class="shop-reset" id="shopReset">다음 라인업까지 —</span>
     </div>
+    <div class="shop-sec-h"><span class="kicker">CARD PACKS · FC STYLE</span><b>카드팩 개봉</b></div>
+    <div class="fpk-list" id="shopPacks"></div>
+    <p class="fpk-note">팩을 사면 <b>피파(FC)식 워크아웃</b> 연출과 함께 카드가 나옵니다 · <b>초월 흑백 음양 팩</b>(흑과 백)과 <b>불멸 황금불꽃 팩</b>(주황+노랑)은 해당 등급 1장 확정입니다 · ♾️ 무한·만렙 계정은 무료.</p>
     <div class="shop-sec-h"><span class="kicker">TODAY&rsquo;S FIGURES</span><b>전설 · 레전더리 · 초월</b></div>
     <div class="shop-grid" id="shopCards"></div>
     <div class="shop-sec-h"><span class="kicker">TODAY&rsquo;S RELICS</span><b>오늘의 전용 아이템</b></div>
@@ -11513,6 +11890,8 @@ function portraitSVG(fig, fit, alt) {
     var st = figStats(f);
     var gi = CTX.grade[f.grade] || CTX.grade.basic;
     var rc = gi.color === 'rainbow' ? '#ecd9a8' : gi.color;
+    /* 카드에는 짧은 이름 — 괄호 별칭(예: 올림포스의 왕)은 뺀다 */
+    var shortNm = String(f.name || '').replace(/\s*\([^)]*\)\s*$/, '').trim() || f.name;
     return '<button type="button" class="bcard' + (on ? ' on' : '') + ' ' + gi.cls + skClsOf(f.id) + '" data-pick-fig="' + f.id + '" style="--rc:' + rc + '">' +
       '<span class="bc-badge">' + gi.name + (st.star ? ' ★' + st.star : '') + '</span>' +
       '<span class="bc-art">' + figArt(f) + '</span>' +
@@ -11565,6 +11944,303 @@ function portraitSVG(fig, fit, alt) {
   document.addEventListener('scroll', bclKick, true);
   window.addEventListener('resize', bclKick);
 
+  /* ══════════════════════════════════════════════════════════════
+     ⚽ v2066 · 피파(FC) 스타일 스쿼드 빌딩 — 출격 덱 편성 화면
+     6 포지션 슬롯(전열 ST·CF·ST / 후열 CB·CM·CB)을 잔디 피치 위에 놓고,
+     슬롯을 탭해 넣기 · 교체 · 비우기. 케미스트리 라인과 팀 총 OVR 을 위에 크게.
+     슬롯 자리 순서가 곧 덱 순서라 캠페인·무한의 탑·보스 레이드·아레나·PvP
+     전투에 그대로 쓰인다 (startBattle → validDeck).
+     ══════════════════════════════════════════════════════════════ */
+  var FX_POS = [
+    { c: 'ST', n: '전열 · 왼쪽 공격' },
+    { c: 'CF', n: '전열 · 중앙 공격' },
+    { c: 'ST', n: '전열 · 오른쪽 공격' },
+    { c: 'CB', n: '후열 · 왼쪽 수비' },
+    { c: 'CM', n: '후열 · 중앙 지원' },
+    { c: 'CB', n: '후열 · 오른쪽 수비' }
+  ];
+  /* 케미 라인 — 같은 줄 2쌍 + 위아래 3쌍 */
+  var FX_LINKS = [[0, 1], [1, 2], [3, 4], [4, 5], [0, 3], [1, 4], [2, 5]];
+  var FX_RANK = { basic: 0, rare: 1, heroic: 2, mythic: 3, momen: 4, fade: 5, legend: 6, regen: 7, transcendent: 8, immortal: 9, overlord: 10, eden: 11 };
+  var FX_SLOT = -1;   /* 지금 인물을 넣을 자리 (탭으로 고른 슬롯) */
+  var FX_MENU = -1;   /* 교체·비우기 액션 바를 연 슬롯 */
+  var FX_MAP = null;  /* 이번 화면의 슬롯 배치 — 저장하지 않고 덱에서 파생한다 */
+
+  function fxGroupsOf(id) {
+    try { return (window.SYNERGY_MAP && window.SYNERGY_MAP[id]) || []; } catch (e) { return []; }
+  }
+  /* 두 인물이 공유하는 분야 수 — 0이면 케미 없음, 1 이상이면 케미 성립 */
+  function fxShared(a, b) {
+    var ga = fxGroupsOf(a), gb = fxGroupsOf(b), n = 0, i;
+    for (i = 0; i < ga.length; i++) if (gb.indexOf(ga[i]) >= 0) n++;
+    return n;
+  }
+  /* 덱(빈틈 없이 압축된 배열) → 6칸 슬롯 배치 */
+  function fxLayout(deck) {
+    var out = ['', '', '', '', '', ''], i;
+    for (i = 0; i < deck.length && i < 6; i++) out[i] = deck[i];
+    return out;
+  }
+  /* 저장된 세션 배치가 지금 덱과 같은 인물들이면 자리를 그대로 살린다 */
+  function fxSlots(deck) {
+    if (FX_MAP && FX_MAP.length === 6) {
+      var a = FX_MAP.filter(function (x) { return !!x; }).slice().sort().join('|');
+      var b = deck.slice().sort().join('|');
+      if (a === b) return FX_MAP.slice();
+    }
+    FX_MAP = fxLayout(deck);
+    return FX_MAP.slice();
+  }
+  /* 피파식 2자리 OVR — 등급·진화·레벨을 45~99 로 압축 */
+  function fxOvr(f) {
+    var st = figStats(f);
+    var r = FX_RANK[f.grade] || 0;
+    var o = 55 + r * 3 + (st.star || 0) + Math.min(7, Math.floor((st.lv || 1) / 8));
+    return Math.max(45, Math.min(99, o));
+  }
+  function fxPower(deck) {
+    var sum = 0, i, f;
+    for (i = 0; i < deck.length; i++) {
+      f = figById(deck[i]);
+      if (f) sum += figStats(f).power;
+    }
+    return sum;
+  }
+  function fxMarkSvg() {
+    var L = 'rgba(255,255,255,.5)';
+    return '<svg class="fx-mark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+      '<rect x="3.5" y="3.5" width="93" height="93" fill="none" stroke="' + L + '" stroke-width=".55"/>' +
+      '<line x1="3.5" y1="50" x2="96.5" y2="50" stroke="' + L + '" stroke-width=".55"/>' +
+      '<circle cx="50" cy="50" r="13.5" fill="none" stroke="' + L + '" stroke-width=".55"/>' +
+      '<circle cx="50" cy="50" r="1.1" fill="' + L + '"/>' +
+      '<rect x="25" y="3.5" width="50" height="12" fill="none" stroke="' + L + '" stroke-width=".55"/>' +
+      '<rect x="25" y="84.5" width="50" height="12" fill="none" stroke="' + L + '" stroke-width=".55"/>' +
+      '</svg>';
+  }
+  function fxCardHtml(idx, id, hot) {
+    var P = FX_POS[idx];
+    if (!id) {
+      return '<button type="button" class="fx-card empty" data-slot="' + idx + '">' +
+        '<span class="fx-in">' +
+        '<span class="fx-pos">' + P.c + '</span>' +
+        '<span class="fx-plus">＋</span>' +
+        '<span class="fx-plate"><b>빈 자리</b><span>' + P.n + '</span></span></span></button>';
+    }
+    var f = figById(id);
+    if (!f) {
+      return '<button type="button" class="fx-card empty" data-slot="' + idx + '">' +
+        '<span class="fx-in"><span class="fx-pos">' + P.c + '</span>' +
+        '<span class="fx-plus">＋</span>' +
+        '<span class="fx-plate"><b>빈 자리</b><span>' + P.n + '</span></span></span></button>';
+    }
+    var gi = CTX.grade[f.grade] || CTX.grade.basic;
+    var rc = gi.color === 'rainbow' ? '#ecd9a8' : gi.color;
+    /* 카드에는 짧은 이름 — 괄호 별칭(예: 올림포스의 왕)은 뺀다 */
+    var shortNm = String(f.name || '').replace(/\s*\([^)]*\)\s*$/, '').trim() || f.name;
+    /* 장착한 카드 스킨 — 카드 테두리(skClsOf)와 함께 아이콘 배지도 보여 준다 */
+    var chip = '';
+    try {
+      var skid = (window.LegacySkins && window.LegacySkins.applied) ? window.LegacySkins.applied(f.id) : '';
+      var skd = (skid && window.LegacySkins.def) ? window.LegacySkins.def(skid) : null;
+      if (skd && skd.ic) chip = '<i class="fx-skx">' + skd.ic + '</i>';
+    } catch (e) { chip = ''; }
+    return '<button type="button" class="fx-card' + (hot ? ' hot' : '') + skClsOf(f.id) + '"' +
+      ' data-slot="' + idx + '" style="--fx-rc:' + rc + '" aria-label="' + esc(P.c + ' ' + f.name + ' 자리') + '">' +
+      '<span class="fx-in">' +
+      '<span class="fx-ph">' + figArt(f) + '</span>' +
+      '<span class="fx-ovr2"><b>' + fxOvr(f) + '</b><i>OVR</i></span>' +
+      '<span class="fx-gr">' + gi.name + '</span>' +
+      '<span class="fx-pos">' + P.c + '</span>' +
+      chip +
+      '<span class="fx-plate"><b>' + esc(shortNm) + '</b><span>' + P.n + '</span></span>' +
+      '</span></button>';
+  }
+  /* 슬롯 액션 바 — 선택 안내 / 교체·비우기 */
+  function fxSlotBarHtml(slots) {
+    if (FX_SLOT >= 0) {
+      var P2 = FX_POS[FX_SLOT];
+      return '<div class="fx-slotbar" id="fxSlotBar">' +
+        '<span class="fx-sb-t">🎯 <b>' + P2.c + ' · ' + P2.n + '</b> 자리에 넣을 인물을 고르세요</span>' +
+        '<button type="button" class="fx-sb-btn" data-slot-close="1">취소</button></div>';
+    }
+    if (FX_MENU < 0) return '<div class="fx-slotbar" id="fxSlotBar" hidden></div>';
+    var P = FX_POS[FX_MENU], id = slots[FX_MENU] || '', f = id ? figById(id) : null;
+    return '<div class="fx-slotbar" id="fxSlotBar">' +
+      '<span class="fx-sb-t">' + P.c + ' · ' + P.n + (f ? ' — <b>' + esc(f.name) + '</b>' : ' — 빈 자리') + '</span>' +
+      '<button type="button" class="fx-sb-btn go" data-slot-pick="' + FX_MENU + '">' + (f ? '🔄 교체' : '➕ 넣기') + '</button>' +
+      (f ? '<button type="button" class="fx-sb-btn del" data-slot-clear="' + FX_MENU + '">✕ 비우기</button>' : '') +
+      '<button type="button" class="fx-sb-btn" data-slot-close="1">닫기</button></div>';
+  }
+  /* 슬롯 좌표 (344×344 기준 · preserveAspectRatio=none 로 늘려 쓴다) */
+  var FX_X = [65, 172, 279, 65, 172, 279];
+  var FX_Y = [90, 90, 90, 262, 262, 262];
+
+  function fxSquadHtml(deck, opt) {
+    opt = opt || {};
+    var slots = fxSlots(deck);
+    var lines = '', hot = {}, strong = 0, links = 0, i, a, b, sh, cls;
+    for (i = 0; i < FX_LINKS.length; i++) {
+      a = slots[FX_LINKS[i][0]]; b = slots[FX_LINKS[i][1]];
+      if (!a || !b) continue;
+      links++;
+      sh = fxShared(a, b);
+      /* 같은 분야 = 금빛 케미 라인 · 분야가 달라도 등급이 같으면 옅은 청록 */
+      cls = sh >= 1 ? 'hot' : (FX_RANK[(figById(b) || {}).grade] === FX_RANK[(figById(a) || {}).grade] ? 'mid' : '');
+      if (cls === 'hot') { strong++; hot[FX_LINKS[i][0]] = 1; hot[FX_LINKS[i][1]] = 1; }
+      lines += '<line class="lk ' + cls + '" x1="' + FX_X[FX_LINKS[i][0]] + '" y1="' + FX_Y[FX_LINKS[i][0]] +
+        '" x2="' + FX_X[FX_LINKS[i][1]] + '" y2="' + FX_Y[FX_LINKS[i][1]] + '"/>';
+    }
+    var chemPct = links ? Math.round(strong / links * 100) : 0;
+    var power = fxPower(deck), ovrSum = 0, cnt = 0, f;
+    for (i = 0; i < 6; i++) {
+      f = slots[i] ? figById(slots[i]) : null;
+      if (f) { ovrSum += fxOvr(f); cnt++; }
+    }
+    var row1 = '', row2 = '';
+    for (i = 0; i < 3; i++) row1 += fxCardHtml(i, slots[i], hot[i]);
+    for (i = 3; i < 6; i++) row2 += fxCardHtml(i, slots[i], hot[i]);
+    return '<div class="fx-squad">' +
+      '<div class="fx-head">' +
+      '<div class="fx-ovr"><em>TEAM OVR</em><b id="fxTeamOvr">' + power.toLocaleString() + '</b>' +
+      '<i>팀 총 전투력 · 평균 OVR ' + (cnt ? Math.round(ovrSum / cnt) : 0) + '</i></div>' +
+      '<div class="fx-meta">' +
+      '<span class="fx-form"><b>3-3</b> 포메이션</span>' +
+      '<span class="fx-chem"><b id="fxChem">' + chemPct + '%</b> 케미<s><i id="fxChemBar" style="width:' + chemPct + '%"></i></s></span>' +
+      '</div>' +
+      (opt.start === false ? '' : '<button type="button" class="fx-start" data-start="1"' + (deck.length ? '' : ' disabled') + '>⚔️ 전투 시작</button>') +
+      '</div>' +
+      '<div class="fx-pitch">' + fxMarkSvg() +
+      '<svg class="fx-link" viewBox="0 0 344 344" preserveAspectRatio="none" aria-hidden="true">' + lines + '</svg>' +
+      '<div class="fx-row fw">' + row1 + '</div>' +
+      '<div class="fx-row df">' + row2 + '</div>' +
+      '</div>' +
+      fxSlotBarHtml(slots) +
+      '</div>';
+  }
+
+  /* 보유 인물 목록의 선택 표시만 다시 칠한다 — 1,000장을 다시 그리지 않는다 */
+  function fxSyncCards(deck) {
+    var picked = {}, i;
+    for (i = 0; i < deck.length; i++) picked[deck[i]] = 1;
+    var els = document.querySelectorAll('#bView .bcard');
+    for (i = 0; i < els.length; i++) {
+      var id = els[i].getAttribute('data-pick-fig');
+      var on = !!picked[id];
+      if (els[i].classList.contains('on') !== on) els[i].classList.toggle('on', on);
+      var ck = els[i].querySelector('.bc-check');
+      if (ck && ck.textContent !== (on ? '✓' : '＋')) ck.textContent = on ? '✓' : '＋';
+    }
+    var hint = document.getElementById('fxPickHint');
+    if (hint) {
+      if (FX_SLOT >= 0) {
+        var P = FX_POS[FX_SLOT];
+        hint.innerHTML = '<div class="fx-pickhint">🎯 <b>' + P.c + ' · ' + P.n + '</b> 자리에 넣을 인물을 고르세요</div>';
+      } else if (FX_MENU >= 0) {
+        hint.innerHTML = '<div class="fx-pickhint">👆 위 카드의 <b>🔄 교체</b>를 누르면 이 목록에서 고를 수 있습니다</div>';
+      } else if (!hint.innerHTML) {
+        hint.innerHTML = '<div class="fx-pickhint">👆 피치의 <b>빈 자리</b>를 누르고 인물을 고르세요 · 넣은 자리는 전투 대형 그대로</div>';
+      } else {
+        hint.innerHTML = '<div class="fx-pickhint">👆 피치의 <b>빈 자리</b>를 누르고 인물을 고르세요 · 넣은 자리는 전투 대형 그대로</div>';
+      }
+    }
+  }
+  /* 가벼운 다시 칠하기 — 덱 화면에서만 쓴다 */
+  function fxPaint() {
+    var deck = validDeck();
+    var el = document.querySelector('#bView .fx-squad');
+    if (el && el.parentNode) el.outerHTML = fxSquadHtml(deck);
+    var syn = document.getElementById('fxSyn');
+    if (syn) syn.innerHTML = synPanelHtml(deck) + comboDeckBarHtml(deck);
+    fxSyncCards(deck);
+    var dc = document.getElementById('bDeckCount');
+    if (dc) dc.textContent = deck.length + ' / 6';
+    var pw = document.getElementById('fxPrepPower');
+    if (pw) pw.textContent = fxPower(deck).toLocaleString();
+    var bn = document.querySelector('#bView [data-start]');
+    if (bn) bn.disabled = !deck.length;
+  }
+  function fxScrollToCards() {
+    later(function () {
+      var box = document.getElementById('fxPickHint') || document.querySelector('#bView .bcards');
+      if (!box) return;
+      try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (e) { try { box.scrollIntoView(); } catch (e2) {} }
+    }, 30);
+  }
+  /* 슬롯 탭 — 빈 자리는 바로 인물 고르기, 찬 자리는 교체·비우기 바 */
+  function fxTapSlot(idx) {
+    if (!(idx >= 0 && idx < 6)) return;
+    sfx('tap');
+    var slots = fxSlots(validDeck());
+    FX_MENU = -1;
+    if (!slots[idx]) {
+      FX_SLOT = idx;
+      fxPaint();
+      fxScrollToCards();
+      return;
+    }
+    FX_MENU = idx;
+    FX_SLOT = -1;
+    fxPaint();
+  }
+  function fxPickSlot(idx) {
+    if (!(idx >= 0 && idx < 6)) return;
+    sfx('tap');
+    FX_SLOT = idx;
+    FX_MENU = -1;
+    fxPaint();
+    fxScrollToCards();
+  }
+  function fxSlotClear(idx) {
+    var b = ensureState();
+    var slots = fxSlots(validDeck());
+    if (!(idx >= 0 && idx < 6)) return;
+    var f = slots[idx] ? figById(slots[idx]) : null;
+    slots[idx] = '';
+    FX_MAP = slots;
+    FX_MENU = -1; FX_SLOT = -1;
+    b.deck = slots.filter(function (x) { return !!x; });
+    b.presets[b.preset] = b.deck.slice();
+    saveAll();
+    sfx('tap');
+    if (f) toast('자리를 비웠습니다 · <b>' + esc(f.name) + '</b>');
+    fxPaint();
+    renderBanner();
+  }
+  function fxSlotClose() {
+    FX_MENU = -1; FX_SLOT = -1;
+    sfx('tap');
+    fxPaint();
+  }
+  /* 인물을 자리에 넣는다 — 이미 다른 자리에 있으면 두 자리를 맞바꾼다 */
+  function fxPlaceSlot(idx, id) {
+    if (!id || !(idx >= 0 && idx < 6)) return false;
+    var b = ensureState();
+    var slots = fxSlots(validDeck());
+    var from = -1, i;
+    for (i = 0; i < 6; i++) if (slots[i] === id) from = i;
+    var out = slots[idx];
+    slots[idx] = id;
+    if (from >= 0 && from !== idx) slots[from] = out || '';
+    FX_MAP = slots;
+    FX_SLOT = -1; FX_MENU = -1;
+    b.deck = slots.filter(function (x) { return !!x; });
+    b.presets[b.preset] = b.deck.slice();
+    saveAll();
+    sfx('tap');
+    var f = figById(id), o = out ? figById(out) : null;
+    if (o && from >= 0 && from !== idx) toast('🔄 <b>' + esc(f.name) + '</b> ↔ <b>' + esc(o.name) + '</b> 자리를 맞바꿨습니다');
+    else if (o) toast('🔄 ' + FX_POS[idx].c + ' 자리에 <b>' + esc(f.name) + '</b> · <b>' + esc(o.name) + '</b> 는 덱에서 빠졌습니다');
+    else toast('✅ ' + FX_POS[idx].c + ' 자리에 <b>' + esc(f.name) + '</b>');
+    if (VIEW === 'deck' && B_STAGE) fxPaint();
+    else if (VIEW === 'boss') renderBossPrep(BOSS_NO);
+    else if (VIEW === 'pvp') renderPvp();
+    else if (B_STAGE && B_STAGE.isTower) renderTower();
+    else if (B_STAGE) renderDeck(B_STAGE.id);
+    renderBanner();
+    return true;
+  }
+
   function renderDeck(stageId) {
     VIEW = 'deck';
     var b = ensureState();
@@ -11582,25 +12258,6 @@ function portraitSVG(fig, fit, alt) {
     var picked = {};
     deck.forEach(function (id) { picked[id] = 1; });
     var deckSyn = synTotals(deck);
-
-    var slots = '';
-    for (var k = 0; k < 6; k++) {
-      var f = deck[k] ? figById(deck[k]) : null;
-      if (f) {
-        var st = figStats(f);
-        var se = synApplyStats(st, deckSyn);
-        slots += '<button type="button" class="bslot on' + skClsOf(f.id) + '" data-unpick="' + f.id + '">' +
-          '<span class="bslot-art">' + figArt(f) + '</span>' +
-          '<span class="bslot-nm">' + esc(f.name) + '</span>' +
-          '<span class="bslot-st">HP ' + se.hp + ' · ATK ' + se.atk +
-          ((deckSyn.atk || deckSyn.hp) ? '<em class="bup">⚡</em>' : '') +
-          (st.atkUp ? '<em class="bup">+' + st.atkUp + '</em>' : '') + '</span>' +
-          (st.item ? '<span class="bslot-item">⚔️ ' + esc(st.item.name) + '</span>' : '') +
-          '<span class="bslot-x">✕</span></button>';
-      } else {
-        slots += '<span class="bslot"><span class="bslot-empty">＋</span><span class="bslot-nm">빈 자리</span></span>';
-      }
-    }
 
     var power = deck.reduce(function (sum, id) { var f = figById(id); return sum + (f ? figStats(f).power : 0); }, 0);
 
@@ -11636,24 +12293,27 @@ function portraitSVG(fig, fit, alt) {
     var bossName = stage.bossName || stage.waves[stage.waves.length - 1].boss[0];
     var prep = '<div class="bprep">' +
       '<div class="bprep-row"><span>출격 인원</span><b id="bDeckCount">' + deck.length + ' / 6</b></div>' +
-      '<div class="bprep-row"><span>덱 전투력</span><b>' + power.toLocaleString() + '</b></div>' +
+      '<div class="bprep-row"><span>팀 총 전투력</span><b id="fxPrepPower">' + power.toLocaleString() + '</b></div>' +
       '<div class="bprep-row"><span>최종 보스</span><b>👑 ' + esc(bossName) + '</b></div>' +
       '<div class="bprep-row"><span>웨이브</span><b>' + stage.waves.length + ' 단계</b></div>' +
       '<div class="bprep-row"><span>추천 전투력</span><b>' + Math.round((stage.hp * 2.2 + stage.atk * 30) * curDiff().hp * WAR_X) + '</b></div>' +
       '<button type="button" class="bitem-btn" data-items="1">⚔️ 전용 아이템 — 장착해서 전투력 올리기</button>' +
-      '<button type="button" class="bgo big" data-start="1"' + (deck.length ? '' : ' disabled') + '>⚔️ 전투 시작</button>' +
-      '<p class="bprep-note">' + (deck.length ? '10번 공격하면 궁극기가 자동 발동합니다. 승리하면 🎟️ 뽑기권 +10장.' : '인물을 1명 이상 선택하세요.') + '</p>' +
+      '<p class="bprep-note">' + (deck.length ? '피치 위에서 자리를 눌러 인물을 넣고 교체합니다 · 10번 공격하면 궁극기가 자동 발동합니다. 승리하면 🎟️ 뽑기권 +10장.' : '인물을 1명 이상 편성하세요 — 피치의 빈 자리를 누르면 넣을 수 있습니다.') + '</p>' +
       '</div>';
 
-    $('#bView').innerHTML = stageBar + '<div id="bTargetPanel"></div><div id="bBossCard"></div>' + diffBar + presetBarHtml() +
-      synPanelHtml(deck) + comboDeckBarHtml(deck) +
-      '<div class="bdeck-wrap"><div class="bdeck-left">' +
-      '<div class="bsec-h"><span class="kicker">MY DECK</span><b>' + deck.length + '/6</b><button type="button" class="bghost sm" data-clear-deck="1">비우기</button></div>' +
-      '<div class="bslots">' + slots + '</div>' + prep + '</div>' +
-      '<div class="bdeck-right"><div class="bsec-h"><span class="kicker">OWNED FIGURES</span><b>' + owned.length + '명 보유</b></div>' +
+    /* ⚽ 스쿼드 피치를 가장 먼저 — 출격 준비 화면에 들어오면 바로 내 팀이 보인다 */
+    $('#bView').innerHTML = stageBar +
+      '<div class="bsec-h"><span class="kicker">SQUAD BUILDING · FC STYLE</span><b>MY DECK ' + deck.length + '/6</b>' +
+      '<button type="button" class="bghost sm" data-clear-deck="1">비우기</button></div>' +
+      fxSquadHtml(deck) +
+      '<div id="fxSyn">' + synPanelHtml(deck) + comboDeckBarHtml(deck) + '</div>' +
+      '<div class="fx-deck-wrap"><div class="fx-deck-main">' + prep + '</div>' +
+      '<div class="fx-deck-side"><div class="bsec-h"><span class="kicker">OWNED FIGURES</span><b>' + owned.length + '명 보유</b></div>' +
+      '<div id="fxPickHint"></div>' +
       '<div class="bcards">' + (emptyBox || list) + '</div>' +
       (owned.length ? '<p class="bnote">미보유 인물은 잠겨 있습니다 · 등급과 ★진화가 높을수록 강해집니다</p>' : '') +
-      '</div></div>';
+      '</div></div>' + diffBar + presetBarHtml() +
+      '<div id="bTargetPanel"></div><div id="bBossCard"></div>';
     /* 목표 지역 미리보기·보스 카드는 무거운 SVG 라, 화면이 먼저 뜨고 다음 프레임에 채운다 */
     later(function () {
       var tp = document.getElementById('bTargetPanel');
@@ -11664,6 +12324,10 @@ function portraitSVG(fig, fit, alt) {
   }
 
   function toggleDeckFig(id) {
+    /* ⚽ 자리를 고른 상태에서 인물 카드를 누르면 그 자리에 들어간다 (다른 자리에 있으면 맞바꿈) */
+    if (id && (FX_SLOT >= 0 || FX_MENU >= 0)) {
+      if (fxPlaceSlot(FX_SLOT >= 0 ? FX_SLOT : FX_MENU, id)) return;
+    }
     var b = ensureState();
     var deck = validDeck();
     var i = deck.indexOf(id);
@@ -13372,8 +14036,18 @@ function portraitSVG(fig, fit, alt) {
         return;
       }
       if (t.closest && t.closest('[data-clear-deck]')) {
-        ensureState().deck = []; saveAll(); sfx('tap'); renderDeck(B_STAGE.id); renderBanner(); return;
+        ensureState().deck = []; FX_MAP = null; FX_SLOT = -1; FX_MENU = -1;
+        saveAll(); sfx('tap'); fxRefreshView(); renderBanner(); return;
       }
+
+      /* ⚽ 피파 스쿼드 슬롯 — 탭해서 넣기 · 교체 · 비우기 */
+      var fxPickBtn = t.closest && t.closest('[data-slot-pick]');
+      if (fxPickBtn) { fxPickSlot(parseInt(fxPickBtn.getAttribute('data-slot-pick'), 10)); return; }
+      var fxClr = t.closest && t.closest('[data-slot-clear]');
+      if (fxClr) { fxSlotClear(parseInt(fxClr.getAttribute('data-slot-clear'), 10)); return; }
+      if (t.closest && t.closest('[data-slot-close]')) { fxSlotClose(); return; }
+      var fxSb = t.closest && t.closest('[data-slot]');
+      if (fxSb) { fxTapSlot(parseInt(fxSb.getAttribute('data-slot'), 10)); return; }
 
       /* deck */
       var pf = t.closest && t.closest('[data-pick-fig]');
@@ -14092,13 +14766,18 @@ function portraitSVG(fig, fit, alt) {
       '<span class="bslot-x">✕</span></button>';
   }
 
+  /* 보스 레이드 출격 준비도 같은 피파 스쿼드 피치를 쓴다 (시작 버튼은 아래 prep 에 있다) */
   function deckBlockHtml(deck, power) {
-    var slots = '';
-    for (var k = 0; k < 6; k++) {
-      slots += deck[k] ? deckSlotHtml(deck[k], k) : '<span class="bslot"><span class="bslot-empty">＋</span><span class="bslot-nm">빈 자리</span></span>';
-    }
-    return '<div class="bslots">' + slots + '</div>' +
-      '<div class="bprep-row"><span>덱 전투력</span><b>' + power.toLocaleString() + '</b></div>';
+    return fxSquadHtml(deck, { start: false });
+  }
+
+  /* 지금 보고 있는 화면을 다시 그린다 — 덱·탑·보스·PvP 어디서든 */
+  function fxRefreshView() {
+    if (VIEW === 'deck' && B_STAGE) renderDeck(B_STAGE.id);
+    else if (VIEW === 'boss') renderBossPrep(BOSS_NO);
+    else if (VIEW === 'pvp') renderPvp();
+    else if (B_STAGE && B_STAGE.isTower) renderTower();
+    else if (B_STAGE) renderDeck(B_STAGE.id);
   }
 
   function ownedPickHtml(deck) {
@@ -17905,7 +18584,15 @@ function portraitSVG(fig, fit, alt) {
       ensureState().diff = prev;
       return { base: { hp: st.hp, atk: st.atk }, units: units };
     },
-    arenaMul: function () { return ARENA_MUL.slice(); }
+    arenaMul: function () { return ARENA_MUL.slice(); },
+    /* ⚽ v2066 QA — 스쿼드(덱) 상태: 자리 배치 · 팀 전투력 · 고른 자리 */
+    deck: function () { return validDeck(); },
+    squad: function () {
+      var d = validDeck(), sl = fxSlots(d), i, ovr = 0, n = 0, f;
+      for (i = 0; i < 6; i++) { f = sl[i] ? figById(sl[i]) : null; if (f) { ovr += fxOvr(f); n++; } }
+      return { deck: d, slots: sl, power: fxPower(d), avgOvr: n ? Math.round(ovr / n) : 0,
+        slot: FX_SLOT, menu: FX_MENU, pos: FX_POS.map(function (p) { return p.c; }) };
+    }
   };
 })();
 
@@ -21627,8 +22314,141 @@ function portraitSVG(fig, fit, alt) {
     if (window.LegacyBattle && window.LegacyBattle.refresh) window.LegacyBattle.refresh();
     toast(msg);
   }
+  /* ── 🏪 v2066 · 피파(FC) 스타일 카드팩 ────────────────────────────────
+     상점에서 코인으로 팩을 사면 바로 개봉 연출(피파 워크아웃 → 카드 공개)로 이어진다.
+     · 초월 흑백 음양 팩 — 흑과 백(블랙 & 화이트) 패키지, 초월 1장 확정
+     · 불멸 황금불꽃 팩 — 주황 + 노랑(오렌지 & 골드) 패키지, 불멸 1장 확정
+     무한·만렙 계정(?vip=hs2026 · ?mode=max)은 ♾️ 무료. */
+  var CARD_PACKS = [
+    { k: 'basic', t: 't-basic', ic: '🎴', n: '베이직 팩', en: 'COMMON PACK',
+      d: '기본·희귀가 중심인 입문용 5장', tag: '기본 54%',
+      rows: [{ g: 'basic', p: 54 }, { g: 'rare', p: 28 }, { g: 'heroic', p: 13 }, { g: 'mythic', p: 5 }],
+      sizes: [{ n: 5, p: 450 }, { n: 10, p: 855 }] },
+    { k: 'hero', t: 't-hero', ic: '🦸', n: '영웅·신화 팩', en: 'HEROIC · MYTHIC',
+      d: '영웅과 신화 등급이 몰려 나오는 5장', tag: '영웅+신화 78%',
+      rows: [{ g: 'heroic', p: 44 }, { g: 'mythic', p: 34 }, { g: 'momen', p: 16 }, { g: 'fade', p: 6 }],
+      sizes: [{ n: 5, p: 2500 }, { n: 10, p: 4750 }] },
+    { k: 'legend', t: 't-legend', ic: '👑', n: '전설·리젠 팩', en: 'LEGEND · REGEN',
+      d: '전설·리젠이 절반 이상인 고급 5장', tag: '전설+리젠 84%',
+      rows: [{ g: 'momen', p: 6 }, { g: 'fade', p: 10 }, { g: 'legend', p: 50 }, { g: 'regen', p: 34 }],
+      sizes: [{ n: 5, p: 9000 }, { n: 10, p: 17100 }] },
+    { k: 'trans', t: 't-trans', ic: '', n: '초월 흑백 음양 팩', en: 'TRANSCENDENT · BLACK & WHITE',
+      d: '흑과 백의 음양 — 초월 등급이 반드시 나옵니다', tag: '초월 확정', pr: 1,
+      rows: [{ g: 'transcendent', p: 100 }],
+      sizes: [{ n: 1, p: 6000 }, { n: 5, p: 28000 }] },
+    { k: 'imm', t: 't-imm', ic: '', n: '불멸 황금불꽃 팩', en: 'IMMORTAL · GOLD FLAME',
+      d: '주황과 노랑의 불꽃 — 불멸 등급이 반드시 나옵니다', tag: '불멸 확정', pr: 1,
+      rows: [{ g: 'immortal', p: 100 }],
+      sizes: [{ n: 1, p: 120000 }] }
+  ];
+  /* 팩 패키지 그림 — 초월은 음양, 불멸은 불꽃 */
+  function packIcon(p) {
+    if (p.k === 'trans') {
+      return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+        '<circle cx="50" cy="50" r="45" fill="#f7f7f7" stroke="#0a0a0a" stroke-width="3"/>' +
+        '<path d="M50 5a45 45 0 0 1 0 90 22.5 22.5 0 0 1 0-45 22.5 22.5 0 0 0 0-45z" fill="#08080a"/>' +
+        '<circle cx="50" cy="27.5" r="7.4" fill="#08080a"/>' +
+        '<circle cx="50" cy="72.5" r="7.4" fill="#f7f7f7"/>' +
+        '</svg>';
+    }
+    if (p.k === 'imm') {
+      return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+        '<path d="M50 6c14 18 27 27 27 45a27 27 0 0 1-54 0c0-9 4-15 9-20 0 9 4 13 9 14-5-18 0-30 9-39z" fill="#fffbe6"/>' +
+        '<path d="M50 40c6 8 11 12 11 19a11 11 0 0 1-22 0c0-4 2-6 4-8 0 4 2 6 4 6-2-7 0-12 3-17z" fill="#ff9f00"/>' +
+        '</svg>';
+    }
+    return '<span style="font-size:34px; line-height:1">' + p.ic + '</span>';
+  }
+  function cardPackOf(k) {
+    for (var i = 0; i < CARD_PACKS.length; i++) if (CARD_PACKS[i].k === k) return CARD_PACKS[i];
+    return null;
+  }
+  function renderShopPacks() {
+    var box = $('#shopPacks');
+    if (!box) return;
+    box.innerHTML = CARD_PACKS.map(function (p) {
+      var btns = p.sizes.map(function (s) {
+        var poor = !infOn && (S.coins || 0) < s.p;
+        return '<button type="button" class="fpk-btn' + (infOn ? ' free' : '') + (poor ? ' poor' : '') +
+          '" data-buypack="' + p.k + '" data-size="' + s.n + '">' +
+          '<b>' + s.n + '장 개봉</b>' +
+          '<small>' + (infOn ? '♾️ 무료' : ('🪙 ' + s.p.toLocaleString() + (poor ? ' · 부족' : ''))) + '</small></button>';
+      }).join('');
+      return '<div class="fpk ' + p.t + '" data-pk="' + p.k + '">' +
+        '<div class="fpk-art"><span class="fpk-sheen"></span>' +
+        '<span class="fpk-em">' + packIcon(p) + '</span>' +
+        '<span class="fpk-cap">' + (p.k === 'trans' ? 'BLACK &amp; WHITE' : (p.k === 'imm' ? 'ORANGE &amp; GOLD' : p.en.split(' · ')[0])) + '</span></div>' +
+        '<div class="fpk-body">' +
+        '<span class="fpk-k">' + esc(p.en) + '</span>' +
+        '<b class="fpk-n">' + esc(p.n) + '</b>' +
+        '<span class="fpk-d">' + esc(p.d) + '</span>' +
+        '<span class="fpk-tags"><i class="fpk-tag' + (p.pr ? ' pr' : '') + '">' + esc(p.tag) + '</i>' +
+        '<i class="fpk-tag">' + p.sizes.map(function (s) { return s.n + '장'; }).join(' · ') + '</i></span>' +
+        '<div class="fpk-buy">' + btns + '</div>' +
+        '</div></div>';
+    }).join('');
+  }
+  /* 팩 구매 → 뽑기 → 피파 워크아웃 → 카드 공개 (기존 뽑기 연출 그대로) */
+  function buyCardPack(k, sizeN) {
+    var p = cardPackOf(k);
+    if (!p) return;
+    var sz = null, i;
+    for (i = 0; i < p.sizes.length; i++) if (p.sizes[i].n === sizeN) sz = p.sizes[i];
+    if (!sz) sz = p.sizes[0];
+    if (!infOn) {
+      if ((S.coins || 0) < sz.p) {
+        toast('🪙 코인이 부족합니다 · <b>' + esc(p.n) + '</b> ' + sz.n + '장 ' + sz.p.toLocaleString() + ' 코인 / 보유 <b>' + Number(S.coins || 0).toLocaleString() + '</b>');
+        return;
+      }
+      S.coins -= sz.p;
+    }
+    var res = [];
+    for (i = 0; i < sz.n; i++) res.push(pullOne(null, p.rows));
+    preloadFigPhotos(res.map(function (r) { return r.f; }), true);
+    saveState();
+    renderCollection();
+    var news = res.filter(function (r) { return r.isNew; }).length;
+    var evos = res.filter(function (r) { return r.ready; });
+    var bestR = res[0];
+    for (i = 1; i < res.length; i++) {
+      if ((GRADE_RANK[res[i].f.grade] || 0) > (GRADE_RANK[bestR.f.grade] || 0)) bestR = res[i];
+    }
+    var dres = res.slice().sort(function (a, b) {
+      if (!!b.isNew !== !!a.isNew) return b.isNew ? 1 : -1;
+      return (GRADE_RANK[b.f.grade] || 0) - (GRADE_RANK[a.f.grade] || 0);
+    });
+    var monoBest = isMono(GRADE_INFO[bestR.f.grade]);
+    var immBest = bestR.f.grade === 'immortal';
+    /* 팩이 흔들린 뒤 개봉 — 상점 창을 닫고 카드팩 창에서 연출이 이어진다 */
+    var tile = document.querySelector('.fpk[data-pk="' + k + '"]');
+    if (tile) tile.classList.add('opening');
+    openModal('#mPack');
+    refreshPackBal();
+    stopPackRotate();
+    WK_QUEUE.push({ r: bestR, n: sz.n });
+    sqStart(dres, function () {
+      showPulled(bestR.f);
+      confetti(monoBest);
+      if (monoBest) {
+        for (var j = 0; j < res.length; j++) {
+          if (res[j].f.grade === 'transcendent') { setTimeout(function (f) { summonFig(f); }, 240, res[j].f); break; }
+        }
+      }
+      var m = $('#packMsg');
+      if (m) {
+        m.className = 'pack-msg ok';
+        m.innerHTML = '🏪 <b>' + esc(p.n) + '</b> ' + sz.n + '장 개봉 완료' +
+          (news ? ' · ✨ 새 카드 <b>' + news + '장</b>' : ' · 중복은 조각으로 쌓입니다') +
+          (immBest ? ' · 🔥 <b>불멸</b> 강림' : '') +
+          (monoBest ? ' · 🖤🤍 <b>초월</b> 강림' : '');
+      }
+      if (evos.length) toast('✨ 진화 준비 완료 · ' + evos.map(function (e) { return esc(e.f.name) + ' (' + e.frag + '/5)'; }).join(' · '));
+    });
+  }
+
   function renderShop() {
     if (!$('#shopCards')) return;
+    renderShopPacks();
     var d = shopData();
     if ($('#shopDate')) $('#shopDate').textContent = d.day + ' (KST)';
     if ($('#shopCoins')) $('#shopCoins').textContent = Number(S.coins || 0).toLocaleString();
@@ -25237,6 +26057,12 @@ function portraitSVG(fig, fit, alt) {
   document.addEventListener('click', function (e) {
     var eq = e.target.closest('[data-equip]');
     if (eq) { e.preventDefault(); equipItem(eq.getAttribute('data-equip')); return; }
+    var bp = e.target.closest('[data-buypack]');
+    if (bp) {
+      e.preventDefault();
+      buyCardPack(bp.getAttribute('data-buypack'), parseInt(bp.getAttribute('data-size'), 10) || 0);
+      return;
+    }
     var by = e.target.closest('[data-buy]');
     if (by) {
       var sk = by.getAttribute('data-buy');
