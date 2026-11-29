@@ -771,6 +771,7 @@ const FA = (function(){
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(amp, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, amp * 0.32), t + dur * 0.4);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2700;
       const o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = f;
@@ -828,7 +829,7 @@ const FA = (function(){
     (function sched(){
       if (!h.alive) return;
       let t = nextT > now() ? nextT : now() + 0.3;
-      melody.forEach(function(n){ bell(t, n[0], 0.095); t += n[1] * beat; });
+      melody.forEach(function(n){ bell(t, n[0], 0.13); t += n[1] * beat; });
       nextT = t + 2.2;
       h.later(sched, Math.max(700, (nextT - now() - 1.5) * 1000));
     })();
