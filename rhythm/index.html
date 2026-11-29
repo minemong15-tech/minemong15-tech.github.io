@@ -1044,12 +1044,26 @@ function setupYT(vid){
         width:'220', height:'130', videoId: vid,
         playerVars:{autoplay:1, controls:0, disablekb:1, fs:0, playsinline:1, rel:0, origin:location.origin},
         events:{
-          onReady: e => { G.ytReady=true; try{ e.target.setVolume(65); e.target.playVideo(); }catch(err){} },
+          onReady: e => {
+            G.ytReady=true;
+            try{
+              e.target.setVolume(0); e.target.playVideo();
+              setTimeout(()=>{ try{ e.target.unMute(); e.target.setVolume(65); }catch(err){} }, 700);
+            }catch(err){}
+          },
           onStateChange: e => {
-            if(e.data===0){ /* ended */ }
+            if(e.data===1){ G.ytStarted = true; setTimeout(()=>{ try{ G.yt.unMute(); G.yt.setVolume(65); }catch(err){} }, 250); }
             if(e.data===-1 || e.data===5) G.ytReady=true;
           },
-          onError: e => { console.warn('YT error', e.data); G.ytReady=true; }
+          onError: e => {
+            console.warn('YT error', e.data); G.ytReady=true;
+            if([100,101,150].includes(e.data)){
+              G.ytStallShown = true;
+              try{ pauseGame(); }catch(err){}
+              toast('이 영상은 올린 쪽이 재생을 막아 놨어. 다른 곡을 골라 줘.', 4200);
+              setTimeout(closePauseAndPick, 1000);
+            }
+          }
         }
       });
     }catch(e){ console.warn('YT init fail', e); }
