@@ -36,7 +36,7 @@
   .pBtn:active{transform:scale(.94)}
   #lifeWrap{margin-top:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;position:relative}
   #lifeFill{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:99px;
-    background:linear-gradient(90deg,#2cf0c0,#3ef2ff 55%,#8f7bff);transition:width .18s ease,background .3s}
+    background:linear-gradient(90deg,#7ff3ff,#3ef2ff 55%,#8f7bff);transition:width .18s ease,background .3s}
   #lifeFill.low{background:linear-gradient(90deg,#ff5252,#ff9f43)}
   .diffTag{font-size:9px;font-weight:800;letter-spacing:.14em;color:#8ff7ff;border:1px solid rgba(62,242,255,.35);
     border-radius:6px;padding:2px 6px;background:rgba(62,242,255,.08)}
@@ -208,6 +208,15 @@
   .diffRow button.on{color:#03121a;background:linear-gradient(135deg,#9ef7ff,#3ef2ff);border-color:transparent}
   .diffRow button[data-d=HARD].on{background:linear-gradient(135deg,#ffd7a0,#ff9f43)}
   .diffRow button[data-d=MASTER].on{background:linear-gradient(135deg,#ffb0f0,#c66bff)}
+  .laneRow{display:flex;align-items:center;gap:5px;margin-bottom:7px}
+  .laneRow .laneLbl{flex:0 0 34px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#9fc0d8}
+  .laneRow button{flex:0 0 42px;padding:8px 0;border-radius:10px;font-size:11px;font-weight:900;letter-spacing:.04em;
+    color:#88a5bd;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+  .laneRow button.on{color:#03121a;background:linear-gradient(135deg,#a6ffe6,#3ef2ff 60%,#6fb7ff);border-color:transparent;
+    box-shadow:0 4px 14px rgba(62,242,255,.26)}
+  .laneRow .laneKeys{margin-left:auto;flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:.09em;color:#6d8ba5;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .laneRow .laneKeys b{color:#9fe9ff;font-weight:800}
   .sliderRow{display:flex;align-items:center;gap:8px;font-size:10.5px;color:#88a5bd}
   .sliderRow .lbl{flex:0 0 34px;font-weight:800;letter-spacing:.08em;color:#9fc0d8}
   .sliderRow b{flex:0 0 44px;text-align:right;color:#dff6ff;font-variant-numeric:tabular-nums;font-size:11px}
@@ -216,6 +225,9 @@
   .pbar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
   .pbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3ef2ff,#8f7bff);transition:width .18s}
   .tagline{font-size:9.5px;color:#6886a0;margin-top:6px;line-height:1.5}
+  .noteLegend{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px;font-size:9px;color:#8aa6bd;line-height:1.5}
+  .noteLegend span{display:inline-flex;align-items:center;gap:3px}
+  .noteLegend i{width:7px;height:7px;border-radius:2px;display:inline-block}
 
   /* ══════════════ r3 · 라이브 무대 HUD ══════════════ */
   #hud{padding:calc(6px + env(safe-area-inset-top)) 10px 0}
@@ -250,7 +262,7 @@
   .hudRow2{display:flex;align-items:center;gap:7px;margin-top:5px}
   #lifeWrap{margin-top:0;height:4px;flex:1;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
   #lifeFill{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:99px;
-    background:linear-gradient(90deg,#2cf0c0,#3ef2ff 55%,#8f7bff);transition:width .18s ease,background .3s}
+    background:linear-gradient(90deg,#7ff3ff,#3ef2ff 55%,#8f7bff);transition:width .18s ease,background .3s}
   #lifeFill.low{background:linear-gradient(90deg,#ff5252,#ff9f43)}
   .badgeRow{display:flex;gap:4px;flex:0 0 auto}
   .badge{font-size:8px;font-weight:900;letter-spacing:.1em;padding:1px 5px;border-radius:5px;line-height:12px;
@@ -338,7 +350,7 @@
     <div class="logoSub">P E R S P E C T I V E &nbsp; L I V E</div>
     <div class="now" id="titleNow">🎵 노래 를 눌러 곡을 골라</div>
     <button id="startBtn">START</button>
-    <div class="hint">내장곡 · 내 폰 음원 · 제목 검색 모두 자동 채보</div>
+    <div class="hint">내장곡 · 내 폰 음원 · 제목 검색 모두 자동 채보<br>핑크 = 위로 긁기 · 초록 = 꾹 누르기</div>
   </div>
 
   <div id="toast" style="position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:40;
@@ -425,6 +437,11 @@
         <div class="nm"><div class="t" id="selTitle">곡을 골라 줘</div><div class="a" id="selSub">내장곡 · 내 폰 음원 · 제목 검색</div></div>
         <button id="selStart" disabled>START</button>
       </div>
+      <div class="laneRow" id="laneRow">
+        <span class="laneLbl">레인</span>
+        <button data-l="4" class="on">4</button><button data-l="5">5</button><button data-l="6">6</button>
+        <span class="laneKeys" id="laneKeys">D F J K</span>
+      </div>
       <div class="diffRow" id="diffRow">
         <button data-d="EASY">EASY</button><button data-d="NORMAL">NORMAL</button>
         <button data-d="HARD" class="on">HARD</button><button data-d="MASTER">MASTER</button>
@@ -434,6 +451,12 @@
       <div class="sliderRow hiddenRow" id="bpmRow" style="display:none"><span class="lbl">BPM</span><input type="range" id="bpmRange" min="70" max="200" step="1" value="128"><b id="bpmVal">128</b></div>
       <div class="progWrap hidden" id="progWrap"><div class="pbar"><i id="progBar"></i></div><span id="progTx">0%</span></div>
       <div class="tagline" id="selTag"></div>
+      <div class="noteLegend">
+        <span><i style="background:#5feeff"></i>시안 탭</span>
+        <span><i style="background:#ffd24a"></i>골드</span>
+        <span><i style="background:#ff8de0"></i>핑크 = 위로 긁기</span>
+        <span><i style="background:#5cff9a"></i>초록 = 꾹 누르기</span>
+      </div>
     </div>
   </div>
 </div>
@@ -448,7 +471,14 @@ const $ = s => document.querySelector(s);
 const clamp = (v,a,b) => v<a?a:v>b?b:v;
 const lerp = (a,b,t) => a+(b-a)*t;
 const mtof = n => 440*Math.pow(2,(n-69)/12);
-const LANES = 4;
+let LANES = 4;   // 4 · 5 · 6 레인 (r5)
+try{ const s = parseInt(localStorage.getItem('rhythm.lanes'),10); if(s>=4 && s<=6) LANES = s; }catch(e){}
+const LANE_KEYS = {
+  4:['KeyD','KeyF','KeyJ','KeyK'],
+  5:['KeyD','KeyF','KeyG','KeyJ','KeyK'],
+  6:['KeyS','KeyD','KeyF','KeyJ','KeyK','KeyL']
+};
+const LANE_KEY_TXT = {4:'D F J K', 5:'D F G J K', 6:'S D F J K L'};
 const FONT = '"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif';
 const fmt = s => { s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
@@ -465,8 +495,9 @@ function resize(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   geo.judgeY = H - Math.max(92, H*0.135);
   geo.topY   = H*0.105;
-  geo.hwB    = W*0.468;
-  geo.hwT    = W*0.185;
+  // r5: 판정선/트랙을 화면 가로폭 거의 끝까지(양옆 4~9px) 확장
+  geo.hwB    = W/2 - clamp(W*0.014, 4, 9);
+  geo.hwT    = W*0.225;
 }
 window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', () => setTimeout(resize, 220));
@@ -617,10 +648,10 @@ function buildMusic(song){
 
 /* ───────────── 채보 생성 ───────────── */
 const DIFFS = {
-  EASY:   {mainP:0.68, offP:0.00, goldP:0.10, longP:0.12, chordP:0.00, gap:0.40},
-  NORMAL: {mainP:0.90, offP:0.10, goldP:0.18, longP:0.16, chordP:0.04, gap:0.24},
-  HARD:   {mainP:0.97, offP:0.34, goldP:0.26, longP:0.20, chordP:0.12, gap:0.15},
-  MASTER: {mainP:1.00, offP:0.55, goldP:0.34, longP:0.22, chordP:0.22, gap:0.10}
+  EASY:   {mainP:0.68, offP:0.00, goldP:0.10, longP:0.12, chordP:0.00, gap:0.40, flickP:0.03},
+  NORMAL: {mainP:0.90, offP:0.10, goldP:0.18, longP:0.16, chordP:0.04, gap:0.24, flickP:0.07},
+  HARD:   {mainP:0.97, offP:0.34, goldP:0.26, longP:0.20, chordP:0.12, gap:0.15, flickP:0.11},
+  MASTER: {mainP:1.00, offP:0.55, goldP:0.34, longP:0.22, chordP:0.22, gap:0.10, flickP:0.17}
 };
 function pickLane(rng, last){
   let l = Math.floor(rng()*LANES), n=0;
@@ -654,6 +685,8 @@ function genGridChart(bpm, seconds, diff, seed){
         type='long';
       } else if(strong && rng() < cfg.goldP){
         type='gold';
+      } else if((strong || p===2) && rng() < (cfg.flickP||0)){
+        type='flick';
       }
       if(t + dur < lastEnd[lane] + 0.085) continue;
       notes.push({t, lane, type, dur});
@@ -746,6 +779,8 @@ function genAnalysisChart(AN, diff){
       type='long';
     } else if(strength>0.66 && rng()<cfg.goldP){
       type='gold';
+    } else if(rng()<cfg.flickP){
+      type='flick';
     }
     notes.push({t, lane, type, dur});
     lastEnd[lane] = t+dur;
@@ -764,7 +799,7 @@ const G = {
   diff:'HARD', speed:4.0, sync:0,
   songTime:0, startAt:0, nowT:0, approach:0.8,
   events:[], evIdx:0, fileSource:null, yt:null, ytReady:false,
-  holds:new Map(), flash:new Float32Array(LANES), judge:null, comboPop:0,
+  holds:new Map(), flickPend:new Map(), flickFx:new Float32Array(LANES), flash:new Float32Array(LANES), judge:null, comboPop:0,
   particles:[], rings:[], demoT:0, ended:false, pendingStart:null, ytStartWall:0,
   pillar:new Float32Array(LANES), pads:new Float32Array(LANES),
   fever:0, spec:new Float32Array(30), cutin:null, stageFlash:0, dt:0.016,
@@ -837,7 +872,7 @@ function updateSelUI(){
   }
   $('#titleNow').textContent = s ? `🎵 ${s.title}` : '🎵 노래 를 눌러 곡을 골라';
   $('#hudSong').textContent = s ? `${s.title}` : '—';
-  $('#hudDiff').textContent = G.diff;
+  $('#hudDiff').textContent = G.diff + ' · ' + LANES + 'L';
 }
 function rebuildChart(){
   if(!SEL.song) return;
@@ -1102,10 +1137,49 @@ document.querySelectorAll('#diffRow button').forEach(b=>{
   b.onclick = ()=>{
     G.diff = b.dataset.d;
     document.querySelectorAll('#diffRow button').forEach(x=>x.classList.toggle('on', x===b));
-    $('#hudDiff').textContent = G.diff;
+    updateLaneUI();
     if(SEL.song){ rebuildChart(); }
     else updateSelUI();
   };
+});
+
+/* ───────────── 레인 수 (4 · 5 · 6) ───────────── */
+function updateLaneUI(){
+  const row = $('#laneRow');
+  if(row) row.querySelectorAll('button[data-l]').forEach(b=>b.classList.toggle('on', +b.dataset.l === LANES));
+  const k = $('#laneKeys');
+  if(k) k.textContent = LANE_KEY_TXT[LANES] || '';
+  const d = $('#hudDiff');
+  if(d) d.textContent = G.diff + ' · ' + LANES + 'L';
+}
+function applyLaneCount(n, silent){
+  n = clamp(Math.round(n)||4, 4, 6);
+  const changed = n !== LANES;
+  LANES = n;
+  G.flash = new Float32Array(n);
+  G.pillar = new Float32Array(n);
+  G.pads = new Float32Array(n);
+  G.flickFx = new Float32Array(n);
+  G.holds.clear(); G.flickPend.clear(); kbDown.clear();
+  DEMO = null;
+  try{ localStorage.setItem('rhythm.lanes', String(n)); }catch(e){}
+  if(G.mode === 'playing' || G.mode === 'paused'){
+    // 진행 중이던 판은 정리하고 새 레인으로 다시 시작할 수 있게
+    stopAudio();
+    G.mode='idle'; G.ended=false; G.active=[]; G.next=0; G.pausedT=0;
+    G.particles=[]; G.rings=[]; G.score=0; G.combo=0; G.maxCombo=0; G.life=100;
+    G.counts={PERFECT:0,GREAT:0,GOOD:0,BAD:0,MISS:0}; G.judged=0;
+    G.apAlive=true; G.fcAlive=true; G.fever=0; G.cutin=null; G.judge=null;
+    $('#pause').classList.add('hidden'); hideResult();
+    $('#title').classList.remove('hide'); $('#songBtn').classList.add('pulse');
+    updateHUD(true);
+  }
+  updateLaneUI();
+  if(SEL.song) rebuildChart(); else updateSelUI();
+  if(changed && !silent) toast(n+'레인 모드 · '+(LANE_KEY_TXT[n]||''), 1400);
+}
+document.querySelectorAll('#laneRow button[data-l]').forEach(b=>{
+  b.onclick = ()=>applyLaneCount(+b.dataset.l);
 });
 
 /* ───────────── 시작 / 정지 ───────────── */
@@ -1184,10 +1258,10 @@ function quitToIdle(){
   $('#pause').classList.add('hidden');
   hideResult();
   $('#songBtn').classList.add('pulse');
-  G.active=[]; G.particles=[]; G.rings=[]; G.holds.clear();
+  G.active=[]; G.particles=[]; G.rings=[]; G.holds.clear(); G.flickPend.clear();
   G.fever=0; G.cutin=null; G.stageFlash=0; G.judged=0;
   G.apAlive=true; G.fcAlive=true;
-  G.pillar.fill(0); G.pads.fill(0); G.flash.fill(0); G.spec.fill(0);
+  G.pillar.fill(0); G.pads.fill(0); G.flash.fill(0); G.spec.fill(0); G.flickFx.fill(0);
   updateHUD(true);
 }
 function hideResult(){ $('#result').classList.add('hidden'); }
@@ -1222,13 +1296,13 @@ function beginGame(song, chart){
   hideResult(); $('#pause').classList.add('hidden'); $('#title').classList.add('hide');
   $('#songBtn').classList.remove('pulse');
   G.song = song; G.chart = chart; G.ended = false;
-  G.active = []; G.next = 0; G.holds.clear(); G.particles=[]; G.rings=[];
+  G.active = []; G.next = 0; G.holds.clear(); G.flickPend.clear(); G.particles=[]; G.rings=[];
   G.score = 0; G.combo = 0; G.maxCombo = 0; G.life = 100;
   G.counts = {PERFECT:0,GREAT:0,GOOD:0,BAD:0,MISS:0};
   G.judge = null; G.comboPop = 0; G.flash.fill(0);
   G.fever=0; G.cutin=null; G.stageFlash=0; G.judged=0;
   G.apAlive=true; G.fcAlive=true;
-  G.pillar.fill(0); G.pads.fill(0); G.spec.fill(0);
+  G.pillar.fill(0); G.pads.fill(0); G.spec.fill(0); G.flickFx.fill(0);
   stopAudio();
   G.mode = 'playing';
 
@@ -1316,7 +1390,7 @@ const WIN = {PERFECT:0.055, GREAT:0.100, GOOD:0.150, BAD:0.200};
 function approachNow(){ return clamp(1.9/Math.pow(G.speed, 0.62), 0.17, 2.6); }
 function addParticles(lane, res){
   const x = xAt(lane, 0), y = geo.judgeY;
-  const col = res==='PERFECT'?'#8dffff':res==='GREAT'?'#5fe9ff':res==='GOOD'?'#8cffa8':res==='BAD'?'#ffcf6a':'#ff6b7a';
+  const col = res==='PERFECT'?'#8dffff':res==='GREAT'?'#5fe9ff':res==='GOOD'?'#b9c8ff':res==='BAD'?'#ffcf6a':'#ff6b7a';
   const n = res==='PERFECT'?15:res==='GREAT'?11:8;
   for(let i=0;i<n;i++){
     const a = -Math.PI/2 + (Math.random()-0.5)*2.3;
@@ -1332,6 +1406,23 @@ function addParticles(lane, res){
   if(G.rings.length>28) G.rings.splice(0, G.rings.length-28);
 }
 function flashLane(lane){ G.flash[lane] = 1; G.pillar[lane] = 1; }
+/* 플릭 전용 핑크 스파클 + 빛기둥 */
+function addFlickFx(lane){
+  lane = clamp(lane, 0, LANES-1);
+  G.flickFx[lane] = 1;
+  const x = xAt(lane, 0), y = geo.judgeY, lw = laneWAt(0);
+  for(let i=0;i<16;i++){
+    const a = -Math.PI/2 + (Math.random()-0.5)*1.1;
+    const sp = 200 + Math.random()*330;
+    G.particles.push({x:x+(Math.random()-0.5)*lw*0.52, y:y-4,
+      vx:Math.cos(a)*sp*0.55, vy:Math.sin(a)*sp, life:0.42+Math.random()*0.34, t:0,
+      col: Math.random()<0.38?'#fff2fd':'#ff8de0', sz:1.5+Math.random()*2.6, star:i%4===0});
+  }
+  G.rings.push({x, y, t:0, life:0.44, col:'#ff9ae6', r:8, grow:58, floor:true});
+  G.rings.push({x, y:y-6, t:0, life:0.30, col:'#ffd6f6', r:5, grow:30, floor:false});
+  if(G.particles.length>210) G.particles.splice(0, G.particles.length-210);
+  if(G.rings.length>28) G.rings.splice(0, G.rings.length-28);
+}
 function feverName(lv){ return lv>=3?'MAX FEVER':lv===2?'SUPER FEVER':'FEVER'; }
 function feverSound(lv){
   if(!sfxOn || !AC || AC.state!=='running') return;
@@ -1390,14 +1481,15 @@ function judgeNote(n, res){
   if(res!=='PERFECT') G.apAlive=false;
   if(res==='MISS'||res==='BAD') G.fcAlive=false;
   showJudge(res); flashLane(n.lane); addParticles(n.lane,res);
+  if(n.type==='flick') addFlickFx(n.lane);
   if(res==='PERFECT') G.stageFlash = Math.max(G.stageFlash, 0.13);
-  hitSound(n.lane, n.type==='gold');
+  hitSound(n.lane, n.type==='gold' || n.type==='flick');
   if(res==='MISS'){ try{ navigator.vibrate && navigator.vibrate(12); }catch(e){} }
   updateFever();
   if(G.life<=0) gameOver();
 }
 function showJudge(res){
-  const col = res==='PERFECT'?'#a7ffff':res==='GREAT'?'#4fe6ff':res==='GOOD'?'#8affb4':res==='BAD'?'#ffc861':'#ff6f7d';
+  const col = res==='PERFECT'?'#a7ffff':res==='GREAT'?'#4fe6ff':res==='GOOD'?'#c9b8ff':res==='BAD'?'#ffc861':'#ff6f7d';
   G.judge = {text:res, col, t:0};
 }
 function gameOver(){
@@ -1428,32 +1520,54 @@ function laneFromClientX(cx){
 }
 function nowT(){ return G.songTime - G.sync/1000; }
 
-cv.addEventListener('pointerdown', e=>{
-  if(G.mode !== 'playing') return;
-  e.preventDefault();
-  const lane = laneFromClientX(e.clientX);
-  flashLane(lane);
-  G.pads[lane] = 1;
-  const t = nowT();
+/* ── 입력 판정 (터치 · 키보드 · 플릭) ── */
+const kbDown = new Set();
+const FLICK_DY = -12;            // 위로 12px 이상 그으면 플릭 성공
+function noteAt(lane, t, extra){
   let best=null, bestAbs=9;
   for(const n of G.active){
     if(n.lane!==lane || n.state!==0) continue;
     const d = n.t - t;
-    if(Math.abs(d) <= WIN.BAD + 0.02 && Math.abs(d) < bestAbs){ bestAbs = Math.abs(d); best = n; }
+    if(Math.abs(d) <= WIN.BAD + (extra==null?0.02:extra) && Math.abs(d) < bestAbs){ bestAbs=Math.abs(d); best=n; }
   }
-  if(!best) return;
-  const ad = Math.abs(best.t - t);
-  const res = ad<=WIN.PERFECT?'PERFECT':ad<=WIN.GREAT?'GREAT':ad<=WIN.GOOD?'GOOD':'BAD';
-  judgeNote(best, res);
-  if(best.type==='long' && best.state===1){
-    G.holds.set(e.pointerId, best);
-    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+  return best;
+}
+function resFor(note, t){
+  const ad = Math.abs(note.t - t);
+  return ad<=WIN.PERFECT?'PERFECT':ad<=WIN.GREAT?'GREAT':ad<=WIN.GOOD?'GOOD':'BAD';
+}
+/* 레인을 두드림. 롱노트면 true(홀드 시작) */
+function hitLane(lane, holdId, isKey, clientY){
+  if(G.mode !== 'playing') return false;
+  lane = clamp(lane, 0, LANES-1);
+  flashLane(lane);
+  G.pads[lane] = 1;
+  const t = nowT();
+  const best = noteAt(lane, t);
+  if(!best) return false;
+  if(best.type==='flick'){
+    // 터치: 위로 긁는 순간 판정 / 키보드: 누르는 즉시 판정
+    if(isKey) judgeNote(best, resFor(best, t));
+    else if(G.flickPend.size < 8) G.flickPend.set(holdId, {note:best, lane, t0:t, y0:(clientY==null?null:clientY)});
+    return false;
   }
-});
-function releasePointer(e){
-  const n = G.holds.get(e.pointerId);
+  judgeNote(best, resFor(best, t));
+  if(best.type==='long' && best.state===1){ G.holds.set(holdId, best); return true; }
+  return false;
+}
+function flickMove(e){
+  const p = G.flickPend.get(e.pointerId);
+  if(!p) return;
+  if(p.y0==null){ p.y0 = e.clientY; return; }
+  if(e.clientY - p.y0 > FLICK_DY) return;   // 위쪽으로 충분히 안 긁었으면 대기
+  G.flickPend.delete(e.pointerId);
+  if(p.note.state!==0) return;
+  judgeNote(p.note, resFor(p.note, p.t0));
+}
+function liftHold(holdId){
+  const n = G.holds.get(holdId);
   if(!n) return;
-  G.holds.delete(e.pointerId);
+  G.holds.delete(holdId);
   if(n.state!==1) return;
   const t = nowT();
   if(t < n.t + n.dur - 0.25){
@@ -1464,8 +1578,44 @@ function releasePointer(e){
     completeHold(n);
   }
 }
+
+cv.addEventListener('pointerdown', e=>{
+  if(G.mode !== 'playing') return;
+  e.preventDefault();
+  const lane = laneFromClientX(e.clientX);
+  const held = hitLane(lane, e.pointerId, false, e.clientY);
+  if(held){ try{ cv.setPointerCapture(e.pointerId); }catch(err){} }
+});
+cv.addEventListener('pointermove', e=>{ if(G.mode==='playing') flickMove(e); }, {passive:true});
+function releasePointer(e){
+  G.flickPend.delete(e.pointerId);
+  liftHold(e.pointerId);
+}
 cv.addEventListener('pointerup', releasePointer);
 cv.addEventListener('pointercancel', releasePointer);
+
+/* ── 키보드: 4키 D F J K · 5키 D F G J K · 6키 S D F J K L ── */
+function laneKeyIdx(code){
+  const m = LANE_KEYS[LANES] || [];
+  return m.indexOf(code);
+}
+window.addEventListener('keydown', e=>{
+  if(e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tg = e.target;
+  if(tg && (tg.tagName==='INPUT' || tg.tagName==='TEXTAREA' || tg.isContentEditable)) return;
+  const li = laneKeyIdx(e.code);
+  if(li < 0) return;
+  e.preventDefault();
+  if(kbDown.has(e.code)) return;
+  kbDown.add(e.code);
+  hitLane(li, 'k:'+e.code, true);
+});
+window.addEventListener('keyup', e=>{
+  if(!kbDown.has(e.code)) return;
+  kbDown.delete(e.code);
+  liftHold('k:'+e.code);
+});
+window.addEventListener('blur', ()=>{ for(const c of [...kbDown]) liftHold('k:'+c); kbDown.clear(); });
 
 /* ───────────── 게임 루프 ───────────── */
 let lastTs = 0;
@@ -1627,6 +1777,7 @@ function updateEffects(dt){
     G.flash[i] = Math.max(0, G.flash[i] - dt*4.2);
     G.pillar[i] = Math.max(0, G.pillar[i] - dt*4.6);
     G.pads[i] = Math.max(0, G.pads[i] - dt*5.5);
+    G.flickFx[i] = Math.max(0, G.flickFx[i] - dt*3.2);
   }
   if(G.judge){ G.judge.t += dt; if(G.judge.t > 0.55) G.judge=null; }
   G.comboPop = Math.max(0, G.comboPop - dt*4);
@@ -1696,6 +1847,7 @@ function noteSprite(kind){
   const g=c.getContext('2d');
   const pal = kind==='gold' ? ['#fff8d6','#ffd24a','#c28000']
             : kind==='long' ? ['#eafff5','#5cff9a','#0a9e63']
+            : kind==='flick' ? ['#fff0fd','#ff8de0','#a01e86']
             : ['#f4ffff','#6ef0ff','#0b8bb4'];
   const x0=14, x1=242, y0=9, y1=47, rad=9;
   // 은은한 글로우
@@ -2026,7 +2178,7 @@ function drawField(){
   }
 
   // 레인 구분선
-  ctx.globalAlpha=0.16; ctx.strokeStyle='#a8f4ff'; ctx.lineWidth=1;
+  ctx.globalAlpha=0.20; ctx.strokeStyle='#a8f4ff'; ctx.lineWidth=1;
   for(let i=1;i<LANES;i++){
     ctx.beginPath();
     ctx.moveTo(W/2+(i/LANES-.5)*2*geo.hwT,ty);
@@ -2050,11 +2202,27 @@ function drawField(){
     const fl=G.pillar[lane];
     if(fl<=0.01) continue;
     const spr=pillarSprite(TC[lane%3]);
-    const w=laneWAt(0)*0.92;
+    const w=laneWAt(0)*0.95;
     const top=yAt(0.46);
     ctx.save(); ctx.globalCompositeOperation='lighter';
     ctx.globalAlpha=Math.min(1,fl*0.42);
     ctx.drawImage(spr, xAt(lane,0)-w/2, top, w, jy-top);
+    ctx.restore();
+  }
+  // 플릭 빛기둥 (핑크, 위로 솟음)
+  for(let lane=0;lane<LANES;lane++){
+    const fl=G.flickFx[lane];
+    if(fl<=0.01) continue;
+    const w=laneWAt(0)*0.78, top=yAt(0.40);
+    const fg=ctx.createLinearGradient(0,top,0,jy);
+    fg.addColorStop(0,'rgba(255,120,220,0)');
+    fg.addColorStop(.55,'rgba(255,150,230,'+(0.26*fl).toFixed(3)+')');
+    fg.addColorStop(.94,'rgba(255,214,247,'+(0.60*fl).toFixed(3)+')');
+    fg.addColorStop(1,'rgba(255,120,220,0)');
+    ctx.save(); ctx.globalCompositeOperation='lighter';
+    ctx.fillStyle=fg; ctx.fillRect(xAt(lane,0)-w/2, top, w, jy-top);
+    ctx.globalAlpha=0.55*fl; ctx.fillStyle='#ffe9fb';
+    ctx.fillRect(xAt(lane,0)-w*0.5, jy-7, w*0.5, 1.6);
     ctx.restore();
   }
 
@@ -2106,9 +2274,9 @@ function drawField(){
   }
   ctx.restore();
 
-  // 하단 슬림 글래스 터치 패드
+  // 하단 슬림 글래스 터치 패드 (확장된 트랙 폭에 맞춤)
   for(let lane=0;lane<LANES;lane++){
-    const cx=xAt(lane,0), pw=laneWAt(0)*0.88;
+    const cx=xAt(lane,0), pw=laneWAt(0)*0.96;
     const press=G.pads[lane]||0;
     const top=jy+8+press*3;
     const ph=33*(1-press*0.14);
@@ -2144,44 +2312,54 @@ function drawNotes(list, now, demo){
     if(kEnd<-0.05) continue;
     const f=fOf(Math.max(0,k));
     const x=xAt(n.lane,f), y=yAt(f), lw=laneWAt(f);
-    const col = n.type==='gold'?[255,214,88] : n.type==='long'?[92,255,160] : [86,238,255];
+    const col = n.type==='gold'?[255,214,88] : n.type==='long'?[92,255,160] : n.type==='flick'?[255,140,232] : [86,238,255];
     const a0 = demo?0.55:1;
 
     if(n.type==='long'){
       const f2=fOf(Math.max(0,kEnd));
       const x2=xAt(n.lane,f2), y2=yAt(f2), w2=laneWAt(f2);
-      const rw1=lw*0.42, rw2=w2*0.42;
+      const rw1=lw*0.47, rw2=w2*0.47;
       ctx.save(); ctx.globalCompositeOperation='lighter';
       const rg=ctx.createLinearGradient(x-rw1,y,x+rw1,y);
       rg.addColorStop(0,'rgba(20,255,150,0)');
-      rg.addColorStop(.24,'rgba(40,255,150,'+(0.55*a0)+')');
-      rg.addColorStop(.5,'rgba(190,255,225,'+(0.85*a0)+')');
-      rg.addColorStop(.76,'rgba(40,255,150,'+(0.55*a0)+')');
+      rg.addColorStop(.22,'rgba(40,255,150,'+(0.62*a0)+')');
+      rg.addColorStop(.5,'rgba(190,255,225,'+(0.88*a0)+')');
+      rg.addColorStop(.78,'rgba(40,255,150,'+(0.62*a0)+')');
       rg.addColorStop(1,'rgba(20,255,150,0)');
       ctx.beginPath();
       ctx.moveTo(x2-rw2,y2); ctx.lineTo(x2+rw2,y2); ctx.lineTo(x+rw1,y); ctx.lineTo(x-rw1,y); ctx.closePath();
       ctx.fillStyle=rg; ctx.fill();
       // 흐르는 코어
-      ctx.globalAlpha=0.9*a0;
-      ctx.strokeStyle='rgba(235,255,245,.95)'; ctx.lineWidth=Math.max(1.2,lw*0.028);
+      ctx.globalAlpha=0.62*a0;
+      ctx.strokeStyle='rgba(235,255,245,.9)'; ctx.lineWidth=Math.max(1.1,lw*0.028);
       ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x,y); ctx.stroke();
-      // 리본 무늬
-      ctx.globalAlpha=0.5*a0; ctx.strokeStyle='rgba(180,255,215,.7)'; ctx.lineWidth=1.4;
-      const segs=Math.max(2,Math.min(10,Math.round((n.dur||0)/(60/((G.song&&G.song.bpm)||120)))+1));
-      for(let s=1;s<segs;s++){
-        const kk=s/segs, ff=lerp(f2,f,kk);
-        const xx=xAt(n.lane,ff), yy=yAt(ff), ww=laneWAt(ff)*0.26;
-        ctx.beginPath(); ctx.moveTo(xx-ww,yy); ctx.lineTo(xx+ww,yy); ctx.stroke();
-      }
+      // 막대 좌우 엣지 — 초록 홀드 막대 하나로만 보이게(별도 틱/무늬 없음)
+      ctx.globalAlpha=0.55*a0; ctx.strokeStyle='rgba(150,255,205,.75)'; ctx.lineWidth=1.1;
+      ctx.beginPath(); ctx.moveTo(x2-rw2,y2); ctx.lineTo(x-rw1,y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x2+rw2,y2); ctx.lineTo(x+rw1,y); ctx.stroke();
       ctx.restore();
     }
 
     // 헤드
     const spr=noteSprite(n.type);
-    const w=lw*(n.type==='gold'?1.02:0.98), h=w*(n.type==='gold'?0.245:0.222);
+    const w=lw*(n.type==='gold'?1.0:0.99), h=w*(n.type==='gold'?0.245:n.type==='flick'?0.238:0.222);
     ctx.save(); ctx.globalCompositeOperation='lighter';
-    glow(x,y,w*0.66,col,(n.type==='gold'?0.42:0.30)*a0);
+    glow(x,y,w*0.68,col,(n.type==='gold'?0.42:n.type==='flick'?0.46:0.30)*a0);
     ctx.restore();
+
+    if(n.type==='flick'){
+      // 위로 슬라이딩 표시 (상향 화살표)
+      const ah = Math.max(9, h*1.35), aw = w*0.17, ay = y - h*0.52;
+      ctx.save(); ctx.globalCompositeOperation='lighter';
+      ctx.lineJoin='round'; ctx.lineCap='round';
+      ctx.globalAlpha=0.95*a0; ctx.strokeStyle='rgba(255,232,251,.96)';
+      ctx.lineWidth=Math.max(2.2,w*0.052);
+      ctx.beginPath(); ctx.moveTo(x-aw, ay); ctx.lineTo(x, ay-ah); ctx.lineTo(x+aw, ay); ctx.stroke();
+      ctx.globalAlpha=0.5*a0; ctx.strokeStyle='rgba(255,120,220,.9)';
+      ctx.lineWidth=Math.max(1.2,w*0.026);
+      ctx.beginPath(); ctx.moveTo(x-aw*0.56, ay+h*0.2); ctx.lineTo(x, ay-ah*0.4); ctx.lineTo(x+aw*0.56, ay+h*0.2); ctx.stroke();
+      ctx.restore(); ctx.globalAlpha=1;
+    }
 
     if(n.type==='gold'){
       const st=starSprite([255,236,150]);
@@ -2455,6 +2633,7 @@ function resumeGame(){
 /* 초기화 */
 resize();
 G.chart = [];
+updateLaneUI();
 updateSelUI();
 applySfx();
 (function initSel(){
@@ -2485,6 +2664,7 @@ window.RHYTHM = {
             const x = xAt(n.lane,0), id = 600 + n.lane;
             fire('pointerdown', x, jy-2, id);
             if(n.type==='long') holds.set(n, {until:n.t+n.dur, id});
+            else if(n.type==='flick'){ fire('pointermove', x, jy-32, id); fire('pointerup', x, jy-32, id); }
             else fire('pointerup', x, jy-2, id);
           }
         }
@@ -2501,6 +2681,10 @@ window.RHYTHM = {
       .map(n=>({t:n.t, lane:n.lane, type:n.type, dur:n.dur}));
   },
   judgeY(){ return geo.judgeY; },
+  get lanes(){ return LANES; },
+  setLanes(n){ applyLaneCount(n, true); return LANES; },
+  trackRect(){ return {left:W/2-geo.hwB, right:W/2+geo.hwB, width:geo.hwB*2, topW:geo.hwT*2, screenW:W, laneW:laneWAt(0)}; },
+  keyForLane(i){ return (LANE_KEYS[LANES]||[])[i] || ''; },
   endNow(){ if(!G.ended) gameOver(); },
   feverNow(lv){ G.fever=clamp(lv|0,0,3); if(G.fever>0) triggerFever(G.fever); }
 };
