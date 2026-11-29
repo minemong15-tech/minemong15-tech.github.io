@@ -7902,6 +7902,45 @@
     .mfs-line{font-size:10px; line-height:1.5}
   }
 
+  /* ── 📖 도감(#mArchive) — 문구·칩 정리, 한 줄 탭 ────────────── */
+  #mArchive .sheet-head{margin-bottom:8px}
+  #mArchive .sheet-head h2{font-size:21px}
+  #mArchive .sheet-head p{font-size:10.5px}
+  #mArchive .arc-top{margin-bottom:8px}
+  #mArchive .arc-count{font-size:12px}
+  #mArchive .arc-mile{margin:0 0 9px; padding:9px 11px}
+  #mArchive .mile-top{gap:7px}
+  #mArchive .mile-k{font-size:9px}
+  #mArchive .mile-own{font-size:12px}
+  #mArchive .mile-next{font-size:8.5px}
+  #mArchive .mile-chips{
+    flex-wrap:nowrap; overflow-x:auto; gap:5px; padding:1px 1px 3px;
+    scrollbar-width:none; -ms-overflow-style:none;
+  }
+  #mArchive .mile-chips::-webkit-scrollbar{display:none}
+  #mArchive .mile-chip{flex:0 0 auto; padding:4px 8px; font-size:8.5px; line-height:1.25}
+  #mArchive .mile-chip b{font-size:9.5px}
+  #mArchive .mile-chip em{font-size:7.5px}
+  #mArchive .arc-search{margin-bottom:8px}
+  #mArchive .arc-filters{
+    flex-wrap:nowrap; overflow-x:auto; gap:5px; margin:0 0 8px; padding-bottom:3px;
+    scrollbar-width:none; -ms-overflow-style:none;
+  }
+  #mArchive .arc-filters::-webkit-scrollbar{display:none}
+  #mArchive .arc-filters .gfchip{flex:0 0 auto; padding:4px 9px; font-size:9.5px}
+  #mArchive .arc-tabs{
+    flex-wrap:nowrap; overflow-x:auto; gap:5px; margin:0 0 10px; padding-bottom:2px;
+    scrollbar-width:none; -ms-overflow-style:none;
+  }
+  #mArchive .arc-tabs::-webkit-scrollbar{display:none}
+  #mArchive .arc-tab{flex:0 0 auto; padding:5px 10px; font-size:10px}
+  #mArchive .arc-tab.add{padding:5px 9px}
+  #mArchive .arc-grid{gap:8px}
+  @media (max-width:640px){
+    #mArchive .arc-card .when{display:none}
+    #mArchive .arc-card .body{padding:7px 8px 8px}
+  }
+
   /* ── 👤 인물 카드 상세(#mReader) — 핵심만, 스크롤 부담 ↓ ──────── */
   .reader-hero{grid-template-columns:118px minmax(0,1fr); gap:14px; margin-bottom:12px; align-items:flex-start}
   .reader-hero .arch{width:100%; max-width:118px}
@@ -8294,8 +8333,8 @@
     <div class="sheet-head">
       <div>
         <span class="kicker">MY ARCHIVE</span>
-        <h2 id="arTitle">내가 배운 인물 도감</h2>
-        <p>체크한 인물은 이름과 한 줄 소개로 남습니다. 카드를 누르면 명언·과정·영상·업적을 다시 읽을 수 있습니다.</p>
+        <h2 id="arTitle">📖 도감</h2>
+        <p>모은 인물을 한눈에 · 카드를 누르면 상세</p>
       </div>
       <button class="close" type="button" data-close aria-label="닫기">✕</button>
     </div>
