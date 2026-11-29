@@ -6141,7 +6141,7 @@
     position:fixed; z-index:45;
     left:calc(10px + env(safe-area-inset-left,0px)); top:50%;
     transform:translateY(-50%);
-    display:flex; padding:8px 7px; border-radius:16px;
+    display:flex; flex-direction:column; gap:6px; padding:8px 7px; border-radius:16px;
     background:rgba(9,20,15,.86);
     border:1px solid rgba(110,231,168,.3);
     box-shadow:0 20px 44px -20px #000, 0 0 0 1px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
@@ -6486,6 +6486,213 @@
     .arank-badge{ width:118px }
     .arv-mid{ flex:1 1 100% }
     .cc-name{ font-size:clamp(20px,7vw,30px) }
+  }
+
+/* ==RUNE:V2063== 룬 UI — 자동 패치 표식 (지우지 마세요) */
+
+  /* ═══════════════════════════════════════════════════════════════
+     🔮 룬 (RUNE) — 2026-11-29 · v2063
+     왼쪽 독의 '🌿 에덴 합성' 바로 아래 '🔮 룬' · 뽑기 · 레벨업 · 장착
+     · 모든 카드·결과·상세에서 가운데 문양(SVG 엠블럼)이 선명하게 보인다
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* 왼쪽 독 — 에덴 위, 룬 아래로 세로 정렬 */
+  .edn-dock{ flex-direction:column; gap:6px }
+  .edn-dock-btn.rn-dock{ border-color:rgba(150,170,255,.36); color:#e8ecff }
+  .edn-dock-btn.rn-dock .edn-dock-ic{ filter:drop-shadow(0 0 7px rgba(140,160,255,.85)) }
+  .edn-dock-btn.rn-dock.on{
+    border-color:rgba(180,170,255,.8);
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(150,140,255,.36), transparent 70%),
+      linear-gradient(165deg,#171a35,#0a0b16);
+    box-shadow:0 0 26px -10px rgba(150,140,255,.95), inset 0 1px 0 rgba(255,255,255,.12)
+  }
+  .edn-state.rn{ border-color:rgba(160,160,255,.5); color:#cfd2ff }
+  .edn-state.rn.open{ background:linear-gradient(100deg,#e6e6ff,#9d94ff); color:#120f26; border-color:transparent }
+
+  /* ── 룬 창 ── */
+  .rn-sheet{ position:relative }
+  .rn-wal{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 12px }
+  .rn-w{ display:inline-flex; align-items:center; gap:6px; min-width:0;
+    border:1px solid rgba(255,255,255,.07); border-radius:11px; padding:6px 10px;
+    background:rgba(255,255,255,.025); font-size:11px; color:#9aa1ad }
+  .rn-w i{ font-style:normal; font-size:13px }
+  .rn-w b{ font-family:var(--serif); font-size:13.5px; color:#f0e7d6; font-variant-numeric:tabular-nums }
+  .rn-w em{ font-style:normal; font-size:9.5px; color:#6b7280 }
+
+  .rn-pull{ display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:7px }
+  .rn-pbtn{ position:relative; min-width:0; padding:10px 4px 9px; border-radius:13px; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center;
+    border:1px solid rgba(160,150,255,.3); color:#dcd9f0;
+    background:radial-gradient(120% 90% at 50% 0%, rgba(140,130,255,.18), transparent 72%), linear-gradient(170deg,#151a2c,#0a0c14);
+    transition:transform .13s cubic-bezier(.2,1.6,.4,1), box-shadow .2s, border-color .2s, opacity .2s }
+  .rn-pbtn b{ font-family:var(--serif); font-size:14px; letter-spacing:.02em; color:#f4f0ff }
+  .rn-pbtn span{ font-size:9.5px; color:#a9b1c6; font-variant-numeric:tabular-nums }
+  .rn-pbtn i{ position:absolute; top:-7px; left:50%; transform:translateX(-50%);
+    font-style:normal; font-size:8.5px; font-weight:800; letter-spacing:.04em; white-space:nowrap;
+    padding:1.5px 6px; border-radius:99px; color:#160f2c; background:linear-gradient(100deg,#e9e4ff,#b3a6ff);
+    box-shadow:0 3px 12px -4px rgba(150,140,255,.9) }
+  .rn-pbtn.hot{ border-color:rgba(190,175,255,.55); background:radial-gradient(120% 90% at 50% 0%, rgba(170,150,255,.28), transparent 72%), linear-gradient(170deg,#1b1c38,#0b0c18) }
+  .rn-pbtn:active{ transform:scale(.96) }
+  .rn-pbtn[disabled]{ opacity:.42; cursor:default }
+  .rn-free{ margin:8px 0 14px; font-size:10px; color:#6b7280; text-align:center }
+  .rn-free b{ color:#cfd2ff }
+
+  .rn-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:8px }
+  .rn-card{ position:relative; min-width:0; padding:7px 5px 6px; border-radius:14px; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center;
+    border:1px solid color-mix(in srgb, var(--rc) 34%, transparent);
+    background:
+      radial-gradient(120% 88% at 50% 0%, color-mix(in srgb, var(--rc) 17%, transparent), transparent 70%),
+      linear-gradient(170deg,#111827,#080b11);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+    transition:transform .13s cubic-bezier(.2,1.6,.4,1), box-shadow .2s, border-color .2s, opacity .2s }
+  .rn-card:active{ transform:scale(.95) }
+  .rn-card.lock{ opacity:.34; filter:saturate(.35) }
+  .rn-card.res{ border-color:var(--rc); box-shadow:0 0 24px -10px var(--rc), inset 0 1px 0 rgba(255,255,255,.09) }
+  .rn-card .rn-svg{ width:100%; max-width:62px; aspect-ratio:1/1; display:block; height:auto }
+  .rn-card .rn-nm{ font-size:9px; line-height:1.22; color:#e8e2d4; max-width:100%;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all }
+  .rn-card .rn-rt{ font-size:7.5px; letter-spacing:.06em; color:var(--rc); opacity:.9 }
+  .rn-card .rn-lvb{ position:absolute; top:4px; right:4px; min-width:20px; padding:0 4px; height:15px;
+    display:flex; align-items:center; justify-content:center; border-radius:99px;
+    font-size:8px; font-weight:800; letter-spacing:0;
+    background:var(--rc); color:#0a0d14 }
+  .rn-card.lock .rn-lvb{ background:rgba(255,255,255,.14); color:#cfd4de }
+  .rn-card .rn-eqm{ position:absolute; top:4px; left:4px; font-size:7.5px; font-weight:800;
+    padding:1px 4px; border-radius:6px; background:rgba(6,10,16,.82); color:var(--rc); border:1px solid var(--rc) }
+  .rn-card.res .rn-eqm{ background:var(--rc); color:#0a0d14 }
+  /* 상세를 열면 뽑기 줄을 감춰 상세가 화면 위쪽에서 시작한다 */
+  .sheet.rn-det .rn-pull, .sheet.rn-det .rn-free{ display:none }
+  .rn-empty{ margin:16px 0 6px; text-align:center; font-size:11px; color:#6b7280 }
+  .rn-empty b{ color:#cfd2ff }
+
+  /* ── 상세 ── */
+  .rn-back{ display:inline-flex; align-items:center; gap:4px; margin:0 0 10px; padding:5px 10px;
+    border-radius:9px; cursor:pointer; font-size:10.5px; color:#a9b1c6;
+    border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03) }
+  .rn-back:hover{ color:#e8e2d4; border-color:rgba(255,255,255,.16) }
+  .rn-dtop{ display:flex; gap:13px; align-items:center; padding:12px; border-radius:16px;
+    border:1px solid color-mix(in srgb, var(--rc) 32%, transparent);
+    background:radial-gradient(120% 90% at 18% 0%, color-mix(in srgb, var(--rc) 16%, transparent), transparent 66%), rgba(255,255,255,.015) }
+  .rn-dem{ flex:0 0 104px; width:104px; position:relative }
+  .rn-dem .rn-svg{ width:100%; height:auto; display:block; filter:drop-shadow(0 6px 18px rgba(0,0,0,.6)) }
+  .rn-dinfo{ flex:1; min-width:0 }
+  .rn-dinfo .rd-k{ font-size:8.5px; letter-spacing:.16em; color:var(--rc); opacity:.9 }
+  .rn-dinfo h3{ margin:3px 0 0; font-family:var(--serif); font-size:17px; font-weight:600; color:#f4ecdd; word-break:keep-all }
+  .rn-dinfo .rd-en{ margin:2px 0 0; font-size:8.5px; letter-spacing:.18em; color:#6b7280 }
+  .rn-dinfo .rd-own{ margin:7px 0 0; font-size:10.5px; line-height:1.5; color:#9aa1ad }
+  .rn-dinfo .rd-own b{ color:#e8e2d4 }
+  .rn-res-chip{ display:inline-block; margin-top:6px; font-size:9px; font-weight:800; letter-spacing:.02em;
+    padding:2px 7px; border-radius:99px; color:#0a0d14; background:linear-gradient(100deg,#fff5d6,var(--rc)) }
+
+  .rn-lvrow{ display:flex; align-items:center; gap:9px; margin:13px 0 4px }
+  .rn-lvrow b{ font-family:var(--serif); font-size:15px; color:#f0e7d6 }
+  .rn-dots{ display:flex; gap:3px; flex:1; min-width:0 }
+  .rn-dots i{ flex:1; height:5px; border-radius:99px; background:rgba(255,255,255,.09) }
+  .rn-dots i.on{ background:linear-gradient(90deg,var(--rc),#fff6dd) }
+  .rn-lvrow span{ font-size:9.5px; color:#6b7280 }
+
+  .rn-stats{ margin:10px 0 0; border-top:1px solid rgba(255,255,255,.06) }
+  .rn-st{ display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px dashed rgba(255,255,255,.055) }
+  .rn-st .k{ flex:0 0 66px; font-size:10.5px; color:#a9b0bd; white-space:nowrap }
+  .rn-st .bar{ flex:1; min-width:0; height:6px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden }
+  .rn-st .bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--rc),#fff6dd); transition:width .45s cubic-bezier(.2,.8,.2,1) }
+  .rn-st .v{ flex:0 0 46px; text-align:right; font-family:var(--serif); font-size:12.5px; color:#f2ead9; font-variant-numeric:tabular-nums }
+  .rn-st .nx{ flex:0 0 40px; text-align:right; font-size:9.5px; color:#7ecf9b; font-variant-numeric:tabular-nums }
+  .rn-st .nx.max{ color:#6b7280 }
+
+  .rn-act{ display:flex; gap:8px; margin:14px 0 0; flex-wrap:wrap }
+  .rn-go{ flex:1 1 150px; min-width:0; padding:11px 12px; border-radius:13px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    border:1px solid rgba(190,175,255,.5); color:#141024; font-weight:800; font-size:12.5px;
+    background:linear-gradient(100deg,#e9e4ff,#a99bff); font-family:var(--sans);
+    box-shadow:0 12px 30px -16px rgba(150,140,255,.9) }
+  .rn-go[disabled]{ opacity:.4; box-shadow:none; cursor:default }
+  .rn-go small{ font-weight:600; font-size:10px; opacity:.72 }
+  .rn-uneq{ flex:0 0 auto; padding:11px 14px; border-radius:13px; cursor:pointer; font-size:11.5px;
+    border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:#c9cfda }
+
+  .rn-sec{ margin:16px 0 0 }
+  .rn-sec h4{ margin:0 0 7px; font-size:11px; letter-spacing:.06em; color:#9aa1ad; font-weight:700 }
+  .rn-sec h4 b{ color:#e8e2d4 }
+  .rn-eqnow{ display:flex; align-items:center; gap:8px; padding:9px 11px; border-radius:12px;
+    border:1px solid color-mix(in srgb, var(--rc) 40%, transparent); background:rgba(255,255,255,.03); font-size:11px; color:#dfe4ee }
+  .rn-eqnow .rn-eqf{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .rn-eqnow b{ color:#f4ecdd }
+  .rn-eqnow .rn-eqp{ font-family:var(--serif); color:#cfd2ff; font-size:11.5px }
+  .rn-search{ width:100%; margin:0 0 8px; padding:9px 11px; border-radius:11px; font-family:var(--sans); font-size:12px;
+    border:1px solid rgba(255,255,255,.09); background:rgba(255,255,255,.03); color:#e8e2d4; outline:none }
+  .rn-search:focus{ border-color:rgba(160,150,255,.55) }
+  .rn-eqlist{ display:flex; flex-direction:column; gap:5px; max-height:260px; overflow:auto; padding-right:2px }
+  .rn-frow{ display:flex; align-items:center; gap:8px; padding:7px 9px; border-radius:11px;
+    border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02); cursor:pointer; text-align:left;
+    color:#cfd4de; font-size:11px; min-width:0 }
+  .rn-frow:hover{ border-color:rgba(160,150,255,.4); background:rgba(150,140,255,.07) }
+  .rn-frow .fr-n{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .rn-frow .fr-n em{ font-style:normal; font-size:8.5px; color:#6b7280; margin-left:4px }
+  .rn-frow .fr-p{ font-family:var(--serif); font-size:11px; color:#c8cfe0; font-variant-numeric:tabular-nums }
+  .rn-frow .fr-g{ font-size:8.5px; font-weight:800; padding:1px 5px; border-radius:6px; background:rgba(255,255,255,.06); color:#9aa1ad }
+  .rn-frow.have{ border-color:rgba(160,150,255,.42) }
+  .rn-frow.have .fr-g{ background:rgba(160,150,255,.2); color:#cfd2ff }
+  .rn-more{ margin:7px 0 0; font-size:9.5px; color:#6b7280; text-align:center }
+
+  /* ── 뽑기 연출 ── */
+  .rn-fx{ position:absolute; inset:0; z-index:3; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:16px; overflow:hidden;
+    background:radial-gradient(circle at 50% 46%, rgba(34,28,72,.95), rgba(4,5,8,.97) 62%);
+    animation:fade .18s ease }
+  .rn-fx[hidden]{ display:none }
+  .rnfx-ring{ position:relative; width:min(58vw,210px); aspect-ratio:1/1; display:grid; place-items:center }
+  .rnfx-ring i{ position:absolute; inset:0; border-radius:50%; border:1px solid rgba(180,170,255,.45) }
+  .rnfx-ring i:nth-child(1){ border-style:dashed; animation:rnspin 2.6s linear infinite }
+  .rnfx-ring i:nth-child(2){ inset:14%; border-color:rgba(240,196,105,.5); animation:rnspin 1.8s linear infinite reverse }
+  .rnfx-ring i:nth-child(3){ inset:27%; border-color:rgba(255,255,255,.22); animation:rnpulse 1.4s ease-in-out infinite }
+  .rnfx-ring b{ position:relative; font-size:min(76px,15vw); line-height:1;
+    filter:drop-shadow(0 0 26px rgba(170,160,255,.95)) drop-shadow(0 0 8px rgba(255,255,255,.7));
+    animation:rnpulse 1.1s ease-in-out infinite }
+  .rnfx-ring::before{ content:""; position:absolute; inset:-12%; border-radius:50%;
+    background:radial-gradient(circle, rgba(170,160,255,.22), transparent 62%) }
+  .rnfx-t{ margin:0; font-size:11px; letter-spacing:.14em; color:#b9bdf0; text-align:center }
+  .rnfx-t b{ color:#fff6dd; font-family:var(--serif) }
+  .rnfx-skip{ font-size:9.5px; color:#6b7280 }
+  @keyframes rnspin{ to{ transform:rotate(360deg) } }
+  @keyframes rnpulse{ 0%,100%{ opacity:.72; transform:scale(.97) } 50%{ opacity:1; transform:scale(1.04) } }
+
+  /* ── 뽑기 결과 ── */
+  .rn-res{ position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; align-items:center;
+    gap:11px; padding:22px 16px 26px; overflow:auto; background:#05070b; animation:fade .2s ease }
+  .rn-res[hidden]{ display:none }
+  .rn-rtop{ display:flex; flex-direction:column; align-items:center; gap:3px }
+  .rn-rtop .rk{ font-size:9px; letter-spacing:.24em; color:#8d94b8 }
+  .rn-rtop b{ font-family:var(--serif); font-size:17px; color:#f6f0e2 }
+  .rn-rgrid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:100%; max-width:420px; align-items:start }
+  .rn-rgrid.one{ grid-template-columns:minmax(0,152px); justify-content:center }
+  .rn-rgrid.five{ grid-template-columns:repeat(3,minmax(0,1fr)); max-width:330px }
+  .rn-res .rn-card{ animation:rnpop .46s cubic-bezier(.2,1.5,.42,1) both; cursor:default;
+    padding:5px 4px 6px; gap:2px }
+  .rn-res .rn-card .rn-svg{ max-width:46px }
+  .rn-res .rn-card .rn-nm{ font-size:8.5px; line-height:1.2; -webkit-line-clamp:2 }
+  .rn-res .rn-card .rn-rt{ display:none }
+  .rn-res .rn-card .rn-lvb{ font-size:7px; height:13px; min-width:18px; top:3px; right:3px }
+  /* 결과 카드의 획득 표시는 카드 아래 흐름에 둔다(이름을 가리지 않게) */
+  .rn-res .rn-card .rn-new{ position:static; transform:none; margin-top:1px; white-space:nowrap }
+  .rn-res .rn-card .rn-eqm{ position:static; margin-top:1px }
+  @keyframes rnpop{ from{ opacity:0; transform:translateY(10px) scale(.86) } to{ opacity:1; transform:none } }
+  .rn-rfoot{ margin-top:2px; display:flex; flex-direction:column; align-items:center; gap:4px }
+  .rn-rfoot span{ font-size:10px; color:#7b8398 }
+  .rn-rok{ margin-top:4px; padding:10px 30px; border-radius:12px; cursor:pointer; font-size:12.5px; font-weight:800;
+    border:1px solid rgba(190,175,255,.5); color:#141024; background:linear-gradient(100deg,#e9e4ff,#a99bff) }
+  .rn-new{ position:absolute; bottom:4px; left:50%; transform:translateX(-50%);
+    font-size:7.5px; font-weight:800; letter-spacing:.06em; padding:1px 5px; border-radius:6px;
+    background:linear-gradient(100deg,#ffe9a8,#ffb347); color:#231508 }
+
+  @media (max-width:400px){
+    .rn-grid{ grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:7px }
+    .rn-dem{ flex:0 0 92px; width:92px }
+    .rn-dinfo h3{ font-size:15.5px }
+    .rn-st .k{ flex:0 0 58px; font-size:10px }
+    .rn-pbtn b{ font-size:13px }
   }
 
 </style>
@@ -7739,6 +7946,64 @@
     <span class="edn-dock-lb">에덴<br>합성</span>
     <b class="edn-state" id="ednState">0/7</b>
   </button>
+<!-- ==RUNE:V2063== 룬 독 버튼 -->
+  <button class="edn-dock-btn rn-dock" id="sdRune" type="button" aria-label="룬 열기" title="룬 · 문양 뽑기 / 레벨업 / 장착">
+    <span class="edn-dock-ic" aria-hidden="true">🔮</span>
+    <span class="edn-dock-lb">룬</span>
+    <b class="edn-state rn" id="rnState">0</b>
+  </button>
+</div>
+
+<!-- ==RUNE:V2063== 룬 창 -->
+<!-- 🔮 룬 (RUNE) — 인물 문양 룬 · 뽑기 · 레벨업 · 장착 -->
+<div class="modal" id="mRune" role="dialog" aria-modal="true" aria-labelledby="rnTitle">
+  <div class="sheet wide rn-sheet">
+    <div class="sheet-head">
+      <div>
+        <span class="kicker">RUNE ATELIER · 공명</span>
+        <h2 id="rnTitle">🔮 룬</h2>
+        <p>인물의 특징을 새긴 룬. 룬마다 <b>공격 · 체력 · 치명타 · 흡혈 · 쿨감</b>이 붙고, <b>같은 인물</b>에게 장착하면 <b>전용 공명 +15%</b>.</p>
+      </div>
+      <button class="close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+
+    <div class="rn-wal">
+      <span class="rn-w"><i>🪙</i><b id="rnCoin">0</b></span>
+      <span class="rn-w"><i>🎟️</i><b id="rnTicket">0</b><em>룬 뽑기권</em></span>
+      <span class="rn-w"><i>🔮</i><b id="rnOwn">0</b><em>보유 룬</em></span>
+      <span class="rn-w"><i>✦</i><b id="rnPity">0</b><em>전설 보장까지</em></span>
+    </div>
+
+    <div class="rn-pull" id="rnPull">
+      <button type="button" class="rn-pbtn" data-rnpull="1"><b>1회</b><span id="rnC1">🪙 300</span></button>
+      <button type="button" class="rn-pbtn" data-rnpull="5"><b>5회</b><span id="rnC5">🪙 1,350</span></button>
+      <button type="button" class="rn-pbtn hot" data-rnpull="10"><b>10회</b><span id="rnC10">🪙 2,550</span><i>정교+ 보장</i></button>
+    </div>
+    <p class="rn-free" id="rnFree">🎟️ 룬 뽑기권이 있으면 코인보다 먼저 씁니다 · 매일 자정에 무료 <b>3장</b>이 채워집니다</p>
+
+    <div id="rnGridWrap">
+      <div class="rn-grid" id="rnGrid"></div>
+      <p class="rn-empty" id="rnEmpty" hidden>아직 룬이 없습니다. 위의 <b>룬 뽑기</b>로 첫 문양을 얻어 보세요.</p>
+    </div>
+
+    <div id="rnDetail" hidden>
+      <button type="button" class="rn-back" id="rnBack">‹ 룬 목록</button>
+      <div id="rnDetailBody"></div>
+    </div>
+  </div>
+
+  <div class="rn-fx" id="rnFx" hidden>
+    <div class="rnfx-ring"><i></i><i></i><i></i><b id="rnFxCore">🔮</b></div>
+    <p class="rnfx-t" id="rnFxT">룬 문양을 새기는 중…</p>
+    <span class="rnfx-skip">화면을 누르면 바로 결과</span>
+  </div>
+
+  <div class="rn-res" id="rnRes" hidden>
+    <div class="rn-rtop"><span class="rk" id="rnResK">RUNE SUMMON</span><b id="rnResT">룬 결과</b></div>
+    <div class="rn-rgrid" id="rnResGrid"></div>
+    <div class="rn-rfoot"><span id="rnResFoot"></span></div>
+    <button type="button" class="rn-rok" id="rnResOk">확인</button>
+  </div>
 </div>
 
 <!-- 🧭 역사 원정 파견 -->
@@ -10183,6 +10448,13 @@ function portraitSVG(fig, fit, alt) {
     try { return LI.bonus(fid); } catch (e) { return null; }
   }
 
+  /* 🔮 룬(장착) 보너스 — app.js 의 window.LegacyRunes 가 계산한다 */
+  function runeBonusOf(fid) {
+    var LR = window.LegacyRunes;
+    if (!LR || !LR.bonus) return null;
+    try { return LR.bonus(fid); } catch (e) { return null; }
+  }
+
   function figStats(f) {
     var g = gradeIdx(f), st = starOf(f.id);
     var lv = lvOf(f.id), skl = skLvOf(f.id);
@@ -10200,10 +10472,17 @@ function portraitSVG(fig, fit, alt) {
       atk = Math.round(atk * (1 + 0.25 * aw));
       hp = Math.round(hp * (1 + 0.25 * aw));
     }
+    /* 🔮 룬 — 공격력·체력은 %, 치명타·흡혈·쿨감은 전투에서 쓴다 */
+    var rb = runeBonusOf(f.id);
+    if (rb) {
+      if (rb.atk) atk = Math.round(atk * (1 + rb.atk / 100));
+      if (rb.hp) hp = Math.round(hp * (1 + rb.hp / 100));
+    }
     return {
       g: g, star: st, lv: lv, skillLv: skl, hp: hp, atk: atk, aw: aw,
       baseHp: base.hp, baseAtk: base.atk, atkUp: atk - base.atk, hpUp: hp - base.hp,
-      item: ib,
+      item: ib, rune: rb,
+      crit: rb ? rb.crit / 100 : 0, drain: rb ? rb.drain / 100 : 0, cdr: rb ? rb.cdr / 100 : 0,
       spd: base.spd + aw * 1.5,
       power: Math.round(hp / 8 + atk * 4)
     };
@@ -10978,7 +11257,8 @@ function portraitSVG(fig, fit, alt) {
       hp: hp, maxHp: hp, atk: atk, spd: st.spd,
       hits: 0, buff: 1, alive: true, ct: rnd(0.1, 0.7), acted: 0,
       skills: sk, star: st.star, aw: st.aw || 0, grade: f.grade,
-      lv: st.lv, skillLv: st.skillLv
+      lv: st.lv, skillLv: st.skillLv,
+      crit: st.crit || 0, drain: st.drain || 0, cdr: st.cdr || 0, rune: st.rune || null
     };
   }
 
@@ -11708,7 +11988,9 @@ function portraitSVG(fig, fit, alt) {
     if (typeof cin3Dash === 'function') cin3Dash(src, tgt);
     /* ⚡ 시너지가 치명타 확률을 올린다 */
     var synCrit = (src.side === 'a' && B && B.syn) ? (B.syn.crit || 0) : 0;
-    var crit = Math.random() < (src.side === 'a' ? 0.16 + synCrit : 0.07);
+    /* 🔮 룬 치명타 확률 — 아군만 더해진다 */
+    var runeCrit = (src.side === 'a') ? (src.crit || 0) : 0;
+    var crit = Math.random() < (src.side === 'a' ? 0.16 + synCrit + runeCrit : 0.07);
     /* ⚡ 약점 인물 — 보스의 약점 인물이 공격하면 2.2배 */
     var weak = !!(src.side === 'a' && tgt.weak && src.fig && tgt.weak[src.fig.id]);
     var raw = src.atk * (src.buff || 1) * mult * rnd(0.9, 1.12);
@@ -11721,6 +12003,8 @@ function portraitSVG(fig, fit, alt) {
     if (typeof tgt.hp !== 'number' || !isFinite(tgt.hp)) tgt.hp = (mhp === Infinity ? 1 : mhp);
     tgt.hp = Math.max(0, Math.min(mhp, tgt.hp - dmg));
     if (src.side === 'a') { addStat(src.uid, 'dmg', dmg); addStat(src.uid, 'hits'); }
+    /* 🔮 룬 흡혈 — 가한 피해의 일부를 회복 */
+    if (src.side === 'a' && src.drain > 0 && src.alive) healUnit(src, Math.max(1, Math.round(dmg * src.drain)));
     floatDmg(tgt, dmg, crit, weak ? 'weak' : kind);
     if (typeof cin3Hit === 'function') cin3Hit(src, tgt, dmg, crit, weak);
     if (crit) fxCrit(tgt);
@@ -11936,7 +12220,8 @@ function portraitSVG(fig, fit, alt) {
     if (B.phase === 'done' || B.phase === 'moving' || B.hold) return;
     var dt = 0.09 * B.speed;
     var all = B.allies.concat(B.enemies);
-    all.forEach(function (u) { if (u.alive) u.ct += dt * (u.spd / 100); });
+    /* 🔮 룬 쿨감 — 아군은 게이지가 1+cdr 배로 빨리 찬다 */
+    all.forEach(function (u) { if (u.alive) u.ct += dt * (u.spd / 100) * (u.side === 'a' ? (1 + (u.cdr || 0)) : 1); });
     var ready = null;
     for (var i = 0; i < all.length; i++) {
       var u = all[i];
@@ -16635,7 +16920,8 @@ function portraitSVG(fig, fit, alt) {
       return {
         stage: B.stage ? B.stage.name : null, wave: B.wave,
         enemies: (B.enemies || []).map(function (e) { return { name: e.name, hp: e.hp, maxHp: e.maxHp, atk: e.atk, boss: !!e.boss }; }),
-        allies: (B.allies || []).map(function (a) { return { name: a.name, hp: a.hp, maxHp: a.maxHp, atk: a.atk }; })
+        allies: (B.allies || []).map(function (a) { return { name: a.name, hp: a.hp, maxHp: a.maxHp, atk: a.atk,
+          crit: a.crit || 0, drain: a.drain || 0, cdr: a.cdr || 0 }; })
       };
     },
     /* QA — 캠페인 스테이지의 1웨이브 적 스탯을 그대로 계산해 돌려준다 (난이도 배율 검증용) */
@@ -16973,6 +17259,792 @@ function portraitSVG(fig, fit, alt) {
   S.att = S.att.filter(function (v, i, arr) { return arr.indexOf(v) === i; }).sort();
   S.log = S.log.filter(function (v, i, arr) { return v && v.d && arr.map(function (x) { return x.d; }).indexOf(v.d) === i; })
     .sort(function (a, b) { return a.d < b.d ? -1 : 1; });
+
+  /* ==RUNE:V2063==  a9 지우지 마세요 — 패치 스크립트의 중복 삽입 방지 표식 */
+  /* ══════════════════════════════════════════════════════════════
+     🔮 룬 (RUNE) — 2026-11-29 · v2063
+     · 인물의 특징을 새긴 문양(엠블럼 SVG)이 가운데 들어간 룬
+     · 뽑기(1/5/10) → 레벨업(Lv.1~10, 코인) → 인물 장착/교체/해제
+     · 같은 인물에게 장착하면 전용 공명 +15%
+     · 장착 스탯(공격·체력·치명타·흡혈·쿨감)은 battle.js 전투에 그대로 반영
+     ══════════════════════════════════════════════════════════════ */
+  var RUNE_MAX = 10;
+  var RUNE_COIN = 300, RUNE_COIN5 = 1350, RUNE_COIN10 = 2550;
+  var RUNE_FREE = 3;     /* 매일 주는 룬 뽑기권 */
+  var RUNE_PITY = 30;    /* 전설+ 보장까지 뽑기 횟수 */
+  var RUNE_RAR = {
+    basic:  { n: '일반', c: '#93a7c4' },
+    rare:   { n: '정교', c: '#54d6c2' },
+    epic:   { n: '비전', c: '#b18bff' },
+    legend: { n: '전설', c: '#f0c469' },
+    myth:   { n: '신화', c: '#ff86b0' }
+  };
+  var RUNE_ORDER = ['myth', 'legend', 'epic', 'rare', 'basic'];
+  var RUNE_RATE = [
+    { g: 'basic', p: 42 }, { g: 'rare', p: 30 }, { g: 'epic', p: 18 },
+    { g: 'legend', p: 8 }, { g: 'myth', p: 2 }
+  ];
+  var RUNE_STATS = [
+    { k: 'a', n: '⚔️ 공격력', u: '%', max: 26 },
+    { k: 'h', n: '❤️ 체력', u: '%', max: 26 },
+    { k: 'c', n: '🎯 치명타', u: '%', max: 15 },
+    { k: 'd', n: '🩸 흡혈', u: '%', max: 13 },
+    { k: 'r', n: '⏱️ 쿨감', u: '%', max: 13 }
+  ];
+
+  /* 룬 28종 — st 는 Lv.1 값(레벨마다 ×Lv). em 의 @1 @2 @3 는 각 룬의 색으로 바뀐다. */
+  var RUNES = [
+    { id: 'r-yi-sunsin', fig: 'yi-sunsin', rar: 'epic', n: '거북선의 룬', en: 'TURTLE SHIP', th: '명량의 바다',
+      c1: '#7fd8ff', c2: '#08304a', c3: '#ffe9a8', st: { a: 1.1, h: 1.4, c: 0.7, d: 0.8, r: 0.8 },
+      em: '<path d="M18 84q7-5 14 0t14 0t14 0t14 0" fill="none" stroke="@3" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>' +
+          '<path d="M81 56l10-8-3 10z" fill="@1"/>' +
+          '<path d="M19 58c2 11 9 16 18 16h26c9 0 16-5 18-16z" fill="@1"/>' +
+          '<path d="M31 58c0-13 8-21 19-21s19 8 19 21z" fill="@3"/>' +
+          '<path d="M36 54h6M47 50h6M58 54h6M43 58h14" stroke="@2" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<path d="M50 37V25" stroke="@3" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<path d="M50 26l11 4-11 4z" fill="@3"/>' },
+    { id: 'r-sejong', fig: 'sejong', rar: 'legend', n: '훈민정음의 룬', en: 'HUNMINJEONGEUM', th: '백성의 글',
+      c1: '#f4d06a', c2: '#3a2a08', c3: '#fff3cf', st: { a: 1.1, h: 1.3, c: 0.9, d: 0.7, r: 1.1 },
+      em: '<path d="M30 26h13" stroke="@3" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<circle cx="36.5" cy="37" r="5.2" fill="none" stroke="@3" stroke-width="3"/>' +
+          '<path d="M29 48h15" stroke="@3" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<path d="M58 22v30M58 32h7" stroke="@3" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<path d="M36 57v20h22" fill="none" stroke="@3" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>' },
+    { id: 'r-napoleon', fig: 'napoleon', rar: 'epic', n: '쌍각모의 룬', en: 'BICORNE', th: '제국의 황제',
+      c1: '#8fa8e8', c2: '#141b3a', c3: '#f0d58c', st: { a: 1.5, h: 1.0, c: 0.9, d: 0.6, r: 0.7 },
+      em: '<path d="M17 63c9-21 22-31 33-31s24 10 33 31c-19-10-47-10-66 0z" fill="@1"/>' +
+          '<path d="M17 63c9-21 22-31 33-31s24 10 33 31" fill="none" stroke="@3" stroke-width="1.6" opacity=".85"/>' +
+          '<circle cx="50" cy="49" r="7.6" fill="@2" stroke="@3" stroke-width="1.4"/>' +
+          '<path d="M50 43l2 4.2h4.6l-3.7 2.9 1.4 4.6-4.3-2.7-4.3 2.7 1.4-4.6-3.7-2.9h4.6z" fill="@3"/>' },
+    { id: 'r-einstein', fig: 'einstein', rar: 'legend', n: '상대성의 룬', en: 'RELATIVITY', th: '시공간의 법칙',
+      c1: '#a8b8ff', c2: '#101a3c', c3: '#9ef0ff', st: { a: 1.0, h: 1.1, c: 1.0, d: 0.6, r: 1.1 },
+      em: '<g fill="none" stroke="@1" stroke-width="2.6">' +
+          '<ellipse cx="50" cy="48" rx="26" ry="9.5"/>' +
+          '<ellipse cx="50" cy="48" rx="26" ry="9.5" transform="rotate(60 50 48)"/>' +
+          '<ellipse cx="50" cy="48" rx="26" ry="9.5" transform="rotate(120 50 48)"/>' +
+          '</g><circle cx="50" cy="48" r="5.4" fill="@3"/>' +
+          '<text x="50" y="82" text-anchor="middle" font-size="9.5" font-family="Georgia,serif" fill="@3" opacity=".92">E=mc²</text>' },
+    { id: 'r-da-vinci', fig: 'da-vinci', rar: 'epic', n: '비트루비안의 룬', en: 'VITRUVIAN', th: '르네상스',
+      c1: '#d8c39a', c2: '#2a2114', c3: '#8ce0c8', st: { a: 1.2, h: 1.1, c: 0.8, d: 0.7, r: 0.9 },
+      em: '<rect x="31" y="27" width="38" height="38" fill="none" stroke="@1" stroke-width="1.5" opacity=".7"/>' +
+          '<circle cx="50" cy="49" r="24.5" fill="none" stroke="@1" stroke-width="2.2"/>' +
+          '<circle cx="50" cy="29" r="4.6" fill="@3"/>' +
+          '<path d="M50 34v13M36 38l14 5 14-5M50 47l-8 14M50 47l8 14" fill="none" stroke="@3" stroke-width="2.3" stroke-linecap="round"/>' },
+    { id: 'r-zeus', fig: 'zeus', rar: 'myth', n: '케라우노스의 룬', en: 'KERAUNOS', th: '올림포스의 번개',
+      c1: '#ffe066', c2: '#3a2a06', c3: '#fff6d0', st: { a: 1.8, h: 1.3, c: 1.1, d: 0.8, r: 1.0 },
+      em: '<path d="M20 74q10-13 26-16" fill="none" stroke="@3" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>' +
+          '<path d="M80 74q-10-13-26-16" fill="none" stroke="@3" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>' +
+          '<path d="M57 16L33 52h13l-6 32 24-40H51z" fill="@1" stroke="@3" stroke-width="1.5" stroke-linejoin="round"/>' },
+    { id: 'r-thor', fig: 'thor-myth', rar: 'legend', n: '묠니르의 룬', en: 'MJOLNIR', th: '천둥의 망치',
+      c1: '#8fd0ff', c2: '#0d2340', c3: '#ffe28a', st: { a: 1.6, h: 1.3, c: 0.8, d: 1.0, r: 0.7 },
+      em: '<rect x="29" y="27" width="42" height="22" rx="4" fill="@1" stroke="@3" stroke-width="1.6"/>' +
+          '<path d="M44 49h12v27h-12z" fill="@3"/>' +
+          '<path d="M40 27v7M60 27v7" stroke="@2" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<path d="M70 16l-5 9h4.4l-4 8 9-10h-4.4z" fill="@3"/>' },
+    { id: 'r-athena', fig: 'athena', rar: 'epic', n: '아이기스의 룬', en: 'AEGIS', th: '지혜의 방패',
+      c1: '#a9e5c8', c2: '#0d2c24', c3: '#ffe9a8', st: { a: 1.0, h: 1.4, c: 0.7, d: 0.6, r: 1.0 },
+      em: '<path d="M50 21l26 8v21c0 16-12 26-26 31-14-5-26-15-26-31V29z" fill="@1" stroke="@3" stroke-width="1.6"/>' +
+          '<path d="M50 38a9 9 0 1 1-8.6 6.2" fill="none" stroke="@3" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<circle cx="50" cy="53" r="3.2" fill="@3"/>' +
+          '<path d="M22 20l14 9M78 20l-14 9" stroke="@3" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>' },
+    { id: 'r-tyranno', fig: 'tyrannosaurus', rar: 'epic', n: '폭군의 이빨', en: 'TYRANT FANG', th: '백악기의 포식자',
+      c1: '#c9a06a', c2: '#2c1d10', c3: '#f2b06a', st: { a: 1.6, h: 1.2, c: 0.9, d: 0.7, r: 0.5 },
+      em: '<path d="M19 50c0-12 10-21 23-21h12c10 0 18 4 23 10l7 7-8 2 6 5-10 2-4 7H42c-13 0-23-9-23-12z" fill="@1"/>' +
+          '<circle cx="41" cy="46" r="5.2" fill="@2" stroke="@3" stroke-width="1.1"/>' +
+          '<circle cx="65" cy="48" r="1.8" fill="@2"/>' +
+          '<path d="M25 62l4 6 5-6 4 6 5-6 4 6 4-6 4 6 4-6" fill="none" stroke="@3" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M24 39c6-6 14-9 23-9" fill="none" stroke="@3" stroke-width="1.6" opacity=".45"/>' },
+    { id: 'r-megalodon', fig: 'megalodon', rar: 'basic', n: '심연의 톱니', en: 'ABYSS TOOTH', th: '심해의 포식자',
+      c1: '#7fc8d8', c2: '#0a2630', c3: '#e6f7ff', st: { a: 1.0, h: 0.7, c: 0.5, d: 0.4, r: 0.4 },
+      em: '<path d="M50 20l15 40c-4.6 4-9.6 6-15 6s-10.4-2-15-6z" fill="@1" stroke="@3" stroke-width="1.4"/>' +
+          '<path d="M34 34l3-5 2 6 3-4 2 6" fill="none" stroke="@3" stroke-width="1.6" stroke-linejoin="round" opacity=".85"/>' +
+          '<path d="M66 34l-3-5-2 6-3-4-2 6" fill="none" stroke="@3" stroke-width="1.6" stroke-linejoin="round" opacity=".85"/>' +
+          '<path d="M22 82q7-5 14 0t14 0t14 0t14 0" fill="none" stroke="@3" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>' },
+    { id: 'r-son', fig: 'son-heungmin', rar: 'rare', n: '일곱 번의 질주', en: 'SEVEN DASH', th: '왼발의 질주',
+      c1: '#7fd6a0', c2: '#0d2a1a', c3: '#ffe9a8', st: { a: 1.0, h: 0.8, c: 0.7, d: 0.5, r: 0.7 },
+      em: '<circle cx="45" cy="50" r="22" fill="@1" stroke="@3" stroke-width="1.8"/>' +
+          '<path d="M45 37l9 6.5-3.4 10.5H39.4L36 43.5z" fill="@2"/>' +
+          '<path d="M45 28v9M23 50h13M67 50h-9M45 72v-9" stroke="@2" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<text x="73" y="70" text-anchor="middle" font-size="24" font-family="Georgia,serif" font-weight="700" fill="@3">7</text>' },
+    { id: 'r-jordan', fig: 'jordan', rar: 'rare', n: '공중의 23', en: 'AIR 23', th: '공중의 우아함',
+      c1: '#e8823c', c2: '#2a1206', c3: '#ffe6c2', st: { a: 1.2, h: 0.8, c: 0.8, d: 0.5, r: 0.5 },
+      em: '<circle cx="43" cy="52" r="22" fill="@1" stroke="@3" stroke-width="1.8"/>' +
+          '<path d="M21 52h44M43 30v44M29 38q14 12 0 28M57 38q-14 12 0 28" fill="none" stroke="@2" stroke-width="1.5"/>' +
+          '<text x="74" y="68" text-anchor="middle" font-size="19" font-family="Georgia,serif" font-weight="700" fill="@3">23</text>' },
+    { id: 'r-kim-yuna', fig: 'kim-yuna', rar: 'basic', n: '빙판의 나선', en: 'ICE SPIRAL', th: '빙판 위의 예술',
+      c1: '#9fd8ff', c2: '#0d2038', c3: '#ffffff', st: { a: 0.7, h: 0.8, c: 0.5, d: 0.4, r: 0.6 },
+      em: '<path d="M50 28a18 18 0 1 0 13 31" fill="none" stroke="@1" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<path d="M50 37a9.5 9.5 0 1 0 7 17" fill="none" stroke="@1" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<circle cx="50" cy="29" r="2.6" fill="@3"/>' +
+          '<path d="M36 76h28M66 76l7-7" fill="none" stroke="@3" stroke-width="3" stroke-linecap="round"/>' },
+    { id: 'r-faker', fig: 'faker', rar: 'legend', n: '왕관의 마우스', en: 'CROWN MOUSE', th: 'e스포츠의 왕',
+      c1: '#e8c44a', c2: '#221a04', c3: '#8fd8ff', st: { a: 1.2, h: 1.1, c: 1.0, d: 0.7, r: 1.1 },
+      em: '<path d="M30 42l2.6-15 8.4 8 9-10 9 10 8.4-8L70 42z" fill="@1" stroke="@3" stroke-width="1.4" stroke-linejoin="round"/>' +
+          '<circle cx="40" cy="35" r="1.9" fill="@3"/><circle cx="50" cy="32" r="2.1" fill="@3"/><circle cx="60" cy="35" r="1.9" fill="@3"/>' +
+          '<rect x="34" y="50" width="32" height="20" rx="10" fill="@2" stroke="@3" stroke-width="1.4"/>' +
+          '<path d="M50 50v9" stroke="@3" stroke-width="1.8"/>' +
+          '<path d="M36 76h6M47 76h6M58 76h6" stroke="@3" stroke-width="2.6" stroke-linecap="round"/>' },
+    { id: 'r-curie', fig: 'marie-curie', rar: 'epic', n: '라듐의 빛', en: 'RADIUM LIGHT', th: '방사능의 발견',
+      c1: '#7fe0b8', c2: '#0a2a20', c3: '#d6ffe8', st: { a: 1.1, h: 0.9, c: 0.9, d: 0.6, r: 1.1 },
+      em: '<path d="M43 24h14M47 24v15L36 62a8.5 8.5 0 0 0 7.5 12.6h13A8.5 8.5 0 0 0 64 62L53 39V24" fill="@1" stroke="@3" stroke-width="1.5" stroke-linejoin="round"/>' +
+          '<circle cx="50" cy="62" r="3.4" fill="@3"/>' +
+          '<path d="M27 24l4.5 4.5M73 24l-4.5 4.5M50 12v5" stroke="@3" stroke-width="2" stroke-linecap="round" opacity=".85"/>' +
+          '<circle cx="30" cy="52" r="1.6" fill="@3" opacity=".8"/><circle cx="70" cy="52" r="1.6" fill="@3" opacity=".8"/>' },
+    { id: 'r-newton', fig: 'newton', rar: 'rare', n: '사과와 궤도', en: 'APPLE ORBIT', th: '만유인력',
+      c1: '#e08a6a', c2: '#2a1008', c3: '#ffe0a8', st: { a: 0.9, h: 1.0, c: 0.6, d: 0.5, r: 0.6 },
+      em: '<circle cx="50" cy="54" r="17" fill="@1"/>' +
+          '<path d="M50 37v-8" stroke="@3" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<path d="M52 30q9-7 13 3-9 6-13-3z" fill="@3"/>' +
+          '<ellipse cx="50" cy="56" rx="31" ry="8" fill="none" stroke="@3" stroke-width="1.5" opacity=".8" transform="rotate(-14 50 56)"/>' +
+          '<circle cx="78" cy="47" r="2.4" fill="@3"/>' },
+    { id: 'r-tesla', fig: 'tesla', rar: 'rare', n: '교류의 코일', en: 'AC COIL', th: '교류 전류',
+      c1: '#8fd8ff', c2: '#0a1e34', c3: '#c9f0ff', st: { a: 1.0, h: 0.8, c: 0.6, d: 0.5, r: 0.9 },
+      em: '<path d="M41 74V42M59 74V42" stroke="@1" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<path d="M41 47h18M41 55h18M41 63h18M41 71h18" stroke="@1" stroke-width="2.2"/>' +
+          '<circle cx="50" cy="32" r="6" fill="@3"/>' +
+          '<path d="M50 26v-8M58 29l5-5M42 29l-5-5" stroke="@3" stroke-width="2.2" stroke-linecap="round"/>' },
+    { id: 'r-caesar', fig: 'caesar', rar: 'rare', n: '월계관의 룬', en: 'LAUREL', th: '로마의 영광',
+      c1: '#d8bc6a', c2: '#2a2008', c3: '#fff0c0', st: { a: 1.1, h: 0.9, c: 0.6, d: 0.6, r: 0.5 },
+      em: '<path d="M50 78c-15 1-27-11-27-25" fill="none" stroke="@1" stroke-width="2.2"/>' +
+          '<path d="M50 78c15 1 27-11 27-25" fill="none" stroke="@1" stroke-width="2.2"/>' +
+          '<ellipse rx="5.6" ry="2.8" fill="@1" transform="translate(31 70) rotate(-22)"/>' +
+          '<ellipse rx="5.6" ry="2.8" fill="@1" transform="translate(24 61) rotate(-52)"/>' +
+          '<ellipse rx="5.6" ry="2.8" fill="@1" transform="translate(22 50) rotate(-82)"/>' +
+          '<ellipse rx="5.6" ry="2.8" fill="@1" transform="translate(25 39) rotate(-112)"/>' +
+          '<ellipse rx="5.6" ry="2.8" fill="@1" transform="translate(31 30) rotate(-142)"/>' +
+          '<ellipse rx="5.6" ry="2.8" fill="@1" transform="translate(69 70) rotate(22)"/>' +
+          '<ellipse rx="5.6" ry="2.8" fill="@1" transform="translate(76 61) rotate(52)"/>' +
+          '<ellipse rx="5.6" ry="2.8" fill="@1" transform="translate(78 50) rotate(82)"/>' +
+          '<ellipse rx="5.6" ry="2.8" fill="@1" transform="translate(75 39) rotate(112)"/>' +
+          '<ellipse rx="5.6" ry="2.8" fill="@1" transform="translate(69 30) rotate(142)"/>' +
+          '<path d="M50 41l2.6 5.4 6 .8-4.4 4.2 1 6-5.2-2.8-5.2 2.8 1-6-4.4-4.2 6-.8z" fill="@3"/>' },
+    { id: 'r-alexander', fig: 'alexander', rar: 'epic', n: '알렉산드로스의 검', en: 'SWORD OF WINGS', th: '정복의 검',
+      c1: '#c8b8e8', c2: '#1c1430', c3: '#ffe9b0', st: { a: 1.5, h: 1.0, c: 1.0, d: 0.6, r: 0.6 },
+      em: '<path d="M50 78V32" stroke="@1" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<path d="M50 26l7 9H43z" fill="@1"/>' +
+          '<path d="M40 54h20M43 61h14" stroke="@3" stroke-width="3" stroke-linecap="round"/>' +
+          '<path d="M46 52C36 46 29 37 27 26c9 2 16 9 19 18z" fill="@1" opacity=".72"/>' +
+          '<path d="M54 52c10-6 17-15 19-26-9 2-16 9-19 18z" fill="@1" opacity=".72"/>' },
+    { id: 'r-mj', fig: 'michael-jackson', rar: 'epic', n: '문워크의 룬', en: 'MOONWALK', th: '팝의 제왕',
+      c1: '#d8d8e8', c2: '#161620', c3: '#ffe28a', st: { a: 1.2, h: 0.9, c: 0.9, d: 0.7, r: 0.9 },
+      em: '<path d="M30 42c0-11 9-18 20-18s20 7 20 18z" fill="@1"/>' +
+          '<ellipse cx="50" cy="43" rx="27" ry="4.4" fill="@1"/>' +
+          '<path d="M34 38h32" stroke="@3" stroke-width="2.4"/>' +
+          '<path d="M66 78a15 15 0 1 0-15-15 11 11 0 1 1 11 11z" fill="@3" opacity=".9"/>' +
+          '<path d="M20 82l52-6" stroke="@3" stroke-width="2" stroke-dasharray="3 5" opacity=".7"/>' },
+    { id: 'r-beethoven', fig: 'beethoven', rar: 'rare', n: '운명의 음표', en: 'FIFTH NOTE', th: '운명 교향곡',
+      c1: '#c0a8d8', c2: '#1c1226', c3: '#f0e0ff', st: { a: 0.9, h: 0.9, c: 0.7, d: 0.5, r: 0.8 },
+      em: '<path d="M28 32h44M28 41h44M28 50h30" stroke="@1" stroke-width="1.3" opacity=".5"/>' +
+          '<path d="M42 64V36l18-5.5V58" fill="none" stroke="@3" stroke-width="2.6" stroke-linejoin="round"/>' +
+          '<ellipse cx="38" cy="64" rx="6" ry="4.4" transform="rotate(-20 38 64)" fill="@3"/>' +
+          '<ellipse cx="56" cy="58" rx="6" ry="4.4" transform="rotate(-20 56 58)" fill="@3"/>' },
+    { id: 'r-gwanggaeto', fig: 'gwanggaeto', rar: 'basic', n: '광개토의 깃발', en: 'GREAT FLAG', th: '광활한 영토',
+      c1: '#c86a5a', c2: '#2a0e0a', c3: '#ffd9a0', st: { a: 0.9, h: 0.9, c: 0.4, d: 0.4, r: 0.4 },
+      em: '<path d="M36 80V22" stroke="@3" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<path d="M36 24h32l-6 11 6 11H36z" fill="@1"/>' +
+          '<path d="M44 31h16M44 39h12" stroke="@2" stroke-width="2" stroke-linecap="round"/>' +
+          '<path d="M26 80h22" stroke="@3" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>' },
+    { id: 'r-ahn', fig: 'ahn-junggeun', rar: 'basic', n: '태극의 결단', en: 'TAEGEUK', th: '겨레의 마음',
+      c1: '#8fb4e8', c2: '#101a2c', c3: '#ffffff', st: { a: 0.9, h: 0.7, c: 0.6, d: 0.4, r: 0.5 },
+      em: '<circle cx="50" cy="50" r="21" fill="@2" stroke="@3" stroke-width="1.4"/>' +
+          '<path d="M50 29a10.5 10.5 0 0 1 0 21 10.5 10.5 0 0 1 0 21 21 21 0 0 0 0-42z" fill="@1"/>' +
+          '<circle cx="50" cy="39.5" r="3.6" fill="@3"/><circle cx="50" cy="60.5" r="3.6" fill="@2"/>' +
+          '<path d="M14 20h13M12 24h13M14 28h13" stroke="@3" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>' +
+          '<path d="M73 72h13M75 76h13M73 80h13" stroke="@3" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>' },
+    { id: 'r-jeongjo', fig: 'jeongjo', rar: 'rare', n: '수원화성의 룬', en: 'HWASEONG', th: '성곽의 개혁',
+      c1: '#9fd0b8', c2: '#102a22', c3: '#ffe9a8', st: { a: 0.8, h: 1.2, c: 0.5, d: 0.5, r: 0.7 },
+      em: '<path d="M22 70V48h7v-8h8v8h10v-8h8v8h10v-8h8v8h4v22z" fill="@1"/>' +
+          '<path d="M43 70V56a7 7 0 0 1 14 0v14z" fill="@2"/>' +
+          '<path d="M16 74h68" stroke="@3" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<path d="M26 32h48" stroke="@3" stroke-width="1.6" opacity=".5"/>' },
+    { id: 'r-gandhi', fig: 'gandhi', rar: 'rare', n: '수레바퀴의 룬', en: 'CHARKHA', th: '비폭력',
+      c1: '#e0c88a', c2: '#2a2210', c3: '#fff6d8', st: { a: 0.7, h: 1.2, c: 0.5, d: 0.4, r: 0.8 },
+      em: '<circle cx="50" cy="50" r="24" fill="none" stroke="@1" stroke-width="3.2"/>' +
+          '<circle cx="50" cy="50" r="5.4" fill="@1"/>' +
+          '<path d="M50 26v48M26 50h48M33 33l34 34M67 33l-34 34" stroke="@1" stroke-width="1.8"/>' +
+          '<circle cx="50" cy="50" r="29" fill="none" stroke="@3" stroke-width="1" stroke-dasharray="2 5" opacity=".8"/>' },
+    { id: 'r-cleopatra', fig: 'cleopatra', rar: 'basic', n: '호루스의 눈', en: 'EYE OF HORUS', th: '나일의 여왕',
+      c1: '#e8c870', c2: '#2a2008', c3: '#7fe0d8', st: { a: 0.8, h: 0.8, c: 0.6, d: 0.4, r: 0.5 },
+      em: '<path d="M24 50q26-19 52 0q-26 19-52 0z" fill="none" stroke="@1" stroke-width="2.6"/>' +
+          '<circle cx="50" cy="50" r="7.4" fill="@1"/>' +
+          '<circle cx="50" cy="50" r="3.2" fill="@2"/>' +
+          '<path d="M42 61q-7 8-3 16M58 62q11 3 12 11" fill="none" stroke="@3" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<path d="M21 42h58" stroke="@3" stroke-width="2.2" stroke-linecap="round"/>' },
+    { id: 'r-spartacus', fig: 'spartacus', rar: 'basic', n: '끊긴 사슬', en: 'BROKEN CHAIN', th: '자유의 투쟁',
+      c1: '#b0b8c8', c2: '#1a1c22', c3: '#e8d0a0', st: { a: 0.9, h: 0.8, c: 0.4, d: 0.6, r: 0.4 },
+      em: '<rect x="16" y="42" width="28" height="17" rx="8.5" fill="none" stroke="@1" stroke-width="3.4"/>' +
+          '<rect x="56" y="42" width="28" height="17" rx="8.5" fill="none" stroke="@3" stroke-width="3.4"/>' +
+          '<path d="M46 34l-4 9 6 7-4 12" fill="none" stroke="@1" stroke-width="2.6" stroke-linejoin="round"/>' },
+    { id: 'r-human', fig: 'human', rar: 'myth', n: '인류의 손', en: 'HUMAN HAND', th: '인류의 손',
+      c1: '#8fd8ff', c2: '#101a34', c3: '#ffe9a8', st: { a: 1.5, h: 1.8, c: 0.9, d: 0.9, r: 0.9 },
+      em: '<path d="M34 58V42M44 58V30M54 58V34M64 58V44" stroke="@1" stroke-width="6" stroke-linecap="round"/>' +
+          '<path d="M28 52v10c0 10 8 16 18 16h8c10 0 16-6 16-16V50" fill="none" stroke="@1" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="50" cy="21" r="3.2" fill="@3"/>' }
+  ];
+
+  var RN_SEL = null, RN_Q = '', RN_BUSY = false, RN_FX_DONE = false;
+  var RN_TIMERS = [], RN_LAST = null, RN_LAST_N = 1, RN_LAST_BEST = 0;
+
+  function runeDef(id) {
+    for (var i = 0; i < RUNES.length; i++) if (RUNES[i].id === id) return RUNES[i];
+    return null;
+  }
+  function runeLv(id) {
+    var v = (S.runes && S.runes[id]) | 0;
+    return v < 0 ? 0 : (v > RUNE_MAX ? RUNE_MAX : v);
+  }
+  function runeOwnedCount() {
+    var n = 0;
+    for (var i = 0; i < RUNES.length; i++) if (runeLv(RUNES[i].id) > 0) n++;
+    return n;
+  }
+  function runeOwnedList() {
+    return RUNES.filter(function (d) { return runeLv(d.id) > 0; });
+  }
+  function runeHolder(rid) {
+    var eq = S.runeEq || {};
+    for (var k in eq) if (Object.prototype.hasOwnProperty.call(eq, k) && eq[k] === rid) return k;
+    return null;
+  }
+  function runePower(fid) {
+    try {
+      var st = window.LegacyBattle && window.LegacyBattle.statsOf ? window.LegacyBattle.statsOf(fid) : null;
+      return st ? st.power : null;
+    } catch (e) { return null; }
+  }
+  function runeCost(lv) { return lv >= RUNE_MAX ? 0 : 260 + lv * 140; }
+  function fmt1(v) {
+    var n = Math.round(v * 10) / 10;
+    return (n % 1 === 0) ? String(n) : n.toFixed(1);
+  }
+
+  /* 가운데 문양 — 룬 색으로 칠한 엠블럼. 모든 카드·결과·상세가 이 함수로 그린다 */
+  function runeSvg(d) {
+    var art = String(d.em).replace(/@1/g, d.c1).replace(/@2/g, d.c2).replace(/@3/g, d.c3);
+    return '<svg class="rn-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+      '<circle cx="50" cy="50" r="47" fill="' + d.c2 + '" fill-opacity=".45"/>' +
+      '<circle cx="50" cy="50" r="46.4" fill="none" stroke="' + d.c1 + '" stroke-opacity=".6" stroke-width="1.6"/>' +
+      '<circle cx="50" cy="50" r="42" fill="none" stroke="' + d.c3 + '" stroke-opacity=".3" stroke-width=".8" stroke-dasharray="1.6 4.6"/>' +
+      art + '</svg>';
+  }
+
+  /* 장착된 룬이 인물에게 주는 보너스(%). 같은 인물이면 전용 공명 ×1.15 */
+  function runeBonus(fid) {
+    var rid = (S.runeEq || {})[fid];
+    if (!rid) return null;
+    var d = runeDef(rid), lv = runeLv(rid);
+    if (!d || !lv) return null;
+    var m = d.fig === fid ? 1.15 : 1;
+    function one(v) { return Math.round(v * lv * m * 10) / 10; }
+    return {
+      id: d.id, lv: lv, res: d.fig === fid,
+      atk: one(d.st.a), hp: one(d.st.h), crit: one(d.st.c), drain: one(d.st.d), cdr: one(d.st.r)
+    };
+  }
+
+  /* ── 뽑기 ── */
+  function runeCostOf(n) { return n >= 10 ? RUNE_COIN10 : (n === 5 ? RUNE_COIN5 : RUNE_COIN); }
+  function runePickOf(g) {
+    var pool = RUNES.filter(function (d) { return d.rar === g; });
+    if (!pool.length) pool = RUNES;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function runeRollDef() {
+    if ((S.runePity | 0) >= RUNE_PITY - 1) {
+      S.runePity = 0;
+      return runePickOf(Math.random() < 0.78 ? 'legend' : 'myth');
+    }
+    var r = Math.random() * 100, acc = 0, g = 'basic', i;
+    for (i = 0; i < RUNE_RATE.length; i++) {
+      acc += RUNE_RATE[i].p;
+      if (r < acc) { g = RUNE_RATE[i].g; break; }
+    }
+    if (g === 'legend' || g === 'myth') S.runePity = 0;
+    else S.runePity = (S.runePity | 0) + 1;
+    return runePickOf(g);
+  }
+  function runeApply(def) {
+    if (!S.runes || typeof S.runes !== 'object') S.runes = {};
+    var had = runeLv(def.id), dup = had > 0, coin = 0;
+    if (!dup) S.runes[def.id] = 1;
+    else if (had < RUNE_MAX) S.runes[def.id] = had + 1;
+    else coin = 300;
+    if (coin) S.coins = (S.coins || 0) + coin;
+    return { def: def, dup: dup, lv: S.runes[def.id], coin: coin };
+  }
+  function runeGrantAll(n) {
+    if (!S.runes || typeof S.runes !== 'object') S.runes = {};
+    var defs = [], i;
+    for (i = 0; i < n; i++) defs.push(runeRollDef());
+    /* 10회 뽑기는 정교 이상 최소 1개 보장 */
+    if (n >= 10) {
+      var up = defs.some(function (d) { return d.rar !== 'basic'; });
+      if (!up) defs[n - 1] = runePickOf('rare');
+    }
+    return defs.map(runeApply);
+  }
+  function runePay(n) {
+    if (infOn) return { ok: true, ticket: 0, coin: 0 };
+    if ((S.runeT | 0) >= n) { S.runeT = (S.runeT | 0) - n; return { ok: true, ticket: n, coin: 0 }; }
+    var c = runeCostOf(n);
+    if ((S.coins || 0) >= c) { S.coins -= c; return { ok: true, ticket: 0, coin: c }; }
+    return { ok: false, ticket: n, coin: c };
+  }
+
+  function runeFxClear() {
+    for (var i = 0; i < RN_TIMERS.length; i++) clearTimeout(RN_TIMERS[i]);
+    RN_TIMERS = [];
+  }
+  function runeFxReset() {
+    runeFxClear();
+    RN_BUSY = false; RN_FX_DONE = false;
+    if ($('#rnFx')) $('#rnFx').hidden = true;
+    if ($('#rnRes')) $('#rnRes').hidden = true;
+  }
+
+  function runePull(n) {
+    if (RN_BUSY) return;
+    if (!(n === 1 || n === 5 || n === 10)) n = 1;
+    var pay = runePay(n);
+    if (!pay.ok) {
+      toast('🔮 룬을 뽑으려면 🪙 코인 <b>' + pay.coin.toLocaleString() + '</b> 또는 🎟️ 룬 뽑기권 <b>' + pay.ticket + '장</b>이 필요합니다');
+      return;
+    }
+    var res = runeGrantAll(n);
+    saveState();
+    renderCollection();
+    runePaintWallet();
+    renderRuneGrid();
+    var best = 0, order = ['basic', 'rare', 'epic', 'legend', 'myth'];
+    res.forEach(function (r) { best = Math.max(best, order.indexOf(r.def.rar)); });
+    RN_LAST = res; RN_LAST_N = n; RN_LAST_BEST = best;
+    RN_BUSY = true; RN_FX_DONE = false;
+    var fx = $('#rnFx'), resEl = $('#rnRes');
+    if (!fx || !resEl) { RN_BUSY = false; return; }
+    resEl.hidden = true;
+    fx.hidden = false;
+    if ($('#rnFxCore')) $('#rnFxCore').textContent = best >= 3 ? '✨' : (best >= 2 ? '🔮' : '🪨');
+    if ($('#rnFxT')) {
+      $('#rnFxT').innerHTML = '룬 문양을 새기는 중… <b>' +
+        (pay.ticket ? '🎟️ ' + pay.ticket + '장' : (infOn ? '♾️ 무료' : '🪙 ' + pay.coin.toLocaleString())) + '</b>';
+    }
+    try { if (typeof relicFxSound === 'function') relicFxSound('open'); } catch (e) {}
+    var shown = 900 + (n >= 10 ? 260 : (n === 5 ? 120 : 0));
+    RN_TIMERS.push(setTimeout(function () { runeShowResult(); }, shown));
+  }
+
+  function runeShowResult() {
+    if (!RN_BUSY || RN_FX_DONE) return;
+    RN_FX_DONE = true;
+    var fx = $('#rnFx'), resEl = $('#rnRes');
+    if (fx) fx.hidden = true;
+    if (!resEl || !RN_LAST) { RN_BUSY = false; return; }
+    var res = RN_LAST, n = RN_LAST_N, best = RN_LAST_BEST;
+    var grid = $('#rnResGrid');
+    if (grid) {
+      grid.className = 'rn-rgrid' + (n === 1 ? ' one' : (n === 5 ? ' five' : ''));
+      grid.innerHTML = res.map(function (r, i) {
+        return runeCard(r.def, { lv: r.lv, dup: r.dup, coin: r.coin, noOpen: true, delay: i * 55 });
+      }).join('');
+    }
+    var news = res.filter(function (r) { return !r.dup; }).length;
+    var dups = n - news;
+    var refund = res.reduce(function (a, r) { return a + (r.coin || 0); }, 0);
+    var kn = ['RUNE SUMMON', 'RUNE SUMMON', 'RUNE SUMMON', 'LEGENDARY RUNE', 'MYTHIC RUNE'][Math.min(4, best)];
+    var tt = ['룬 결과', '룬 결과', '룬 결과', '전설 룬 강림!', '신화 룬 강림!'][Math.min(4, best)];
+    if ($('#rnResK')) $('#rnResK').textContent = kn;
+    if ($('#rnResT')) $('#rnResT').textContent = tt;
+    if ($('#rnResFoot')) {
+      $('#rnResFoot').innerHTML = '🆕 새 룬 <b>' + news + '</b> · 🔁 중복 <b>' + dups + '</b> (중복은 Lv +1)' +
+        (refund ? ' · 🪙 +' + refund.toLocaleString() : '');
+    }
+    resEl.hidden = false;
+    resEl.scrollTop = 0;
+    if (best >= 3) { try { confetti(); } catch (e) {} }
+    try { if (typeof relicFxSound === 'function') relicFxSound('done'); } catch (e) {}
+  }
+
+  function runeResClose(silent) {
+    runeFxClear();
+    RN_BUSY = false; RN_FX_DONE = false;
+    if ($('#rnFx')) $('#rnFx').hidden = true;
+    if ($('#rnRes')) $('#rnRes').hidden = true;
+    if (!silent) { runePaintWallet(); renderRuneGrid(); if (RN_SEL) runeRenderDetail(); }
+  }
+
+  /* ── 레벨업 · 장착 ── */
+  function runeLevelUp(rid, n) {
+    var lv = runeLv(rid), up = 0, spent = 0;
+    if (!lv) return { ok: false, up: 0, lv: 0, spent: 0 };
+    n = n || 1;
+    while (up < n && lv < RUNE_MAX) {
+      var c = runeCost(lv);
+      if (!infOn) {
+        if ((S.coins || 0) < c) break;
+        S.coins -= c;
+        spent += c;
+      }
+      lv += 1;
+      S.runes[rid] = lv;
+      up += 1;
+    }
+    if (up) saveState();
+    return { ok: up > 0, up: up, lv: lv, spent: spent };
+  }
+  function runeEquipApi(rid, fid) {
+    if (!runeDef(rid) || !runeLv(rid) || !byId(fid)) return false;
+    var prev = runeHolder(rid);
+    if (prev && prev !== fid) delete S.runeEq[prev];
+    S.runeEq[fid] = rid;
+    saveState();
+    return true;
+  }
+
+  /* ── 화면 ── */
+  function runeCard(d, o) {
+    o = o || {};
+    var lv = (o.lv == null) ? runeLv(d.id) : o.lv;
+    var rar = RUNE_RAR[d.rar] || RUNE_RAR.basic;
+    var holder = lv ? runeHolder(d.id) : null;
+    var res = !!holder && holder === d.fig;
+    var style = '--rc:' + rar.c + (o.delay ? ';animation-delay:' + o.delay + 'ms' : '');
+    return '<button type="button" class="rn-card' + (lv ? '' : ' lock') + (res ? ' res' : '') + '"' +
+      (o.noOpen ? '' : ' data-rune="' + d.id + '"') + ' style="' + style + '">' +
+      '<b class="rn-lvb">' + (lv ? 'Lv' + lv : '?') + '</b>' +
+      (holder ? '<span class="rn-eqm">' + (res ? '공명' : '장착') + '</span>' : '') +
+      runeSvg(d) +
+      '<b class="rn-nm">' + (lv ? esc(d.n) : '???') + '</b>' +
+      '<span class="rn-rt">' + rar.n + '</span>' +
+      (o.dup ? '<span class="rn-new">' + (o.coin ? '🪙+' + o.coin : 'Lv+' + (o.lv || 1)) + '</span>' : '') +
+      '</button>';
+  }
+
+  function runePaintWallet() {
+    if (!$('#mRune')) return;
+    if ($('#rnCoin')) $('#rnCoin').textContent = infOn ? '∞' : Number(S.coins || 0).toLocaleString();
+    if ($('#rnTicket')) $('#rnTicket').textContent = infOn ? '∞' : (S.runeT | 0);
+    if ($('#rnOwn')) $('#rnOwn').textContent = runeOwnedCount() + ' / ' + RUNES.length;
+    if ($('#rnPity')) $('#rnPity').textContent = Math.max(0, RUNE_PITY - (S.runePity | 0)) + '회';
+    var t = S.runeT | 0, c = S.coins || 0;
+    [1, 5, 10].forEach(function (n) {
+      var el = $('#rnC' + n);
+      if (!el) return;
+      el.innerHTML = infOn ? '♾️ 무료' : (t >= n ? '🎟️ ' + n + '장' : '🪙 ' + runeCostOf(n).toLocaleString());
+      var btn = el.parentNode;
+      if (btn && btn.getAttribute) {
+        var can = infOn || t >= n || c >= runeCostOf(n);
+        if (can) btn.removeAttribute('disabled');
+        else btn.setAttribute('disabled', 'disabled');
+      }
+    });
+  }
+
+  function renderRuneGrid() {
+    var grid = $('#rnGrid');
+    if (!grid) return;
+    var rank = {};
+    RUNE_ORDER.forEach(function (g, i) { rank[g] = i; });
+    var owned = [], locked = [];
+    RUNES.forEach(function (d) { (runeLv(d.id) > 0 ? owned : locked).push(d); });
+    owned.sort(function (a, b) {
+      var r = rank[a.rar] - rank[b.rar];
+      if (r) return r;
+      var l = runeLv(b.id) - runeLv(a.id);
+      if (l) return l;
+      return a.n < b.n ? -1 : (a.n > b.n ? 1 : 0);
+    });
+    locked.sort(function (a, b) { return rank[a.rar] - rank[b.rar]; });
+    grid.innerHTML = owned.concat(locked).map(function (d) { return runeCard(d, {}); }).join('');
+    if ($('#rnEmpty')) $('#rnEmpty').hidden = owned.length > 0;
+  }
+
+  function runeRenderDetail() {
+    var d = runeDef(RN_SEL), body = $('#rnDetailBody');
+    if (!d || !body) return;
+    var lv = runeLv(d.id), rar = RUNE_RAR[d.rar] || RUNE_RAR.basic, maxed = lv >= RUNE_MAX;
+    var ownF = byId(d.fig);
+    var holder = runeHolder(d.id), hf = holder ? byId(holder) : null;
+    var res = !!holder && holder === d.fig;
+    var h = '';
+    h += '<div class="rn-dtop" style="--rc:' + rar.c + '">';
+    h += '<div class="rn-dem">' + runeSvg(d) + '</div>';
+    h += '<div class="rn-dinfo">';
+    h += '<span class="rd-k">' + rar.n + ' RUNE</span>';
+    h += '<h3>' + esc(d.n) + '</h3>';
+    h += '<p class="rd-en">' + esc(d.en) + '</p>';
+    h += '<p class="rd-own">특징 · <b>' + esc(d.th) + '</b><br>전용 인물 <b>' + esc(ownF ? ownF.name : '—') + '</b> · 다른 인물에게도 장착할 수 있습니다</p>';
+    if (res) h += '<span class="rn-res-chip">✦ 전용 공명 +15% 발동</span>';
+    h += '</div></div>';
+
+    h += '<div class="rn-lvrow" style="--rc:' + rar.c + '"><b>Lv.' + lv + '</b><div class="rn-dots">';
+    for (var i = 1; i <= RUNE_MAX; i++) h += '<i class="' + (i <= lv ? 'on' : '') + '"></i>';
+    h += '</div><span>' + lv + ' / ' + RUNE_MAX + '</span></div>';
+
+    h += '<div class="rn-stats" style="--rc:' + rar.c + '">';
+    RUNE_STATS.forEach(function (s) {
+      var cur = d.st[s.k] * lv, next = d.st[s.k] * Math.min(RUNE_MAX, lv + 1);
+      var w = Math.max(3, Math.min(100, Math.round(cur / s.max * 100)));
+      h += '<div class="rn-st"><span class="k">' + s.n + '</span>' +
+        '<span class="bar"><i style="width:' + w + '%"></i></span>' +
+        '<span class="v">+' + fmt1(cur) + s.u + '</span>' +
+        '<span class="nx' + (maxed ? ' max' : '') + '">' + (maxed ? 'MAX' : '+' + fmt1(next) + s.u) + '</span></div>';
+    });
+    h += '</div>';
+
+    h += '<div class="rn-act">';
+    if (maxed) {
+      h += '<button type="button" class="rn-go" disabled>🔮 최고 레벨 · Lv.' + RUNE_MAX + '</button>';
+    } else {
+      h += '<button type="button" class="rn-go" data-rnlv="1">⬆️ 레벨업 <small>' +
+        (infOn ? '♾️ 무료' : '🪙 ' + runeCost(lv).toLocaleString()) + '</small></button>';
+    }
+    if (holder) h += '<button type="button" class="rn-uneq" data-rnuneq="1">장착 해제</button>';
+    h += '</div>';
+
+    h += '<div class="rn-sec"><h4>👤 장착 — <b>' +
+      (holder && hf ? esc(hf.name) + (res ? ' · 전용 공명' : '') : '아직 아무도 장착하지 않음') + '</b></h4>';
+    if (holder && hf) {
+      var p = runePower(hf.id);
+      h += '<div class="rn-eqnow" style="--rc:' + rar.c + '"><span class="rn-eqf"><b>' + esc(hf.name) + '</b>' +
+        (res ? ' · 공명 발동' : ' · 공명 없음') + '</span><span class="rn-eqp">💠 ' +
+        (p == null ? '—' : Number(p).toLocaleString()) + '</span></div>';
+    }
+    h += '<input id="rnEqSearch" class="rn-search" type="text" placeholder="🔍 인물 이름 검색 · 장착할 인물" autocomplete="off" spellcheck="false" value="' + esc(RN_Q) + '">';
+    h += '<div class="rn-eqlist" id="rnEqList"></div>';
+    h += '<p class="rn-more" id="rnEqMore"></p></div>';
+    body.innerHTML = h;
+    runeRenderEqList();
+  }
+
+  function runeRenderEqList() {
+    var d = runeDef(RN_SEL), list = $('#rnEqList');
+    if (!d || !list) return;
+    var q = RN_Q;
+    var owned = {}, rows = [];
+    /* 보유 인물 = 카드 보유 + 오늘의 인물로 기록된 인물(전투 덱과 같은 기준) */
+    Object.keys(S.cards || {}).forEach(function (id) {
+      var c = S.cards[id];
+      if (c && c.n > 0) owned[id] = 1;
+    });
+    (S.log || []).forEach(function (x) { if (x && x.id) owned[x.id] = 1; });
+    Object.keys(owned).forEach(function (id) {
+      var f = byId(id);
+      if (!f) return;
+      if (q && String(f.name).toLowerCase().indexOf(q) < 0) return;
+      rows.push({ f: f, own: 1 });
+    });
+    /* 검색 중이면 아직 보유하지 않은 인물에게도 미리 장착할 수 있다 */
+    if (q) {
+      for (var i = 0; i < FIGURES.length && rows.length < 400; i++) {
+        var f2 = FIGURES[i];
+        if (owned[f2.id]) continue;
+        if (String(f2.name).toLowerCase().indexOf(q) < 0) continue;
+        rows.push({ f: f2, own: 0 });
+      }
+    }
+    var pw = {};
+    var LIM = 30;
+    if (rows.length <= 120) {
+      rows.forEach(function (r) { pw[r.f.id] = runePower(r.f.id); });
+      rows.sort(function (a, b) {
+        var oa = a.f.id === d.fig ? 1 : 0, ob = b.f.id === d.fig ? 1 : 0;
+        if (oa !== ob) return ob - oa;
+        if (a.own !== b.own) return b.own - a.own;
+        return (pw[b.f.id] || 0) - (pw[a.f.id] || 0);
+      });
+    } else {
+      rows.sort(function (a, b) {
+        var oa = a.f.id === d.fig ? 1 : 0, ob = b.f.id === d.fig ? 1 : 0;
+        if (oa !== ob) return ob - oa;
+        if (a.own !== b.own) return b.own - a.own;
+        return a.f.name < b.f.name ? -1 : (a.f.name > b.f.name ? 1 : 0);
+      });
+    }
+    var show = rows.slice(0, LIM);
+    show.forEach(function (r) { if (pw[r.f.id] == null) pw[r.f.id] = runePower(r.f.id); });
+    var html = show.map(function (r) {
+      var f = r.f;
+      var cur = runeHolder(d.id) === f.id;
+      var res = f.id === d.fig;
+      return '<button type="button" class="rn-frow' + (cur ? ' have' : '') + '" data-rneq="' + f.id + '">' +
+        '<span class="fr-n">' + esc(f.name) + (res ? '<em>공명</em>' : '') + (r.own ? '' : '<em>미보유</em>') + '</span>' +
+        '<span class="fr-p">💠 ' + (pw[f.id] == null ? '—' : Number(pw[f.id]).toLocaleString()) + '</span>' +
+        '<span class="fr-g">' + (cur ? '장착 중' : '장착') + '</span></button>';
+    }).join('');
+    list.innerHTML = html || '<p class="rn-more">장착할 인물이 없습니다 · 인물을 먼저 모아 주세요</p>';
+    if ($('#rnEqMore')) {
+      if (!rows.length) $('#rnEqMore').textContent = '보유 인물이 없습니다 · 뽑기로 인물을 먼저 얻으면 장착할 수 있습니다';
+      else if (rows.length > LIM) $('#rnEqMore').textContent = '인물 ' + rows.length + '명 중 상위 ' + LIM + '명 · 검색으로 나머지를 찾으세요';
+      else $('#rnEqMore').textContent = (q && !rows.some(function (r) { return r.own; }))
+        ? '아직 보유하지 않은 인물입니다 · 장착해 두면 그 인물을 얻었을 때 바로 적용됩니다'
+        : '보유 인물 ' + rows.filter(function (r) { return r.own; }).length + '명';
+    }
+  }
+
+  function runeOpen() {
+    runeDailyTickets();
+    runeFxReset();
+    RN_SEL = null; RN_Q = '';
+    var sh = $('#mRune .sheet');
+    if (sh) sh.classList.remove('rn-det');
+    if ($('#rnGridWrap')) $('#rnGridWrap').hidden = false;
+    if ($('#rnDetail')) $('#rnDetail').hidden = true;
+    runePaintWallet();
+    renderRuneGrid();
+    openModal('#mRune');
+  }
+  function runeBackToGrid() {
+    RN_SEL = null; RN_Q = '';
+    var sheet = $('#mRune .sheet');
+    if (sheet) sheet.classList.remove('rn-det');
+    if ($('#rnGridWrap')) $('#rnGridWrap').hidden = false;
+    if ($('#rnDetail')) $('#rnDetail').hidden = true;
+    renderRuneGrid();
+  }
+  function runeOpenDetail(rid) {
+    var d = runeDef(rid);
+    if (!d) return;
+    if (!runeLv(rid)) { toast('🔮 아직 얻지 못한 룬입니다 · 뽑기로 먼저 획득하세요'); return; }
+    RN_SEL = rid; RN_Q = '';
+    var sheet = $('#mRune .sheet');
+    if (sheet) sheet.classList.add('rn-det');
+    runeRenderDetail();
+    if ($('#rnGridWrap')) $('#rnGridWrap').hidden = true;
+    if ($('#rnDetail')) $('#rnDetail').hidden = false;
+    var sheet = $('#mRune .sheet');
+    if (sheet) sheet.scrollTop = 0;
+  }
+  function runeDoLevel() {
+    var d = runeDef(RN_SEL);
+    if (!d) return;
+    var before = runeLv(d.id), r = runeLevelUp(d.id, 1);
+    if (!r.ok) {
+      toast('🪙 코인이 부족합니다 · Lv.' + before + ' → ' + (before + 1) + ' 비용 <b>' + runeCost(before).toLocaleString() + '</b>');
+      return;
+    }
+    var holder = runeHolder(d.id);
+    runeRenderDetail(); renderRuneGrid(); runePaintWallet(); renderCollection();
+    toast('🔮 <b>' + esc(d.n) + '</b> Lv.' + r.lv + ' 강화!' + (r.spent ? ' · 🪙 -' + r.spent.toLocaleString() : '') +
+      (holder ? ' · 장착 중인 인물의 전투력도 함께 올랐습니다' : ''));
+  }
+  function runeDoEquip(fid) {
+    var d = runeDef(RN_SEL), f = byId(fid);
+    if (!d || !f) return;
+    var before = runePower(fid);
+    var prev = runeHolder(d.id);
+    if (prev === fid) { toast('🔮 <b>' + esc(f.name) + '</b>에게 이미 장착되어 있습니다'); return; }
+    runeEquipApi(d.id, fid);
+    var after = runePower(fid);
+    var res = d.fig === fid;
+    var delta = (before != null && after != null) ? (after - before) : null;
+    runeRenderDetail(); renderRuneGrid(); renderCollection();
+    toast('🔮 <b>' + esc(d.n) + '</b> → <b>' + esc(f.name) + '</b> 장착' +
+      (prev ? ' (이전 인물에서 이동)' : '') +
+      (delta != null ? ' · 전투력 ' + Number(after).toLocaleString() + ' (+' + Number(delta).toLocaleString() + ')' : '') +
+      (res ? ' · ✦ 전용 공명 +15%' : ''), 4200);
+  }
+  function runeDoUnequip() {
+    var d = runeDef(RN_SEL);
+    if (!d) return;
+    var holder = runeHolder(d.id);
+    if (!holder) return;
+    var f = byId(holder);
+    delete S.runeEq[holder];
+    saveState();
+    runeRenderDetail(); renderRuneGrid(); renderCollection();
+    toast('🔮 <b>' + esc(d.n) + '</b> 장착을 해제했습니다' + (f ? ' (' + esc(f.name) + ')' : ''));
+  }
+
+  function runeDailyTickets() {
+    var dk = kstKey();
+    if (S.runeDay === dk) return;
+    S.runeDay = dk;
+    S.runeT = (S.runeT | 0) + RUNE_FREE;
+    saveState();
+  }
+  function paintRuneDock() {
+    var b = $('#sdRune');
+    if (!b) return;
+    var n = runeOwnedCount();
+    var st = $('#rnState');
+    if (st) {
+      st.textContent = String(n);
+      st.className = 'edn-state rn' + (n > 0 ? ' open' : '');
+    }
+    b.classList.toggle('on', n > 0);
+  }
+  function runeBind() {
+    if ($('#sdRune')) {
+      $('#sdRune').addEventListener('click', function () {
+        if (HAP && HAP.touch) HAP.touch();
+        runeOpen();
+      });
+    }
+    var m = $('#mRune');
+    if (!m) return;
+    m.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#rnRes')) return;    /* 결과 창 안의 카드는 열지 않는다 */
+      var fx = t.closest('#rnFx');
+      if (fx) { runeShowResult(); return; }
+      var pb = t.closest('[data-rnpull]');
+      if (pb) { runePull(parseInt(pb.getAttribute('data-rnpull'), 10) || 1); return; }
+      var lvb = t.closest('[data-rnlv]');
+      if (lvb) { runeDoLevel(); return; }
+      var un = t.closest('[data-rnuneq]');
+      if (un) { runeDoUnequip(); return; }
+      var eq = t.closest('[data-rneq]');
+      if (eq) { runeDoEquip(eq.getAttribute('data-rneq')); return; }
+      var card = t.closest('[data-rune]');
+      if (card) { runeOpenDetail(card.getAttribute('data-rune')); return; }
+    });
+    m.addEventListener('input', function (e) {
+      var t = e.target;
+      if (t && t.id === 'rnEqSearch') {
+        RN_Q = String(t.value || '').trim().toLowerCase();
+        runeRenderEqList();
+      }
+    });
+    if ($('#rnBack')) $('#rnBack').addEventListener('click', runeBackToGrid);
+    if ($('#rnResOk')) $('#rnResOk').addEventListener('click', function () { runeResClose(); });
+    if ($('#rnRes')) $('#rnRes').addEventListener('click', function (e) { if (e.target === this) runeResClose(); });
+  }
+
+  if (!S.runes || typeof S.runes !== 'object') S.runes = {};
+  if (!S.runeEq || typeof S.runeEq !== 'object') S.runeEq = {};
+  if (typeof S.runeT !== 'number' || !isFinite(S.runeT)) S.runeT = 0;
+  if (typeof S.runePity !== 'number' || !isFinite(S.runePity) || S.runePity < 0) S.runePity = 0;
+  /* 🌟 만렙 계정 — 룬 28종을 모두 지급하고 대표 룬은 만렙, 몇 인물에게는 미리 장착 */
+  if (MAXED && !S.runeSeed) {
+    RUNES.forEach(function (d, i) { S.runes[d.id] = 2 + (i % 8); });
+    ['r-zeus', 'r-yi-sunsin', 'r-sejong', 'r-tyranno', 'r-son', 'r-faker', 'r-da-vinci', 'r-thor'].forEach(function (id) {
+      if (S.runes[id]) S.runes[id] = RUNE_MAX;
+    });
+    if (runeLv('r-zeus')) S.runeEq['zeus'] = 'r-zeus';
+    if (runeLv('r-yi-sunsin')) S.runeEq['yi-sunsin'] = 'r-yi-sunsin';
+    if (runeLv('r-tyranno')) S.runeEq['tyrannosaurus'] = 'r-tyranno';
+    S.runeT = 99;
+    S.runeSeed = 1;
+    saveState();
+  }
+  runeBind();
+  runeDailyTickets();
+  paintRuneDock();
+
+  window.LegacyRunes = {
+    list: RUNES, maxLv: RUNE_MAX, cost: runeCost, rates: RUNE_RATE, pity: RUNE_PITY,
+    lv: runeLv, owned: runeOwnedCount, holder: runeHolder, bonus: runeBonus,
+    def: runeDef, power: runePower,
+    statOf: function (rid) {
+      var d = runeDef(rid), lv = runeLv(rid);
+      if (!d) return null;
+      return { atk: d.st.a * lv, hp: d.st.h * lv, crit: d.st.c * lv, drain: d.st.d * lv, cdr: d.st.r * lv };
+    },
+    tickets: function () { return S.runeT | 0; },
+    eq: function () { return S.runeEq || {}; },
+    open: runeOpen, pull: runePull, levelUp: runeLevelUp, equip: runeEquipApi, board: renderRuneGrid
+  };
 
   function saveState() {
     if (DEMO) return;
@@ -18233,6 +19305,7 @@ function portraitSVG(fig, fit, alt) {
     $('#coinNum').textContent = S.coins;
     $('#xpNum').textContent = S.xp;
     if (typeof paintEdenDock === 'function') paintEdenDock();
+    if (typeof paintRuneDock === 'function') paintRuneDock();
     if ($('#gemNum')) $('#gemNum').textContent = S.gems || 0;
     $('#cardNum').textContent = ownedCount() + ' / ' + N;
     var tn = $('#ticketNum');
