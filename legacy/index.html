@@ -20496,70 +20496,6 @@ function portraitSVG(fig, fit, alt) {
     try { if (window.LegacyBattle && window.LegacyBattle.refresh) window.LegacyBattle.refresh(); } catch (e) {}
   }
 
-  /* 🎨 인물 카드 상세 안에서 바로 이펙트(스킨) 장착 — 왼쪽 독 🎨 스킨 창과 같은 상태(S.skinEq)를 쓴다 */
-  function rdSkinBodyHtml(fid) {
-    var applied = (S.skinEq || {})[fid] || '';
-    var eff = skAppliedId(fid);
-    var d = eff ? skDef(eff) : null;
-    var owned = skOwnedList();
-    var h = '<div class="rdsk-now">';
-    if (d) {
-      var rar = SKIN_RAR[d.rar] || SKIN_RAR.basic;
-      h += '<span class="rdsk-eq" style="--a1:' + rar.c + '"><i>' + d.ic + '</i><b>' + esc(d.n) + '</b><em>Lv.' + skLv(d.id) + '</em></span>';
-      h += applied ? '<button type="button" class="rdsk-off" data-rdsksk="__off">해제</button>'
-                   : '<span class="rdsk-rep">대표 스킨 적용 중</span>';
-    } else {
-      h += '<span class="rdsk-eq none">아직 이펙트 없음</span>';
-    }
-    h += '<button type="button" class="rdsk-pull" data-rdsksk="__pull">🎨 뽑기</button></div>';
-    if (!owned.length) {
-      return h + '<p class="rdsk-hint">보유한 이펙트가 없습니다 · <b>🎨 뽑기</b>로 첫 테두리를 얻어 보세요</p>';
-    }
-    h += '<div class="rdsk-grid">' + owned.map(function (s) {
-      var r = SKIN_RAR[s.rar] || SKIN_RAR.basic;
-      var on = applied === s.id;
-      var isRep = S.skinAll === s.id;
-      return '<button type="button" class="rdsk-i' + (on ? ' on' : '') + '" data-rdsksk="' + s.id + '"' +
-        ' style="--a1:' + r.c + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
-        ' aria-label="' + esc(s.n) + ' Lv.' + skLv(s.id) + (on ? ' 장착 중' : ' 장착') + '">' +
-        '<span class="rdsk-ic">' + s.ic + '</span>' +
-        '<span class="rdsk-n">' + esc(s.n) + '</span>' +
-        '<span class="rdsk-lv">Lv.' + skLv(s.id) + '</span>' +
-        (on ? '<span class="rdsk-on">장착</span>' : (isRep ? '<span class="rdsk-on rep">대표</span>' : '')) + '</button>';
-    }).join('') + '</div>';
-    h += '<p class="rdsk-hint">누르면 이 카드에 바로 장착 · 도감 · 출전 · 전투 카드에 적용 · 같은 것을 다시 누르면 해제</p>';
-    return h;
-  }
-  function rdSkinSync() {
-    var sec = document.querySelector('#mReader [data-rdfid]');
-    var box = document.querySelector('#mReader #rdSkBody');
-    if (!sec || !box) return;
-    box.innerHTML = rdSkinBodyHtml(sec.getAttribute('data-rdfid'));
-  }
-  function rdSkinAct(v) {
-    var sec = document.querySelector('#mReader [data-rdfid]');
-    if (!sec) return;
-    var fid = sec.getAttribute('data-rdfid');
-    var f = byId(fid);
-    if (v === '__pull') { CLOSE_BACK = '#mReader'; skOpen(); return; }
-    if (!S.skinEq || typeof S.skinEq !== 'object') S.skinEq = {};
-    if (v === '__off' || S.skinEq[fid] === v) {
-      if (!S.skinEq[fid]) return;
-      delete S.skinEq[fid];
-      saveState();
-      toast('🎨 <b>' + esc(f ? f.name : '') + '</b> 카드 이펙트를 해제했습니다');
-    } else {
-      if (!skEquipApi(v, fid)) return;
-      var d = skDef(v);
-      toast('🎨 <b>' + esc(d.n) + '</b> → <b>' + esc(f.name) + '</b> 장착 · 도감·출전·전투 카드에 적용', 4200);
-    }
-    rdSkinSync();
-    renderCollection();
-    if (typeof renderMyFigures === 'function' && document.querySelector('#mMyFigures.open')) renderMyFigures();
-    if (typeof renderArchive === 'function' && document.querySelector('#mArchive.open')) renderArchive();
-    try { if (window.LegacyBattle && window.LegacyBattle.refresh) window.LegacyBattle.refresh(); } catch (e) {}
-  }
-
   function skPaintWallet() {
     if (!$('#mSkin')) return;
     if ($('#skCoin')) $('#skCoin').textContent = infOn ? '∞' : Number(S.coins || 0).toLocaleString();
@@ -22161,7 +22097,6 @@ function portraitSVG(fig, fit, alt) {
       $(back).classList.add('open');
       document.body.style.overflow = 'hidden';
       if (back === '#mPack') { startPackRotate(); refreshPackBal(); }
-      if (back === '#mReader') rdSkinSync();
       if (back === '#mReader') rdSkinSync();
       if (back === '#mItems') renderItems();
       if (back === '#mMyFigures') renderMyFigures();
@@ -26671,12 +26606,9 @@ function portraitSVG(fig, fit, alt) {
   if ($('#mReader')) $('#mReader').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-rdsksk]') : null;
     if (!b) return;
-    e.preventDefault();
-    rdSkinAct(b.getAttribute('data-rdsksk'));
-  });
-  if ($('#mReader')) $('#mReader').addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-rdsksk]') : null;
-    if (!b) return;
+    /* 같은 클릭이 두 번 처리되면 장착→해제로 뒤집히므로 이벤트당 한 번만 */
+    if (e.__rdsk) return;
+    e.__rdsk = 1;
     e.preventDefault();
     rdSkinAct(b.getAttribute('data-rdsksk'));
   });
