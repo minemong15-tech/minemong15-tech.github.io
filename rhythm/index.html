@@ -1308,7 +1308,7 @@ function ytProbe(){
 function ytIsAd(pr){
   const d = pr.d, exp = (G.song && G.song.dur) || 0;
   if(!(d > 0.5)) return false;
-  if(G.ytAdDur > 0 && Math.abs(d - G.ytAdDur) < 1.5) return true;
+  if(G.ytAdDur > 0 && Math.abs(d - G.ytAdDur) < 1.5 && exp > d + 20) return true;
   if(exp > 60 && d <= 45) return true;
   if(exp > 90 && d <= 75 && d < exp - 25) return true;
   return false;
@@ -1338,8 +1338,7 @@ function updateClock(dt){
       } else G.ytNudged = false;
       // 본 영상이 실제로 흐르기 시작했나
       const durOk = pr.d > 0 && exp > 0 && Math.abs(pr.d - exp) <= Math.max(12, exp*0.18);
-      const mainPlaying = !ad && pr.p > 0.03 &&
-        (durOk || (!pr.d && G.ytWait > 1.2) || G.ytWait > 12);
+      const mainPlaying = !ad && pr.p > 0.03 && (durOk || G.ytWait > 10);
       if(mainPlaying){
         G.ytStarted = true; G.ytAd = false; G.ytAdDur = 0; G.ytMidAd = false;
         G.ytLastP = pr.p; G.ytPrevP = pr.p; G.ytStill = 0;
@@ -1377,8 +1376,11 @@ function updateClock(dt){
     G.songTime += dt;
     if(pr.p > 0.02){
       const diff = pr.p - G.songTime;
-      if(Math.abs(diff) > 0.18) G.songTime = pr.p;   // 크게 밀리면 즉시 재동기화
-      else G.songTime += diff * 0.10;                 // 미세 어긋남은 부드럽게
+      if(Math.abs(diff) > 0.18){        // 크게 밀리면 즉시 재동기화
+        if(Math.abs(diff) > 1.0) seekChart(pr.p);   // 광고·버퍼링 점프 시 노트 대량 놓침 방지
+        G.songTime = pr.p;
+      }
+      else G.songTime += diff * 0.10;    // 미세 어긋남은 부드럽게
     }
   }
 }
