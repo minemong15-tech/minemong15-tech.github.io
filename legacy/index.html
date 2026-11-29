@@ -7542,6 +7542,19 @@
   .exhibit.r-immortal .cap{color:#fff2c9; text-shadow:0 0 10px rgba(255,122,24,.85)}
   .bcard.r-immortal .bc-badge{background:linear-gradient(100deg,#ff7a18,#ffd60a)}
   .bcard.r-immortal .bc-name{color:#fff7cc; text-shadow:0 0 9px rgba(255,138,24,.85)}
+
+  /* 불멸 카드 이름 — 그라데이션 글자(주황→노랑)가 실제로 보이도록 채움을 살린다
+     (base 규칙의 color 지정이 -webkit-text-fill-color:transparent 와 겹쳐 글자가 그림자만 남던 문제) */
+  .pcard.r-immortal .pbody b,
+  .arc-card.r-immortal .body b,
+  .bcard.r-immortal .bc-body b,
+  .bcard.r-immortal .bc-name{
+    color:transparent!important; -webkit-text-fill-color:transparent;
+    background:linear-gradient(100deg,#ff7a18,#ffb020 34%,#fff7cc 50%,#ffd60a 64%,#ff7a18);
+    background-size:220% 100%;
+    -webkit-background-clip:text; background-clip:text;
+    text-shadow:none;
+  }
 </style>
 </head>
 
