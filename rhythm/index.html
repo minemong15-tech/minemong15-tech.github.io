@@ -115,7 +115,30 @@
   #pRetry{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cfe6f5}
   #pQuit{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#8fa8bf}
 
+  /* ---------- 유튜브 광고/로딩 대기 ---------- */
+  #ytWait{position:absolute;inset:0;z-index:18;display:flex;align-items:center;justify-content:center;
+    background:rgba(3,7,16,.6);backdrop-filter:blur(5px);padding:0 24px;pointer-events:none}
+  #ytWait.hidden{display:none}
+  .ywCard{pointer-events:auto;width:100%;max-width:330px;background:linear-gradient(160deg,rgba(18,32,56,.97),rgba(8,14,26,.98));
+    border:1px solid rgba(120,225,255,.24);border-radius:24px;padding:22px 20px 16px;text-align:center;
+    box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .ywSpin{width:30px;height:30px;margin:0 auto 12px;border-radius:50%;border:2.5px solid rgba(62,242,255,.22);
+    border-top-color:#3ef2ff;animation:ywspin 1.05s linear infinite}
+  @keyframes ywspin{to{transform:rotate(360deg)}}
+  .ywTtl{font-size:14.5px;font-weight:900;color:#ddf8ff;letter-spacing:.02em}
+  .ywSub{margin:8px 0 14px;font-size:11px;line-height:1.6;color:#9dc2d8}
+  #ywGo{width:100%;padding:14px 0;border-radius:16px;font-size:14px;font-weight:900;
+    background:linear-gradient(135deg,#7ffcff,#3ef2ff 50%,#59b6ff);color:#03121a;box-shadow:0 8px 22px rgba(62,242,255,.32)}
+  #ywGo:active{transform:scale(.97)}
+  #ywGo.off{display:none}
+  #ywPick{margin-top:8px;width:100%;padding:11px 0;border-radius:14px;font-size:12px;font-weight:800;color:#9fb8cf;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+
   /* ---------- 노래 시트 ---------- */
+  .ytTip{flex:0 0 auto;margin:0 14px 9px;padding:7px 10px;border-radius:12px;text-align:center;
+    background:rgba(255,210,74,.07);border:1px solid rgba(255,210,74,.22);
+    font-size:10px;line-height:1.5;color:#e9dcb4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ytTip b{color:#ffdf8a;font-weight:800}
   #sheet{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;
     background:linear-gradient(180deg,rgba(4,8,18,.97),rgba(6,10,22,.99));backdrop-filter:blur(14px)}
   #sheet.hidden{display:none}
@@ -219,6 +242,16 @@
     max-width:86vw;padding:11px 16px;border-radius:14px;background:rgba(12,22,40,.95);border:1px solid rgba(62,242,255,.35);
     font-size:12px;line-height:1.5;color:#d9f4ff;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;text-align:center"></div>
 
+  <div id="ytWait" class="hidden">
+    <div class="ywCard">
+      <div class="ywSpin"></div>
+      <div class="ywTtl" id="ywTtl">⏳ 광고/로딩 대기 중…</div>
+      <div class="ywSub" id="ywSub">광고가 끝나고 본 영상이 나오면 자동으로 출발해.</div>
+      <button id="ywGo">▶ 지금 노래 시작</button>
+      <button id="ywPick">다른 곡 고르기</button>
+    </div>
+  </div>
+
   <div id="pause" class="hidden">
     <div class="pCard">
       <h3>PAUSE</h3>
@@ -257,6 +290,7 @@
       <div class="ttl">🎵 노래<span>SONG SELECT</span></div>
       <button id="mClose" aria-label="닫기">✕</button>
     </div>
+    <div class="ytTip">💡 유튜브 곡은 광고가 떠 · 광고 없이: <b>내장곡</b> · <b>내 폰 파일</b> · <b>Brave</b></div>
     <div class="tabs">
       <button data-tab="builtin" class="on">내장곡</button>
       <button data-tab="file">내 폰 파일</button>
@@ -946,9 +980,58 @@ $('#rPick').onclick = ()=>{ hideResult(); openSheet(); };
 $('#rQuit').onclick = ()=>{ hideResult(); quitToIdle(); };
 $('#pResume').onclick = resumeGame;
 $('#pRetry').onclick = ()=>{ $('#pause').classList.add('hidden'); stopAudio(); beginGame(G.song, G.chart); };
-$('#pQuit').onclick = ()=>{ $('#pause').classList.add('hidden'); quitToIdle(); openSheet(); };
+$('#pQuit').onclick = ()=>{ $('#pause').classList.add('hidden'); stopAudio(); quitToIdle(); openSheet(); };
+
+/* ── 유튜브 광고/로딩 대기 오버레이 ── */
+let ywKind = '';
+function showYtWait(kind){
+  const el = $('#ytWait'); if(!el) return;
+  if(ywKind === kind && !el.classList.contains('hidden')) return;
+  ywKind = kind;
+  el.classList.remove('hidden');
+  const ttl = $('#ywTtl'), sub = $('#ywSub'), go = $('#ywGo');
+  if(kind === 'ad'){
+    ttl.textContent = '⏳ 광고 재생 중…';
+    sub.textContent = '광고가 끝나면 본 영상에 맞춰 자동으로 시작해. 또는 ▶ 버튼으로 지금 시작할 수 있어.';
+    go.classList.remove('off');
+  } else if(kind === 'mid'){
+    ttl.textContent = '⏳ 광고/버퍼링 대기 중…';
+    sub.textContent = '노트를 잠깐 멈췄어. 광고가 끝나면 이어서 자동으로 재생돼.';
+    go.classList.add('off');
+  } else {
+    ttl.textContent = '⏳ 광고/로딩 대기 중…';
+    sub.textContent = '본 영상이 나오면 자동으로 출발해. 광고를 건너뛰었으면 ▶ 버튼을 눌러.';
+    go.classList.remove('off');
+  }
+}
+function hideYtWait(){ const el = $('#ytWait'); if(el) el.classList.add('hidden'); ywKind = ''; }
+function ytUnmuteSoon(){
+  const go = ()=>{ try{ if(G.yt && G.yt.unMute){ G.yt.unMute(); G.yt.setVolume(65); } }catch(e){} };
+  go(); setTimeout(go, 700); setTimeout(go, 1800);
+}
+function seekChart(t0){
+  const list = G.chart || [];
+  G.active = []; G.holds.clear();
+  let i = 0;
+  while(i < list.length && list[i].t < t0 - 0.15) i++;
+  G.next = i;
+}
+function startYtNow(){
+  if(G.mode !== 'playing' || G.clock !== 'yt' || G.ytStarted) return;
+  const pr = ytProbe();
+  G.ytStarted = true; G.ytAd = false; G.ytAdDur = 0; G.ytMidAd = false;
+  G.ytLastP = pr.p; G.ytPrevP = pr.p; G.ytStill = 0;
+  G.songTime = pr.p;
+  seekChart(pr.p);
+  hideYtWait();
+  ytUnmuteSoon();
+  toast('본 영상 시간에 맞춰 시작!', 1500);
+}
+$('#ywGo').onclick = startYtNow;
+$('#ywPick').onclick = ()=>{ hideYtWait(); stopAudio(); closePauseAndPick(); };
 
 function stopAudio(){
+  hideYtWait();
   try{ if(G.fileSource){ G.fileSource.stop(); G.fileSource.disconnect(); } }catch(e){}
   G.fileSource=null;
   try{ if(G.yt && G.yt.pauseVideo) G.yt.pauseVideo(); }catch(e){}
@@ -1013,7 +1096,10 @@ function beginGame(song, chart){
     G.songTime = 0; G.startAt = 0;
     G.events=[]; G.evIdx=0;
     G.ytStall = 0; G.ytStallShown = false; G.ytStarted = false; G.ytWait = 0;
+    G.ytAdDur = 0; G.ytAdSeen = false; G.ytAd = false; G.ytMidAd = false;
+    G.ytLastP = -1; G.ytPrevP = 0; G.ytStill = 0; G.ytNudged = false;
     setupYT(song.vid);
+    showYtWait('load');
   } else {
     G.clock = 'audio';
     G.events = buildMusic(song);
@@ -1047,12 +1133,13 @@ function setupYT(vid){
           onReady: e => {
             G.ytReady=true;
             try{
-              e.target.setVolume(0); e.target.playVideo();
-              setTimeout(()=>{ try{ e.target.unMute(); e.target.setVolume(65); }catch(err){} }, 700);
+              // 광고가 먼저 나올 수 있어서 본 영상이 시작될 때까지 음소거 유지
+              e.target.setVolume(0);
+              try{ e.target.mute(); }catch(err){}
+              e.target.playVideo();
             }catch(err){}
           },
           onStateChange: e => {
-            if(e.data===1){ G.ytStarted = true; setTimeout(()=>{ try{ G.yt.unMute(); G.yt.setVolume(65); }catch(err){} }, 250); }
             if(e.data===-1 || e.data===5) G.ytReady=true;
           },
           onError: e => {
@@ -1207,31 +1294,91 @@ function loop(ts){
   updateHUD();
 }
 
+/* ── YouTube 시간축: 광고·버퍼링 때문에 노트가 먼저 출발하지 않게 ── */
+function ytProbe(){
+  const r = {p:0, d:0, s:-1};
+  try{ if(G.yt && G.yt.getCurrentTime) r.p = +G.yt.getCurrentTime() || 0; }catch(e){}
+  try{ if(G.yt && G.yt.getDuration) r.d = +G.yt.getDuration() || 0; }catch(e){}
+  try{ if(G.yt && G.yt.getPlayerState) r.s = +G.yt.getPlayerState(); }catch(e){}
+  if(!isFinite(r.p) || r.p < 0) r.p = 0;
+  if(!isFinite(r.d) || r.d < 0) r.d = 0;
+  return r;
+}
+/* 광고로 보이나? 광고는 곡 길이보다 훨씬 짧은 길이로 잡힌다 */
+function ytIsAd(pr){
+  const d = pr.d, exp = (G.song && G.song.dur) || 0;
+  if(!(d > 0.5)) return false;
+  if(G.ytAdDur > 0 && Math.abs(d - G.ytAdDur) < 1.5) return true;
+  if(exp > 60 && d <= 45) return true;
+  if(exp > 90 && d <= 75 && d < exp - 25) return true;
+  return false;
+}
 function updateClock(dt){
   if(G.clock === 'audio'){
     if(AC) G.songTime = AC.currentTime - G.startAt;
   } else if(G.clock === 'yt'){
-    let p = 0;
-    try{ p = G.yt && G.yt.getCurrentTime ? G.yt.getCurrentTime() : 0; }catch(e){ p = 0; }
+    const pr = ytProbe();
+    const exp = (G.song && G.song.dur) || 0;
+
+    /* ① 대기 단계 — 노트 출발 금지 */
     if(!G.ytStarted){
       G.ytWait = (G.ytWait||0) + dt;
-      if(p > 0.05){ G.ytStarted = true; G.songTime = p; }
-      else {
-        G.songTime = 0;
-        if(G.ytWait > 8 && !G.ytStallShown){
-          G.ytStallShown = true;
-          pauseGame();
-          toast('이 곡은 유튜브 재생이 시작되지 않았어. 다른 곡을 골라 줘.', 4200);
-          setTimeout(()=>{ closePauseAndPick(); }, 900);
-        }
-        return;
+      G.songTime = 0;
+      G.ytMidAd = false;
+      const ad = ytIsAd(pr);
+      if(ad){
+        G.ytAdSeen = true;
+        if(pr.d > 0.5) G.ytAdDur = pr.d;
+        G.ytAd = true;
+      } else G.ytAd = false;
+      showYtWait(ad ? 'ad' : 'load');
+      // 자동재생이 멈춰 있으면 다시 재생 요청
+      if(pr.s === 5 || pr.s === -1 || pr.s === 0){
+        if(G.ytWait > 0.6 && !G.ytNudged){ G.ytNudged = true; try{ G.yt.playVideo(); }catch(e){} }
+      } else G.ytNudged = false;
+      // 본 영상이 실제로 흐르기 시작했나
+      const durOk = pr.d > 0 && exp > 0 && Math.abs(pr.d - exp) <= Math.max(12, exp*0.18);
+      const mainPlaying = !ad && pr.p > 0.03 &&
+        (durOk || (!pr.d && G.ytWait > 1.2) || G.ytWait > 12);
+      if(mainPlaying){
+        G.ytStarted = true; G.ytAd = false; G.ytAdDur = 0; G.ytMidAd = false;
+        G.ytLastP = pr.p; G.ytPrevP = pr.p; G.ytStill = 0;
+        G.songTime = pr.p;
+        seekChart(pr.p);
+        hideYtWait();
+        ytUnmuteSoon();
+      } else if(G.ytWait > 45){
+        hideYtWait();
+        pauseGame();
+        toast('이 곡은 유튜브 재생이 시작되지 않았어. 다른 곡을 골라 줘.', 4200);
+        setTimeout(closePauseAndPick, 1200);
       }
+      return;
     }
+
+    /* ② 재생 단계 — 중간 광고·버퍼링이면 노트도 멈춤 */
+    if(ytIsAd(pr)){
+      G.ytMidAd = true; G.ytLastP = pr.p;
+      showYtWait('mid');
+      return;
+    }
+    if(G.ytMidAd){ G.ytMidAd = false; hideYtWait(); }
+    if(pr.p > 0.05 && Math.abs(pr.p - (G.ytLastP < 0 ? -9 : G.ytLastP)) < 1e-4) G.ytStill = (G.ytStill||0) + dt;
+    else G.ytStill = 0;
+    const lastP = G.ytLastP;
+    G.ytLastP = pr.p;
+    if(G.ytStill > 0.45 && pr.s !== 1) return;   // 버퍼링: 시계 정지
+    // 광고가 끝나고 본 영상이 처음부터 다시 시작한 경우
+    if(pr.s === 1 && pr.p < (G.ytPrevP||0) - 1.5){
+      seekChart(pr.p); G.songTime = pr.p; G.ytPrevP = pr.p; G.ytStill = 0;
+      return;
+    }
+    G.ytPrevP = pr.p;
     G.songTime += dt;
-    if(p > 0.05){
-      const diff = p - G.songTime;
-      if(Math.abs(diff) > 0.20) G.songTime = p;
-      else G.songTime += diff*0.08;
+    if(pr.p > 0.02){
+      const diff = pr.p - G.songTime;
+      if(Math.abs(diff) > 0.18) G.songTime = pr.p;   // 크게 밀리면 즉시 재동기화
+      else G.songTime += diff * 0.10;                 // 미세 어긋남은 부드럽게
     }
   }
 }
@@ -1240,6 +1387,7 @@ function updateGame(dt){
   const t = nowT();
   G.nowT = t;
   G.approach = approachNow();
+  if(G.clock==='yt' && !G.ytStarted) return;   // 광고/로딩 대기 중엔 판정 없음
   // spawn
   while(G.next < G.chart.length && G.chart[G.next].t - t < G.approach + 0.06){
     const c = G.chart[G.next++];
@@ -1522,12 +1670,7 @@ function drawJudgeCombo(){
     ctx.restore();
   }
   if(G.mode==='playing' && G.clock==='yt' && !G.ytStarted){
-    ctx.save();
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.font='800 13px '+FONT;
-    ctx.fillStyle='rgba(170,220,245,0.9)';
-    ctx.fillText('YouTube 준비 중…', W/2, H*0.55);
-    ctx.restore();
+    // 대기 오버레이가 안내를 맡는다 (캔버스에는 그리지 않음)
   }
 }
 
