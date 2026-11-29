@@ -6699,6 +6699,55 @@
     .rn-pbtn b{ font-size:13px }
   }
 
+/* ==SURV:V2064== 🌊 무한 서바이벌 */
+/* 캠페인 지도 모드 칩 · 출격 버튼 */
+.bch.surv{border-color:rgba(63,208,255,.55); background:linear-gradient(150deg,rgba(20,140,200,.22),rgba(63,208,255,.05))}
+.bch.surv b{color:#bdeeff}
+.bch.surv em{color:#5fd8ff}
+.bghost.surv{border-color:rgba(63,208,255,.5); color:#bdeeff}
+.bghost.surv:hover{border-color:rgba(63,208,255,.85); color:#e2f8ff}
+.bm-tab[data-bmode="survive"] em{color:#7fe6ff}
+/* 서바이벌 화면 */
+.bsv-head h3{color:#dff4ff; text-shadow:0 0 18px rgba(63,208,255,.35)}
+.bsv-head .kicker{color:#5fd8ff}
+.bsv-body{display:block}
+.bsv-next{display:grid; grid-template-columns:auto 1fr; grid-template-areas:"k b" "k s"; align-items:center; gap:2px 10px;
+  padding:10px 12px; border-radius:12px; border:1px solid rgba(63,208,255,.32); background:rgba(63,208,255,.07); margin-bottom:8px}
+.bsv-next .bsv-k{grid-area:k; font-size:8.5px; letter-spacing:.18em; color:#5fd8ff}
+.bsv-next b{grid-area:b; font-family:var(--serif); font-size:17px; color:#e6f8ff}
+.bsv-next span:last-child{grid-area:s; font-size:10px; color:#8ea8b6}
+.bsv-go{background:linear-gradient(150deg,#1a86c8,#0d4f7a); border-color:rgba(63,208,255,.55); color:#eafaff}
+.bsv-ttl{margin:14px 0 7px; font-size:10px; letter-spacing:.1em; color:#9fb6c4}
+.bsv-ttl em{font-style:normal; font-size:9px; color:#5fd8ff; margin-left:6px; letter-spacing:0}
+.bsv-ladder{display:grid; grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:6px}
+.bsv-lad{border:1px solid var(--line2); border-radius:10px; padding:7px 8px; background:rgba(255,255,255,.02); text-align:center}
+.bsv-lad b{display:block; font-family:var(--serif); font-size:13px; color:#cfe6f2}
+.bsv-lad span{display:block; margin-top:2px; font-size:11px; font-weight:700; color:#ffe6a8}
+.bsv-lad i{display:block; margin-top:1px; font-style:normal; font-size:8.5px; color:#7f93a0}
+.bsv-lad.boss{border-color:rgba(63,208,255,.42); background:rgba(63,208,255,.07)}
+.bsv-lad.twin{border-color:rgba(255,214,10,.55); background:linear-gradient(160deg,rgba(63,208,255,.12),rgba(255,214,10,.07))}
+.bsv-lad.twin b{color:#ffe28a}
+.bsv-lad.done{box-shadow:inset 0 0 0 1px rgba(120,255,200,.35)}
+.bsv-tbl{display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:6px}
+.bsv-row{border:1px solid var(--line2); border-radius:9px; padding:6px 8px; background:rgba(255,255,255,.02)}
+.bsv-row b{display:block; font-family:var(--serif); font-size:12px; color:#bdeeff}
+.bsv-row span{display:block; margin-top:1px; font-size:10px; color:#d7e7ef}
+.bsv-row i{display:block; font-style:normal; font-size:8.5px; color:#7f93a0}
+/* 결과 창 */
+.bres.surv .br-k{color:#7fe6ff; letter-spacing:.2em}
+.bres.surv .br-box{box-shadow:0 0 60px -18px rgba(63,208,255,.55)}
+.bres.surv h3{color:#e6f8ff}
+.bsv-new{display:inline-block; padding:2px 8px; border-radius:999px; font-size:9px; letter-spacing:.14em;
+  color:#04121c; background:linear-gradient(100deg,#7fe6ff,#ffe28a); font-weight:800}
+.bsv-sub2{display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:8px}
+.bsv-sub2 .bsv-big{font-family:var(--serif); font-size:26px; line-height:1; color:#ffe9a8; text-shadow:0 0 18px rgba(255,233,168,.45)}
+.bsv-sub2 em{font-style:normal; font-size:9.5px; color:#8ea8b6; letter-spacing:.12em}
+@media (max-width:420px){
+  .bsv-ladder{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bsv-tbl{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bsv-next b{font-size:15px}
+}
+
 </style>
 </head>
 
@@ -7451,6 +7500,7 @@
       <button class="rk-tab" type="button" role="tab" data-rktab="dex">📖 도감</button>
       <button class="rk-tab" type="button" role="tab" data-rktab="tower">🗼 탑</button>
       <button class="rk-tab" type="button" role="tab" data-rktab="boss">🐉 보스</button>
+      <button class="rk-tab" type="button" role="tab" data-rktab="surv">🌊 서바이벌</button>
     </div>
     <p class="rk-count" id="rkCount"></p>
     <div class="rk-list" id="rkList" role="list"></div>
@@ -7468,6 +7518,7 @@
     <div class="bmode" id="bModeTabs">
       <button type="button" class="bm-tab" data-bmode="campaign">🗺️ 캠페인</button>
       <button type="button" class="bm-tab" data-bmode="tower">🗼 무한의 탑</button>
+      <button type="button" class="bm-tab" data-bmode="survive">🌊 무한 서바이벌</button>
       <button type="button" class="bm-tab" data-bmode="boss">🐉 보스 레이드 <em id="bmBossN">0/50</em></button>
       <button type="button" class="bm-tab" data-bmode="arena">🏟️ 랭크 아레나 <em id="bmArenaN">브론즈</em></button>
       <button type="button" class="bm-tab" data-bmode="pvp">🤝 친구 대결 <em id="bmPvpN">0승</em></button>
@@ -10540,6 +10591,7 @@ function portraitSVG(fig, fit, alt) {
     while (b.presets.length < 3) b.presets.push([]);
     if (typeof b.preset !== 'number' || b.preset < 0 || b.preset > 2) b.preset = 0;
     if (typeof b.towerBest !== 'number' || !isFinite(b.towerBest)) b.towerBest = 0;
+    if (typeof b.survivalBest !== 'number' || !isFinite(b.survivalBest) || b.survivalBest < 0) b.survivalBest = 0;
     if (!b.towerStars || typeof b.towerStars !== 'object') b.towerStars = {};
     if (!b.bossRaid || typeof b.bossRaid !== 'object') b.bossRaid = {};
     if (!b.pvp || typeof b.pvp !== 'object') b.pvp = { wins: 0, losses: 0 };
@@ -10693,7 +10745,9 @@ function portraitSVG(fig, fit, alt) {
 
     var towerChip = '<button type="button" class="bch tower" data-tower="1">' +
       '<b>🗼 무한의 탑</b><span>끝없이 오르는 웨이브</span><em>최고 ' + (b.towerBest || 0) + '층</em></button>';
-    var chapTabs = '<div class="bchap">' + towerChip + CHAPTERS.map(function (c) {
+    var survChip = '<button type="button" class="bch surv" data-bmode="survive">' +
+      '<b>🌊 무한 서바이벌</b><span>끝없이 밀려오는 웨이브</span><em>최고 ' + (b.survivalBest || 0) + 'W</em></button>';
+    var chapTabs = '<div class="bchap">' + towerChip + survChip + CHAPTERS.map(function (c) {
       var n = chapterCleared(c.id), t = chapterStages(c.id).length;
       return '<button type="button" class="bch' + (CHAPTER === c.id ? ' on' : '') + '" data-chap="' + c.id + '">' +
         '<b>' + c.n + '</b><span>' + c.sub + '</span><em>' + n + ' / ' + t + '</em></button>';
@@ -10753,6 +10807,7 @@ function portraitSVG(fig, fit, alt) {
     var foot = '<div class="bmap-foot">' +
       '<button type="button" class="bghost" data-deck="1">⚔️ 출격 덱 편성</button>' +
       '<button type="button" class="bghost tower" data-tower="1">🗼 무한의 탑 ' + (b.towerBest || 0) + '층 도전</button>' +
+      '<button type="button" class="bghost surv" data-bmode="survive">🌊 무한 서바이벌 ' + (b.survivalBest || 0) + 'W 도전</button>' +
       '<p>' + (freeMode() ? '♾️ 무한·만렙 계정 · 1~5장 전 스테이지를 바로 입장할 수 있습니다.' : '인물은 「오늘의 인물 체크」와 카드팩으로 얻습니다. 제2장~제5장은 바로 도전할 수 있습니다.') + '</p></div>';
 
     $('#bView').innerHTML = grandMapHtml() + head + chapTabs + wmap + tabs + map + foot;
@@ -11235,6 +11290,283 @@ function portraitSVG(fig, fit, alt) {
 
   /* ── battle engine ── */
   var B = null, B_STAGE = null, tickTimer = null, timers = [];
+  /* ══════════════════════════════════════════════════════════════
+     🌊 무한 서바이벌 (v2064)
+     ─ 웨이브 1부터 아군이 전멸할 때까지 끝없이 이어지는 모드.
+       · 웨이브가 오를수록 적의 체력·공격력·등장 수가 함께 커진다
+       · 5웨이브마다 보스, 10웨이브마다 쌍두 보스
+       · 웨이브를 넘길 때마다 아군은 9% 회복한 채로 다음 웨이브에 들어간다
+       · 많이 갈수록 뽑기권이 커지고, 넘길 때마다 바로 세이브에 쌓인다
+       · 최고 웨이브(battle.survivalBest)는 순위표에도 올라간다
+     ══════════════════════════════════════════════════════════════ */
+  var SURV_BASE_HP = 1500, SURV_BASE_ATK = 120;
+  var SURV_GROW_HP = 1.068, SURV_GROW_ATK = 1.042;
+  var SURV_HEAL = 0.09;
+  var SURV_CHUNK = 60;
+  var SURV_TIERS = ['바다의 잔당', '심해 추격자', '파도 기수', '해일 사냥꾼', '심연 기사', '폭풍 마도사', '잊힌 항해자', '해룡 근위대'];
+  var SURV_ICONS = ['🌊', '🦈', '🐙', '⚓', '🌀', '🔱', '🕯️', '🦑'];
+  var SURV_BOSSES = ['해일 군주', '심연의 왕', '폭풍의 지배자', '해룡왕', '끝없는 조류의 군주', '심해의 대왕'];
+
+  /* 웨이브 n 의 적 배율 — 매 웨이브 6.8% 체력 · 4.2% 공격력, 고웨이브로 갈수록 가속 */
+  function survHpMul(n) { return Math.pow(SURV_GROW_HP, n - 1) * (1 + (n - 1) * 0.008); }
+  function survAtkMul(n) { return Math.pow(SURV_GROW_ATK, n - 1) * (1 + (n - 1) * 0.006); }
+  function survR3(v) { return Math.round(v * 1000) / 1000; }
+
+  function survWave(n) {
+    var boss = n % 5 === 0, twin = n % 10 === 0;
+    var cnt = n <= 2 ? 2 : (n <= 6 ? 3 : 4);
+    if (boss) cnt = 3;
+    var hm = survHpMul(n), am = survAtkMul(n), u = [], i;
+    for (i = 0; i < cnt; i++) {
+      u.push([SURV_TIERS[(n * 2 + i) % SURV_TIERS.length] + ' Lv.' + n,
+              SURV_ICONS[(n + i) % SURV_ICONS.length],
+              survR3(hm * (1 + i * 0.05)), survR3(am * (1 + i * 0.04))]);
+    }
+    var w = {
+      t: (boss ? '👑 ' : '') + 'WAVE ' + n + (twin ? ' · 쌍두 보스' : (boss ? ' · 보스' : '')),
+      u: u
+    };
+    if (boss) {
+      w.boss = [SURV_BOSSES[(n / 5 - 1) % SURV_BOSSES.length] + ' · ' + n + 'W',
+                twin ? '🐲' : '👑',
+                survR3(hm * (twin ? 3.0 : 2.3)),
+                survR3(am * (twin ? 1.45 : 1.3))];
+      if (twin) {
+        w.boss2 = [SURV_BOSSES[(n / 5 + 1) % SURV_BOSSES.length] + ' · ' + n + 'W', '🔱',
+                   survR3(hm * 2.1), survR3(am * 1.15)];
+      }
+    }
+    return w;
+  }
+
+  /* 웨이브는 미리 조금만 만들어 두고, 갈수록 60웨이브씩 이어 붙인다 (끝없음) */
+  function survEnsureWaves(stage, upto) {
+    if (!stage || !stage.waves) return 0;
+    while (stage.waves.length < upto) stage.waves.push(survWave(stage.waves.length + 1));
+    return stage.waves.length;
+  }
+
+  function survStage() {
+    var st = {
+      id: 'survival', no: 0, name: '무한 서바이벌', years: '무한', era: '해일의 바다',
+      flag: '🌊', ec: '#3fd0ff', group: 'survival', isSurvival: true,
+      hp: SURV_BASE_HP, atk: SURV_BASE_ATK, waves: [],
+      desc: '끝없이 밀려오는 웨이브', bossEmoji: '👑',
+      bossSkill: ['해일 강타', '거대한 파도가 전열을 덮친다', 'aoe', 0.95],
+      bossEpithet: '끝없는 바다의 지배자'
+    };
+    survEnsureWaves(st, SURV_CHUNK);
+    return st;
+  }
+
+  /* 웨이브 n 을 넘겼을 때 주는 뽑기권 — 구간이 오를수록 장당 보상이 커진다 */
+  function survRate(n) {
+    if (n < 5) return 1;
+    if (n < 10) return 2;
+    if (n < 20) return 4;
+    if (n < 30) return 7;
+    if (n < 50) return 11;
+    if (n < 100) return 18;
+    return 28;
+  }
+  function survTicketsFor(n) {
+    var t = survRate(n);
+    if (n % 5 === 0) t += 3;      /* 5웨이브 보스 */
+    if (n % 10 === 0) t += 7;     /* 10웨이브 쌍두 보스 */
+    if (n % 25 === 0) t += 25;    /* 25웨이브 마일스톤 */
+    if (n % 50 === 0) t += 60;    /* 50웨이브 마일스톤 */
+    return t;
+  }
+  function survTotalTickets(n) { var t = 0, i; for (i = 1; i <= n; i++) t += survTicketsFor(i); return t; }
+  function survCoinsFor(n) { return 80 + n * 25; }
+  function survBestN() { return ensureState().survivalBest || 0; }
+
+  /* 웨이브 라벨 — 서바이벌은 끝이 없으니 총 웨이브 수를 보여 주지 않는다 */
+  function survWaveText(idx) {
+    if (B && B.stage && B.stage.isSurvival) return 'WAVE ' + (idx + 1);
+    return 'WAVE ' + (idx + 1) + ' / ' + B.stage.waves.length;
+  }
+  function survWaveBanner(idx) {
+    if (B && B.stage && B.stage.isSurvival) {
+      var w = B.stage.waves[idx] || {};
+      return 'WAVE ' + (idx + 1) + (w.boss ? (w.boss2 ? ' · 쌍두 보스' : ' · 보스') : '');
+    }
+    return 'WAVE ' + (idx + 1) + ' / ' + B.stage.waves.length;
+  }
+
+  /* 전투 HUD — 이번 웨이브에서 남은 적 기준 */
+  function survHudWave() {
+    if (!B) return;
+    var arr = B.enemies || [], tot = arr.length || 1, alive = 0, i;
+    for (i = 0; i < arr.length; i++) if (arr[i].alive) alive++;
+    var pct = Math.round((1 - alive / tot) * 100);
+    var p = document.getElementById('bTerrPct');
+    if (p) p.textContent = pct + '%';
+    var bar = document.getElementById('bTerrBar');
+    if (bar) bar.style.width = pct + '%';
+    var num = document.getElementById('bTerrNum');
+    if (num) num.textContent = (tot - alive) + ' / ' + tot + ' 격파';
+    var mw = document.getElementById('bMapWave');
+    if (mw) mw.textContent = 'WAVE ' + (B.wave + 1);
+    var gw = document.getElementById('bMapGoal');
+    if (gw) gw.textContent = '최고 ' + survBestN() + 'W';
+  }
+
+  /* 보스 이름·연출을 현재 웨이브에 맞춘다 */
+  function survWavePrep(stage, w) {
+    if (!stage || !w) return;
+    stage.bossName = w.boss ? w.boss[0] : (w.u && w.u[0] ? w.u[0][0] : stage.name);
+    stage.bossFig = ''; stage.bossFigs = null;
+  }
+
+  function survPreview(n, deckSize) {
+    var st = { hp: SURV_BASE_HP, atk: SURV_BASE_ATK };
+    var prev = ensureState().diff;
+    ensureState().diff = 'normal';
+    var out = makeEnemy(survWave(n), st, deckSize || 6).map(function (u) {
+      return { name: u.name, hp: u.maxHp, atk: u.atk, boss: !!u.boss };
+    });
+    ensureState().diff = prev;
+    return out;
+  }
+
+  /* ── 시작 ── */
+  function startSurvival() {
+    var b = ensureState();
+    var deck = validDeck();
+    if (!deck.length) {
+      var owned = ownedByPower();
+      if (!owned.length) { toast('출격할 인물이 없습니다 · 카드팩에서 인물을 모아보세요'); return; }
+      var ids = [];
+      owned.slice(0, 6).forEach(function (f) { ids.push(f.id); });
+      b.deck = ids; b.presets[b.preset] = ids.slice(); saveAll();
+      renderBanner();
+    }
+    sfx('tap');
+    var stage = survStage();
+    B_STAGE = stage;
+    startBattle(stage);
+    if (B) {
+      B.survN = 0; B.survTk = 0; B.survCo = 0; B.survBest0 = b.survivalBest || 0;
+      survWavePrep(stage, stage.waves[0]);
+    }
+  }
+
+  /* ── 웨이브 통과 — 보상은 바로 세이브에 쌓고, 최고 기록도 즉시 남긴다 ── */
+  function surviveClearWave() {
+    if (!B || !B.stage || !B.stage.isSurvival) return;
+    var b = ensureState();
+    var n = B.wave + 1;
+    var tk = survTicketsFor(n), co = survCoinsFor(n);
+    B.survN = n;
+    B.survTk = (B.survTk || 0) + tk;
+    B.survCo = (B.survCo || 0) + co;
+    S.tickets = (S.tickets || 0) + tk;
+    S.coins += co;
+    S.xp += 40 + n * 12;
+    if (n > (b.survivalBest || 0)) b.survivalBest = n;
+    survEnsureWaves(B.stage, n + SURV_CHUNK);
+    saveAll();
+    if (CTX.refreshCoins) CTX.refreshCoins();
+    logLine('🌊 WAVE ' + n + ' CLEAR · 🎟️ 뽑기권 +' + tk + '장 (누적 ' + B.survTk + '장)', 'good');
+    if (n % 5 === 0) {
+      toast('🌊 WAVE ' + n + ' 돌파 · 🎟️ 뽑기권 +' + tk + '장 · 다음 웨이브 더 강해집니다');
+      sfx('buff');
+    }
+  }
+
+  /* ── 결과 창 (전멸 · 포기) ── */
+  function surviveResult(allClear) {
+    if (!B) return;
+    B.phase = 'done';
+    B.hold = true;
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+    clearTimers();
+    sfx(allClear ? 'win' : 'lose');
+    var bar = $('#bSkill');
+    if (bar) bar.classList.remove('on');
+    var b = ensureState();
+    var reached = B.survN || 0;
+    var best = b.survivalBest || 0;
+    var tk = B.survTk || 0, co = B.survCo || 0;
+    var isNew = reached > 0 && reached > (B.survBest0 || 0);
+    var next = reached + 1;
+    var ov = document.createElement('div');
+    ov.className = 'bres ' + (allClear ? 'win' : 'lose') + ' surv';
+    ov.innerHTML = '<div class="br-box">' +
+      '<span class="br-k">SURVIVAL ' + (allClear ? 'CLEAR' : 'END') + '</span>' +
+      '<h3>🌊 WAVE ' + reached + ' 도달</h3>' +
+      '<div class="bsv-sub2"><b class="bsv-big">' + reached + ' W</b><em>도달 웨이브</em>' +
+      (isNew ? '<span class="bsv-new">NEW RECORD</span>' : '<em>최고 ' + best + 'W</em>') + '</div>' +
+      '<p class="br-sub">무한 서바이벌 · 최고 기록 <b>' + best + 'W</b> · 보유 🎟️ <b>' + (S.infTickets ? '∞' : (S.tickets || 0).toLocaleString()) + '</b></p>' +
+      '<div class="br-tgain">🎟️ 뽑기권 <b>+' + tk + '장</b> · 🪙 코인 <b>+' + co.toLocaleString() + '</b></div>' +
+      '<div class="br-rewards">' +
+      '<div><span>최고 기록</span><b>' + best + 'W</b></div>' +
+      '<div><span>이번 판 뽑기권</span><b>+' + tk + '</b></div>' +
+      '</div>' +
+      '<p class="br-tip">다음 WAVE ' + next + ' 통과 보상은 🎟️ +' + survTicketsFor(next) + '장 · 웨이브가 오를수록 적 체력·공격력·수와 보상이 함께 커집니다.</p>' +
+      '<div class="br-acts">' +
+      '<button type="button" class="bgo" data-surv-start="1">🌊 다시 도전</button>' +
+      '<button type="button" class="bghost" data-bmode="survive">서바이벌로</button>' +
+      '<button type="button" class="bghost" data-bmode="campaign">캠페인 지도</button></div></div>';
+    var arena = $('#arena');
+    if (arena) arena.appendChild(ov);
+    later(function () { ov.classList.add('show'); }, 30);
+  }
+
+  /* ── 서바이벌 화면 ── */
+  function renderSurvival() {
+    VIEW = 'survive';
+    paintTabs();
+    var b = ensureState();
+    var best = b.survivalBest || 0;
+    var deck = validDeck();
+    var owned = ownedFigures().length;
+    /* 덱이 비어 있으면 전투력 상위 6명으로 자동 편성된다 — 미리보기도 그 인원으로 */
+    var autoN = Math.min(6, ownedByPower().length);
+    var ds = Math.max(1, deck.length || autoN);
+    var pv = survPreview(1, ds);
+    var hp1 = 0, atk1 = 0, i;
+    for (i = 0; i < pv.length; i++) { hp1 += pv[i].hp; atk1 += pv[i].atk; }
+    var ladder = [1, 5, 10, 20, 30, 50, 100].map(function (n) {
+      var cls = 'bsv-lad' + (n % 10 === 0 ? ' twin' : (n % 5 === 0 ? ' boss' : '')) + (n <= best ? ' done' : '');
+      return '<div class="' + cls + '"><b>W' + n + '</b><span>+' + survTicketsFor(n) + '장</span><i>누적 ' + survTotalTickets(n) + '장</i></div>';
+    }).join('');
+    var tbl = [1, 5, 10, 20, 40].map(function (n) {
+      var p = survPreview(n, ds), hp = 0, atk = 0, k;
+      for (k = 0; k < p.length; k++) { hp += p[k].hp; atk += p[k].atk; }
+      return '<div class="bsv-row"><b>W' + n + '</b><span>HP ' + hp.toLocaleString() + '</span>' +
+        '<i>ATK ' + Math.round(atk / Math.max(1, p.length)).toLocaleString() + ' · ' + p.length + '명' + (n % 5 === 0 ? ' · 👑' : '') + '</i></div>';
+    }).join('');
+
+    var head = '<div class="btower-head bsv-head"><span class="kicker">ENDLESS SURVIVAL · NO END</span>' +
+      '<h3>🌊 무한 서바이벌</h3>' +
+      '<p>웨이브 1부터 <b>아군이 전멸할 때까지</b> 끝없이 밀려옵니다. 웨이브가 오를수록 적의 <b>체력·공격력·등장 수</b>가 함께 커지고 <b>5웨이브마다 보스</b>, <b>10웨이브마다 쌍두 보스</b>가 섭니다. 웨이브를 넘길 때마다 아군은 <b>9% 회복</b>한 채 다음 웨이브로 이어지고, <b>많이 갈수록 🎟️ 뽑기권이 훨씬 많이</b> 쌓입니다.</p>' +
+      '<div class="bt-stat">' +
+      '<div><span>최고 기록</span><b>' + (best ? best + 'W' : '—') + '</b></div>' +
+      '<div><span>최고 누적 보상</span><b>' + (best ? survTotalTickets(best) + '장' : '0장') + '</b></div>' +
+      '<div><span>출격 덱</span><b>' + (deck.length ? deck.length + ' / 6' : (autoN ? '자동 ' + autoN : '0 / 6')) + '</b></div>' +
+      '<div><span>🎟️ 보유</span><b>' + (S.infTickets ? '∞' : Number(S.tickets || 0).toLocaleString()) + '</b></div>' +
+      '</div>' +
+      '<button type="button" class="bghost sm" data-bmode="campaign">← 캠페인 지도</button></div>';
+
+    var body = presetBarHtml() +
+      '<div class="bsv-body">' +
+      '<div class="bsv-next"><span class="bsv-k">NEXT</span><b>WAVE 1</b>' +
+      '<span>적 HP ' + hp1.toLocaleString() + ' · ATK ' + Math.round(atk1 / Math.max(1, pv.length)).toLocaleString() + ' · ' + pv.length + '명</span></div>' +
+      '<button type="button" class="bgo big bsv-go" data-surv-start="1"' + (owned ? '' : ' disabled') + '>🌊 WAVE 1부터 도전</button>' +
+      '<p class="bprep-note">' + (owned
+        ? '넘길 때마다 뽑기권이 바로 세이브에 쌓입니다 · 나가도 최고 기록은 남습니다'
+        : '인물을 먼저 모아야 도전할 수 있습니다') + '</p>' +
+      '<div class="bsv-ttl">🎟️ 웨이브 보상 래더<em>많이 갈수록 커집니다</em></div>' +
+      '<div class="bsv-ladder">' + ladder + '</div>' +
+      '<div class="bsv-ttl">⚔️ 웨이브별 적 전투력<em>체력·공격력·수 동시 상승</em></div>' +
+      '<div class="bsv-tbl">' + tbl + '</div>' +
+      '</div>';
+
+    $('#bView').innerHTML = head + body;
+  }
+
 
   function later(fn, ms) {
     var sp = (B && B.speed) ? B.speed : 1;
@@ -11770,9 +12102,9 @@ function portraitSVG(fig, fit, alt) {
       we.innerHTML = B.enemies.map(enemyHtml).join('');
     }
     var wt = $('#bWaveTxt');
-    if (wt) wt.textContent = 'WAVE ' + (idx + 1) + ' / ' + B.stage.waves.length;
+    if (wt) wt.textContent = survWaveText(idx);
     var mw = $('#bMapWave');
-    if (mw) mw.textContent = 'WAVE ' + (idx + 1) + ' / ' + B.stage.waves.length;
+    if (mw) mw.textContent = survWaveText(idx);
     var wd = $('#bWaveDots');
     if (wd) wd.innerHTML = B.stage.waves.map(function (x, i) {
       return '<i class="' + (i < idx ? 'done' : (i === idx ? 'now' : '')) + '"></i>';
@@ -11794,7 +12126,7 @@ function portraitSVG(fig, fit, alt) {
     var el = $('#bWaveBan');
     if (!el) return;
     var w = B.stage.waves[idx];
-    el.innerHTML = '<span class="wb-k">WAVE ' + (idx + 1) + ' / ' + B.stage.waves.length + '</span><b class="wb-t">' + esc(w.t) + '</b>';
+    el.innerHTML = '<span class="wb-k">' + survWaveBanner(idx) + '</span><b class="wb-t">' + esc(w.t) + '</b>';
     el.classList.remove('go');
     replayClass(el, 'go');
   }
@@ -12203,17 +12535,21 @@ function portraitSVG(fig, fit, alt) {
     });
     if (!aliveAllies().length) { defeat(); return; }
     if (!aliveEnemies().length) {
+      /* 🌊 서바이벌 — 넘길 때마다 보상·기록을 남기고 웨이브를 계속 이어 붙인다 */
+      if (B.stage && B.stage.isSurvival) surviveClearWave();
       if (B.wave >= B.stage.waves.length - 1) { victory(); return; }
       B.phase = 'moving';
       B.hold = true;
       plantFlag();
       updateTerritory();
-      logLine('WAVE CLEAR · 영토 확장', 'good');
+      logLine(B.stage && B.stage.isSurvival
+        ? '🌊 WAVE ' + (B.wave + 1) + ' CLEAR · 아군 ' + Math.round(SURV_HEAL * 100) + '% 회복'
+        : 'WAVE CLEAR · 영토 확장', 'good');
       later(function () {
         if (!B) return;
-        aliveAllies().forEach(function (a) { healUnit(a, Math.round(a.maxHp * 0.18)); });
+        aliveAllies().forEach(function (a) { healUnit(a, Math.round(a.maxHp * (B.stage && B.stage.isSurvival ? SURV_HEAL : 0.18))); });
         spawnWave(B.wave + 1);
-      }, 1150);
+      }, B.stage && B.stage.isSurvival ? 850 : 1150);
     }
   }
 
@@ -12273,6 +12609,7 @@ function portraitSVG(fig, fit, alt) {
     B.hold = true;
     if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
     sfx('win');
+    if (B.stage && B.stage.isSurvival) { surviveResult(true); return; }
     if (B.stage && B.stage.isTower) { towerVictory(); return; }
     if (B.stage && B.stage.isBossRaid) { bossVictory(); return; }
     if (B.stage && B.stage.isArena) { arenaVictory(); return; }
@@ -12355,6 +12692,7 @@ function portraitSVG(fig, fit, alt) {
     B.phase = 'done';
     if (B.stage && B.stage.isPvp) pvpDefeat();
     if (B.stage && B.stage.isArena) arenaDefeat();
+    if (B.stage && B.stage.isSurvival) { surviveResult(false); return; }
     B.hold = true;
     if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
     sfx('lose');
@@ -12543,12 +12881,17 @@ function portraitSVG(fig, fit, alt) {
         return;
       }
       if (t.closest && t.closest('#bRetreat')) {
+        /* 🌊 서바이벌 — 나가기도 도달 웨이브·뽑기권 결과를 정산해서 보여 준다 */
+        if (B && B.stage && B.stage.isSurvival) { surviveResult(false); return; }
         var wasTower = !!(B_STAGE && B_STAGE.isTower);
         stopBattle();
         if (wasTower) renderTower(); else if (B_STAGE) renderDeck(B_STAGE.id); else renderMap();
         toast(wasTower ? '탑에서 후퇴했습니다 · 최고 기록은 지켜집니다' : '후퇴했습니다 · 다시 덱을 정비하세요');
         return;
       }
+      /* 🌊 무한 서바이벌 시작 · 결과 창의 다시 도전 */
+      var svb = t.closest && t.closest('[data-surv-start]');
+      if (svb) { sfx('tap'); startSurvival(); return; }
       var skb = t.closest && t.closest('[data-skill]');
       if (skb && B && B.hold && B.active) {
         var idx = parseInt(skb.getAttribute('data-skill'), 10);
@@ -12564,6 +12907,7 @@ function portraitSVG(fig, fit, alt) {
         var bm = t.closest('[data-bmode]').getAttribute('data-bmode');
         if (bm === 'campaign') { stopBattle(); renderMap(); }
         else if (bm === 'tower') { stopBattle(); renderTower(); }
+        else if (bm === 'survive') { stopBattle(); renderSurvival(); }
         else if (bm === 'boss') { stopBattle(); renderBoss(); }
         else if (bm === 'arena') { stopBattle(); renderArenaRank(); }
         else if (bm === 'pvp') { stopBattle(); renderPvp(); }
@@ -13087,7 +13431,7 @@ function portraitSVG(fig, fit, alt) {
     var bar = $('#bModeTabs');
     if (!bar) return;
     var c = lobbyCounts();
-    var map = { campaign: 'campaign', deck: 'campaign', arena: 'campaign', tower: 'tower', boss: 'boss', pvp: 'pvp', rank: 'arena' };
+    var map = { campaign: 'campaign', deck: 'campaign', arena: 'campaign', tower: 'tower', survive: 'survive', boss: 'boss', pvp: 'pvp', rank: 'arena' };
     var on = map[VIEW] || 'campaign';
     bar.classList.toggle('off', VIEW === 'arena');
     var btns = bar.querySelectorAll('[data-bmode]');
@@ -13881,6 +14225,7 @@ function portraitSVG(fig, fit, alt) {
     if (!stage) return 'earth';
     if (stage.isPvp) return 'pvp';
     if (stage.isBossRaid) return 'boss';
+    if (stage.isSurvival) return 'surv';
     if (stage.isTower) return 'tower';
     var c = chapterOf(stage);
     return (c === 'solar' || c === 'space') ? c : 'earth';
@@ -14314,6 +14659,7 @@ function portraitSVG(fig, fit, alt) {
     heaven: { sky0: '#14224a', sky1: '#6a88b8', sky2: '#ffe0a8', acc: '#ffe9b8', accRgb: '255,233,184', aRgb: '160,225,255', eRgb: '255,170,120' },
     hell:  { sky0: '#22060a', sky1: '#6a1410', sky2: '#140203', acc: '#ff8a4a', accRgb: '255,138,74', aRgb: '255,180,130', eRgb: '255,80,60' },
     tower: { sky0: '#0b0a12', sky1: '#1e1a27', sky2: '#050508', acc: '#ffd60a', accRgb: '255,214,10', aRgb: '255,226,120', eRgb: '255,120,80' },
+    surv:  { sky0: '#04121c', sky1: '#0d3448', sky2: '#01070c', acc: '#3fd0ff', accRgb: '63,208,255', aRgb: '120,235,255', eRgb: '255,120,110' },
     boss:  { sky0: '#160306', sky1: '#430a11', sky2: '#0a0204', acc: '#ff3b30', accRgb: '255,59,48', aRgb: '255,170,120', eRgb: '255,70,60' },
     pvp:   { sky0: '#05121a', sky1: '#0e2a3a', sky2: '#03090e', acc: '#6ac8ff', accRgb: '106,200,255', aRgb: '130,235,200', eRgb: '255,120,150' },
     arena: { sky0: '#0b0a14', sky1: '#2a2135', sky2: '#05040a', acc: '#ffd166', accRgb: '255,209,102', aRgb: '130,235,200', eRgb: '255,120,150' }
@@ -14849,11 +15195,18 @@ function portraitSVG(fig, fit, alt) {
   /* ── 마크업 ── */
   function lzWaveDotsHtml(s) {
     if (!s || !s.waves) return '';
+    /* 🌊 서바이벌 — 웨이브가 무한이라 점은 5웨이브(보스 주기) 블록만 그린다 */
+    if (s.isSurvival) {
+      var b2 = '', at = B ? B.wave % 5 : 0;
+      for (var q = 0; q < 5; q++) b2 += '<i class="' + (q < at ? 'done' : (q === at ? 'now' : '')) + '"></i>';
+      return b2;
+    }
     return s.waves.map(function (w, i) {
       return '<i class="' + (i < B.wave ? 'done' : (i === B.wave ? 'now' : '')) + '"></i>';
     }).join('');
   }
   function lzGoalLabel(s) {
+    if (s.isSurvival) return 'WAVE ' + ((B ? B.wave : 0) + 1) + ' 버티기';
     if (s.isTower) return 'FLOOR ' + s.floor + ' 돌파';
     if (s.isBossRaid) return s.bossName || s.name;
     if (s.isArena) return s.arenaLabel || '랭크 아레나';
@@ -14862,6 +15215,7 @@ function portraitSVG(fig, fit, alt) {
     return g ? (g.verb + ' ' + g.name) : s.name;
   }
   function lzGoalVerb(s) {
+    if (s.isSurvival) return '기록';
     if (s.isTower) return '층';
     if (s.isBossRaid) return '격파';
     if (s.isArena) return s.arenaPromo ? '승급' : '격파';
@@ -14894,9 +15248,9 @@ function portraitSVG(fig, fit, alt) {
     var lite = perfLite() ? ' lite' : '';
     return '<div class="arena cin3 lane5 th-' + th + spd + lite + '" id="arena" style="--ec:' + s.ec + '">' +
       '<div class="a-top lz-top">' +
-        '<div class="a-stage"><span class="kicker">' + (s.isTower ? 'FLOOR ' : (s.isBossRaid ? 'RAID ' : 'STAGE ')) + pad2(s.no) + ' · ' + esc(s.era) + '</span>' +
+        '<div class="a-stage"><span class="kicker">' + (s.isSurvival ? 'SURVIVAL · 무한 웨이브' : ((s.isTower ? 'FLOOR ' : (s.isBossRaid ? 'RAID ' : 'STAGE ')) + pad2(s.no))) + ' · ' + esc(s.era) + '</span>' +
         '<h4>' + s.flag + ' ' + esc(s.name) + '</h4></div>' +
-        '<div class="a-wave"><b id="bWaveTxt">WAVE 1 / ' + s.waves.length + '</b><span class="wavedots" id="bWaveDots">' + lzWaveDotsHtml(s) + '</span></div>' +
+        '<div class="a-wave"><b id="bWaveTxt">' + (s.isSurvival ? 'WAVE 1' : 'WAVE 1 / ' + s.waves.length) + '</b><span class="wavedots" id="bWaveDots">' + lzWaveDotsHtml(s) + '</span></div>' +
         '<div class="a-ctrl">' +
           '<button type="button" class="actrl spd' + (B.speed > 1 ? ' on' : '') + '" id="bSpeed" data-speed="' + B.speed + '" aria-label="전투 배속">⚡ ' + B.speed + 'x</button>' +
           '<button type="button" class="actrl' + (B.auto ? ' on' : '') + '" id="bAuto">🤖 AUTO</button>' +
@@ -14978,6 +15332,7 @@ function portraitSVG(fig, fit, alt) {
     if (!B) return;
     B.wave = idx;
     var w = B.stage.waves[idx];
+    if (B.stage.isSurvival) survWavePrep(B.stage, w);
     B.enemies = B.stage.pvpUnits ? B.stage.pvpUnits()
       : (B.stage.arenaUnits ? B.stage.arenaUnits() : makeEnemy(w, B.stage, B.deckSize));
     B.phase = 'fight';
@@ -14987,11 +15342,11 @@ function portraitSVG(fig, fit, alt) {
     lzBgBuild();
     lzRank();
     var wt = document.getElementById('bWaveTxt');
-    if (wt) wt.textContent = 'WAVE ' + (idx + 1) + ' / ' + B.stage.waves.length;
+    if (wt) wt.textContent = survWaveText(idx);
     var mw = document.getElementById('bMapWave');
-    if (mw) mw.textContent = 'WAVE ' + (idx + 1) + ' / ' + B.stage.waves.length;
+    if (mw) mw.textContent = survWaveText(idx);
     var cw = document.getElementById('cvWaveTag');
-    if (cw) cw.textContent = 'WAVE ' + (idx + 1) + ' / ' + B.stage.waves.length;
+    if (cw) cw.textContent = survWaveText(idx);
     var wd = document.getElementById('bWaveDots');
     if (wd) wd.innerHTML = lzWaveDotsHtml(B.stage);
     waveBanner(idx);
@@ -15601,6 +15956,7 @@ function portraitSVG(fig, fit, alt) {
   /* ── 점령 진행 바 ── */
   function updateTerritory() {
     if (!B) return;
+    if (B.stage && B.stage.isSurvival) { survHudWave(); return; }
     var total = B.totalEnemies || 1;
     TERR.goal = Math.max(0, Math.min(1, (B.killed || 0) / total));
     TERR.prog = TERR.goal;
@@ -16895,6 +17251,32 @@ function portraitSVG(fig, fit, alt) {
   /* <<EXT8_BATTLE:END>> */
 
   window.LegacyBattle = {
+    /* 🌊 무한 서바이벌 — QA · 화면 연동 */
+    openSurvival: function () { openBattle(); renderSurvival(); },
+    survival: function () {
+      var b = ensureState();
+      return { best: b.survivalBest || 0, totalTickets: survTotalTickets(b.survivalBest || 0) };
+    },
+    survivalWave: function (n) { var w = survWave(n || 1); return { t: w.t, units: w.u, boss: w.boss || null, boss2: w.boss2 || null }; },
+    survivalPreview: function (n, deckSize) { return survPreview(n || 1, deckSize || 6); },
+    survivalRate: function (n) { return { wave: n, tickets: survTicketsFor(n), total: survTotalTickets(n), coins: survCoinsFor(n) }; },
+    survivalRun: function () {
+      if (!B || !B.stage || !B.stage.isSurvival) return null;
+      return { wave: B.wave + 1, cleared: B.survN || 0, tickets: B.survTk || 0, coins: B.survCo || 0, wavesReady: B.stage.waves.length };
+    },
+    qaSurvivalJump: function (n) {
+      if (!B || !B.stage || !B.stage.isSurvival) return null;
+      survEnsureWaves(B.stage, n + SURV_CHUNK);
+      B.wave = n - 1;
+      spawnWave(n - 1);
+      return { wave: B.wave + 1, enemies: (B.enemies || []).map(function (e) { return { name: e.name, hp: e.maxHp, atk: e.atk, boss: !!e.boss }; }) };
+    },
+    qaSurvivalClear: function () {
+      if (!B || !B.stage || !B.stage.isSurvival) return null;
+      (B.enemies || []).forEach(function (e) { e.hp = 0; e.alive = false; });
+      checkState();
+      return { wave: B.wave + 1, cleared: B.survN || 0, tickets: B.survTk || 0, coins: B.survCo || 0 };
+    },
     init: init, open: openBattle, renderBanner: renderBanner, progress: chapterProgress, refresh: refresh,
     openBoss: function (no) { openBattle(); renderBossPrep(no || 1); },
     openPvp: function () { openBattle(); renderPvp(); },
@@ -23486,6 +23868,8 @@ function portraitSVG(fig, fit, alt) {
     return n;
   }
   function towerBest() { return btState().towerBest || 0; }
+  /* 🌊 무한 서바이벌 최고 웨이브 */
+  function survivalBest() { var v = Number(btState().survivalBest); return isFinite(v) && v > 0 ? Math.floor(v) : 0; }
   function bossClearedN() {
     var b = (btState().bossRaid) || {}; var n = 0;
     for (var i = 1; i <= 50; i++) if (b[i] && b[i].cleared) n++;
@@ -23564,6 +23948,9 @@ function portraitSVG(fig, fit, alt) {
     { id: 'star10', ico: '⭐', cat: '전투', n: '완벽한 승리', d: '3★ 클리어 10개', p: function () { return [threeStarCount(), 10]; }, rew: { coins: 800, gems: 2 } },
     { id: 'tower10', ico: '🗼', cat: '전투', n: '탑 10층', d: '무한의 탑 10층 돌파', p: function () { return [Math.min(towerBest(), 10), 10]; }, rew: { coins: 600, tickets: 1 } },
     { id: 'tower30', ico: '🏯', cat: '전투', n: '탑 30층', d: '무한의 탑 30층 돌파', p: function () { return [Math.min(towerBest(), 30), 30]; }, rew: { coins: 1800, gems: 3 } },
+    { id: 'surv10', ico: '🌊', cat: '전투', n: '서바이벌 10웨이브', d: '무한 서바이벌 10웨이브 돌파', p: function () { return [Math.min(survivalBest(), 10), 10]; }, rew: { coins: 900, tickets: 2 } },
+    { id: 'surv20', ico: '🌊', cat: '전투', n: '서바이벌 20웨이브', d: '무한 서바이벌 20웨이브 돌파', p: function () { return [Math.min(survivalBest(), 20), 20]; }, rew: { coins: 2200, gems: 3, tickets: 4 } },
+    { id: 'surv30', ico: '🌊', cat: '전투', n: '서바이벌 30웨이브', d: '무한 서바이벌 30웨이브 돌파', p: function () { return [Math.min(survivalBest(), 30), 30]; }, rew: { coins: 4200, gems: 8, tickets: 8 } },
     { id: 'boss10', ico: '🐉', cat: '레이드', n: '레이드 10단계', d: '보스 레이드 10단계 격파', p: function () { return [Math.min(bossTopCleared(), 10), 10]; }, rew: { coins: 1000, tickets: 1 } },
     { id: 'boss30', ico: '🔥', cat: '레이드', n: '레이드 30단계', d: '보스 레이드 30단계 격파', p: function () { return [Math.min(bossTopCleared(), 30), 30]; }, rew: { coins: 2500, gems: 5, tickets: 2 } },
     { id: 'boss50', ico: '👑', cat: '레이드', n: '모든 전설 격파', d: '보스 레이드 50단계 격파', p: function () { return [Math.min(bossTopCleared(), 50), 50]; }, rew: { coins: 6000, gems: 15, tickets: 5 } },
@@ -24416,7 +24803,7 @@ function portraitSVG(fig, fit, alt) {
   function rkNum(v) { return Number(v || 0).toLocaleString(); }
   function rkScore(o) {
     return (Number(o.d) || 0) * 100 + (Number(o.p) || 0) + (Number(o.t) || 0) * 300 +
-      (Number(o.b) || 0) * 250 + (Number(o.c) || 0) * 50;
+      (Number(o.b) || 0) * 250 + (Number(o.s) || 0) * 200 + (Number(o.c) || 0) * 50;
   }
   function rkShortMode(m) { return m === 'vip' ? '무한' : (m === 'max' ? '만렙' : (m === 'fresh' ? '생처음' : '일반')); }
   function rkBdCls(m) { return m === 'vip' ? 'inf' : (m === 'max' ? 'max' : (m === 'fresh' ? 'fresh' : 'normal')); }
@@ -24466,7 +24853,7 @@ function portraitSVG(fig, fit, alt) {
   function rkMyStats() {
     return {
       n: userName() || '게스트', a: userAge(), e: rkEmoji(),
-      d: ownedCount(), t: parseFloat(towerBest()) || 0, b: bossClearedN(),
+      d: ownedCount(), t: parseFloat(towerBest()) || 0, b: bossClearedN(), s: survivalBest(),
       p: rkDeckPower(), c: achDone(), m: ACCOUNT, mine: true
     };
   }
@@ -24494,7 +24881,7 @@ function portraitSVG(fig, fit, alt) {
   function rkMyCode() {
     var m = rkMy();
     return rkMakeCode({
-      v: 1, n: m.n, a: m.a, e: m.e, d: m.d, t: m.t, b: m.b, p: m.p,
+      v: 1, n: m.n, a: m.a, e: m.e, d: m.d, t: m.t, b: m.b, s: m.s || 0, p: m.p,
       c: m.c, m: m.m, at: Date.now()
     });
   }
@@ -24525,7 +24912,7 @@ function portraitSVG(fig, fit, alt) {
     return {
       data: {
         n: name, a: num(o.a, 120), e: String(o.e || '🦁').slice(0, 8),
-        d: num(o.d, 3000), t: num(o.t, 9999), b: num(o.b, 50), p: num(o.p, 999999),
+        d: num(o.d, 3000), t: num(o.t, 9999), b: num(o.b, 50), s: num(o.s, 99999), p: num(o.p, 999999),
         c: num(o.c, 500), m: (o.m === 'vip' || o.m === 'fresh' || o.m === 'max') ? o.m : 'normal',
         at: num(o.at, 9999999999999)
       }
@@ -24549,10 +24936,10 @@ function portraitSVG(fig, fit, alt) {
   function rkAllRows(my) {
     var rows = [my];
     rkFriends().forEach(function (f) {
-      rows.push({ n: f.n, a: f.a, e: f.e, d: f.d, t: f.t, b: f.b, p: f.p, c: f.c, m: f.m, fid: f.n + '|' + f.at });
+      rows.push({ n: f.n, a: f.a, e: f.e, d: f.d, t: f.t, b: f.b, s: f.s, p: f.p, c: f.c, m: f.m, fid: f.n + '|' + f.at });
     });
     RK_RIVALS.forEach(function (r) {
-      rows.push({ n: r.n, e: r.e, d: r.d, t: r.t, b: r.b, p: r.p, c: r.c, m: 'normal', ai: true, tier: r.tier });
+      rows.push({ n: r.n, e: r.e, d: r.d, t: r.t, b: r.b, s: r.s || Math.round(r.t * 1.2), p: r.p, c: r.c, m: 'normal', ai: true, tier: r.tier });
     });
     return rows;
   }
@@ -24561,6 +24948,7 @@ function portraitSVG(fig, fit, alt) {
       var d = 0;
       if (tab === 'dex') d = y.d - x.d;
       else if (tab === 'tower') d = y.t - x.t;
+      else if (tab === 'surv') d = (y.s || 0) - (x.s || 0);
       else if (tab === 'boss') d = y.b - x.b;
       else d = rkScore(y) - rkScore(x);
       if (d) return d;
@@ -24574,11 +24962,12 @@ function portraitSVG(fig, fit, alt) {
   function rkMetricVal(o, tab) {
     if (tab === 'dex') return rkNum(o.d);
     if (tab === 'tower') return rkNum(o.t) + '층';
+    if (tab === 'surv') return rkNum(o.s) + '웨이브';
     if (tab === 'boss') return rkNum(o.b) + '마리';
     return rkNum(rkScore(o));
   }
   function rkMetricLb(tab) {
-    return tab === 'dex' ? '도감' : (tab === 'tower' ? '탑' : (tab === 'boss' ? '보스' : '종합'));
+    return tab === 'dex' ? '도감' : (tab === 'tower' ? '탑' : (tab === 'surv' ? '서바이벌' : (tab === 'boss' ? '보스' : '종합')));
   }
 
   /* ── 그리기 ── */
@@ -24614,7 +25003,7 @@ function portraitSVG(fig, fit, alt) {
       rkAvaHtml(o) +
       '<span class="rk-info"><b>' + nameBits +
       '</b><em>' + esc(sub) + '</em>' +
-      '<span class="rk-mini">📖 <s>' + rkNum(o.d) + '</s> · 🗼 <s>' + rkNum(o.t) + '</s> · 🐉 <s>' + rkNum(o.b) + '</s> · ⚡ <s>' + rkNum(o.p) + '</s></span></span>' +
+      '<span class="rk-mini">📖 <s>' + rkNum(o.d) + '</s> · 🗼 <s>' + rkNum(o.t) + '</s> · 🌊 <s>' + rkNum(o.s) + '</s> · 🐉 <s>' + rkNum(o.b) + '</s> · ⚡ <s>' + rkNum(o.p) + '</s></span></span>' +
       '<span class="rk-val"><b>' + rkMetricVal(o, tab) + '</b><em>' + rkMetricLb(tab) + '</em></span>' +
       del + '</div>';
   }
@@ -24627,6 +25016,7 @@ function portraitSVG(fig, fit, alt) {
       ['📖 도감', m.d, '× 100', m.d * 100],
       ['⚡ 덱 전투력', m.p, '× 1', m.p],
       ['🗼 무한의 탑', m.t, '× 300', m.t * 300],
+      ['🌊 무한 서바이벌', m.s || 0, '× 200', (m.s || 0) * 200],
       ['🐉 보스 레이드', m.b, '× 250', m.b * 250],
       ['🎖️ 업적', m.c, '× 50', m.c * 50]
     ].map(function (x) {
@@ -24645,7 +25035,7 @@ function portraitSVG(fig, fit, alt) {
   }
   function rkFormulaHtml() {
     return '<span class="rk-f-k">SCORE FORMULA · 종합 점수</span>' +
-      '<div class="rk-f-eq"><b>종합 점수</b> = <i>도감 수 × 100</i> + <i>덱 전투력</i> + <i>무한의 탑 최고층 × 300</i> + <i>보스 레이드 정복 × 250</i> + <i>업적 × 50</i><br>' +
+      '<div class="rk-f-eq"><b>종합 점수</b> = <i>도감 수 × 100</i> + <i>덱 전투력</i> + <i>무한의 탑 최고층 × 300</i> + <i>무한 서바이벌 최고 웨이브 × 200</i> + <i>보스 레이드 정복 × 250</i> + <i>업적 × 50</i><br>' +
       '<u>덱 전투력은 지금 출격 덱 6명의 합계(덱이 비어 있으면 보유 인물 상위 6명)입니다.</u></div>';
   }
   function rkEmojiPickerHtml() {
