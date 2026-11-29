@@ -1019,7 +1019,8 @@ function seekChart(t0){
 function startYtNow(){
   if(G.mode !== 'playing' || G.clock !== 'yt' || G.ytStarted) return;
   const pr = ytProbe();
-  G.ytStarted = true; G.ytAd = false; G.ytAdDur = 0; G.ytMidAd = false;
+  if(ytIsAd(pr)) G.ytGrace = 20;   // 직접 시작: 광고가 켜저 있어도 유저 의사 우선
+  G.ytStarted = true; G.ytAd = false; G.ytAdDur = 0; G.ytMidAd = false; G.ytMidAdT = 0;
   G.ytLastP = pr.p; G.ytPrevP = pr.p; G.ytStill = 0;
   G.songTime = pr.p;
   seekChart(pr.p);
@@ -1096,7 +1097,8 @@ function beginGame(song, chart){
     G.songTime = 0; G.startAt = 0;
     G.events=[]; G.evIdx=0;
     G.ytStall = 0; G.ytStallShown = false; G.ytStarted = false; G.ytWait = 0;
-    G.ytAdDur = 0; G.ytAdSeen = false; G.ytAd = false; G.ytMidAd = false;
+    G.ytAdDur = 0; G.ytAdSeen = false; G.ytAd = false; G.ytMidAd = false; G.ytMidAdT = 0;
+    G.ytGrace = 0; G.ytNotAdDur = 0;
     G.ytLastP = -1; G.ytPrevP = 0; G.ytStill = 0; G.ytNudged = false;
     setupYT(song.vid);
     showYtWait('load');
@@ -1307,7 +1309,10 @@ function ytProbe(){
 /* 광고로 보이나? 광고는 곡 길이보다 훨씬 짧은 길이로 잡힌다 */
 function ytIsAd(pr){
   const d = pr.d, exp = (G.song && G.song.dur) || 0;
+  if(G.ytGrace > 0) return false;                   // 유저가 직접 시작한 직후
+  if(pr.p > 45) return false;                       // 45초 넘게 가는 광고는 없음
   if(!(d > 0.5)) return false;
+  if(G.ytNotAdDur > 0 && Math.abs(d - G.ytNotAdDur) < 0.8) return false;
   if(G.ytAdDur > 0 && Math.abs(d - G.ytAdDur) < 1.5 && exp > d + 20) return true;
   if(exp > 60 && d <= 45) return true;
   if(exp > 90 && d <= 75 && d < exp - 25) return true;
@@ -1317,6 +1322,7 @@ function updateClock(dt){
   if(G.clock === 'audio'){
     if(AC) G.songTime = AC.currentTime - G.startAt;
   } else if(G.clock === 'yt'){
+    if(G.ytGrace > 0) G.ytGrace = Math.max(0, G.ytGrace - dt);
     const pr = ytProbe();
     const exp = (G.song && G.song.dur) || 0;
 
@@ -1358,10 +1364,14 @@ function updateClock(dt){
     /* ② 재생 단계 — 중간 광고·버퍼링이면 노트도 멈춤 */
     if(ytIsAd(pr)){
       G.ytMidAd = true; G.ytLastP = pr.p;
-      showYtWait('mid');
-      return;
+      G.ytMidAdT = (G.ytMidAdT||0) + dt;
+      if(G.ytMidAdT < 22){ showYtWait('mid'); return; }
+      // 22초짜리 광고는 없음 → 그냥 영상으로 보고 이어서 진행
+      G.ytNotAdDur = pr.d; G.ytAdDur = 0; G.ytMidAd = false; G.ytMidAdT = 0;
+      hideYtWait();
+    } else if(G.ytMidAd){
+      G.ytMidAd = false; G.ytMidAdT = 0; hideYtWait();
     }
-    if(G.ytMidAd){ G.ytMidAd = false; hideYtWait(); }
     if(pr.p > 0.05 && Math.abs(pr.p - (G.ytLastP < 0 ? -9 : G.ytLastP)) < 1e-4) G.ytStill = (G.ytStill||0) + dt;
     else G.ytStill = 0;
     const lastP = G.ytLastP;
