@@ -1100,7 +1100,7 @@ window.AU = (function(){
   function hat(t,v,open){
     const life = open?0.26:0.055;
     const nz=noiseSrc(t,life+0.02), hp=AC.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=7800;
-    const g=AC.createGain(); g.gain.setValueAtTime((open?0.30:0.24)*(v||1),t);
+    const g=AC.createGain(); g.gain.setValueAtTime((open?0.34:0.30)*(v||1),t);
     g.gain.exponentialRampToValueAtTime(0.0001,t+life);
     nz.connect(hp); hp.connect(g); g.connect(bus);
   }
@@ -1108,7 +1108,7 @@ window.AU = (function(){
     for(const d of [0,0.009,0.018]){
       const nz=noiseSrc(t+d,0.14), bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1750; bp.Q.value=1.1;
       const g=AC.createGain(); g.gain.setValueAtTime(0.0001,t+d);
-      g.gain.exponentialRampToValueAtTime(0.42*(v||1)*(d===0?1:0.75),t+d+0.004);
+      g.gain.exponentialRampToValueAtTime(0.72*(v||1)*(d===0?1:0.75),t+d+0.004);
       g.gain.exponentialRampToValueAtTime(0.0001,t+d+(d===0.018?0.11:0.03));
       nz.connect(bp); bp.connect(g); g.connect(bus);
     }
