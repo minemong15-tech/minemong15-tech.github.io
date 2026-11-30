@@ -8129,7 +8129,11 @@
   .wp-item i{font-style:normal; font-size:8.5px; color:#8d8a7d}
   .wp-item.on{border-color:#ecd9a8; box-shadow:0 0 0 1px rgba(236,217,168,.5) inset}
   .wp-item:active{transform:scale(.97)}
-  .wp-foot{flex:0 0 auto; padding:6px 14px 10px; font-size:9.5px; color:#8d8a7d; letter-spacing:.01em}
+  .wp-foot{flex:0 0 auto; display:flex; align-items:center; gap:10px; padding:6px 14px 10px; font-size:9.5px; color:#8d8a7d; letter-spacing:.01em}
+  .wp-foot #wpTip{flex:1 1 auto; min-width:0; line-height:1.4}
+  .wp-reset{flex:0 0 auto; padding:5px 9px; border-radius:9px; font-size:9.5px; cursor:pointer; font-family:var(--sans);
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); color:#c9c2b0; white-space:nowrap}
+  .wp-reset:active{transform:scale(.96)}
 
   /* 물 붓 바 */
   .wbrush{
@@ -31592,7 +31596,7 @@ function portraitSVG(fig, fit, alt) {
       ['n-bench', 48, 45], ['n-bench', 53, 45], ['n-bench', 49, 51],
       ['n-flowers', 45, 43], ['n-flowers', 57, 45], ['n-flowers', 52, 52], ['n-flowers', 46, 55],
       ['j-jangdok', 47, 39], ['j-well', 54, 50],
-      ['n-pond', 58, 55], ['n-rock', 44, 35], ['n-rock', 60, 49],
+      ['n-pond', 63, 65], ['n-rock', 44, 35], ['n-rock', 60, 49],
       ['n-fence', 45, 32], ['n-fence', 57, 32],
       ['n-flag', 48, 30], ['n-flag', 54, 30],
       /* 동쪽·남쪽 마을 확장 */
@@ -32005,7 +32009,18 @@ function portraitSVG(fig, fit, alt) {
     pal.appendChild(tabs);
     var grid = el('div', 'wp-grid'); grid.id = 'wpGrid';
     pal.appendChild(grid);
-    pal.appendChild(el('div', 'wp-foot', '<span id="wpTip">건물을 고른 뒤 잔디를 탭하세요 · 두 손가락으로 지도를 옮길 수 있어요</span>'));
+    var foot = el('div', 'wp-foot',
+      '<span id="wpTip">건물을 고른 뒤 잔디를 탭하세요 · 두 손가락으로 지도를 옮길 수 있어요</span>' +
+      '<button type="button" class="wp-reset" id="wpReset">↺ 마을 초기화</button>');
+    pal.appendChild(foot);
+    foot.querySelector('#wpReset').addEventListener('click', function () {
+      toast('마을을 처음 상태로 되돌릴까요?', '초기화', function () {
+        startVillage(); saveNow(); miniDirty = true; paintCount();
+        var d = document.getElementById('wSel'); if (d) { d.hidden = true; }
+        closePal();
+        toast('마을을 새로 만들었습니다');
+      });
+    });
     screen.appendChild(pal);
     pal.querySelector('.wp-x').addEventListener('click', closePal);
 
