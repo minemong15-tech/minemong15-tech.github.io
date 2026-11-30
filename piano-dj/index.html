@@ -125,8 +125,8 @@ select{font-family:inherit}
 #judge.m{color:#ff6b8e;text-shadow:0 0 18px #ff2d62}
 #judge.show{animation:jpop .62s ease-out forwards}
 @keyframes jpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}100%{opacity:0;transform:translate(-50%,-64%) scale(1)}}
-#prog{position:absolute;left:9px;right:9px;bottom:5px;height:3px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden}
-#prog i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#39f6ff,#9b6bff,#ff3ea5);box-shadow:0 0 10px rgba(57,246,255,.7)}
+#prog{position:absolute;left:0;right:0;top:0;height:2.5px;border-radius:0 0 2px 2px;background:rgba(255,255,255,.05);overflow:hidden}
+#prog i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#39f6ff,#9b6bff,#ff3ea5);box-shadow:0 0 8px rgba(57,246,255,.55)}
 #waitHint{
   position:absolute;left:50%;bottom:11px;transform:translateX(-50%);
   font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#9ee9ff;opacity:0;transition:opacity .25s;
@@ -320,7 +320,7 @@ select{font-family:inherit}
 
 /* ── micro toast ────────────────────────────── */
 #toast{
-  position:fixed;left:50%;bottom:calc(var(--kbh) + 18px);transform:translateX(-50%) translateY(8px);
+  position:fixed;left:50%;bottom:calc(var(--kbh) + 62px);transform:translateX(-50%) translateY(8px);
   z-index:120;padding:7px 13px;border-radius:20px;font-size:11px;font-weight:700;color:#dff3ff;
   background:rgba(10,20,40,.94);border:1px solid rgba(57,246,255,.35);box-shadow:0 0 20px rgba(57,246,255,.25);
   opacity:0;transition:.22s;pointer-events:none;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis;
