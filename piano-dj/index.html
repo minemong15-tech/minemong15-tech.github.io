@@ -1090,7 +1090,7 @@ window.AU = (function(){
   function snare(t,v){
     v=v||1;
     const nz=noiseSrc(t,0.22), bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2100; bp.Q.value=0.8;
-    const g=AC.createGain(); g.gain.setValueAtTime(0.34*v,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.17);
+    const g=AC.createGain(); g.gain.setValueAtTime(0.55*v,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.17);
     nz.connect(bp); bp.connect(g); g.connect(bus);
     const o=AC.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(196,t); o.frequency.exponentialRampToValueAtTime(150,t+0.1);
     const og=AC.createGain(); og.gain.setValueAtTime(0.22*v,t); og.gain.exponentialRampToValueAtTime(0.0001,t+0.12);
@@ -1100,7 +1100,7 @@ window.AU = (function(){
   function hat(t,v,open){
     const life = open?0.26:0.055;
     const nz=noiseSrc(t,life+0.02), hp=AC.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=7800;
-    const g=AC.createGain(); g.gain.setValueAtTime((open?0.24:0.18)*(v||1),t);
+    const g=AC.createGain(); g.gain.setValueAtTime((open?0.30:0.24)*(v||1),t);
     g.gain.exponentialRampToValueAtTime(0.0001,t+life);
     nz.connect(hp); hp.connect(g); g.connect(bus);
   }
@@ -1108,7 +1108,7 @@ window.AU = (function(){
     for(const d of [0,0.009,0.018]){
       const nz=noiseSrc(t+d,0.14), bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1750; bp.Q.value=1.1;
       const g=AC.createGain(); g.gain.setValueAtTime(0.0001,t+d);
-      g.gain.exponentialRampToValueAtTime(0.34*(v||1)*(d===0?1:0.75),t+d+0.004);
+      g.gain.exponentialRampToValueAtTime(0.42*(v||1)*(d===0?1:0.75),t+d+0.004);
       g.gain.exponentialRampToValueAtTime(0.0001,t+d+(d===0.018?0.11:0.03));
       nz.connect(bp); bp.connect(g); g.connect(bus);
     }
