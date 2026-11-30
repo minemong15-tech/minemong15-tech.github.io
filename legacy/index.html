@@ -31136,6 +31136,13 @@ function portraitSVG(fig, fit, alt) {
   window.addEventListener('resize', function () { resize(); });
 
   var miniDirty = true;
+  var WORLD_X = (N - 1) * HW, WORLD_Y = (N - 1) * HH * 2;
+
+  function clampCam() {
+    var mx = (W / 2) / cam.z, my = (H / 2) / cam.z;
+    cam.x = clamp(cam.x, -WORLD_X - mx * 0.55, WORLD_X + mx * 0.55);
+    cam.y = clamp(cam.y, -my * 0.55, WORLD_Y + my * 0.55);
+  }
 
   /* ── 좌표 ── */
   function w2s(wx, wy) { return [(wx - cam.x) * cam.z + W / 2, (wy - cam.y) * cam.z + H / 2]; }
@@ -32199,6 +32206,7 @@ function portraitSVG(fig, fit, alt) {
   function centerOn(tx, ty) {
     cam.x = (tx - ty) * HW;
     cam.y = (tx + ty) * HH;
+    clampCam();
     miniDirty = true;
   }
   function zoomTo(z) {
@@ -32207,7 +32215,7 @@ function portraitSVG(fig, fit, alt) {
   }
   function zoomBy(f) {
     var nz = clamp(cam.z * f, 0.42, 2.6);
-    cam.z = nz; miniDirty = true;
+    cam.z = nz; clampCam(); miniDirty = true;
   }
 
   /* ── 건물 선택 카드 ── */
@@ -32324,6 +32332,7 @@ function portraitSVG(fig, fit, alt) {
       cam.z = nz;
       cam.x = wxm - (mx - W / 2) / nz;
       cam.y = wym - (my - H / 2) / nz;
+      clampCam();
       miniDirty = true;
       return;
     }
@@ -32336,6 +32345,7 @@ function portraitSVG(fig, fit, alt) {
       if (Math.abs(dx) + Math.abs(dy) > 6) { moved = true; }
       cam.x = drag.cx - dx / cam.z;
       cam.y = drag.cy - dy / cam.z;
+      clampCam();
       miniDirty = true;
       if (mode === 'water' && moved) { paintWater(t); }
     }
