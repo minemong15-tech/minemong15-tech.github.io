@@ -8055,6 +8055,8 @@
 
   /* 건설·물 모드에서는 사이드 독을 잠시 비켜 둔다 */
   .side-dock, .edn-dock{transition:opacity .18s ease, transform .22s cubic-bezier(.2,.8,.2,1)}
+  body.world-panel .w-info{opacity:0; pointer-events:none}
+  .w-info{transition:opacity .18s ease}
   body.world-panel .side-dock{opacity:0; pointer-events:none; transform:translateY(-50%) translateX(18px)}
   body.world-panel .edn-dock{opacity:0; pointer-events:none; transform:translateX(-18px)}
   .wtools{position:absolute; left:10px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; gap:6px; z-index:22}
@@ -29701,10 +29703,15 @@ function portraitSVG(fig, fit, alt) {
         ctx.fillRect(cx - w / 2 + (w / 10) * i - 0.7, baseY - h, 1.4, h);
       }
       /* 층 */
-      ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 0.8;
+      ctx.strokeStyle = 'rgba(120,80,20,.26)'; ctx.lineWidth = 0.9;
       for (i = 1; i < 40; i++) {
         var yy = baseY - h * (i / 40);
         ctx.beginPath(); ctx.moveTo(cx - w / 2, yy); ctx.lineTo(cx + w / 2, yy); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1;
+      for (i = 1; i < 5; i++) {
+        var yb2 = baseY - h * (i / 5);
+        ctx.beginPath(); ctx.moveTo(cx - w / 2, yb2); ctx.lineTo(cx + w / 2, yb2); ctx.stroke();
       }
       /* 반사 */
       ctx.fillStyle = 'rgba(255,255,255,.22)';
