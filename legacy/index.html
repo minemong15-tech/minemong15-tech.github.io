@@ -31750,6 +31750,7 @@ function portraitSVG(fig, fit, alt) {
     var dt = Math.min(0.05, (ts - lastT) / 1000);
     lastT = ts; nowMs = ts;
     if (!visible) { return; }
+    if (document.body.classList.contains('daily-open')) { return; }
     updateWalkers(dt);
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
