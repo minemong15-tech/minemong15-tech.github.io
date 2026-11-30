@@ -32535,6 +32535,8 @@ function portraitSVG(fig, fit, alt) {
       camera: function (x, y, z) { if (x != null) { centerOn(x, y); } if (z) { zoomTo(z); } return { x: cam.x, y: cam.y, z: cam.z }; },
       screenOf: function (i) { var w = walkers[i || 0]; var p = tileScreen(w.x, w.y); return { x: p[0], y: p[1] }; },
       setMode: function (m) { mode = m; },
+      hover: function () { return hoverTile ? { x: hoverTile.x, y: hoverTile.y } : null; },
+      viewport: function () { return { w: W, h: H, rect: cv.getBoundingClientRect().toJSON(), cam: { x: cam.x, y: cam.y, z: cam.z } }; },
       tileScreen: function (x, y) { var p = tileScreen(x, y); return { x: p[0], y: p[1] }; },
       probe: function (x, y) { return { water: isWater(x, y), blocked: !!occupied(x, y) }; },
       freeTile: function (r) {
