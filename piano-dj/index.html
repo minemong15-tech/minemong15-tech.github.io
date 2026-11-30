@@ -1959,7 +1959,6 @@ function playSong(){
   P.frozen = false;
   elResult.classList.remove('show');
   if(S.mode==='free'){ P.playing=false; return; }
-  toast(S.mode==='wait'? '불빛 따라 건반을 눌러봐' : '지금부터 챌린지! 박자에 맞춰 눌러');
 }
 function finishSong(){
   if(!P.playing) return;
