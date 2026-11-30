@@ -32313,8 +32313,8 @@ function portraitSVG(fig, fit, alt) {
     if (mode === 'view') {
       var w = hitWalker(p.x, p.y);
       if (w) {
-        w.lift = 14; w.state = 'idle'; w.emote = '😮'; w.emoteT = 3;
-        liftPtr = w; liftGrab = { y: p.y, base: 14 };
+        w.lift = 18; w.state = 'idle'; w.emote = '😮'; w.emoteT = 4;
+        liftPtr = w; liftGrab = { y: p.y, base: 18 };
         movingB = null;
         try { if (navigator.vibrate) { navigator.vibrate(12); } } catch (e) {}
       }
@@ -32345,7 +32345,12 @@ function portraitSVG(fig, fit, alt) {
       return;
     }
     if (liftPtr) {
-      liftPtr.lift = clamp(liftGrab.base + (liftGrab.y - p.y), 0, 200);
+      /* 인물이 손가락을 따라온다 — 살짝 떠서 흔들린다 */
+      var lt = s2t(p.x, p.y);
+      liftPtr.x = clamp(lt.x, 0.5, N - 1.5);
+      liftPtr.y = clamp(lt.y, 0.5, N - 1.5);
+      liftPtr.tx = liftPtr.x; liftPtr.ty = liftPtr.y;
+      liftPtr.lift = 20 + Math.max(0, Math.min(40, liftGrab.y - p.y)) * 0.5;
       return;
     }
     if (drag) {
@@ -32365,7 +32370,7 @@ function portraitSVG(fig, fit, alt) {
     if (Object.keys(pts).length < 2) { pinch = null; }
     if (liftPtr) {
       var t = s2t(p.x, p.y);
-      var spot = walkable(Math.round(t.x), Math.round(t.y)) ? { x: Math.round(t.x), y: Math.round(t.y) } : nearestGrass(t.x, t.y);
+      var spot = walkable(Math.round(liftPtr.x), Math.round(liftPtr.y)) ? { x: Math.round(liftPtr.x), y: Math.round(liftPtr.y) } : nearestGrass(liftPtr.x, liftPtr.y);
       liftPtr.x = spot.x + 0.5; liftPtr.y = spot.y + 0.5;
       liftPtr.lift = 0; liftPtr.state = 'idle'; liftPtr.wait = 0.6;
       liftPtr.tx = spot.x; liftPtr.ty = spot.y;
