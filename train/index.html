@@ -113,7 +113,7 @@ body{
 
 /* ---------- sound panel ---------- */
 #panel{
-  position:absolute;left:50%;bottom:calc(116px + env(safe-area-inset-bottom));
+  position:absolute;z-index:8;left:50%;bottom:calc(116px + env(safe-area-inset-bottom));
   transform:translate(-50%,14px) scale(.985);
   width:min(calc(100% - 22px),430px);
   background:linear-gradient(180deg,rgba(34,24,20,.88),rgba(14,10,9,.92));
@@ -236,6 +236,138 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 @media (prefers-reduced-motion:reduce){
   #startBtn::after{animation:none}
 }
+
+/* ---------- LP player ---------- */
+#lp{
+  position:absolute;right:14px;bottom:calc(126px + env(safe-area-inset-bottom));z-index:7;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  transition:opacity .45s ease,transform .45s ease;
+}
+#lpBtn{
+  position:relative;width:74px;height:74px;padding:0;border:0;background:none;cursor:pointer;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,.55));transition:transform .25s ease;
+}
+#lpBtn:active{transform:scale(.95)}
+#lp .disc{
+  position:absolute;inset:0;border-radius:50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, #141018 0 1.4px, #241d26 1.4px 3.2px);
+  box-shadow:inset 0 0 0 1px rgba(255,206,166,.18), inset 0 0 22px rgba(0,0,0,.7);
+}
+#lp .disc::before{
+  content:"";position:absolute;inset:33%;border-radius:50%;
+  background:radial-gradient(circle at 40% 34%, #ffd6ac, #d98a5c 55%, #8f4c33);
+  box-shadow:inset 0 0 8px rgba(0,0,0,.35);
+}
+#lp .disc::after{
+  content:"";position:absolute;inset:47.5%;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%, #2a2028, #0a080c);
+}
+#lp .disc.spin{animation:lpSpin 3.4s linear infinite}
+@keyframes lpSpin{to{transform:rotate(360deg)}}
+#lp .arm{
+  position:absolute;right:-7px;top:8px;width:50px;height:2.5px;border-radius:2px;
+  background:linear-gradient(90deg,#f2e2ce,#a08c78);transform-origin:100% 50%;
+  transform:rotate(-46deg);transition:transform .7s cubic-bezier(.3,.8,.3,1);
+  box-shadow:0 1px 3px rgba(0,0,0,.55);
+}
+#lp .arm::after{
+  content:"";position:absolute;right:-5px;top:-4.5px;width:10px;height:10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f6e7d4,#9c8468);box-shadow:0 1px 3px rgba(0,0,0,.6);
+}
+#lp .arm::before{
+  content:"";position:absolute;left:-2px;top:-2.5px;width:7px;height:7px;border-radius:1px;
+  background:#d9c3a6;transform:rotate(45deg);
+}
+#lp.playing .arm{transform:rotate(-38deg)}
+#lpCap{font-size:9px;letter-spacing:.14em;color:rgba(255,232,212,.45)}
+#app.hud-off #lp{opacity:.42;transform:scale(.86)}
+#app.hud-off #lpCap{opacity:0}
+#app.splash-on #lp{opacity:0;pointer-events:none}
+@media (max-height:520px){
+  #lp{right:10px;bottom:calc(64px + env(safe-area-inset-bottom))}
+  #lpBtn{width:58px;height:58px}
+  #lpCap{display:none}
+}
+
+/* ---------- song panel ---------- */
+#songPanel{
+  position:absolute;left:50%;bottom:calc(126px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px) scale(.985);
+  width:min(calc(100% - 22px),430px);max-height:min(66vh,520px);
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(36,25,22,.93),rgba(12,9,9,.96));
+  border:1px solid rgba(255,205,165,.16);border-radius:22px;padding:13px 14px 12px;
+  backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);
+  box-shadow:0 24px 64px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,235,215,.08);
+  opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1);
+  z-index:8;
+}
+#songPanel.open{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+.sp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sp-head .t{font-size:10.5px;letter-spacing:.2em;color:rgba(255,206,168,.62)}
+.sp-head .x{background:none;border:0;color:rgba(255,236,220,.45);font-family:inherit;font-size:11px;letter-spacing:.06em;cursor:pointer;padding:4px 2px}
+.sp-head .x:hover{color:#ffe8d5}
+#lp.behind{opacity:0;pointer-events:none}
+.sp-now{padding-bottom:9px;border-bottom:1px solid rgba(255,214,180,.1);margin-bottom:9px}
+.sp-title{font-size:14.5px;font-weight:600;color:#fff2e6;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-sub{font-size:11px;color:rgba(255,226,206,.46);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-ctl{display:flex;align-items:center;gap:7px;margin-top:9px}
+.sp-ctl button{
+  width:38px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.05);color:#ffe6d0;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s ease,transform .15s ease;
+}
+.sp-ctl button:active{transform:scale(.94)}
+.sp-ctl button svg{width:15px;height:15px}
+#spPlay{width:46px;background:linear-gradient(160deg,rgba(255,190,132,.9),rgba(232,126,88,.9));color:#2a1409;border-color:rgba(255,214,175,.45)}
+.sp-ctl input[type=range]{flex:1;max-width:120px;margin-left:auto}
+.sp-tabs{display:flex;gap:5px;margin-bottom:9px}
+.sp-tabs button{
+  flex:1;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.04);color:rgba(255,236,222,.6);font-family:inherit;font-size:11px;cursor:pointer;
+  transition:all .2s ease;
+}
+.sp-tabs button.active{background:linear-gradient(160deg,rgba(255,186,128,.88),rgba(238,130,92,.86));color:#2a1409;border-color:rgba(255,214,175,.45)}
+.sp-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.sp-tab{display:flex;flex-direction:column;min-height:0;flex:1}
+.sp-tab.hidden{display:none}
+.sp-search{display:flex;gap:6px;margin-bottom:8px}
+.sp-search input{
+  flex:1;height:36px;border-radius:11px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.05);color:#fff2e6;padding:0 11px;font-family:inherit;font-size:12.5px;outline:none;
+}
+.sp-search input::placeholder{color:rgba(255,232,212,.32)}
+.sp-search input:focus{border-color:rgba(255,190,140,.45)}
+#songSearchBtn{
+  height:36px;padding:0 14px;border-radius:11px;border:1px solid rgba(255,214,175,.35);
+  background:linear-gradient(160deg,rgba(255,190,132,.85),rgba(238,130,92,.85));color:#2a1409;
+  font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+}
+.sp-list{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0}
+.sp-item{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:7px 6px;border:0;background:none;border-radius:11px;cursor:pointer;color:inherit;font-family:inherit;
+}
+.sp-item:hover{background:rgba(255,255,255,.06)}
+.sp-item img{width:46px;height:34px;object-fit:cover;border-radius:7px;flex:0 0 46px;background:#221a1e}
+.sp-item .txt{min-width:0;flex:1}
+.sp-item .tt{font-size:12.5px;color:#fff1e5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-item .aa{font-size:10.5px;color:rgba(255,226,204,.45);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-empty{padding:18px 6px;font-size:11.5px;line-height:1.7;color:rgba(255,226,206,.45)}
+.sp-big{
+  width:100%;height:44px;border-radius:13px;border:1px solid rgba(255,214,175,.3);
+  background:linear-gradient(160deg,rgba(255,190,132,.2),rgba(255,255,255,.04));
+  color:#ffe6d0;font-family:inherit;font-size:12.5px;cursor:pointer;
+}
+.sp-big:hover{background:linear-gradient(160deg,rgba(255,190,132,.32),rgba(255,255,255,.06))}
+.sp-hint{font-size:10.5px;line-height:1.6;color:rgba(255,226,206,.4);margin-top:9px}
+#ytHost{position:absolute;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none}
+@media (max-height:520px){
+  #songPanel{bottom:calc(64px + env(safe-area-inset-bottom));max-height:calc(100vh - 80px);padding:10px 12px}
+  .sp-now{padding-bottom:6px;margin-bottom:7px}
+  .sp-tabs{margin-bottom:6px}
+}
 </style>
 </head>
 <body>
@@ -332,6 +464,63 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
         </button>
       </div>
     </div>
+
+
+  <div id="lp">
+    <button id="lpBtn" type="button" aria-label="노래 넣기">
+      <span class="disc" id="lpDisc"><i class="lbl"></i></span>
+      <span class="arm"></span>
+    </button>
+    <span id="lpCap">노래</span>
+  </div>
+
+  <div id="songPanel">
+    <div class="sp-head">
+      <span class="t">MUSIC ON BOARD</span>
+      <button id="spClose" class="x" type="button">닫기</button>
+    </div>
+    <div class="sp-now">
+      <div class="sp-title" id="spTitle">아직 고른 노래가 없어요</div>
+      <div class="sp-sub" id="spSub">검색하거나 유튜브 링크를 붙여넣어 보세요</div>
+      <div class="sp-ctl">
+        <button id="spPrev" type="button" aria-label="이전 곡">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h2v14H7zM20 5.5v13L9.5 12z"/></svg>
+        </button>
+        <button id="spPlay" type="button" aria-label="재생·일시정지">
+          <svg id="spPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.6v12.8c0 .5.6.9 1 .6l9.4-6.4c.4-.3.4-.9 0-1.2L9.5 5c-.4-.3-1 .1-1 .6z"/></svg>
+        </button>
+        <button id="spNext" type="button" aria-label="다음 곡">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 5h2v14h-2zM4 5.5v13L14.5 12z"/></svg>
+        </button>
+        <input id="spVol" type="range" min="0" max="100" value="80" aria-label="노래 음량">
+      </div>
+    </div>
+    <div class="sp-tabs">
+      <button type="button" data-tab="yt" class="active">유튜브</button>
+      <button type="button" data-tab="file">내 파일</button>
+      <button type="button" data-tab="fa">내장 로파이</button>
+    </div>
+    <div class="sp-body">
+      <div class="sp-tab" data-pane="yt">
+        <div class="sp-search">
+          <input id="songQ" type="search" placeholder="노래 제목 · 가수 · 유튜브 링크" autocomplete="off">
+          <button id="songSearchBtn" type="button">검색</button>
+        </div>
+        <div id="songList" class="sp-list"><div class="sp-empty">노래를 검색하거나 링크를 붙여넣으면 바로 재생됩니다.</div></div>
+      </div>
+      <div class="sp-tab hidden" data-pane="file">
+        <button id="pickFile" class="sp-big" type="button">기기에서 오디오 파일 고르기</button>
+        <div class="sp-hint">mp3 · m4a · wav · ogg — 이 기기에 있는 파일만 재생합니다.</div>
+        <input id="fileInput" type="file" accept="audio/*" hidden>
+      </div>
+      <div class="sp-tab hidden" data-pane="fa">
+        <button id="faPlay" class="sp-big" type="button">내장 로파이 켜기</button>
+        <div class="sp-hint">외부 음원 없이 기기에서 직접 합성하는 잔잔한 로파이입니다.</div>
+      </div>
+    </div>
+  </div>
+  <div id="ytHost" aria-hidden="true"></div>
+  <audio id="localAudio" preload="none"></audio>
 
     <div id="tapHint">화면을 누르면 컨트롤이 다시 나타납니다</div>
   </div>
@@ -1623,7 +1812,7 @@ function drawSill(){
 
   const ledgeY = sy + sh*.30;
   drawMug(x + w*.135, ledgeY, Math.min(46, Math.max(30, w*.115)));
-  drawTicket(x + w*.74, ledgeY + sh*.02, Math.min(96, w*.24), win.w, win.h);
+  drawTicket(x + w*.575, ledgeY + sh*.02, Math.min(96, w*.24), win.w, win.h);
   drawStaticGlow(x + w*.135, ledgeY-10, 90, .16);
   drawStaticGlow(x + w*.9, ledgeY-6, 70, .07);
 }
@@ -1960,6 +2149,7 @@ resize();
 const A = {
   ctx:null, master:null, comp:null, ready:false, playing:false, muted:false,
   vol:{ train:.62, weather:.55, music:.38 },
+  ducked:false,
   weather:'sunny',
   wx:{},
   buses:{},
@@ -2473,7 +2663,7 @@ function applyVolumes(){
   const now = C.currentTime;
   A.buses.train.gain.setTargetAtTime(Math.pow(A.vol.train,1.7), now, .12);
   A.buses.weather.gain.setTargetAtTime(Math.pow(A.vol.weather,1.7), now, .12);
-  A.buses.music.gain.setTargetAtTime(Math.pow(A.vol.music,1.7), now, .12);
+  A.buses.music.gain.setTargetAtTime(A.ducked ? 0.0001 : Math.pow(A.vol.music,1.7), now, .12);
 }
 
 const Sound = {
@@ -2514,6 +2704,11 @@ const Sound = {
     applyVolumes();
   },
   setWeather(w){ setWeather(w); },
+  duckMusic(on){
+    A.ducked = !!on;
+    if (A.ready) applyVolumes();
+  },
+  get ducked(){ return A.ducked; },
   chime,
   thunder(delay){
     if (!A.ready || !A.playing) return;
@@ -2594,7 +2789,7 @@ const WXLABEL = { sunny:'SUNSET', rainy:'RAIN', snowy:'SNOW', storm:'STORM' };
 function openPanel(open){
   panel.classList.toggle('open', open);
 }
-soundBtn.addEventListener('click', ()=> openPanel(!panel.classList.contains('open')));
+soundBtn.addEventListener('click', ()=>{ const willOpen = !panel.classList.contains('open'); if (willOpen) openSong(false); openPanel(willOpen); });
 panelClose.addEventListener('click', ()=> openPanel(false));
 timerBtn.addEventListener('click', ()=>{ openPanel(true); timerChips.scrollIntoView({block:'nearest'}); });
 
@@ -2749,6 +2944,7 @@ setInterval(()=>{
     Timer.on = false;
     fadeDone = true;
     if (window.TrainSound) window.TrainSound.fadeOut(9);
+    if (window.TrainLP) window.TrainLP.stop();
     announce('여행을 마칩니다', '타이머가 끝나 소리가 서서히 사라집니다', 'TIMER');
     setTimeout(()=>{ setPlayState(false); }, 800);
     updateTimerUI();
@@ -2765,6 +2961,7 @@ function setHud(visible){
   app.classList.toggle('hud-off', !visible);
   if (!visible){
     openPanel(false);
+    openSong(false);
     tapHint.classList.add('show');
     tapHint.classList.remove('fade');
     clearTimeout(hintTimer);
@@ -2832,6 +3029,250 @@ function tickStatus(){
 }
 setInterval(tickStatus, 800);
 tickStatus();
+
+
+/* =========================================================
+   LP 플레이어 — 유튜브 검색/링크 · 내 파일 · 내장 로파이
+   ========================================================= */
+const LP = {
+  yt:null, ytPromise:null, mode:null,
+  queue:[], qi:-1, playing:false, vol:.8, title:'', sub:''
+};
+const lpEl = $('#lp'), lpDisc = $('#lpDisc'), songPanel = $('#songPanel');
+const audioEl = $('#localAudio'), spPlayIcon = $('#spPlayIcon');
+const PIPED = ['https://api.piped.private.coffee','https://pipedapi.ducks.party'];
+
+function esc(t){ return String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function duck(on){ if (window.TrainSound) window.TrainSound.duckMusic(on); }
+
+function lpSetTitle(t, sub){
+  LP.title = t; LP.sub = sub || '';
+  $('#spTitle').textContent = t;
+  $('#spSub').textContent = sub || '';
+}
+function lpPaint(){
+  lpEl.classList.toggle('playing', LP.playing);
+  lpDisc.classList.toggle('spin', LP.playing);
+  spPlayIcon.innerHTML = LP.playing ? ICON_PAUSE : ICON_PLAY;
+  $('#spPlay').setAttribute('aria-label', LP.playing ? '일시정지' : '재생');
+}
+function lpPlaying(on){ LP.playing = !!on; lpPaint(); }
+
+function openSong(open){
+  if (open) openPanel(false);
+  songPanel.classList.toggle('open', open);
+  lpEl.classList.toggle('behind', open);
+}
+
+/* --- YouTube IFrame API --- */
+function loadYTAPI(){
+  if (window.YT && window.YT.Player) return Promise.resolve();
+  if (LP.ytPromise) return LP.ytPromise;
+  LP.ytPromise = new Promise((resolve, reject)=>{
+    const done = setInterval(()=>{
+      if (window.YT && window.YT.Player){ clearInterval(done); resolve(); }
+    }, 200);
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = ()=>{ clearInterval(done); reject(new Error('yt')); };
+    document.head.appendChild(s);
+    setTimeout(()=>{ if (!(window.YT && window.YT.Player)){ clearInterval(done); reject(new Error('yt_timeout')); } }, 12000);
+  });
+  return LP.ytPromise;
+}
+
+function ytError(){
+  lpSetTitle('유튜브를 불러오지 못했어요', '잠시 뒤 다시 시도하거나, 내 파일·내장 로파이를 골라 주세요');
+  lpPlaying(false);
+}
+
+async function ytPlay(id){
+  try { await loadYTAPI(); }
+  catch(e){ ytError(); return; }
+  if (!LP.yt){
+    LP.yt = new window.YT.Player('ytHost', {
+      videoId: id,
+      playerVars: { autoplay:1, controls:0, playsinline:1, rel:0, modestbranding:1, origin:location.origin },
+      events: {
+        onReady(){ try { LP.yt.setVolume(Math.round(LP.vol*100)); LP.yt.playVideo(); } catch(e){} },
+        onStateChange(e){
+          const st = e.data;
+          if (st === 1) lpPlaying(true);
+          else if (st === 2) lpPlaying(false);
+          else if (st === 0){ lpPlaying(false); lpStep(1); }
+        },
+        onError(){ ytError(); }
+      }
+    });
+  } else {
+    try { LP.yt.loadVideoById(id); LP.yt.setVolume(Math.round(LP.vol*100)); LP.yt.playVideo(); } catch(e){ ytError(); }
+  }
+}
+function stopYT(){ try { if (LP.yt && LP.yt.pauseVideo) LP.yt.pauseVideo(); } catch(e){} }
+function stopLocal(){ try { audioEl.pause(); } catch(e){} }
+
+function playItem(it){
+  if (!it) return;
+  LP.mode = it.kind;
+  lpSetTitle(it.t, it.a || '');
+  if (it.kind === 'yt'){
+    stopLocal(); duck(true);
+    ytPlay(it.id);
+  } else if (it.kind === 'local'){
+    stopYT(); duck(true);
+    audioEl.src = it.url;
+    audioEl.volume = LP.vol;
+    audioEl.play().catch(()=>{ lpSetTitle(it.t, '이 파일은 재생할 수 없어요'); lpPlaying(false); });
+  } else {
+    stopYT(); stopLocal(); duck(false);
+    lpSetTitle('내장 로파이', '기기에서 직접 합성하는 잔잔한 로파이');
+    lpPlaying(true);
+  }
+  lpPaint();
+}
+
+function lpStep(d){
+  if (!LP.queue.length) return;
+  LP.qi = (LP.qi + d + LP.queue.length) % LP.queue.length;
+  playItem(LP.queue[LP.qi]);
+}
+
+function lpToggle(){
+  if (LP.mode === 'yt' && LP.yt){
+    if (LP.playing) stopYT();
+    else { try { LP.yt.playVideo(); } catch(e){} }
+    return;
+  }
+  if (LP.mode === 'local' && audioEl.src){
+    if (LP.playing) audioEl.pause();
+    else audioEl.play().catch(()=>{});
+    return;
+  }
+  if (LP.mode === 'fa'){ playItem({kind:'fa'}); return; }
+  $('#songQ').focus();
+}
+
+/* --- 검색 --- */
+function ytIdFromUrl(v){
+  const m = String(v).match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+async function pipedJSON(url, ms){
+  const ctl = new AbortController();
+  const t = setTimeout(()=>ctl.abort(), ms || 9000);
+  try {
+    const r = await fetch(url, { signal:ctl.signal, headers:{ 'Accept':'application/json' } });
+    if (!r.ok) throw new Error('http');
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+async function searchSongs(q){
+  for (const base of PIPED){
+    try {
+      const [a, b] = await Promise.all([
+        pipedJSON(base + '/search?q=' + encodeURIComponent(q) + '&filter=music_songs').catch(()=>null),
+        pipedJSON(base + '/search?q=' + encodeURIComponent(q) + '&filter=videos').catch(()=>null)
+      ]);
+      const raw = [...((a && a.items) || []), ...((b && b.items) || [])];
+      const out = [], seen = new Set();
+      for (const it of raw){
+        if (!it || it.type !== 'stream') continue;
+        const id = (it.url || '').split('v=')[1];
+        if (!id || id.length !== 11 || seen.has(id)) continue;
+        seen.add(id);
+        out.push({
+          kind:'yt', id,
+          t: it.title || '제목 없음',
+          a: (it.uploaderName || it.uploader || 'YouTube').replace(/\s-\sTopic$/, ''),
+          img: it.thumbnail || ('https://i.ytimg.com/vi/' + id + '/mqdefault.jpg')
+        });
+      }
+      if (out.length) return out.slice(0, 20);
+    } catch(e){}
+  }
+  throw new Error('search_failed');
+}
+
+function renderSongs(list){
+  const box = $('#songList');
+  if (!list.length){ box.innerHTML = '<div class="sp-empty">결과가 없어요. 다른 검색어로 해보세요.</div>'; return; }
+  box.innerHTML = list.map((it, i)=>
+    '<button class="sp-item" type="button" data-i="' + i + '">' +
+      '<img src="' + esc(it.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' +
+      '<span class="txt"><span class="tt">' + esc(it.t) + '</span><span class="aa">' + esc(it.a) + '</span></span>' +
+    '</button>').join('');
+  box.querySelectorAll('.sp-item').forEach(b=>{
+    b.onclick = ()=>{
+      const i = Number(b.dataset.i);
+      LP.queue = list; LP.qi = i;
+      playItem(list[i]);
+    };
+  });
+}
+
+async function doSongSearch(){
+  const raw = $('#songQ').value.trim();
+  if (!raw) return;
+  $('#songQ').blur();
+  const vid = ytIdFromUrl(raw);
+  if (vid){
+    const item = { kind:'yt', id:vid, t:'링크로 연 곡', a:'YouTube', img:'https://i.ytimg.com/vi/' + vid + '/mqdefault.jpg' };
+    LP.queue = [item]; LP.qi = 0;
+    $('#songList').innerHTML = '';
+    playItem(item);
+    return;
+  }
+  const box = $('#songList');
+  box.innerHTML = '<div class="sp-empty">검색 중…</div>';
+  try {
+    const list = await searchSongs(raw);
+    renderSongs(list);
+  } catch(e){
+    box.innerHTML = '<div class="sp-empty">검색 서버가 지금 막혀 있어요.<br>유튜브 링크를 붙여넣으면 바로 재생되고, <b>내 파일</b> 탭에서 기기 음악도 틀 수 있어요.</div>';
+  }
+}
+
+/* --- wiring --- */
+$('#lpBtn').addEventListener('click', ()=> openSong(!songPanel.classList.contains('open')));
+$('#spClose').addEventListener('click', ()=> openSong(false));
+$('#songSearchBtn').addEventListener('click', doSongSearch);
+$('#songQ').addEventListener('keydown', e=>{ if (e.key === 'Enter') doSongSearch(); });
+$('#spPlay').addEventListener('click', lpToggle);
+$('#spPrev').addEventListener('click', ()=> lpStep(-1));
+$('#spNext').addEventListener('click', ()=> lpStep(1));
+$$('.sp-tabs button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    $$('.sp-tabs button').forEach(x=> x.classList.toggle('active', x === b));
+    $$('.sp-tab').forEach(p=> p.classList.toggle('hidden', p.dataset.pane !== b.dataset.tab));
+  });
+});
+$('#pickFile').addEventListener('click', ()=> $('#fileInput').click());
+$('#fileInput').addEventListener('change', e=>{
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const item = { kind:'local', t: f.name.replace(/\.[^.]+$/, ''), a:'내 기기 파일 · ' + (f.type || 'audio'), url: URL.createObjectURL(f) };
+  LP.queue = [item]; LP.qi = 0;
+  playItem(item);
+  e.target.value = '';
+});
+$('#faPlay').addEventListener('click', ()=> playItem({kind:'fa'}));
+const spVol = $('#spVol');
+spVol.value = Math.round(LP.vol*100);
+paintRange(spVol);
+spVol.addEventListener('input', ()=>{
+  LP.vol = Number(spVol.value)/100;
+  paintRange(spVol);
+  try { if (LP.yt) LP.yt.setVolume(Math.round(LP.vol*100)); } catch(e){}
+  audioEl.volume = LP.vol;
+});
+audioEl.addEventListener('play', ()=> lpPlaying(true));
+audioEl.addEventListener('pause', ()=> lpPlaying(false));
+audioEl.addEventListener('ended', ()=>{ lpPlaying(false); lpStep(1); });
+
+window.TrainLP = {
+  stop(){ stopYT(); stopLocal(); duck(false); LP.playing = false; lpPaint(); },
+  state(){ return {mode:LP.mode, playing:LP.playing, title:LP.title, hasYT:!!LP.yt, vol:LP.vol}; }
+};
 
 /* ---------------- boot ---------------- */
 if (window.TrainScene){
