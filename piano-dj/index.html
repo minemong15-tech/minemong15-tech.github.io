@@ -162,10 +162,10 @@ select{font-family:inherit}
 .wk.on{background:linear-gradient(180deg,#ffffff 0%,#d9fbff 30%,#7fe9ff 100%);transform:scaleY(.985);
   box-shadow:inset 0 0 22px var(--gc,#39f6ff), inset -1.5px 0 2px rgba(20,30,60,.3), 0 -8px 34px var(--gc,#39f6ff)}
 .wk.on .glow{opacity:.5}
-.wk.hint{animation:hintKey .55s ease-in-out infinite alternate}
+.wk.hint{animation:hintKey .5s ease-in-out infinite alternate}
 @keyframes hintKey{
-  from{background:linear-gradient(180deg,#ffffff,#d9fbff 35%,#8fe9ff);box-shadow:inset 0 0 18px #39f6ff,0 -6px 26px rgba(57,246,255,.8)}
-  to{background:linear-gradient(180deg,#ffffff,#eaffff 30%,#39f6ff);box-shadow:inset 0 0 30px #9ffbff,0 -10px 40px rgba(57,246,255,1),0 0 22px rgba(57,246,255,.8)}
+  from{background:linear-gradient(180deg,#ffffff,#d6fbff 26%,#5fe2ff);box-shadow:inset 0 0 24px #39f6ff,0 -8px 30px rgba(57,246,255,.9);transform:scaleY(.985)}
+  to{background:linear-gradient(180deg,#ffffff,#e8ffff 20%,#25d8f5);box-shadow:inset 0 0 40px #9ffbff,0 -12px 46px rgba(57,246,255,1),0 0 26px rgba(57,246,255,.85);transform:scaleY(.975)}
 }
 .bk{
   position:absolute;top:0;height:61%;border-radius:0 0 5px 5px;z-index:3;
@@ -178,10 +178,10 @@ select{font-family:inherit}
 .bk.on{background:linear-gradient(180deg,#3b4a80 0%,#1a2244 70%,#5b6ca8 100%);
   box-shadow:inset 0 0 18px var(--gc,#9b6bff), 0 0 24px rgba(155,107,255,.75), inset 0 -4px 8px rgba(0,0,0,.6)}
 .bk.on .glow{opacity:.55}
-.bk.hint{animation:hintBk .55s ease-in-out infinite alternate}
+.bk.hint{animation:hintBk .5s ease-in-out infinite alternate}
 @keyframes hintBk{
-  from{box-shadow:inset 0 0 16px #39f6ff,0 0 22px rgba(57,246,255,.7)}
-  to{box-shadow:inset 0 0 26px #9ffbff,0 0 34px rgba(57,246,255,.95)}
+  from{background:linear-gradient(180deg,#7ff6ff 0%,#2cc8e2 45%,#0b6d86 100%);box-shadow:inset 0 0 16px #eaffff,0 0 26px rgba(57,246,255,.95);transform:scaleY(1.03)}
+  to{background:linear-gradient(180deg,#e6ffff 0%,#8ff9ff 40%,#33cfe8 100%);box-shadow:inset 0 0 26px #ffffff,0 0 44px rgba(57,246,255,1),0 0 18px rgba(180,255,255,.9);transform:scaleY(1.03)}
 }
 .octBtn{
   position:absolute;top:-1px;z-index:9;width:23px;height:23px;border-radius:7px;
@@ -1007,7 +1007,7 @@ window.AU = (function(){
     const aeg = AC.createGain(); aeg.gain.value=0;
     flt.connect(flt2); flt2.connect(aeg); aeg.connect(v.g);
     const hold = Math.max(0.12, dur);
-    const peak = 0.34*vel;
+    const peak = 0.52*vel;
     flt.frequency.setValueAtTime(420,t);
     flt.frequency.exponentialRampToValueAtTime(3600+2200*vel, t+0.035);
     flt.frequency.exponentialRampToValueAtTime(1050, t+0.42);
@@ -1048,7 +1048,7 @@ window.AU = (function(){
       o.connect(g); g.connect(v.g);
       const life = clamp(lifeK*0.85,0.18,1.9);
       g.gain.setValueAtTime(0.0001,t);
-      g.gain.exponentialRampToValueAtTime(0.24*amp*vel, t+0.003);
+      g.gain.exponentialRampToValueAtTime(0.34*amp*vel, t+0.003);
       g.gain.exponentialRampToValueAtTime(0.0001, t+life);
       o.start(t); o.stop(t+life+0.02);
       nodes.push(o,g);
@@ -1100,7 +1100,7 @@ window.AU = (function(){
   function hat(t,v,open){
     const life = open?0.26:0.055;
     const nz=noiseSrc(t,life+0.02), hp=AC.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=7800;
-    const g=AC.createGain(); g.gain.setValueAtTime((open?0.18:0.13)*(v||1),t);
+    const g=AC.createGain(); g.gain.setValueAtTime((open?0.24:0.18)*(v||1),t);
     g.gain.exponentialRampToValueAtTime(0.0001,t+life);
     nz.connect(hp); hp.connect(g); g.connect(bus);
   }
@@ -1108,7 +1108,7 @@ window.AU = (function(){
     for(const d of [0,0.009,0.018]){
       const nz=noiseSrc(t+d,0.14), bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1750; bp.Q.value=1.1;
       const g=AC.createGain(); g.gain.setValueAtTime(0.0001,t+d);
-      g.gain.exponentialRampToValueAtTime(0.26*(v||1)*(d===0?1:0.75),t+d+0.004);
+      g.gain.exponentialRampToValueAtTime(0.34*(v||1)*(d===0?1:0.75),t+d+0.004);
       g.gain.exponentialRampToValueAtTime(0.0001,t+d+(d===0.018?0.11:0.03));
       nz.connect(bp); bp.connect(g); g.connect(bus);
     }
@@ -1149,7 +1149,7 @@ window.AU = (function(){
     const nz=noiseSrc(t,d+0.1), bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=1.4;
     bp.frequency.setValueAtTime(360,t); bp.frequency.exponentialRampToValueAtTime(7600,t+d);
     const g=AC.createGain(); g.gain.setValueAtTime(0.0001,t);
-    g.gain.exponentialRampToValueAtTime(0.3*(v||1), t+d*0.96);
+    g.gain.exponentialRampToValueAtTime(0.46*(v||1), t+d*0.96);
     g.gain.exponentialRampToValueAtTime(0.0001, t+d);
     nz.connect(bp); bp.connect(g); g.connect(bus);
     const w=AC.createGain(); w.gain.value=0.4; g.connect(w); w.connect(revIn);
