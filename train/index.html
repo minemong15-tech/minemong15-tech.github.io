@@ -2645,6 +2645,9 @@ function ensure(){
   A.comp.attack.value = .008; A.comp.release.value = .28;
   A.master.connect(A.comp);
   A.comp.connect(C.destination);
+  A.analyser = C.createAnalyser();
+  A.analyser.fftSize = 1024;
+  A.comp.connect(A.analyser);
   whiteBuf = makeNoise(2.4, false);
   brownBuf = makeNoise(2.4, true);
   buildBuses();
@@ -2716,6 +2719,14 @@ const Sound = {
     thunder(t);
   },
   isReady(){ return A.ready; },
+  level(){
+    if (!A.ready || !A.analyser) return 0;
+    const buf = new Float32Array(A.analyser.fftSize);
+    A.analyser.getFloatTimeDomainData(buf);
+    let sum = 0;
+    for (let i=0;i<buf.length;i++) sum += buf[i]*buf[i];
+    return Math.sqrt(sum/buf.length);
+  },
   ctx(){ return C; }
 };
 window.TrainSound = Sound;
