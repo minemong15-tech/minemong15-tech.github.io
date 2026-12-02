@@ -1986,14 +1986,14 @@ function drawSlideRibbon(n, t){
   const pts = [];
   for(let i=0;i<nodes.length-1;i++){
     const a = nodes[i], b = nodes[i+1];
-    const K = 8;
+    const K = 14;
     for(let k=0;k<K;k++){
       const u = k/K;
       const tt = lerp(a.t,b.t,u);
       const tf = (tt - t)/S.approach;
       if(tf < -0.14 || tf > 1.02) continue;
       const f = Math.max(0, tf);
-      const wave = Math.sin(u*Math.PI*2 + i*1.7)*0.16;
+      const wave = Math.sin(u*Math.PI*2 + i*1.7)*0.10;
       const gx = lerp(a.x,b.x,u) + wave;
       const wCells = lerp(a.w,b.w,u);
       const y = geo.judgeY - (geo.judgeY-geo.topY)*f;
@@ -2017,12 +2017,14 @@ function drawSlideRibbon(n, t){
   for(let i=pts.length-1;i>=0;i--) ctx.lineTo(pts[i].x+pts[i].hw, pts[i].y);
   ctx.closePath();
   const g = ctx.createLinearGradient(0,pts[0].y,0,pts[pts.length-1].y);
-  g.addColorStop(0, hexA(pal.b,.20));
-  g.addColorStop(.4, hexA(pal.b,.30));
-  g.addColorStop(1, hexA(pal.b,.46));
+  g.addColorStop(0, hexA(pal.b,.42));
+  g.addColorStop(.25, hexA(pal.b,.24));
+  g.addColorStop(1, hexA(pal.b,.10));
   ctx.fillStyle = g; ctx.fill();
+  // 바깥 글로우
   ctx.globalCompositeOperation = 'lighter';
-  ctx.strokeStyle = hexA(pal.a,.55); ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.strokeStyle = hexA(pal.b,.28); ctx.lineWidth = 7; ctx.stroke();
+  ctx.strokeStyle = hexA(pal.a,.75); ctx.lineWidth = 1.3; ctx.stroke();
   // 중앙 코어 라인
   ctx.beginPath();
   ctx.moveTo(pts[0].x, pts[0].y);
