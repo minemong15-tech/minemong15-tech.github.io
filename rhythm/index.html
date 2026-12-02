@@ -1920,11 +1920,13 @@ function drawNoteBody(n, p, alpha){
   const w = Math.max(10, p.wpx);
   const x = p.x - w/2, y = p.y - h/2;
   ctx.save();
-  ctx.globalAlpha = alpha==null?1:alpha;
+  const al = alpha==null?1:alpha;
+  ctx.globalAlpha = al;
   // 광
   ctx.globalCompositeOperation = 'lighter';
   drawGlow(p.x, p.y, w*0.72, pal.glow, n.crit?0.34:0.20);
   ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = al;
   // 외곽 글로우
   ctx.shadowColor = pal.b; ctx.shadowBlur = n.crit?14:9;
   ctx.fillStyle = pal.b;
@@ -1967,6 +1969,7 @@ function drawNoteBody(n, p, alpha){
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     drawGlow(ax, ay, h*0.8, '#ff8de0', .5);
+    ctx.globalAlpha = 1;
     ctx.fillStyle = '#ffd6f6';
     ctx.beginPath();
     ctx.moveTo(ax, ay-h*0.62);
