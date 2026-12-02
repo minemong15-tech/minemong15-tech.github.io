@@ -2017,12 +2017,12 @@ function drawSlideRibbon(n, t){
   for(let i=pts.length-1;i>=0;i--) ctx.lineTo(pts[i].x+pts[i].hw, pts[i].y);
   ctx.closePath();
   const g = ctx.createLinearGradient(0,pts[0].y,0,pts[pts.length-1].y);
-  g.addColorStop(0, hexA(pal.b,.42));
-  g.addColorStop(.25, hexA(pal.b,.24));
-  g.addColorStop(1, hexA(pal.b,.10));
+  g.addColorStop(0, hexA(pal.b,.30));
+  g.addColorStop(.25, hexA(pal.b,.17));
+  g.addColorStop(1, hexA(pal.b,.07));
+  ctx.globalCompositeOperation = 'lighter';
   ctx.fillStyle = g; ctx.fill();
   // 바깥 글로우
-  ctx.globalCompositeOperation = 'lighter';
   ctx.strokeStyle = hexA(pal.b,.28); ctx.lineWidth = 7; ctx.stroke();
   ctx.strokeStyle = hexA(pal.a,.75); ctx.lineWidth = 1.3; ctx.stroke();
   // 중앙 코어 라인
