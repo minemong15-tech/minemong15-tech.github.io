@@ -68,8 +68,8 @@
   .lifeBar i{display:block;height:100%;width:100%;border-radius:99px;
     background:linear-gradient(90deg,#2bff9e,#8bffcd);box-shadow:0 0 10px rgba(60,255,160,.7);transition:width .15s,background .3s}
   .lifeBar i.low{background:linear-gradient(90deg,#ff3b5c,#ff9a5a);box-shadow:0 0 12px rgba(255,70,90,.8)}
-  .diffChip{font-size:8.5px;font-weight:900;letter-spacing:.12em;padding:1px 6px;border-radius:5px;
-    border:1px solid rgba(255,255,255,.16);color:#dff3ff;background:rgba(255,255,255,.06)}
+  .diffChip{font-size:8px;font-weight:900;letter-spacing:.1em;padding:1px 5px;border-radius:5px;margin-left:auto;
+    border:1px solid rgba(255,255,255,.14);color:#cfe6f5;background:rgba(255,255,255,.06);white-space:nowrap}
 
   #comboBox{position:absolute;right:calc(16px + env(safe-area-inset-right));top:44%;text-align:right;
     opacity:0;transform:translateY(-50%)}
@@ -393,7 +393,7 @@
   <!-- ═══════ 플레이 HUD ═══════ -->
   <div id="hud" class="hide">
     <div class="hudL">
-      <div class="scoreTop"><span class="rankChip" id="rankChip" data-r="D"><b id="rankLet">D</b></span><span class="scoreLbl">SCORE</span></div>
+      <div class="scoreTop"><span class="rankChip" id="rankChip" data-r="D"><b id="rankLet">D</b></span><span class="scoreLbl">SCORE</span><span class="diffChip" id="hudDiff">HARD 15</span></div>
       <div id="scoreVal">0</div>
       <div class="gauge">
         <div class="gbar"><i id="gaugeFill"></i></div>
@@ -407,7 +407,6 @@
       </div>
       <div class="lifeBox"><span class="hrt">❤</span><b id="lifeVal">1000</b></div>
       <div class="lifeBar"><i id="lifeFill"></i></div>
-      <span class="diffChip" id="hudDiff">HARD 15</span>
     </div>
     <div id="comboBox"><div id="comboNum">0</div><div class="comboLbl">COMBO</div></div>
     <div id="judgeWrap"><div id="judgeTxt"></div><div id="flTxt"></div></div>
@@ -416,14 +415,14 @@
 
   <button id="songBtn" class="hidden"><span class="ico">🎵</span><span class="tx">노래</span><span class="eq"><i></i><i></i><i></i><i></i></span></button>
 
-  <div id="rotateHint"><span class="rot">📱</span>가로로 돌리면 더 넓어요</div>
+  <div id="rotateHint"><span class="rot">↻</span>가로로 돌리면 더 넓어요</div>
 
   <!-- ═══════ 로비 ═══════ -->
   <div id="lobby">
     <div class="lbHead">
       <div class="lbLogo">RHYTHM<span>12 GRID LIVE</span></div>
       <div class="lbHeadR">
-        <button class="chipBtn" id="lbRotToggle">📱 회전 배지 켬</button>
+        <button class="chipBtn" id="lbRotToggle">↻ 회전 배지 켬</button>
       </div>
     </div>
     <div class="lbMain">
@@ -580,7 +579,7 @@ function resize(){
   PORTRAIT = H > W*1.04;
   document.body.classList.toggle('portrait', PORTRAIT);
   geo.judgeY = H - Math.max(78, H*0.128);
-  geo.topY   = Math.max(26, H*0.115);
+  geo.topY   = PORTRAIT ? Math.max(116, H*0.155) : Math.max(50, H*0.13);
   const margin = clamp(W*0.012, 4, 9);
   geo.hwB = W/2 - margin;
   geo.hwT = Math.min(geo.hwB*0.60, W*0.30);
@@ -818,9 +817,9 @@ function levelFor(song, diff){
 
 function pickWidth(cfg, rng, strong){
   const r = rng();
-  if(strong && r < cfg.wBig) return rng()<0.35 ? Math.min(6, cfg.wMax) : Math.min(5, cfg.wMax);
-  if(r < 0.34) return 2;
-  if(r < 0.74) return 3;
+  if(strong && r < cfg.wBig) return rng()<0.4 ? Math.min(6, cfg.wMax) : Math.min(5, cfg.wMax);
+  if(r < 0.50) return 2;
+  if(r < 0.82) return 3;
   return Math.min(4, cfg.wMax);
 }
 function pickX(w, rng, lastX, spread){
@@ -1841,10 +1840,20 @@ function drawField(){
   // 판정선 플레이트 (은빛 메탈릭)
   drawPlate(c1);
 
-  // 트랙 상단 페이드
+  // 트랙 상단 게이트 (노트 등장 경계)
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  const gate = ctx.createLinearGradient(0,ty-2,0,ty+H*0.09);
+  gate.addColorStop(0, hexA(c1,.30));
+  gate.addColorStop(.25, hexA(c1,.10));
+  gate.addColorStop(1, hexA(c1,0));
+  ctx.fillStyle = gate; ctx.fillRect(W/2-ht, ty-2, ht*2, H*0.09+2);
+  ctx.strokeStyle = 'rgba(190,248,255,.42)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(W/2-ht,ty); ctx.lineTo(W/2+ht,ty); ctx.stroke();
+  ctx.restore();
   const tg = ctx.createLinearGradient(0,ty,0,ty+H*0.10);
-  tg.addColorStop(0,'rgba(4,7,16,.85)'); tg.addColorStop(1,'rgba(4,7,16,0)');
-  ctx.fillStyle = tg; ctx.fillRect(W/2-hb, ty-2, hb*2, H*0.10);
+  tg.addColorStop(0,'rgba(4,7,16,.55)'); tg.addColorStop(1,'rgba(4,7,16,0)');
+  ctx.fillStyle = tg; ctx.fillRect(W/2-hb, ty, hb*2, H*0.10);
 }
 
 function drawPlate(c1){
@@ -2001,9 +2010,9 @@ function drawSlideRibbon(n, t){
   for(let i=pts.length-1;i>=0;i--) ctx.lineTo(pts[i].x+pts[i].hw, pts[i].y);
   ctx.closePath();
   const g = ctx.createLinearGradient(0,pts[0].y,0,pts[pts.length-1].y);
-  g.addColorStop(0, hexA(pal.b,.30));
-  g.addColorStop(.4, hexA(pal.b,.44));
-  g.addColorStop(1, hexA(pal.b,.62));
+  g.addColorStop(0, hexA(pal.b,.20));
+  g.addColorStop(.4, hexA(pal.b,.30));
+  g.addColorStop(1, hexA(pal.b,.46));
   ctx.fillStyle = g; ctx.fill();
   ctx.globalCompositeOperation = 'lighter';
   ctx.strokeStyle = hexA(pal.a,.55); ctx.lineWidth = 1.2; ctx.stroke();
@@ -2380,7 +2389,7 @@ $$('#togSegs button').forEach(b => {
 function updateRotBadge(){
   document.body.classList.toggle('noRotHint', !S.rotOn);
   const b = $('#lbRotToggle');
-  if(b) b.textContent = S.rotOn ? '📱 회전 배지 켬' : '📱 회전 배지 끔';
+  if(b) b.textContent = S.rotOn ? '↻ 회전 배지 켬' : '↻ 회전 배지 끔';
 }
 $('#lbRotToggle').onclick = () => { S.rotOn = !S.rotOn; updateRotBadge(); };
 
