@@ -370,19 +370,26 @@
   @media (max-height:430px){
     .lbHead{padding-top:calc(4px + env(safe-area-inset-top))}
     .lbLogo{font-size:16px}
-    .lbMain{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
-    .bigJacket{width:60px;height:60px;font-size:29px}
-    .lbTitle{font-size:14px}
-    .diffBtns button{padding:4px 0}
-    .diffBtns button b{font-size:11px}
-    #lbStart{padding:8px 0;font-size:13.5px}
+    .lbMain{padding-bottom:calc(6px + env(safe-area-inset-bottom));gap:8px}
+    .lbDetail{padding:8px 10px;gap:4px 9px}
+    .bigJacket{width:54px;height:54px;font-size:25px;border-radius:11px}
+    .lbTitle{font-size:13.5px}
+    .lbArtist{font-size:9px}
+    .lbMeta{font-size:8px;margin-top:2px}
+    .diffBtns button{padding:3px 0 2px;font-size:8px}
+    .diffBtns button b{font-size:10.5px}
+    .optLine{font-size:8.5px;gap:5px}
+    .optLine .lbl{flex:0 0 40px}
+    .lbPreviewWrap{min-height:44px}
+    #lbStart{padding:7px 0;font-size:13px;border-radius:9px}
+    .lbLegend{font-size:7.5px;gap:6px}
+    .segBtns button{padding:3px 0;font-size:8.5px}
     .rCard{padding:8px 12px}
     .rankBadge{width:56px;height:56px}
     .rankBadge .rRank{font-size:42px}
     .rScore{font-size:21px}
     #judgeTxt{font-size:24px}
     #comboNum{font-size:44px}
-    .optLine{font-size:9px}
   }
 </style>
 </head>
@@ -1984,7 +1991,7 @@ function drawSlideRibbon(n, t){
       const u = k/K;
       const tt = lerp(a.t,b.t,u);
       const tf = (tt - t)/S.approach;
-      if(tf < -0.14 || tf > 1.3) continue;
+      if(tf < -0.14 || tf > 1.02) continue;
       const f = Math.max(0, tf);
       const wave = Math.sin(u*Math.PI*2 + i*1.7)*0.16;
       const gx = lerp(a.x,b.x,u) + wave;
@@ -2087,8 +2094,8 @@ function drawNotes(){
     }
     if(n.state!==0) continue;
     const p = posOf({t:n.t,x:n.x,w:n.w}, t);
-    if(p.f < -0.06 || p.f > 1.18) continue;
-    drawNoteBody(n, p, clamp((1.24-p.f)/0.2, 0, 1));
+    if(p.f < -0.06 || p.f > 1.03) continue;
+    drawNoteBody(n, p, clamp((1.01-p.f)/0.13, 0, 1));
   }
 }
 
