@@ -403,6 +403,28 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   .wc-icon{width:40px;height:40px;flex-basis:40px;font-size:20px}
   .wc-top b{font-size:14px}
 }
+/* ── 난이도 ───────────────────────────────────────── */
+.stat.diff{cursor:pointer;border-color:rgba(233,196,106,.34);background:rgba(233,196,106,.07)}
+.stat.diff:hover{background:rgba(233,196,106,.15)}
+.stat.diff b{color:#f0d089;font-size:15px}
+.stat.diff i{color:#a99263}
+.diffpick{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.diffpick button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:11px;cursor:pointer;
+  font-family:inherit;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#b9c8db;transition:.15s}
+.diffpick button:hover{background:rgba(255,255,255,.09);border-color:var(--line2)}
+.diffpick button b{font-size:12.5px;font-weight:800;color:#dbe7f5}
+.diffpick button i{font-style:normal;font-size:9px;color:var(--dim2);white-space:nowrap}
+.diffpick button.on{background:linear-gradient(180deg,rgba(233,196,106,.24),rgba(233,196,106,.08));
+  border-color:rgba(233,196,106,.62);box-shadow:0 0 0 1px rgba(233,196,106,.25)}
+.diffpick button.on b{color:#ffe6ad}
+.diffpick button.on i{color:#d8c48e}
+@media (max-width:980px){
+  .stat.diff b{font-size:12.5px}
+  .stat.diff i{display:none}
+  .diffpick button i{display:none}
+  .diffpick button{padding:9px 2px}
+  .diffpick button b{font-size:12px}
+}
 
 </style>
 </head>
@@ -447,6 +469,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
       <div class="stat land">
         <span class="lbl">점령 지역</span>
         <b id="lands">0<i>/10</i></b>
+      </div>
+      <div class="stat diff" id="btnDiff" role="button" tabindex="0" title="난이도 바꾸기 (쉬움 · 보통 · 어려움)">
+        <span class="lbl">난이도</span>
+        <b id="diffName">보통</b>
+        <i id="diffNote">표준</i>
       </div>
     </div>
     <div class="clock">
@@ -535,6 +562,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     <div class="subtitle" id="introSub">—</div>
     <p class="intro-desc" id="introDesc">—</p>
     <div class="rules" id="introRules"></div>
+    <div class="diffpick" id="introDiff">
+      <button data-d="easy"><b>쉬움</b><i>아군 강화 · 적 약화</i></button>
+      <button data-d="normal" class="on"><b>보통</b><i>표준 밸런스</i></button>
+      <button data-d="hard"><b>어려움</b><i>적 강화 · 아군 약화</i></button>
+    </div>
     <div class="sidepick">
       <button id="btnStart" class="start pick a">
         <span class="pk-flag"></span>
@@ -555,6 +587,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     <h2 id="endTitle">—</h2>
     <p id="endDesc"></p>
     <div class="end-stats" id="endStats"></div>
+    <div class="diffpick" id="endDiff">
+      <button data-d="easy"><b>쉬움</b><i>아군 강화 · 적 약화</i></button>
+      <button data-d="normal" class="on"><b>보통</b><i>표준 밸런스</i></button>
+      <button data-d="hard"><b>어려움</b><i>적 강화 · 아군 약화</i></button>
+    </div>
     <button id="btnRestart" class="start">다시 전쟁</button>
   </div>
 </div>
@@ -1621,6 +1658,13 @@ function aidActive(sideKey){ return sideKey==='A'?game.intA:game.intB; }
 function allyJoined(){ return aidActive(game.side); }
 function foeSide(){ return game.side==='A'?'B':'A'; }
 
+// ── 난이도 ──────────────────────────────────────────────────────
+const DIFFS={
+  easy:  {key:'easy',  name:'쉬움',  allyProd:1.45, income:1.6,  allyAtk:1.25, foeProd:0.65, foeWave:0.70, note:'아군 강화 · 적 약화'},
+  normal:{key:'normal',name:'보통',  allyProd:1.0,  income:1.0,  allyAtk:1.0,  foeProd:1.0,  foeWave:1.0,  note:'표준 밸런스'},
+  hard:  {key:'hard',  name:'어려움',allyProd:0.85, income:0.85, allyAtk:1.0,  foeProd:1.30, foeWave:1.25, note:'적 강화 · 아군 약화'}
+};
+let DIFF=DIFFS.normal;
 const BUILDINGS={
   city:{name:'도시',price:500,desc:'수입 +12 /일'},
   school:{name:'학교',price:500,desc:'효율 +10%'},
@@ -1644,7 +1688,7 @@ const SEC_PER_DAY=10;
 let GW=172, GH=Math.round(GW/MAP_ASPECT);
 const game={
   day:0, started:false, ended:false, paused:true, speed:1, side:'A', foe:'B',
-  coins:1000, battles:[], log:[], effects:[], sel:null, hover:null,
+  coins:1000, diff:'normal', battles:[], log:[], effects:[], sel:null, hover:null,
   intA:false, intB:false, aiTimer:0, evIdx:0, wave:0,
   captured:0, lost:0, result:null, tickAcc:0, flash:0, aidDay:{A:0,B:0}
 };
@@ -1838,7 +1882,7 @@ function update(dt){
   const mine=regions.filter(r=>r.owner===game.side);
   const cities=mine.reduce((a,r)=>a+r.b.city,0);
   const schools=mine.reduce((a,r)=>a+r.b.school,0);
-  const income=(K.incomeBase+K.incomeRegion*mine.length+K.incomeCity*cities)*(1+K.schoolEff*schools);
+  const income=(K.incomeBase+K.incomeRegion*mine.length+K.incomeCity*cities)*(1+K.schoolEff*schools)*DIFF.income;
   game.coins+=income*dt;
   game.incomeNow=income;
 
@@ -1846,15 +1890,13 @@ function update(dt){
   for(const r of regions){
     if(r.owner===game.side){
       const eff=1+K.schoolEff*schools;
-      r.troops+=(K.prodBase+K.prodArmy*r.b.army)*eff*dt;
-      r.troops+=K.hosp*r.b.hospital*dt;
-      if(aidProdNow) r.troops+=aidProdNow*dt;
+      r.troops+=((K.prodBase+K.prodArmy*r.b.army)*eff+K.hosp*r.b.hospital+aidProdNow)*DIFF.allyProd*dt;
       if(r.troops>r.max) r.troops=r.max;
     } else {
       const f=SIDES[r.owner];
       let g=f.grow||24;
       if(r.owner===game.foe&&aidActive(game.foe)) g*=1.25;
-      r.troops+=g*dt;
+      r.troops+=g*DIFF.foeProd*dt;
       if(r.troops>r.max) r.troops=r.max;
     }
   }
@@ -1894,6 +1936,7 @@ function update(dt){
 
 function atkMul(f){
   let m=SIDES[f]?SIDES[f].atk:1;
+  if(f===game.side) m*=DIFF.allyAtk;
   const s=f==='A'?'A':f==='B'?'B':null;
   if(s&&aidActive(s)) m*=K.aidAtk;
   return m;
@@ -1995,7 +2038,7 @@ function enemyWave(){
   game.wave=wave;
   const foe=regions.filter(r=>r.owner===game.foe||r.owner===aidOf(game.foe));
   if(!foe.length) return;
-  const boost=1400+Math.min(2400,(game.day-K.waveFrom)*2.4);
+  const boost=(1400+Math.min(2400,(game.day-K.waveFrom)*2.4))*DIFF.foeWave;
   for(const r of foe) r.troops=Math.min(r.max*K.waveCap,r.troops+boost);
   addLog('적 공세 — 전선에서 대규모 공격이 시작됐다','bad');
   game.flash=1;
@@ -2053,6 +2096,13 @@ function tryBuild(regionId,kind){
   return {ok:true};
 }
 
+function setDiff(k){
+  DIFF=DIFFS[k]||DIFFS.normal;
+  game.diff=DIFF.key;
+  try{ localStorage.setItem('ww_diff',DIFF.key); }catch(_){}
+  if(typeof syncDiffUI==='function') syncDiffUI();
+  if(typeof updateHUD==='function'&&game.started) updateHUD();
+}
 function startBattle(side){
   game.side=side==='B'?'B':'A';
   game.foe=foeSide();
@@ -2963,6 +3013,29 @@ function paintIntro(){
   $('introFoot').textContent='확대는 두 손가락·휠, 이동은 끌기, 회전은 두 손가락 돌리기·우클릭 드래그·↺↻';
 }
 
+// ── 난이도 ──────────────────────────────────────────────────────
+function syncDiffUI(){
+  const nm=$('diffName'); if(nm) nm.textContent=DIFF.name;
+  const nt=$('diffNote'); if(nt) nt.textContent=DIFF.note.split(' · ')[0];
+  document.querySelectorAll('.diffpick button').forEach(b=>b.classList.toggle('on',b.dataset.d===DIFF.key));
+  document.body.dataset.diff=DIFF.key;
+  const bd=$('btnDiff'); if(bd) bd.title='난이도: '+DIFF.name+' — 누르면 바뀝니다';
+}
+function cycleDiff(){
+  const order=['easy','normal','hard'];
+  const i=order.indexOf(DIFF.key);
+  setDiff(order[(i+1)%3]);
+  toast('난이도 · '+DIFF.name+' ('+DIFF.note+')',DIFF.key==='easy'?'ok':DIFF.key==='hard'?'warn':'');
+}
+function bindDiffUI(){
+  document.querySelectorAll('.diffpick button').forEach(b=>{
+    b.onclick=()=>{ setDiff(b.dataset.d); toast('난이도 · '+DIFF.name,DIFF.key==='easy'?'ok':DIFF.key==='hard'?'warn':''); };
+  });
+  const bd=$('btnDiff');
+  if(bd){ bd.onclick=cycleDiff; bd.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); cycleDiff(); } }; }
+  syncDiffUI();
+}
+
 // ── 시작/재시작 ─────────────────────────────────────────────────
 function startWar(side){
   game.side=(side==='B')?'B':'A';
@@ -3025,12 +3098,12 @@ function updateHUD(){
   const coins=Math.floor(game.coins);
   $('coins').textContent=coins.toLocaleString();
   const cities=mine.reduce((a,r)=>a+r.b.city,0), schools=mine.reduce((a,r)=>a+r.b.school,0);
-  const income=(K.incomeBase+K.incomeRegion*mine.length+K.incomeCity*cities)*(1+K.schoolEff*schools);
+  const income=(K.incomeBase+K.incomeRegion*mine.length+K.incomeCity*cities)*(1+K.schoolEff*schools)*DIFF.income;
   $('income').textContent='+'+Math.round(income).toLocaleString()+'/일';
   const total=mine.reduce((a,r)=>a+r.troops,0);
   $('troops').textContent=Math.round(total).toLocaleString();
-  const prod=mine.reduce((a,r)=>a+(K.prodBase+K.prodArmy*r.b.army)*(1+K.schoolEff*schools)+K.hosp*r.b.hospital,0)
-    +(allyJoined()&&INT[game.side]&&INT[game.side].prod?INT[game.side].prod*mine.length:0);
+  const prod=(mine.reduce((a,r)=>a+(K.prodBase+K.prodArmy*r.b.army)*(1+K.schoolEff*schools)+K.hosp*r.b.hospital,0)
+    +(allyJoined()&&INT[game.side]&&INT[game.side].prod?INT[game.side].prod*mine.length:0))*DIFF.allyProd;
   $('prod').textContent='+'+Math.round(prod).toLocaleString()+'/일';
   $('lands').innerHTML=mine.length+'<i>/'+regions.length+'</i>';
   const t=dateOf(game.day);
@@ -3297,6 +3370,7 @@ function selectRegion(id){
 
 function initUI(){
   if(MAP.canvas) return;
+  try{ const sv=localStorage.getItem('ww_diff'); if(sv&&DIFFS[sv]) DIFF=DIFFS[sv]; }catch(_){}
   initMap($('map'));
   buildRegions();
   updateHUD();
@@ -3451,7 +3525,8 @@ function initUI(){
 
   $('btnStart').onclick=()=>{ startWar('A'); };
   $('btnStartB').onclick=()=>{ startWar('B'); };
-  $('btnRestart').onclick=()=>location.reload();
+  bindDiffUI();
+  $('btnRestart').onclick=()=>{ location.href='?s='+SCEN.key+'&v=w2'; };
   $('btnPause').onclick=()=>{
     game.paused=!game.paused;
     $('btnPause').textContent=game.paused?'▶':'❚❚';
@@ -3518,6 +3593,7 @@ function loop(now){
 }
 
 window.addEventListener('load',()=>{
+  try{ const sv=localStorage.getItem('ww_diff'); if(sv&&DIFFS[sv]) DIFF=DIFFS[sv]; }catch(_){}
   renderHub();
   const q=new URLSearchParams(location.search);
   const s=q.get('s');
