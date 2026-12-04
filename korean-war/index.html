@@ -3320,8 +3320,8 @@ window.addEventListener('load',()=>{
 function XW(){ return (typeof SIDES!=='undefined') && SIDES && SIDES.A; }
 function xSideKey(){ return XW()? game.side : (game.side==='ROK'?'A':'B'); }
 function xFoeKey(){ return xSideKey()==='A'?'B':'A'; }
-function xColor(f){ return XW()? facColor(f) : (typeof FACTION!=='undefined'&&FACTION[f]?FACTION[f].color:'#cfd9e6'); }
-function xRgb(f){ return XW()? facRgb(f) : (typeof FACTION!=='undefined'&&FACTION[f]?FACTION[f].rgb:'207,217,230'); }
+function xColor(f){ if(!f) return '#cfd9e6'; return XW()? facColor(f) : (typeof FACTION!=='undefined'&&FACTION[f]?FACTION[f].color:'#cfd9e6'); }
+function xRgb(f){ if(!f) return '207,217,230'; return XW()? facRgb(f) : (typeof FACTION!=='undefined'&&FACTION[f]?FACTION[f].rgb:'207,217,230'); }
 function xName(f){ return XW()? (SIDES[f]?SIDES[f].name:f) : (typeof FACTION!=='undefined'&&FACTION[f]?FACTION[f].name:f); }
 function xShort(f){
   if(XW()) return SIDES[f]?(SIDES[f].short||SIDES[f].name):f;
@@ -4081,7 +4081,7 @@ function execNaval(target){
   const a=xScreen(src), b=xScreen(r);
   STRIKES.push({kind:'naval',from:a,to:b,mid:seaSide(a,b),tx:r.idx,t:0,dur:3.6,hit:false,rgb:xRgb(game.side)});
   if(r.troops>0){
-    game.battles.push({id:'nv'+Math.random().toString(36).slice(2,7),from:src.id,to:r.id,troops:force,
+    game.battles.push({id:'nv'+Math.random().toString(36).slice(2,7),from:src.id,to:r.id,fac:game.side,
       pool:force,startAmt:force,defStart:r.troops,t:0,byPlayer:true,jit:1.02,amphib:true});
   } else {
     const keep=Math.max(150,Math.round(force*0.7));
