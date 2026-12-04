@@ -841,7 +841,7 @@ const SYM = {};
 SYMS.forEach(s => {
   SYM[s.id] = s;
   s.vel = 0; s.flash = 0; s.flashDir = 1; s.last = s.price; s.open = s.price; s.hi = s.price; s.lo = s.price;
-  s.base = s.price; s.origName = s.name; s.halt = 0; s.haltUntil = 0; s.prePrice = 0; s.relistName = '';
+  s.base = s.price; s.origName = s.name; s.halt = 0; s.haltUntil = 0; s.prePrice = 0; s.relistName = ''; s.moonUntil = 0;
 });
 
 const CANDLES = {};
@@ -1249,8 +1249,10 @@ function autoCoinEvent() {
 function moonEvent(id, forceTarget) {
   const s = SYM[id];
   if (!s || s.halt) return false;
+  if (s.moonUntil && clock.real < s.moonUntil) return false;   // 연속 폭등 중복 방지
   const target = forceTarget || rnd(4, 6);          // 4배(+300%) ~ 6배(+500%)
   const steps = 8;
+  s.moonUntil = clock.real + steps * 380 + 500;
   const per = Math.pow(target, 1 / steps);
   const from = s.price;
   pushToast('good', `🚀 긴급 속보 — ${s.name} 투더문!`, `기관 폭주 매수 · +${Math.round((target - 1) * 100)}% 예상`, 'good big');
@@ -1266,6 +1268,7 @@ function moonEvent(id, forceTarget) {
   }
   pendingFX.push({
     at: clock.real + steps * 380 + 130, fn: () => {
+      s.moonUntil = 0;
       const gain = (s.price / from - 1) * 100;
       pushToast('good', `${s.name} +${Math.round(gain)}% 완료`, '투더문 종료 · 이제 하늘에서 내려온다', 'good');
       tickerPush({ kind: 'good', text: `${s.name} +${Math.round(gain)}% 마감` });
