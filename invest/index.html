@@ -1455,19 +1455,20 @@ function collectorWarn(unpaid) {
 function chargeLoans() {
   const L = S.loan;
   const due = interestDue();
-  if (due <= 0) { if (L.overdue > 0) L.overdue = 0; return; }
-  if (S.cash >= due) {
-    S.cash -= due; L.paid += due;
-    if (L.overdue > 0) { L.overdue = 0; L.arrears = 0; }
-  } else {
-    const paid = Math.max(0, S.cash);
-    S.cash = 0; L.paid += paid;
-    const unpaid = due - paid;
-    L.arrears += unpaid;
+  if (due <= 0 && L.arrears <= 0) { if (L.overdue > 0) L.overdue = 0; return; }
+  // 이자는 먼저 '체납'으로 쌓이고, 현금에서 갚는다 (밀린 이자는 사라지지 않는다)
+  L.arrears += due;
+  const pay = Math.min(Math.max(0, S.cash), L.arrears);
+  S.cash -= pay; L.arrears -= pay; L.paid += pay;
+  if (L.arrears < 1e4) L.arrears = 0;
+  if (L.arrears > 0) {
     L.overdue++;
     SFX.alarm(); buzz([60, 40, 120]);
-    pushToast('danger', `🚨 이자 연체! (${L.overdue}/3)`, `미납 ${fm(unpaid)}원 · 추심원이 다가온다`, 'danger', '연체 경고');
-    if (L.overdue >= 3) seizeAssets(); else collectorWarn(unpaid);
+    pushToast('danger', `🚨 이자 연체! (${L.overdue}/3)`, `미납 ${fm(L.arrears)}원 · 추심원이 다가온다`, 'danger', '연체 경고');
+    if (L.overdue >= 3) seizeAssets(); else collectorWarn(L.arrears);
+  } else if (L.overdue > 0) {
+    L.overdue = 0;
+    pushToast('money', '연체 해소', '밀린 이자를 모두 갚았습니다', 'good', '신용 회복');
   }
   updateAll(); renderBank(); save();
 }
@@ -1488,7 +1489,7 @@ function seizeAssets() {
   const pay = Math.min(S.cash, L.arrears);
   S.cash -= pay; L.arrears -= pay;
   if (L.arrears < 1e4) L.arrears = 0;
-  if (L.arrears > 0) { L.shark += L.arrears; L.arrears = 0; }
+  if (L.arrears > 0) { if (L.shark > 0) L.shark += L.arrears; else L.bank += L.arrears; L.arrears = 0; }
   L.overdue = 0;
   SFX.boom(); SFX.alarm(); buzz([100, 60, 160]);
   spawnBurst(window.innerWidth / 2, window.innerHeight * 0.45, 'spark', 70);
