@@ -3981,7 +3981,7 @@ function initUI(){
   $('btnStart').onclick=()=>{ startWar('A'); };
   $('btnStartB').onclick=()=>{ startWar('B'); };
   bindDiffUI();
-  $('btnRestart').onclick=()=>{ location.href='?s='+SCEN.key+'&v=w2'; };
+  $('btnRestart').onclick=()=>{ location.href='?s='+SCEN.key+'&v=w5'; };
   $('btnPause').onclick=()=>{
     game.paused=!game.paused;
     $('btnPause').textContent=game.paused?'▶':'❚❚';
@@ -3993,7 +3993,7 @@ function initUI(){
     toast(autoOn?'자동 지휘 켜짐':'자동 지휘 꺼짐');
   };
   const back=$('btnHub');
-  if(back) back.onclick=()=>{ location.href='?v=w1'; };
+  if(back) back.onclick=()=>{ location.href='?v=w5'; };
   document.querySelectorAll('#speeds button').forEach(b=>{
     b.onclick=()=>{
       const s=Number(b.dataset.s);
