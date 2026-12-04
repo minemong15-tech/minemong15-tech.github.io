@@ -1284,6 +1284,7 @@ function absorbRegion(id){
   const from=nearestOwnRegion(r);
   const keep=Math.max(260,Math.round(r.troops*0.7));
   captureRegion(r,'ROK',keep,from?from.id:null,{troops:keep,noBonus:true,fast:true});
+  if(game.ended) return {ok:true,cost};
   addLog(`${r.name} 흡수 — ${cost.toLocaleString()}코인 지불`,'rok');
   game.effects.push({kind:'coins',x:r.idx,t:0,dur:1.5,text:'−'+cost.toLocaleString()});
   if(typeof toast==='function') toast(`${r.name} 흡수 · −${cost.toLocaleString()}코인`,'ok');
