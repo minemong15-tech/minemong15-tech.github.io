@@ -1342,7 +1342,7 @@ function incheonLanding(){
   game.flash=1;
 }
 function chinaJoin(){
-  game.china=true; game.chinaPending=3;
+  game.china=true; game.chinaPending=3; frontDirty=true;
   addLog('중공군 참전 — 압록강을 넘어 북한군을 돕기 시작했다','bad');
   game.effects.push({kind:'yalu',t:0,dur:6});
   game.flash=1;
@@ -1491,7 +1491,7 @@ function computeFront(){
   if(game.china){
     for(const fl of flags){
       const lat=BBOX.lat1-(fl.y/GH)*(BBOX.lat1-BBOX.lat0);
-      if(fl.f===2&&lat>37.6&&((fl.x*13+fl.y*7)%10)<5) fl.f=3;
+      if(fl.f===2&&lat>37.4&&((fl.x*13+fl.y*7)%10)<5) fl.f=3;
     }
   }
   frontFlags=flags;
