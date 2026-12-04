@@ -1473,8 +1473,8 @@ function computeFront(){
   }
   frontLen=len;
   const flagW=Math.max(10,Math.min(19,MAP.w*0.045));
-  const want=Math.max(13,Math.min(26,Math.round(len/(flagW*0.95))));
-  const spacing=Math.max(3.2,(flagW*0.62)/Math.max(0.6,gxw(1)));
+  const want=Math.max(11,Math.min(22,Math.round(len/(flagW*1.15))));
+  const spacing=Math.max(3.6,(flagW*0.92)/Math.max(0.6,gxw(1)));
   // 깃발 배치 — 최소 간격 유지
   const flags=[];
   const hsh=(x,y)=>{ const n=Math.sin(x*12.9898+y*78.233)*43758.5453; return n-Math.floor(n); };
