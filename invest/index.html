@@ -450,6 +450,113 @@ canvas{display:block}
 @keyframes beat{0%{transform:scale(1)}35%{transform:scale(1.22); color:#8bffe0}100%{transform:scale(1)}}
 #passive{display:inline-block; transition:color .2s}
 
+/* ══════════ i2: 부호 랭킹 ══════════ */
+.a-sub .debt-sub b{color:#e5edfa}
+.a-sub .debt-sub b.warn{color:#ff7b92}
+.rich-mini{
+  display:flex; align-items:center; gap:7px; margin-top:8px; padding-top:7px;
+  border-top:1px dashed rgba(255,255,255,.09); font-size:9.5px; color:var(--dim); min-width:0;
+}
+.rich-mini .rm-l{flex:0 0 auto; font-weight:700; letter-spacing:.02em; color:#c9b37a; white-space:nowrap}
+.rich-mini .rm-l b{color:#ffe0a0; font-size:11px}
+.rich-mini .rm-l em{font-style:normal; color:var(--dim2); font-size:9px}
+.rich-mini .rm-bar{flex:1 1 auto; min-width:24px; height:4px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden}
+.rich-mini .rm-fill{height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#b98a25,#ffcf5c 70%,#fff2c8); box-shadow:0 0 10px rgba(255,207,92,.6); transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.rich-mini .rm-r{flex:0 1 auto; min-width:0; font-weight:700; color:#e7d6a8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+.rich-list{display:flex; flex-direction:column; gap:4px}
+.rich-row{
+  display:flex; align-items:center; gap:7px; padding:7px 9px; border-radius:11px;
+  border:1px solid var(--line); background:rgba(255,255,255,.026); min-width:0;
+}
+.rich-row .rr-i{flex:0 0 16px; font-size:9.5px; font-weight:800; color:var(--dim2); text-align:right}
+.rich-row .rr-e{flex:0 0 auto; font-size:14px; line-height:1}
+.rich-row .rr-b{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px}
+.rich-row .rr-n{font-size:11px; font-weight:800; color:#dbe6f7; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rich-row .rr-t{font-size:8.5px; color:var(--dim2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rich-row .rr-v{flex:0 0 auto; font-size:10.5px; font-weight:900; color:#cbb887; white-space:nowrap}
+.rich-row.beaten{opacity:.55}
+.rich-row.beaten .rr-n{text-decoration:line-through; text-decoration-color:rgba(37,245,192,.45)}
+.rich-row.beaten .rr-v{color:#7ff0cd}
+.rich-row.me{
+  border-color:rgba(37,245,192,.6); background:linear-gradient(110deg,rgba(37,245,192,.18),rgba(37,245,192,.03));
+  box-shadow:0 0 22px -8px rgba(37,245,192,.8); opacity:1;
+}
+.rich-row.me .rr-n{color:#c8fff0; text-decoration:none}
+.rich-row.me .rr-v{color:#8bffe0}
+.rich-row.me .rr-i{color:#7ff0cd}
+.rich-row.next{border-color:rgba(255,207,92,.4); background:linear-gradient(110deg,rgba(255,207,92,.12),rgba(255,207,92,.02))}
+
+/* ══════════ i2: 티커·토스트 확장 ══════════ */
+.tk.gold{color:#ffd98a}
+.toast.danger{border-color:rgba(255,45,85,.62); box-shadow:0 18px 44px -16px #000, 0 0 26px -8px rgba(255,45,85,.6)}
+.toast.danger .tic{background:linear-gradient(140deg,#ff4568,#8f0f22); box-shadow:0 0 16px rgba(255,45,85,.6)}
+.toast.danger .th{color:#ff8199}
+.toast.big{max-width:430px; border-width:1.5px}
+
+/* ══════════ i2: 거래정지 오버레이 ══════════ */
+.halt-ov{
+  position:absolute; inset:0; z-index:5; display:none; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  background:rgba(9,4,10,.62); backdrop-filter:blur(2px); text-align:center; padding:10px;
+  animation:haltPulse 1.2s ease-in-out infinite;
+}
+.halt-ov.on{display:flex}
+.halt-ov b{font-size:15px; font-weight:900; color:#ff8199; letter-spacing:.02em; text-shadow:0 0 20px rgba(255,45,85,.65)}
+.halt-ov span{font-size:10.5px; font-weight:700; color:#ffc9d2}
+@keyframes haltPulse{0%,100%{background:rgba(9,4,10,.58)}50%{background:rgba(40,6,16,.72)}}
+.sym.halt{opacity:.55; border-color:rgba(255,45,85,.5); background:linear-gradient(150deg,rgba(255,45,85,.16),rgba(255,45,85,.02))}
+.sym.halt .n::after{content:" 💀"}
+
+/* ══════════ i2: 대출 ══════════ */
+.loan-top{
+  padding:11px 12px; border-radius:15px; margin-bottom:10px;
+  border:1px solid rgba(255,207,92,.28); background:linear-gradient(150deg,rgba(255,207,92,.10),rgba(255,207,92,.015));
+}
+.lt-row{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:10.5px; color:#b9a374; padding:2.5px 0}
+.lt-row b{color:#f2e6c6; font-weight:800; font-variant-numeric:tabular-nums}
+.lt-row b.neg{color:#ff8199}
+.lt-row b.grade{font-size:13px; letter-spacing:.06em; color:#ffd98a}
+.lt-alert{
+  margin-top:6px; padding:6px 8px; border-radius:9px; font-size:10px; font-weight:800; text-align:center;
+  border:1px solid rgba(37,245,192,.28); color:#9fe8d6; background:rgba(37,245,192,.07);
+}
+.lt-alert.hot{border-color:rgba(255,45,85,.55); color:#ff9aab; background:rgba(255,45,85,.13); animation:blink 1.2s infinite}
+
+.loan-card{
+  padding:12px 12px 13px; border-radius:16px; margin-bottom:10px;
+  border:1px solid var(--line); background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+}
+.loan-card.deal{border-color:rgba(255,45,85,.34); background:linear-gradient(160deg,rgba(255,45,85,.10),rgba(80,8,20,.10))}
+.lc-head{display:flex; align-items:flex-start; gap:8px; margin-bottom:9px}
+.lc-head .lc-emo{font-size:19px; line-height:1.1}
+.lc-head .lc-tt{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px}
+.lc-head .lc-tt b{font-size:13px; font-weight:800}
+.lc-head .lc-tt em{font-style:normal; font-size:9.5px; color:var(--dim)}
+.lc-rate{
+  flex:0 0 auto; font-size:9px; font-weight:800; padding:3px 6px; border-radius:6px;
+  color:#ffd98a; border:1px solid rgba(255,207,92,.35); background:rgba(255,207,92,.1); white-space:nowrap;
+}
+.lc-rate.hot{color:#ff9aab; border-color:rgba(255,45,85,.45); background:rgba(255,45,85,.14)}
+.lc-stats{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px}
+.lc-stats > div{padding:7px 9px; border-radius:10px; background:rgba(0,0,0,.24); border:1px solid rgba(255,255,255,.05)}
+.lc-stats span{display:block; font-size:9px; color:var(--dim2); font-weight:700}
+.lc-stats b{display:block; font-size:12.5px; font-weight:900; margin-top:1px; color:#eaf1fb; font-variant-numeric:tabular-nums}
+.lc-btns{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px}
+.lc-btns.wrap{display:flex; flex-wrap:wrap}
+.lc-btns.wrap .lc-btn{flex:1 1 28%; min-width:62px}
+.lc-btn{
+  padding:9px 4px; border-radius:10px; font-size:11px; font-weight:800; letter-spacing:-.01em;
+  border:1px solid rgba(255,255,255,.14); background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  color:#dbe6f7; transition:transform .1s, filter .15s;
+}
+.lc-btn:active{transform:scale(.96)}
+.lc-btn.gold{background:linear-gradient(135deg,#ffd15c,#dc9f18); color:#241900; border-color:transparent}
+.lc-btn.deal{background:linear-gradient(135deg,#ff556f,#b3122c); color:#fff; border-color:transparent; box-shadow:0 6px 18px -12px rgba(255,45,85,.9)}
+.lc-btn.ghost{background:rgba(255,255,255,.03); color:#9fb0cc; border-color:rgba(255,255,255,.1)}
+.lc-btn.off{opacity:.42; pointer-events:none}
+.lc-tip{margin-top:8px; font-size:9.5px; line-height:1.5; color:#e8a6b2; padding:6px 8px; border-radius:8px; background:rgba(255,45,85,.09); border:1px dashed rgba(255,45,85,.3)}
+.loan-foot{font-size:9.5px; color:var(--dim2); line-height:1.6; text-align:center; padding:4px 4px 10px}
+
 </style>
 </head>
 <body>
@@ -482,11 +589,17 @@ canvas{display:block}
     <span>현금 <b id="cash">100만</b></span>
     <span>주식 <b id="holdVal">0</b></span>
     <span>배당 <b id="passive">0</b>/초</span>
+    <span class="debt-sub" id="debtSub">대출 <b id="debt">0</b></span>
     <span>실현 <b id="realized">0</b></span>
   </div>
   <div class="goal">
     <div class="goal-bar"><div class="goal-fill" id="goalFill"></div></div>
     <div class="goal-txt"><span id="goalLeft">100억까지 99.9% 남음</span><span>100억 <b>▲</b> 1,000억 <b>▲</b> 1조</span></div>
+  </div>
+  <div class="rich-mini" id="richMini">
+    <span class="rm-l">🏆 부호 <b id="richPos">#12</b><em id="richTot">/12</em></span>
+    <div class="rm-bar"><div class="rm-fill" id="richFill"></div></div>
+    <span class="rm-r" id="richNext">다음: 동네 부자 1억</span>
   </div>
 </section>
 
@@ -510,6 +623,7 @@ canvas{display:block}
       <div id="chartWrap">
         <canvas id="chart"></canvas>
         <div class="crosshair-tip" id="cTip"></div>
+        <div class="halt-ov" id="chartHalt"><b>💀 거래정지</b><span id="haltSub">재상장 준비 중…</span></div>
       </div>
       <div class="legend">
         <span class="ma5"><i></i>MA5</span>
@@ -560,6 +674,68 @@ canvas{display:block}
     <div class="shop-foot" id="shopFoot">보유 자산 0개 · 매초 배당 0원</div>
   </section>
 
+  <!-- ═══ 대출 (은행·사채) ═══ -->
+  <section class="view" id="viewBank">
+    <div class="shop-head">
+      <h2>💳 은행 &amp; 사채</h2>
+      <p>빚으로 판을 키워라. 이자는 <b style="color:#ffd98a">15초마다</b> 현금에서 자동으로 빠져나간다.</p>
+    </div>
+
+    <div class="loan-top" id="loanTop">
+      <div class="lt-row"><span>신용등급</span><b class="grade" id="crGrade">D</b></div>
+      <div class="lt-row"><span>은행 한도</span><b id="bankLimit">0원</b></div>
+      <div class="lt-row"><span>총 빚</span><b id="loanTotal" class="neg">0원</b></div>
+      <div class="lt-row"><span>다음 이자</span><b id="loanDue">0원 · 15.0초</b></div>
+      <div class="lt-alert" id="loanAlert">⚠️ 연체 0회</div>
+    </div>
+
+    <div class="loan-card">
+      <div class="lc-head">
+        <span class="lc-emo">🏦</span>
+        <div class="lc-tt"><b>1금융 은행 대출</b><em>저금리 · 자산 비례 한도 · 신용 심사</em></div>
+        <span class="lc-rate">15초당 0.55%</span>
+      </div>
+      <div class="lc-stats">
+        <div><span>대출 잔액</span><b id="bankAmt">0원</b></div>
+        <div><span>남은 한도</span><b id="bankRoom">0원</b></div>
+      </div>
+      <div class="lc-btns">
+        <button class="lc-btn" data-loan="bank" data-take="0.5">한도 50% 대출</button>
+        <button class="lc-btn gold" data-loan="bank" data-take="1">한도까지 대출</button>
+      </div>
+      <div class="lc-btns">
+        <button class="lc-btn ghost" data-loan="bank" data-repay="0.5">50% 상환</button>
+        <button class="lc-btn ghost" data-loan="bank" data-repay="1">전액 상환</button>
+      </div>
+    </div>
+
+    <div class="loan-card deal">
+      <div class="lc-head">
+        <span class="lc-emo">🩸</span>
+        <div class="lc-tt"><b>야미 사채</b><em>무심사 즉시 입금 · 고금리 · 추심의 위험</em></div>
+        <span class="lc-rate hot">15초당 2.20%</span>
+      </div>
+      <div class="lc-stats">
+        <div><span>사채 잔액</span><b id="sharkAmt">0원</b></div>
+        <div><span>한도</span><b id="sharkRoom">10억</b></div>
+      </div>
+      <div class="lc-btns wrap">
+        <button class="lc-btn deal" data-loan="shark" data-take="5000000">500만</button>
+        <button class="lc-btn deal" data-loan="shark" data-take="20000000">2,000만</button>
+        <button class="lc-btn deal" data-loan="shark" data-take="100000000">1억</button>
+        <button class="lc-btn deal" data-loan="shark" data-take="500000000">5억</button>
+        <button class="lc-btn deal" data-loan="shark" data-take="1000000000">10억</button>
+      </div>
+      <div class="lc-btns">
+        <button class="lc-btn ghost" data-loan="shark" data-repay="0.5">50% 상환</button>
+        <button class="lc-btn ghost" data-loan="shark" data-repay="1">전액 상환</button>
+      </div>
+      <div class="lc-tip">연체 3회면 자산이 압류되고 강제 청산됩니다. 빚이 자산을 넘으면 파산.</div>
+    </div>
+
+    <div class="loan-foot">💡 빚도 순자산에서 그대로 빠진다. 부호 랭킹도 빚을 뺀 순자산으로 매긴다.</div>
+  </section>
+
   <!-- ═══ 속보 뉴스 ═══ -->
   <section class="view" id="viewNews">
     <div class="shop-head">
@@ -582,6 +758,8 @@ canvas{display:block}
       <p>내 계급과 전적. 기록은 자동 저장됩니다.</p>
     </div>
     <div class="stat-grid" id="statGrid"></div>
+    <div class="sec-title">🏆 세계 부호 랭킹</div>
+    <div class="rich-list" id="richList"></div>
     <div class="sec-title">계급</div>
     <div class="rank-ladder" id="rankLadder"></div>
     <div class="sec-title">보유 컬렉션</div>
@@ -597,6 +775,7 @@ canvas{display:block}
   <div class="tabs">
     <button class="tab on" data-view="Chart"><span class="ic">📈</span>차트</button>
     <button class="tab" data-view="Shop"><span class="ic">💼</span>재벌마켓</button>
+    <button class="tab" data-view="Bank"><span class="ic">💳</span>대출</button>
     <button class="tab" data-view="News"><span class="ic">📰</span>속보<span class="dot"></span></button>
     <button class="tab" data-view="Stat"><span class="ic">🏆</span>기록</button>
   </div>
@@ -659,7 +838,11 @@ const SYMS = [
   { id: 'gold', name: '골드바', emo: '🥇', mkt: 'GOLD', price: 93200, vol: 0.0026, drift: 0.00009 },
 ];
 const SYM = {};
-SYMS.forEach(s => { SYM[s.id] = s; s.vel = 0; s.flash = 0; s.flashDir = 1; s.last = s.price; s.open = s.price; s.hi = s.price; s.lo = s.price; });
+SYMS.forEach(s => {
+  SYM[s.id] = s;
+  s.vel = 0; s.flash = 0; s.flashDir = 1; s.last = s.price; s.open = s.price; s.hi = s.price; s.lo = s.price;
+  s.base = s.price; s.origName = s.name; s.halt = 0; s.haltUntil = 0; s.prePrice = 0; s.relistName = '';
+});
 
 const CANDLES = {};
 const CANDLE_MS = 3000;
@@ -685,6 +868,27 @@ const RANKS = [
 ];
 const GOALS = [1e10, 1e11, 1e12, Infinity];
 
+/* ─────────── 세계 부호 랭킹 ─────────── */
+const PLAYER = '김현성';
+const RICH = [
+  { id: 'r01', name: '동네 부자 김사장', emo: '🏪', net: 1e8, tag: '동네 부자' },
+  { id: 'r02', name: '강남 빌딩주 박회장', emo: '🏢', net: 1e9, tag: '빌딩주' },
+  { id: 'r03', name: '치킨 프랜차이즈 왕', emo: '🍗', net: 5e9, tag: '가맹점 400개' },
+  { id: 'r04', name: '한국 10대 부호 이회장', emo: '🏗️', net: 1e11, tag: '재계 10위' },
+  { id: 'r05', name: 'K-컨텐츠 회장', emo: '🎬', net: 5e11, tag: '엔터 재벌' },
+  { id: 'r06', name: '손정의', emo: '🤖', net: 3e12, tag: '일본 1위 · 3조' },
+  { id: 'r07', name: '마윈', emo: '🛒', net: 5e12, tag: '중국 전자상거래' },
+  { id: 'r08', name: '워렌 버핏', emo: '🎩', net: 2e13, tag: '오마하의 현인' },
+  { id: 'r09', name: '빌 게이츠', emo: '🪟', net: 2.5e13, tag: 'MS 창업자' },
+  { id: 'r10', name: '제프 베이조스', emo: '📦', net: 3.5e13, tag: '아마존' },
+  { id: 'r11', name: '일론 머스크', emo: '🚀', net: 4e13, tag: '세계 1위 · 40조' },
+];
+const RICH_MAX = RICH[RICH.length - 1].net;
+function richBeaten(nw) { let n = 0; for (const r of RICH) if (nw >= r.net) n++; return n; }
+function richPos(nw) { return RICH.filter(r => r.net > nw).length + 1; }
+function nextRich(nw) { for (const r of RICH) if (r.net > nw) return r; return null; }
+function prevRichNet(nw) { let v = 0; for (const r of RICH) if (nw >= r.net) v = r.net; return v; }
+
 /* ─────────── state ─────────── */
 const SAVE_KEY = 'investking.v1';
 let S = null;
@@ -694,6 +898,8 @@ function newState() {
     trades: 0, wins: 0, liq: 0, owned: {}, best: 1e6,
     sel: 'sam', lev: 1, pct: 100, speed: 1, sound: true,
     goalIdx: 0, feed: [], passive: 0, peak: 1e6, t0: Date.now(), spins: 0,
+    richBeaten: 0, richPeak: 0,
+    loan: { bank: 0, shark: 0, arrears: 0, overdue: 0, paid: 0, taken: 0 },
   };
 }
 S = newState();
@@ -720,8 +926,15 @@ function load() {
     if (!d || !d.S) return false;
     S = Object.assign(newState(), d.S);
     S.feed = Array.isArray(S.feed) ? S.feed : [];
+    S.loan = Object.assign({ bank: 0, shark: 0, arrears: 0, overdue: 0, paid: 0, taken: 0 }, S.loan || {});
+    S.richBeaten = S.richBeaten || 0;
+    S.richPeak = S.richPeak || 0;
     S.feed.forEach(e => { if (!e.done) { e.done = true; e.mv = e.mv || 0; } });
-    if (d.prices) SYMS.forEach(s => { if (typeof d.prices[s.id] === 'number' && d.prices[s.id] > 0) { s.price = d.prices[s.id]; s.last = s.price; s.open = s.price; s.hi = s.price; s.lo = s.price; } });
+    if (d.prices) SYMS.forEach(s => {
+      const p = d.prices[s.id];
+      // 상폐 직전의 휴지조각 가격으로 복원되지 않게 바닥을 이다
+      if (typeof p === 'number' && p > 0) { s.price = p < s.base * 0.2 ? s.base * 0.5 : p; s.last = s.price; s.open = s.price; s.hi = s.price; s.lo = s.price; }
+    });
     if (d.candles) SYMS.forEach(s => {
       const arr = d.candles[s.id];
       if (Array.isArray(arr) && arr.length > 3) CANDLES[s.id] = arr.map(a => ({ t: 0, o: a[0], h: a[1], l: a[2], c: a[3], v: 1 }));
@@ -782,6 +995,13 @@ const SFX = {
   alarm() { tone(520, 0.14, { type: 'sawtooth', vol: 0.11 }); tone(392, 0.24, { type: 'sawtooth', vol: 0.11, at: 0.15 }); },
   boom() { noise(0.7, 0.2, 0, 180); tone(90, 0.55, { type: 'sine', vol: 0.22, slide: 34 }); },
   rank() { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.44, { type: 'triangle', vol: 0.11, at: i * 0.085 })); },
+  fanfare() {
+    [523, 659, 784, 1046, 1318, 1568, 2093].forEach((f, i) => tone(f, 0.55, { type: 'triangle', vol: 0.115, at: i * 0.082 }));
+    tone(261, 0.9, { type: 'sine', vol: 0.09, at: 0 });
+    noise(0.5, 0.055, 0, 3000);
+  },
+  rocket() { tone(220, 0.9, { type: 'sawtooth', vol: 0.10, slide: 1600 }); noise(0.7, 0.09, 0, 900); },
+  coinUp() { [880, 1174, 1568].forEach((f, i) => tone(f, 0.16, { type: 'square', vol: 0.05, at: i * 0.05 })); },
 };
 
 /* ─────────── canvas sizing ─────────── */
@@ -895,6 +1115,8 @@ function pushCandle(s, t) {
 function engineTick(sdt) {
   const now = clock.game;
   for (const s of SYMS) {
+    // 상장폐지(거래정지) 상태면 가격을 얼려둔다
+    if (s.halt === 2) { pushCandle(s, now); continue; }
     const before = s.price;
     let drift = s.drift * sdt;
     // 추세 반전 · 변동성 클러스터
@@ -1007,13 +1229,326 @@ function applyNews(e) {
 }
 function shouldNotify(id) { return S.positions[id] || id === S.sel; }
 
+/* ══════════════════════════════════════════════════════════════
+   코인 초대형 이벤트 — 🚀 투더문 / 💀 상장폐지 · 재상장
+   ══════════════════════════════════════════════════════════════ */
+const COIN_BRANDS = ['문체인', '네오도지', '페페쉽', '도지X', '코인킹', '슈퍼페페', '젬코인', '미미코인'];
+let coinSeq = 0;
+
+function scheduleCoinEvent(first) {
+  const gap = first ? ri(9000, 14000) : ri(24000, 40000);
+  pendingFX.push({ at: clock.real + gap, fn: () => { try { autoCoinEvent(); } catch (e) {} scheduleCoinEvent(false); }, tag: 'coin' });
+}
+function autoCoinEvent() {
+  const coins = SYMS.filter(s => s.mkt === 'COIN' && !s.halt);
+  if (!coins.length) return null;
+  const s = pick(coins);
+  return Math.random() < 0.5 ? moonEvent(s.id) : delistEvent(s.id);
+}
+
+function moonEvent(id, forceTarget) {
+  const s = SYM[id];
+  if (!s || s.halt) return false;
+  const target = forceTarget || rnd(4, 6);          // 4배(+300%) ~ 6배(+500%)
+  const steps = 8;
+  const per = Math.pow(target, 1 / steps);
+  const from = s.price;
+  pushToast('good', `🚀 긴급 속보 — ${s.name} 투더문!`, `기관 폭주 매수 · +${Math.round((target - 1) * 100)}% 예상`, 'good big');
+  tickerPush({ kind: 'good', text: `${s.name} 투더문! +${Math.round((target - 1) * 100)}%` });
+  SFX.rocket(); SFX.boom(); buzz([25, 40, 25]);
+  for (let i = 1; i <= steps; i++) {
+    pendingFX.push({
+      at: clock.real + i * 380, fn: () => {
+        s.price *= per; s.vel = 0; s.flash = 1; s.flashDir = 1;
+        if (i % 2 === 0) SFX.coinUp();
+      }
+    });
+  }
+  pendingFX.push({
+    at: clock.real + steps * 380 + 130, fn: () => {
+      const gain = (s.price / from - 1) * 100;
+      pushToast('good', `${s.name} +${Math.round(gain)}% 완료`, '투더문 종료 · 이제 하늘에서 내려온다', 'good');
+      tickerPush({ kind: 'good', text: `${s.name} +${Math.round(gain)}% 마감` });
+      spawnRain('bill', 26);
+      if (S.positions[id]) SFX.bell();
+      updateAll();
+    }
+  });
+  return true;
+}
+
+function delistEvent(id, warnMs) {
+  const s = SYM[id];
+  if (!s || s.halt) return false;
+  const warn = warnMs || 10000;
+  s.halt = 1;
+  s.haltUntil = clock.real + warn;
+  s.prePrice = s.price;
+  s.relistName = COIN_BRANDS[coinSeq % COIN_BRANDS.length];
+  coinSeq++;
+  pushToast('danger', `💀 ${s.name} 상장폐지 위기`, `${Math.round(warn / 1000)}초 안에 탈출! 보유하면 휴지조각`, 'danger big', '상폐 속보');
+  tickerPush({ kind: 'bad', text: `${s.name} 상장폐지 위기 · ${Math.round(warn / 1000)}초` });
+  SFX.alarm(); buzz([50, 60, 50]);
+  // 경고 구간 동안 패닉 매도 폭주: 가격이 흘러내린다 (탈출 기회)
+  const steps = Math.max(1, Math.round(warn / 500));
+  for (let i = 1; i <= steps; i++) {
+    pendingFX.push({
+      at: clock.real + i * 500, fn: () => {
+        if (s.halt !== 1) return;
+        s.price *= rnd(0.93, 0.965);
+        s.flash = 0.8; s.flashDir = -1;
+      }
+    });
+  }
+  pendingFX.push({ at: s.haltUntil, fn: () => doDelist(s) });
+  pendingFX.push({ at: s.haltUntil + 12000, fn: () => relist(s) });
+  updateAll(); renderSymList();
+  return true;
+}
+
+function doDelist(s) {
+  if (s.halt !== 1) return;
+  s.halt = 2;
+  const pos = S.positions[s.id];
+  const was = s.price;
+  s.price = Math.max(was * 0.06, s.id === 'pepe' ? 0.2 : 1);
+  s.flash = 1; s.flashDir = -1; s.vel = 0;
+  let note = '보유 물량이 없습니다 · 타격 없음';
+  let recovered = 0;
+  if (pos) {
+    const gross = pos.qty * s.price;
+    recovered = Math.max(0, gross - pos.debt);
+    S.cash += recovered;
+    S.realized += recovered - pos.margin;
+    S.liq++;
+    delete S.positions[s.id];
+    note = `보유 코인 전량 정리 · 회수 ${fm(recovered)}원 (담보 ${fm(pos.margin)}원)`;
+    S.feed.unshift({ id: ++newsSeq, sym: s.id, kind: 'bad', text: `${s.name} 상장폐지 — 보유 코인이 휴지조각`, due: clock.real, done: true, mv: -94, at: Date.now() });
+    if (S.feed.length > 34) S.feed.pop();
+    renderNews();
+  }
+  pushToast('danger', `💀 ${s.name} 상장폐지!`, note, 'danger big', '상폐 속보');
+  tickerPush({ kind: 'bad', text: `${s.name} 상장폐지 · 휴지조각` });
+  SFX.boom(); SFX.loss(); buzz([90, 50, 150]);
+  spawnBurst(window.innerWidth / 2, window.innerHeight * 0.42, 'spark', 44);
+  updateAll(); renderSymList(); renderHold(); renderStat();
+  if (pos) {
+    showModal({
+      icon: '💀', title: `${s.name} 상장폐지`,
+      body: `보유하던 <b style="color:#ff8199">${s.name}</b>이(가) 상장폐지되었습니다.<br>회수금 <b style="color:#ffd98a">${fm(recovered)}원</b> · 담보 <b>${fm(pos.margin)}원</b><br><span style="color:#8fa0bd;font-size:10.5px">잠시 뒤 <b style="color:#25f5c0">${s.relistName}</b>(으)로 재상장됩니다. 다시 거래 가능!</span>`,
+      btns: [{ t: '재상장 기다리기', cls: 'mbtn', fn: closeModal }],
+    });
+  }
+}
+
+function relist(s) {
+  if (s.halt !== 2) return;
+  const old = s.name;
+  s.name = s.relistName || (old + ' X');
+  s.halt = 0; s.haltUntil = 0;
+  const base = s.prePrice || s.base;
+  s.price = Math.max(base * rnd(0.25, 0.5), s.id === 'pepe' ? 0.5 : 10);
+  s.open = s.price; s.last = s.price; s.vel = 0; s.flash = 0;
+  CANDLES[s.id] = [];
+  seedCandles();
+  pushToast('good', `🔁 ${old} → ${s.name} 재상장`, '새 이름으로 다시 거래할 수 있습니다', 'good', '재상장');
+  tickerPush({ kind: 'good', text: `${s.name} 재상장 · 거래 재개` });
+  SFX.rank(); SFX.cash();
+  updateAll(); renderSymList();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   💳 은행 대출 & 🩸 야미 사채
+   ══════════════════════════════════════════════════════════════ */
+const LOAN_RATE = { bank: 0.0055, shark: 0.022 };   // 15초당 이자율
+const LOAN_EVERY = 15000;
+const SHARK_MAX = 1e9;
+let loanNextAt = 0;
+
+function bankLimit() {
+  const lim = grossAssets() * 1.5;
+  return Math.floor(Math.min(lim, 5e9) / 1e4) * 1e4;
+}
+function interestDue() { return S.loan.bank * LOAN_RATE.bank + S.loan.shark * LOAN_RATE.shark; }
+function creditGrade() {
+  if (S.loan.overdue > 0) return 'F';
+  const nw = netWorth();
+  if (nw >= 1e10) return 'A+';
+  if (nw >= 1e9) return 'A';
+  if (nw >= 1e8) return 'B';
+  if (nw >= 1e7) return 'C';
+  if (nw >= 1e6) return 'D';
+  return 'E';
+}
+
+function takeLoan(kind, amt) {
+  const L = S.loan;
+  amt = Math.floor((amt || 0) / 1e4) * 1e4;
+  if (kind === 'bank') {
+    const room = Math.max(0, bankLimit() - L.bank);
+    if (amt > room) amt = room;
+    if (amt < 1e6) {
+      pushToast('warn', '은행 한도가 부족합니다', `현재 한도 ${fm(bankLimit())}원 · 자산이 늘면 한도도 커집니다`, 'warn');
+      SFX.loss(); return;
+    }
+  } else {
+    const room = Math.max(0, SHARK_MAX - L.shark);
+    if (room < 1e6) { pushToast('warn', '사채 한도 초과', '사채는 최대 10억까지입니다', 'warn'); SFX.loss(); return; }
+    if (amt > room) amt = room;
+    if (amt < 5e6) amt = Math.min(5e6, room);
+  }
+  if (amt <= 0) return;
+  S.cash += amt; L[kind] += amt; L.taken += amt;
+  SFX.cash(); SFX.bell(); buzz(kind === 'shark' ? [30, 50, 30] : 20);
+  floatText(`${kind === 'bank' ? '🏦' : '🩸'} +${fm(amt)}원`, kind === 'bank' ? '#ffd25c' : '#ff8199');
+  pushToast('money', `${kind === 'bank' ? '🏦 은행 대출' : '🩸 야미 사채'} ${fm(amt)}원 입금`, `15초마다 이자 ${fm(amt * LOAN_RATE[kind])}원 · 총 빚 ${fm(loanTotal())}원`, kind === 'bank' ? 'good' : 'danger', kind === 'bank' ? '은행 대출' : '사채 입금');
+  updateAll(); renderBank(); renderStat(); save();
+}
+
+function repayLoan(kind, amt) {
+  const L = S.loan;
+  const owed = L[kind] + L.arrears;
+  amt = Math.min(Math.floor((amt || 0) / 1e4) * 1e4, owed, S.cash);
+  if (amt < 1e4) {
+    pushToast('warn', '상환할 현금이 없습니다', `보유 현금 ${fm(S.cash)}원 · 보유 종목을 먼저 매도하세요`, 'warn');
+    SFX.loss(); return;
+  }
+  let left = amt;
+  if (L.arrears > 0) { const p = Math.min(left, L.arrears); L.arrears -= p; left -= p; }
+  const p2 = Math.min(left, L[kind]); L[kind] -= p2; left -= p2;
+  S.cash -= amt; L.paid += amt;
+  if (L[kind] < 1e4) L[kind] = 0;
+  if (L.arrears < 1e4) L.arrears = 0;
+  if (L.arrears === 0 && L.overdue > 0) L.overdue = 0;
+  SFX.coin(); SFX.click();
+  floatText(`-${fm(amt)}원 상환`, '#5cf7c0');
+  pushToast('money', '💳 상환 완료', `${fm(amt)}원 상환 · 남은 빚 ${fm(loanTotal())}원`, 'good', '상환');
+  updateAll(); renderBank(); renderStat(); save();
+}
+
+function repayAll() {
+  if (loanTotal() <= 0) return;
+  if (S.cash >= loanTotal()) {
+    const tot = loanTotal();
+    S.cash -= tot; S.loan.paid += tot;
+    S.loan.bank = 0; S.loan.shark = 0; S.loan.arrears = 0; S.loan.overdue = 0;
+    SFX.coin(); SFX.bell();
+    pushToast('money', '💳 빚 청산 완료!', `${fm(tot)}원 전액 상환 · 홀가분하다`, 'good', '상환');
+  } else {
+    repayLoan('shark', S.loan.shark + S.loan.arrears);
+    repayLoan('bank', S.loan.bank + S.loan.arrears);
+  }
+  updateAll(); renderBank(); renderStat(); save();
+}
+
+function collectorWarn(unpaid) {
+  showModal({
+    icon: '🕴️', title: '추심원 경고',
+    body: `빚을 못 갚고 있습니다.<br>미납 이자 <b style="color:#ff8199">${fm(unpaid)}원</b> · 연체 <b style="color:#ff8199">${S.loan.overdue}/3회</b><br><span style="color:#8fa0bd;font-size:10.5px">3회가 되면 자산이 압류되고 전 종목이 강제 청산됩니다.</span>`,
+    btns: [
+      { t: '무시한다', cls: 'mbtn', fn: closeModal },
+      { t: '빚 갚기', cls: 'mbtn gold', fn: () => { closeModal(); repayAll(); } },
+    ],
+  });
+}
+
+function chargeLoans() {
+  const L = S.loan;
+  const due = interestDue();
+  if (due <= 0) { if (L.overdue > 0) L.overdue = 0; return; }
+  if (S.cash >= due) {
+    S.cash -= due; L.paid += due;
+    if (L.overdue > 0) { L.overdue = 0; L.arrears = 0; }
+  } else {
+    const paid = Math.max(0, S.cash);
+    S.cash = 0; L.paid += paid;
+    const unpaid = due - paid;
+    L.arrears += unpaid;
+    L.overdue++;
+    SFX.alarm(); buzz([60, 40, 120]);
+    pushToast('danger', `🚨 이자 연체! (${L.overdue}/3)`, `미납 ${fm(unpaid)}원 · 추심원이 다가온다`, 'danger', '연체 경고');
+    if (L.overdue >= 3) seizeAssets(); else collectorWarn(unpaid);
+  }
+  updateAll(); renderBank(); save();
+}
+
+function seizeAssets() {
+  const L = S.loan;
+  const ids = Object.keys(S.positions);
+  let recovered = 0;
+  ids.forEach(id => {
+    const p = S.positions[id], sym = SYM[id];
+    const gross = p.qty * sym.price;
+    const proceeds = Math.max(0, gross - p.debt);
+    S.cash += proceeds; S.realized += proceeds - p.margin; recovered += proceeds;
+    S.liq++; S.trades++;
+    delete S.positions[id];
+  });
+  const names = ids.map(id => SYM[id].name).join(', ');
+  const pay = Math.min(S.cash, L.arrears);
+  S.cash -= pay; L.arrears -= pay;
+  if (L.arrears < 1e4) L.arrears = 0;
+  if (L.arrears > 0) { L.shark += L.arrears; L.arrears = 0; }
+  L.overdue = 0;
+  SFX.boom(); SFX.alarm(); buzz([100, 60, 160]);
+  spawnBurst(window.innerWidth / 2, window.innerHeight * 0.45, 'spark', 70);
+  renderSymList(); updateAll(); renderBank(); renderStat(); renderHold(); save();
+  showModal({
+    icon: '🚔', title: '강제 압류 집행',
+    body: `연체 3회 · 추심원이 자산을 압류했습니다.<br>${ids.length ? `<b style="color:#ff8199">${names}</b> 전량 강제 청산<br>회수 <b style="color:#ffd98a">${fm(recovered)}원</b>` : '압류할 주식이 없습니다.'}<br>남은 빚 <b style="color:#ffd98a">${fm(loanTotal())}원</b>`,
+    btns: [{ t: '빚부터 갚아라…', cls: 'mbtn', fn: () => { closeModal(); if (netWorth() <= 0) setTimeout(declareBankrupt, 260); } }],
+  });
+}
+
+function declareBankrupt() {
+  S.loan.overdue = 0;
+  showModal({
+    icon: '🏚️', title: '파산 선고',
+    body: `빚 <b style="color:#ff8199">${fm(loanTotal())}원</b>을 감당하지 못했습니다.<br>모든 주식·재산·빚이 정리되고<br>시드 <b style="color:#25f5c0">100만 원</b>으로 다시 시작합니다.<br><span style="color:#8fa0bd;font-size:10.5px">전적은 그대로 남습니다. 구제금융으로 언제든 재기 가능.</span>`,
+    btns: [{ t: '100만 원으로 재기 💪', cls: 'mbtn gold', fn: () => { closeModal(); softReset(); } }],
+  });
+}
+
+function softReset() {
+  S.positions = {}; S.owned = {};
+  S.loan = { bank: 0, shark: 0, arrears: 0, overdue: 0, paid: S.loan ? S.loan.paid : 0, taken: S.loan ? S.loan.taken : 0 };
+  S.cash = 1e6; S.start = 1e6; S.goalIdx = 0; S.richBeaten = 0;
+  lastRank = 0; lastGoal = 0;
+  loanNextAt = clock.real + LOAN_EVERY;
+  SYMS.forEach(s => { if (s.halt) { s.halt = 0; s.haltUntil = 0; } });
+  pushToast('warn', '🏚️ 파산 정리 완료', '시드 100만 원 · 빚 없음 · 다시 도전', 'warn');
+  SFX.cash();
+  updateAll(); renderBank(); renderStat(); renderSymList(); renderShop(); renderHold(); save();
+}
+
+/* ─────────── 부호 추월 연출 ─────────── */
+function celebrateOvertake(list) {
+  const top = list[list.length - 1];
+  if (!top) return;
+  const nw = netWorth();
+  const nxt = nextRich(nw);
+  const txt = `속보: ${PLAYER}, ${top.name} 자산 추월!`;
+  tickerPush({ kind: 'rich', text: `🏆 ${txt}` });
+  pushToast('rich', `🏆 ${top.name} 추월!`, nw > 0 ? `내 순자산 ${fm(nw)}원 · 세계 ${richPos(nw)}위` : '', 'good big');
+  SFX.fanfare(); SFX.rank(); buzz([20, 40, 20, 40, 60]);
+  spawnRain('bill', 70);
+  spawnBurst(window.innerWidth / 2, window.innerHeight * 0.4, 'coin', 40);
+  showModal({
+    icon: '🏆', title: `${top.name} 자산 추월!`,
+    body: `<b style="color:#ffd25c">${txt}</b><br><br>내 순자산 <b style="color:#25f5c0">${fm(nw)}원</b><br>${top.emo} ${top.name} <b>${fm(top.net)}원</b> 돌파${list.length > 1 ? `<br><span style="color:#ffd98a;font-size:10.5px">한 번에 ${list.length}명 추월!</span>` : ''}<br><span style="color:#8fa0bd;font-size:10.5px">세계 부호 랭킹 ${richPos(nw)}위 · 다음 목표 ${nxt ? nxt.name + ' ' + fm(nxt.net) + '원' : '세계 1위'}</span>`,
+    btns: [{ t: '계속 달린다 🚀', cls: 'mbtn gold', fn: closeModal }],
+  });
+}
+
 /* ─────────── 토스트 ─────────── */
-function pushToast(kind, title, meta, cls) {
+function pushToast(kind, title, meta, cls, labelOverride) {
   const zone = $('#toastZone');
   const el = document.createElement('div');
   el.className = 'toast ' + (cls || kind);
-  const icon = kind === 'good' ? '🔥' : kind === 'bad' ? '💧' : kind === 'warn' ? '⚠️' : '🎈';
-  const label = kind === 'good' ? '호재 속보' : kind === 'bad' ? '악재 속보' : kind === 'warn' ? '경고' : '찌라시';
+  const ICON = { good: '🔥', bad: '💧', warn: '⚠️', danger: '🚨', rich: '🏆', money: '💳' };
+  const LABEL = { good: '호재 속보', bad: '악재 속보', warn: '경고', danger: '위험', rich: '부호 속보', money: '금융' };
+  const icon = ICON[kind] || '🎈';
+  const label = labelOverride || LABEL[kind] || '찌라시';
   el.innerHTML = `<div class="tic">${icon}</div><div class="tb"><div class="th">${label}</div><div class="tt">${title}</div><div class="tm">${meta || ''}</div></div>`;
   zone.appendChild(el);
   while (zone.children.length > 3) zone.removeChild(zone.firstChild);
@@ -1041,7 +1576,11 @@ function renderTicker() {
       { kind: 'bad', text: '10× 레버리지는 -10%면 강제 청산' },
     ];
   }
-  const html = tickerItems.map(e => `<span class="tk ${e.kind === 'warn' ? 'warn' : e.kind === 'good' ? 'up' : e.kind === 'bad' ? 'dn' : 'warn'}">${e.kind === 'good' ? '▲' : e.kind === 'bad' ? '▼' : '◆'} <b>${e.text}</b></span>`).join('');
+  const html = tickerItems.map(e => {
+    const cls = e.kind === 'good' ? 'up' : e.kind === 'bad' ? 'dn' : e.kind === 'rich' ? 'gold' : 'warn';
+    const ic = e.kind === 'good' ? '▲' : e.kind === 'bad' ? '▼' : e.kind === 'rich' ? '👑' : '◆';
+    return `<span class="tk ${cls}">${ic} <b>${e.text}</b></span>`;
+  }).join('');
   t.innerHTML = html + html;
 }
 
@@ -1053,11 +1592,17 @@ function totalEquity() {
   for (const id in S.positions) { const p = S.positions[id]; v += Math.max(0, p.qty * SYM[id].price - p.debt); }
   return v;
 }
-function netWorth() { return S.cash + totalEquity(); }
+function loanTotal() { return (S.loan.bank || 0) + (S.loan.shark || 0); }
+function grossAssets() { return S.cash + totalEquity(); }
+function netWorth() { return grossAssets() - loanTotal(); }
 function passiveTotal() { let v = 0; for (const id in S.owned) if (SHOPMAP[id]) v += SHOPMAP[id].passive; return v; }
 
 function doBuy(p) {
   const sym = curSym();
+  if (sym.halt) {
+    pushToast('warn', '거래정지 종목입니다', `${sym.name} · 상장폐지/재상장을 기다리세요`, 'warn');
+    SFX.loss(); return;
+  }
   const amt = Math.floor(S.cash * p / 100);
   if (amt < 1000) {
     pushToast('warn', '현금이 부족합니다', `보유 현금 ${fw(S.cash)} · 구제금융을 받아보세요`, 'warn');
@@ -1083,6 +1628,10 @@ function doBuy(p) {
 
 function doSell(p) {
   const sym = curSym();
+  if (sym.halt === 2) {
+    pushToast('warn', '거래정지 종목입니다', `${sym.name} · 재상장을 기다려 주세요`, 'warn');
+    SFX.loss(); return;
+  }
   const pos = S.positions[sym.id];
   if (!pos || pos.qty <= 0) {
     pushToast('warn', '보유 물량이 없습니다', `${sym.name}을(를) 먼저 매수하세요`, 'warn');
@@ -1159,6 +1708,12 @@ function updateAll() {
   $('#cash').textContent = fm(S.cash) + '원';
   $('#holdVal').textContent = fm(totalEquity()) + '원';
   $('#passive').textContent = fm(passiveTotal());
+  const debtEl = $('#debt');
+  if (debtEl) {
+    const lt = loanTotal();
+    debtEl.textContent = lt > 0 ? fm(lt) + '원' : '0';
+    debtEl.classList.toggle('warn', S.loan.arrears > 0 || S.loan.overdue > 0);
+  }
   $('#realized').textContent = (S.realized >= 0 ? '+' : '') + fm(S.realized) + '원';
   $('#realized').style.color = S.realized >= 0 ? '#5cf7c0' : '#ff8199';
 
@@ -1176,8 +1731,11 @@ function updateAll() {
     $('#goalFill').style.width = '100%';
   }
 
+  // 대출 현황 · 부호 랭킹
+  renderRichMini(nw);
+
   // 계급
-  const rk = RANKS.filter(r => nw >= r.min).pop();
+  const rk = RANKS.filter(r => nw >= r.min).pop() || RANKS[0];
   $('#rankChip').textContent = rk.emo + ' ' + rk.name;
 
   // 현재 종목
@@ -1191,6 +1749,20 @@ function updateAll() {
   chgEl.textContent = pct(ch);
   chgEl.className = ch >= 0 ? 'up' : 'dn';
   $('#curPrice').className = ch >= 0 ? 'up' : 'dn';
+
+  // 거래정지(상폐) 오버레이
+  const haltEl = $('#chartHalt');
+  if (haltEl) {
+    haltEl.classList.toggle('on', s.halt > 0);
+    if (s.halt === 1) {
+      haltEl.querySelector('b').textContent = '💀 상장폐지 위기';
+      $('#haltSub').textContent = `상장폐지까지 ${Math.max(0, (s.haltUntil - clock.real) / 1000).toFixed(1)}초 · 지금 탈출!`;
+    } else if (s.halt === 2) {
+      haltEl.querySelector('b').textContent = '💀 상장폐지';
+      $('#haltSub').textContent = `${s.relistName || '신규'} 재상장 준비 중…`;
+    }
+  }
+  if ($('#viewBank') && $('#viewBank').classList.contains('on')) renderBank();
 
   // 매매 패널
   $('#buyLbl').textContent = S.pct === 100 ? '풀매수' : S.pct + '%';
@@ -1234,10 +1806,12 @@ function renderSymList() {
     const s = SYM[el.dataset.id];
     el.classList.toggle('on', s.id === S.sel);
     el.classList.toggle('held', !!S.positions[s.id]);
+    el.classList.toggle('halt', !!s.halt);
     const ch = (s.price / (s.open || s.price) - 1) * 100;
+    el.querySelector('.n').textContent = s.emo + ' ' + s.name;
     el.querySelector('.pr').textContent = fp(s.price);
-    el.querySelector('.c').textContent = pct(ch);
-    el.querySelector('.p').className = 'p ' + (ch >= 0 ? 'up' : 'dn');
+    el.querySelector('.c').textContent = s.halt ? (s.halt === 1 ? '위기' : '정지') : pct(ch);
+    el.querySelector('.p').className = 'p ' + (s.halt ? 'warn' : ch >= 0 ? 'up' : 'dn');
   });
 }
 
@@ -1341,7 +1915,7 @@ function renderStat() {
   ];
   $('#statGrid').innerHTML = rows.map(r => `<div class="stat"><div class="k">${r[0]}</div><div class="v ${r[2]}">${r[1]}</div></div>`).join('');
 
-  const cur = RANKS.filter(r => nw >= r.min).pop();
+  const cur = RANKS.filter(r => nw >= r.min).pop() || RANKS[0];
   $('#rankLadder').innerHTML = RANKS.slice().reverse().map(r => {
     const state = nw >= r.min ? (r === cur ? 'cur' : 'done') : '';
     const v = r === cur ? '현재' : (nw >= r.min ? '달성 ✓' : fm(r.min) + '원');
@@ -1352,6 +1926,41 @@ function renderStat() {
   $('#dexOwned').innerHTML = owned.length
     ? owned.map(o => `<span style="display:inline-block;margin:0 6px 6px 0;padding:4px 8px;border-radius:8px;background:rgba(37,245,192,.12);border:1px solid rgba(37,245,192,.3);color:#9dffe4;font-size:10.5px;font-weight:700">${o}</span>`).join('')
     : '아직 모은 재산이 없습니다. 재벌 마켓에서 첫 시계부터.';
+  renderRichList(nw);
+}
+
+/* ─────────── 부호 랭킹 UI ─────────── */
+function renderRichMini(nw) {
+  const pos = $('#richPos');
+  if (!pos) return;
+  const p = richPos(nw), nxt = nextRich(nw), prev = prevRichNet(nw);
+  pos.textContent = '#' + p;
+  $('#richTot').textContent = '/' + (RICH.length + 1);
+  const fill = $('#richFill'), right = $('#richNext');
+  if (nxt) {
+    const span = Math.max(1, nxt.net - prev);
+    fill.style.width = clamp((nw - prev) / span * 100, 0, 100) + '%';
+    right.textContent = `다음 ${nxt.name} ${fm(nxt.net)}`;
+  } else {
+    fill.style.width = '100%';
+    right.textContent = '세계 1위 👑 그 자리다';
+  }
+}
+
+function renderRichList(nw) {
+  const box = $('#richList');
+  if (!box) return;
+  if (nw == null) nw = netWorth();
+  const nxt = nextRich(nw);
+  const rows = RICH.map((r, i) => ({ key: r.id, name: r.name, emo: r.emo, net: r.net, tag: r.tag, me: false, beaten: nw >= r.net, next: nxt && nxt.id === r.id }));
+  rows.push({ key: 'me', name: PLAYER + ' (나)', emo: '🫵', net: nw, tag: nw < 0 ? '빚이 더 많다' : '내 순자산', me: true, beaten: false, next: false });
+  rows.sort((a, b) => b.net - a.net);
+  box.innerHTML = rows.map((r, i) => `<div class="rich-row ${r.me ? 'me' : ''} ${r.beaten ? 'beaten' : ''} ${r.next ? 'next' : ''}">
+    <span class="rr-i">${i + 1}</span>
+    <span class="rr-e">${r.emo}</span>
+    <span class="rr-b"><span class="rr-n">${r.name}</span><span class="rr-t">${r.tag}</span></span>
+    <span class="rr-v">${fm(r.net)}원</span>
+  </div>`).join('');
 }
 
 function updateRescue() {
@@ -1359,6 +1968,39 @@ function updateRescue() {
   $('#rescueBar').classList.toggle('on', broke && !$('#viewChart').classList.contains('on'));
   const inl = $('#rescueInline');
   if (inl) inl.classList.toggle('on', broke);
+}
+
+/* ─────────── 대출 UI ─────────── */
+function renderBank() {
+  const grade = $('#crGrade');
+  if (!grade) return;
+  const L = S.loan;
+  const g = creditGrade();
+  grade.textContent = g;
+  grade.style.color = g === 'F' ? '#ff8199' : g === 'A+' || g === 'A' ? '#7ff0cd' : '';
+  $('#bankLimit').textContent = fm(bankLimit()) + '원';
+  $('#loanTotal').textContent = fm(loanTotal()) + '원';
+  const due = interestDue();
+  const left = Math.max(0, (loanNextAt - clock.real) / 1000);
+  $('#loanDue').innerHTML = `${fm(due)}원 · ${left.toFixed(1)}초`;
+  const alert = $('#loanAlert');
+  if (L.overdue > 0 || L.arrears > 0) {
+    alert.classList.add('hot');
+    alert.textContent = `🚨 연체 ${L.overdue}/3회 · 미납 ${fm(L.arrears)}원 · 추심 위험`;
+  } else {
+    alert.classList.remove('hot');
+    alert.textContent = due > 0 ? '이자 정상 납부 중 · 15초마다 자동 차감' : '빚 없음 · 신용 깨끗함';
+  }
+  $('#bankAmt').textContent = fm(L.bank) + '원';
+  const room = Math.max(0, bankLimit() - L.bank);
+  $('#bankRoom').textContent = fm(room) + '원';
+  $('#sharkAmt').textContent = fm(L.shark) + '원';
+  $('#sharkRoom').textContent = fm(Math.max(0, SHARK_MAX - L.shark));
+  const canBank = room >= 1e6;
+  Array.from(document.querySelectorAll('#viewBank [data-loan="bank"][data-take]')).forEach(b => b.classList.toggle('off', !canBank));
+  Array.from(document.querySelectorAll('#viewBank [data-loan="bank"][data-repay]')).forEach(b => b.classList.toggle('off', L.bank <= 0 && L.arrears <= 0));
+  Array.from(document.querySelectorAll('#viewBank [data-loan="shark"][data-repay]')).forEach(b => b.classList.toggle('off', L.shark <= 0 && L.arrears <= 0));
+  Array.from(document.querySelectorAll('#viewBank [data-loan="shark"][data-take]')).forEach(b => b.classList.toggle('off', L.shark >= SHARK_MAX));
 }
 
 /* ─────────── 플로팅 텍스트 ─────────── */
@@ -1546,6 +2188,13 @@ function checkProgress() {
       btns: [{ t: '계속 달린다 🚀', cls: 'mbtn gold', fn: closeModal }],
     });
   }
+  // 부호 추월
+  const bc = richBeaten(nw);
+  if (bc > (S.richBeaten || 0)) {
+    const newly = RICH.slice(S.richBeaten || 0, bc);
+    S.richBeaten = bc;
+    celebrateOvertake(newly);
+  }
 }
 
 /* ─────────── 탭 ─────────── */
@@ -1556,6 +2205,7 @@ function setView(name) {
   if (name === 'News') { renderNews(); renderNewsTimer(); document.querySelector('.tab[data-view="News"]').classList.remove('alert'); }
   if (name === 'Stat') renderStat();
   if (name === 'Shop') renderShop();
+  if (name === 'Bank') renderBank();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1605,6 +2255,22 @@ function bindUI() {
   $('#rescueBar').addEventListener('click', grab);
   const ri2 = $('#rescueInline'); if (ri2) ri2.addEventListener('click', grab);
 
+  // 대출 버튼(이벤트 위임)
+  const bankView = $('#viewBank');
+  if (bankView) bankView.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-loan]');
+    if (!b || b.classList.contains('off')) return;
+    const kind = b.dataset.loan;
+    ac(); SFX.click();
+    if (b.dataset.take != null) {
+      const v = +b.dataset.take;
+      takeLoan(kind, kind === 'bank' ? Math.max(0, bankLimit() - S.loan.bank) * v : v);
+    } else if (b.dataset.repay != null) {
+      const f = +b.dataset.repay;
+      repayLoan(kind, (S.loan[kind] + S.loan.arrears) * f);
+    }
+  });
+
   const wrap = $('#chartWrap');
   const mv = ev => {
     const r = wrap.getBoundingClientRect();
@@ -1636,12 +2302,15 @@ function confirmReset() {
 function doReset() {
   try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
   S = newState();
-  SYMS.forEach(s => { s.price = s.base || s.price; s.vel = 0; s.flash = 0; s.last = s.price; s.open = s.price; });
+  SYMS.forEach(s => { s.price = s.base || s.price; s.vel = 0; s.flash = 0; s.last = s.price; s.open = s.price; s.halt = 0; s.haltUntil = 0; s.name = s.origName; s.prePrice = 0; });
   SYM_RESET();
-  shownNW = 1e6; lastRank = 0; tickerItems = []; newsSeq = 0;
+  shownNW = 1e6; lastRank = 0; lastGoal = 0; tickerItems = []; newsSeq = 0; coinSeq = 0;
   pendingFX.length = 0; parts = [];
-  closeModal(); renderTicker(); renderSymList(); renderStat(); renderShop(); renderNews();
+  loanNextAt = clock.real + LOAN_EVERY;
+  seedCandles();
+  closeModal(); renderTicker(); renderSymList(); renderStat(); renderShop(); renderNews(); renderBank();
   updateAll(); sizeChart();
+  scheduleNews(true); scheduleCoinEvent(true);
   pushToast('good', '새 계좌 개설 완료', '시드 100만 원 · 목표 100억', 'good');
   SFX.cash();
 }
@@ -1666,6 +2335,11 @@ function loop(ts) {
     // 예약된 뉴스/이벤트
     for (let i = pendingFX.length - 1; i >= 0; i--) {
       if (clock.real >= pendingFX[i].at) { const f = pendingFX[i].fn; pendingFX.splice(i, 1); try { f(); } catch (e) {} }
+    }
+    // 대출 이자 (15초마다)
+    if (loanNextAt && clock.real >= loanNextAt) {
+      loanNextAt = clock.real + LOAN_EVERY;
+      chargeLoans();
     }
     // 배당
     passiveAcc += dt;
@@ -1710,21 +2384,32 @@ function boot() {
   $('#btnSound').textContent = S.sound ? '🔊' : '🔇';
   $('#btnSound').classList.toggle('off', !S.sound);
   lastRank = RANKS.filter(r => netWorth() >= r.min).length - 1;
+  if (lastRank < 0) lastRank = 0;
   S.goalIdx = Math.max(0, GOALS.findIndex(g => netWorth() < g));
   if (S.goalIdx < 0) S.goalIdx = GOALS.length - 1;
+  loanNextAt = clock.real + LOAN_EVERY;
+  renderBank();
   updateAll();
   bindUI();
-  window.__IK = { S, SYMS, SYM, netWorth, doBuy, doSell, buyShop, spawnNews, save, CANDLES, clock, RANKS, SHOP, killSave: () => {} };
+  window.__IK = {
+    get S() { return S; }, get SYMS() { return SYMS; }, SYM, netWorth, doBuy, doSell, buyShop, spawnNews, save, CANDLES, clock, RANKS, SHOP,
+    RICH, PLAYER, richPos, richBeaten, nextRich, bankLimit, loanTotal, takeLoan, repayLoan, repayAll, chargeLoans,
+    moonEvent, delistEvent, doDelist, relist, autoCoinEvent, renderBank, interestDue,
+    get loanNextAt() { return loanNextAt; },
+    killSave: () => {},
+  };
   if (!had) {
     showModal({
       icon: '💰', title: '100만 원 → 100억',
       body: `지금 계좌에 <b style="color:#25f5c0">100만 원</b>이 있습니다.<br>
       상단 <b style="color:#ff8199">속보</b>를 읽고 3~8초 뒤 급등·급락을 노리세요.<br>
-      <span style="color:#8fa0bd;font-size:10.5px">찌라시는 55% 확률로 뒤집힙니다.<br>10× 레버리지는 -10%면 강제 청산!</span>`,
-      btns: [{ t: '🚀 시작하기', cls: 'mbtn gold', fn: () => { closeModal(); ac(); SFX.cash(); scheduleNews(true); } }],
+      <span style="color:#8fa0bd;font-size:10.5px">찌라시는 55% 확률로 뒤집힙니다. 10× 레버리지는 -10%면 강제 청산!<br>
+      🚀 코인 투더문 · 💀 상폐 이벤트, 💳 은행·사채 대출, 🏆 세계 부호 추월까지 전부 노려보세요.</span>`,
+      btns: [{ t: '🚀 시작하기', cls: 'mbtn gold', fn: () => { closeModal(); ac(); SFX.cash(); scheduleNews(true); scheduleCoinEvent(true); } }],
     });
   } else {
     scheduleNews(true);
+    scheduleCoinEvent(true);
   }
   requestAnimationFrame(loop);
 }
