@@ -1669,7 +1669,9 @@ window.SND = (function () {
 
   /* ---------------- 캐릭터 ---------------- */
   var LOOKS = {
-    suit:    { skin: '#f0c9a8', hair: '#2b2119', cloth: '#2c3a52', shirt: '#e9eef6', tie: '#8c2a24', style: 'short' },
+    suit:    { skin: '#f0c9a8', hair: '#2b2119', cloth: '#43413f', shirt: '#efe9dd', tie: '#8a6a3a', style: 'short' },
+    pros:    { skin: '#eec6a4', hair: '#241a14', cloth: '#232f45', shirt: '#e9eef6', tie: '#8c2a24', style: 'short' },
+    atty:    { skin: '#f2cfae', hair: '#33261b', cloth: '#2f3f4a', shirt: '#e6eef4', tie: '#3d6ba6', style: 'short' },
     hoodie:  { skin: '#eec3a0', hair: '#241a14', cloth: '#4b4b54', shirt: '#70707a', tie: '#5a5a62', style: 'short' },
     student: { skin: '#f2cfae', hair: '#1f1710', cloth: '#3b3f52', shirt: '#dfe6f0', tie: '#3d6ba6', style: 'short' },
     jacket:  { skin: '#f3d3b4', hair: '#3a2a1e', cloth: '#5a3a2c', shirt: '#efe2d0', tie: '#a8793e', style: 'long' },
@@ -1855,9 +1857,9 @@ window.SND = (function () {
       // 조명
       '<ellipse cx="200" cy="296" rx="52" ry="14" fill="url(#spotG)" opacity=".55"/>' +
       // 인물
-      '<g id="figPros" transform="translate(83 298) scale(1.0)">' + figure('suit', 'calm', true) + '</g>' +
+      '<g id="figPros" transform="translate(83 298) scale(1.0)">' + figure('pros', 'calm', true) + '</g>' +
       '<g id="figDef" transform="translate(200 301) scale(1.16)">' + figure(c.look, 'calm') + '</g>' +
-      '<g id="figAtty" transform="translate(318 298) scale(1.0)">' + figure('suit', 'calm') + '</g>' +
+      '<g id="figAtty" transform="translate(318 298) scale(1.0)">' + figure('atty', 'calm') + '</g>' +
       '<g id="figWit" class="wit" transform="translate(146 312) scale(0.9)"><g class="wit-in">' + figure('hoodie', 'nervous') + '</g></g>' +
       // 판사석(전경)
       '<path d="M-10 306 Q200 291 410 306 L410 330 L-10 330 Z" fill="url(#benchG)"/>' +
@@ -1866,7 +1868,7 @@ window.SND = (function () {
       // 이름패
       '<g transform="translate(200 317)">' +
         '<rect x="-46" y="-8" width="92" height="14" rx="3" fill="#160d07" stroke="#a8793e" stroke-width=".9"/>' +
-        '<text y="2" font-size="6.4" fill="#e8c88f" text-anchor="middle" letter-spacing="1.6">판사 김현성</text>' +
+        '<text y="2.2" font-size="7" fill="#f6dda6" text-anchor="middle" letter-spacing="1.8" font-weight="700">판사 김현성</text>' +
       '</g>' +
       // 작은 판사봉 소품
       '<g transform="translate(352 311) rotate(-18)" opacity=".9">' +
@@ -2618,7 +2620,7 @@ window.SND = (function () {
     var truthParts = (C.truth.match(/[^.!?]+[.!?]?/g) || [C.truth]).map(function (s) { return s.trim(); }).filter(Boolean);
     if (truthParts.length < 2) truthParts = [C.truth];
     var truthHTML = truthParts.map(function (p, i) {
-      return '<span class="tl" style="animation-delay:' + (0.15 + i * 0.18) + 's">' + esc(p) + ' </span>';
+      return '<span class="tl" style="animation-delay:' + (0.15 + i * 0.18) + 's">' + (i ? ' ' : '') + esc(p) + '</span>';
     }).join('');
 
     var tags = '';
