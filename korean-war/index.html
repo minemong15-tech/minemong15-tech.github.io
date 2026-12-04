@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#050a12">
+<title>6·25 한국전쟁 — 전략 지도</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#04080f; --panel:rgba(10,17,28,.90); --panel2:rgba(14,23,37,.94);
+  --line:rgba(122,166,210,.15); --line2:rgba(122,166,210,.28);
+  --gold:#e9c46a; --blue:#4f9dff; --red:#ff5a52; --amber:#f0ab35;
+  --text:#e9f0f8; --dim:#8496ad; --dim2:#5d6f86;
+}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 600px at 12% -10%, rgba(38,92,160,.20), transparent 60%),
+    radial-gradient(700px 500px at 100% 110%, rgba(120,50,60,.16), transparent 60%),
+    radial-gradient(500px 400px at 50% 50%, rgba(20,40,60,.35), transparent 70%);}
+#app{position:relative;z-index:1;display:flex;flex-direction:column;height:100dvh;height:100vh}
+
+/* ── 상단 바 ───────────────────────────────────────── */
+#hud{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(9,15,25,.95),rgba(6,11,19,.72));backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.emblem{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,#243b5c,#0f1b2c);border:1px solid var(--line2);flex:0 0 38px}
+.emblem span{font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:#cfe2ff}
+.brandtxt h1{margin:0;font-size:14px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.brandtxt h1 em{font-style:normal;color:var(--dim);font-weight:600}
+.brandtxt p{margin:1px 0 0;font-size:8.5px;letter-spacing:.22em;color:var(--dim2);font-weight:600}
+.datebox{display:flex;flex-direction:column;line-height:1.15;padding-left:14px;border-left:1px solid var(--line);min-width:118px}
+.datebox b{font-size:19px;font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.datebox span{font-size:10.5px;color:var(--dim);margin-top:2px}
+.stats{display:flex;gap:8px;margin-left:auto}
+.stat{position:relative;display:flex;flex-direction:column;justify-content:center;
+  padding:6px 12px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid var(--line);min-width:86px}
+.stat .lbl{font-size:9.5px;color:var(--dim);letter-spacing:.04em}
+.stat b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.stat b i{font-style:normal;font-size:11px;color:var(--dim);font-weight:600}
+.stat i{font-style:normal;font-size:9.5px;color:#6fd28c;font-variant-numeric:tabular-nums}
+.stat.coin b{color:var(--gold)}
+.stat.land b{color:#cfe0f5}
+.clock{display:flex;flex-direction:column;gap:5px;min-width:190px;padding-left:14px;border-left:1px solid var(--line)}
+.speeds{display:flex;gap:3px}
+.speeds button{flex:1;height:24px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  color:var(--dim);font-size:10.5px;font-weight:700;cursor:pointer;padding:0;font-family:inherit;transition:.15s}
+.speeds button.on{background:rgba(79,157,255,.18);border-color:rgba(79,157,255,.55);color:#bcd9ff}
+.prog{display:flex;flex-direction:column;gap:3px}
+.progline{height:4px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.prog .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4f9dff,#9ad0ff 60%,#e9c46a);transition:width .3s}
+.prog span{font-size:9px;color:var(--dim2);letter-spacing:.02em}
+
+/* ── 무대 ─────────────────────────────────────────── */
+#stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:stretch;justify-content:center;gap:14px;padding:12px 14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);
+  display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#mapWrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;flex:0 1 auto}
+#map{display:block;border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.65),0 0 0 1px rgba(140,190,230,.14),inset 0 0 60px rgba(0,0,0,.5);
+  cursor:pointer;touch-action:manipulation}
+.map-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:11px;color:#cfe0f5;
+  background:rgba(6,12,20,.78);border:1px solid var(--line2);padding:6px 12px;border-radius:99px;pointer-events:none;
+  animation:pulsehint 2.4s infinite}
+@keyframes pulsehint{0%,100%{opacity:.55}50%{opacity:1}}
+
+.panel-h{display:flex;align-items:center;gap:7px;padding:11px 13px 9px;font-size:11.5px;font-weight:700;color:#cfdcec;
+  border-bottom:1px solid var(--line);letter-spacing:.02em}
+.panel-h .dot{width:6px;height:6px;border-radius:50%;background:#ff6b5f;box-shadow:0 0 8px #ff6b5f}
+.panel-h .tag{margin-left:auto;font-size:9.5px;color:var(--dim2);font-weight:600;letter-spacing:.03em}
+.loglist{flex:1;overflow:auto;padding:6px 0}
+.logitem{display:flex;gap:7px;padding:6px 13px;font-size:11px;line-height:1.45;color:#b9c8db;border-left:2px solid transparent}
+.logitem .d{font-size:9px;color:var(--dim2);white-space:nowrap;padding-top:2px;font-variant-numeric:tabular-nums;min-width:44px}
+.logitem.rok{border-left-color:rgba(79,157,255,.7);background:linear-gradient(90deg,rgba(79,157,255,.07),transparent)}
+.logitem.bad{border-left-color:rgba(255,90,82,.7);background:linear-gradient(90deg,rgba(255,90,82,.07),transparent)}
+.logitem.ok{border-left-color:rgba(111,210,140,.7)}
+.logitem.info{border-left-color:rgba(233,196,106,.7)}
+.logitem:first-child{color:#eaf2fb}
+.timeline{padding:8px 13px 10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:1px}
+.tl{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--dim2);position:relative;padding:3px 0 3px 2px}
+.tl i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.14);flex:0 0 7px;position:relative}
+.tl::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.07)}
+.tl:first-child::before{top:50%}
+.tl:last-child::before{bottom:50%}
+.tl .tld{font-variant-numeric:tabular-nums;min-width:63px;letter-spacing:-.01em}
+.tl .tll{color:#8fa2b8}
+.tl.done i{background:var(--gold);box-shadow:0 0 7px rgba(233,196,106,.8)}
+.tl.done .tld{color:#d8c48e}
+.tl.done .tll{color:#dbe6f3}
+.tl.near i{background:#ff8a80;box-shadow:0 0 8px rgba(255,120,110,.9);animation:pulsehint 1.4s infinite}
+.forces{padding:9px 13px 11px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.frow{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--dim)}
+.frow b{margin-left:auto;color:#cddaea;font-variant-numeric:tabular-nums;font-size:11px}
+.fbar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;flex:1}
+.fbar i{display:block;height:100%;border-radius:99px}
+
+.side-idle{display:flex;flex-direction:column;min-height:0;flex:1;overflow:auto}
+.sb-close{display:none}
+.panel-h.sub{border-top:1px solid var(--line)}
+.ws-wrap{padding:8px 11px 10px;display:flex;flex-direction:column;gap:6px}
+.ws-row{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.ws-flag{width:30px;height:21px;border-radius:3px;overflow:hidden;flex:0 0 30px;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.ws-flag{background-size:cover;background-position:center}
+.ws-flag canvas{width:100%;height:100%;display:block}
+.ws-meta{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.ws-meta b{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-meta span{font-size:9.5px;color:var(--dim2)}
+.ws-num{margin-left:auto;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ws-num i{font-style:normal;font-size:9px;color:var(--dim);font-weight:600;margin-left:1px}
+.ws-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:9px 11px}
+.chip{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:9px;background:rgba(255,255,255,.03);
+  border:1px solid var(--line);color:#d3e0ef;font-size:10.5px;font-weight:600;font-family:inherit;cursor:pointer;text-align:left;transition:.15s}
+.chip:hover{background:rgba(255,255,255,.08);border-color:var(--line2)}
+.chip i{margin-left:auto;font-style:normal;font-size:9.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.cflag{width:15px;height:10px;border-radius:2px;overflow:hidden;flex:0 0 15px}
+.cflag{background-size:cover;background-position:center}
+.cflag canvas{width:100%;height:100%;display:block}
+.ws-tip{padding:8px 13px;border-top:1px solid var(--line);font-size:10px;line-height:1.5;color:#93a6bd}
+.ws-tip b{display:block;font-size:10px;letter-spacing:.1em;color:var(--dim2);margin-bottom:5px}
+.ws-tip p{margin:0 0 5px}
+.ws-tip .dim{color:var(--dim2)}
+.ws-tip .inl{color:#8fd8a6;font-weight:700}
+.ws-eff{padding:8px 13px 12px;display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:10px;color:#a9bbd0}
+.ws-eff>div{display:flex;align-items:center;gap:6px}
+.ws-eff b{margin-left:auto;font-weight:700;color:#d7e5f5;font-size:10px}
+.ws-eff .e{width:7px;height:7px;border-radius:2px;flex:0 0 7px}
+.ws-eff .e.c{background:#7fb2e8}.ws-eff .e.s{background:#8fd0a0}.ws-eff .e.a{background:#c7d3e0}.ws-eff .e.h{background:#e0554f}
+.side-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:8px}
+.side-empty .ico{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--dim)}
+.side-empty b{font-size:12.5px;color:#cfdcec}
+.side-empty p{font-size:11px;line-height:1.5;color:var(--dim2);margin:0;max-width:210px}
+
+#sideBody{display:flex;flex-direction:column;min-height:0;flex:1}
+.sb-head{display:flex;align-items:center;gap:10px;padding:13px;border-bottom:1px solid var(--line)}
+.sb-flag{width:34px;height:23px;border-radius:4px;overflow:hidden;flex:0 0 34px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.sb-flag{background-size:cover;background-position:center}
+.sb-flag canvas{width:100%;height:100%;display:block}
+.sb-name{font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px}
+.sb-name i{font-style:normal;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:5px}
+.sb-sub{font-size:10px;color:var(--dim);margin-top:2px}
+.sb-troop{margin-left:auto;text-align:right}
+.sb-troop b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.sb-troop span{font-size:9px;color:var(--dim)}
+.sb-sec{padding:11px 13px;border-bottom:1px solid var(--line)}
+.sb-sec h4{margin:0 0 8px;font-size:10px;letter-spacing:.1em;color:var(--dim2);font-weight:700}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bcell{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:9px;background:rgba(255,255,255,.035);
+  border:1px solid var(--line);font-size:10.5px;color:#b7c6d9}
+.bcell i{margin-left:auto;font-style:normal;font-weight:800;color:#dce8f6;font-variant-numeric:tabular-nums}
+.bcell svg{width:15px;height:15px;fill:none;stroke:#a9bcd2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
+.bcell svg .f{fill:none}
+.bcell.on{border-color:rgba(79,157,255,.4);background:rgba(79,157,255,.10)}
+.attack-list{display:flex;flex-direction:column;gap:6px}
+.reinforce{width:100%;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;cursor:pointer;font-family:inherit;
+  background:linear-gradient(180deg,rgba(79,157,255,.20),rgba(79,157,255,.07));border:1px solid rgba(110,175,255,.45);
+  color:#d8eaff;font-size:11px;font-weight:700;text-align:left;transition:.15s}
+.reinforce:hover{background:rgba(79,157,255,.3)}
+.reinforce span{margin-left:auto;font-size:10px;color:#ffd98a;font-weight:700}
+.attackbtn{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;cursor:pointer;font-family:inherit;
+  background:linear-gradient(180deg,rgba(255,90,82,.18),rgba(255,90,82,.08));border:1px solid rgba(255,120,110,.45);
+  color:#ffd9d6;font-size:11px;font-weight:700;text-align:left;transition:.15s}
+.attackbtn:hover{background:rgba(255,90,82,.26)}
+.attackbtn span{margin-left:auto;font-size:10px;color:#ffb9b3;font-weight:600;font-variant-numeric:tabular-nums}
+.attackbtn:disabled{opacity:.45;cursor:not-allowed}
+.battlebox{padding:9px 10px;border-radius:10px;background:rgba(255,171,53,.08);border:1px solid rgba(240,171,53,.3);font-size:10.5px;color:#f7d9a8}
+.battlebox .bbar{height:5px;border-radius:99px;background:rgba(0,0,0,.35);margin-top:6px;overflow:hidden}
+.battlebox .bbar i{display:block;height:100%;background:linear-gradient(90deg,#f0ab35,#ff7a59);border-radius:99px}
+.sb-empty-note{font-size:10.5px;color:var(--dim2);line-height:1.5}
+
+/* ── 하단 건설 바 ─────────────────────────────────── */
+#dock{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:linear-gradient(0deg,rgba(9,15,25,.96),rgba(7,12,20,.78));backdrop-filter:blur(12px)}
+.dock-sel{display:flex;flex-direction:column;justify-content:center;min-width:92px;max-width:112px;padding-right:10px;border-right:1px solid var(--line)}
+.ds-lbl{font-size:9px;color:var(--dim2);letter-spacing:.14em}
+.dock-sel b{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.builds{display:flex;gap:8px;flex:1;justify-content:center}
+.build{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  width:96px;padding:7px 4px 6px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-family:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));color:#dbe7f5;transition:.15s}
+.build:hover{border-color:var(--line2);background:rgba(255,255,255,.08);transform:translateY(-1px)}
+.build svg{width:19px;height:19px;fill:none;stroke:#bdd0e6;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.build svg .f{fill:none;stroke:#bdd0e6}
+.build .bn{font-size:11px;font-weight:700}
+.build .bp{font-size:9.5px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.build.dim{opacity:.45}
+.build.sel{border-color:rgba(79,157,255,.75);box-shadow:0 0 0 1px rgba(79,157,255,.35),0 6px 18px rgba(79,157,255,.2)}
+.build.poor .bp{color:#ff8a80}
+.dock-actions{display:flex;gap:6px;padding-left:6px;border-left:1px solid var(--line)}
+.ghost{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:#c6d5e6;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.ghost:hover{background:rgba(255,255,255,.08)}
+
+/* ── 오버레이 ─────────────────────────────────────── */
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(circle at 50% 40%,rgba(10,20,34,.86),rgba(3,6,12,.96));backdrop-filter:blur(7px);
+  transition:opacity .35s}
+.overlay.hidden{opacity:0;pointer-events:none}
+.intro-card,.end-card{width:min(560px,100%);max-height:94dvh;overflow:auto;text-align:center;
+  background:linear-gradient(180deg,rgba(14,24,39,.96),rgba(8,14,24,.98));border:1px solid var(--line2);
+  border-radius:22px;padding:26px 24px 22px;box-shadow:0 30px 90px rgba(0,0,0,.8)}
+.rule-top{font-size:10.5px;letter-spacing:.18em;color:var(--dim);font-weight:700}
+.bigtitle{font-size:64px;line-height:.95;margin:8px 0 0;font-weight:900;letter-spacing:-.04em;
+  background:linear-gradient(180deg,#ffffff,#9dc4ee 55%,#5b86b6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 40px rgba(120,180,255,.25)}
+.subtitle{font-size:16px;font-weight:800;margin-top:2px}
+.subtitle span{color:var(--dim);font-weight:600}
+.intro-desc{font-size:12px;line-height:1.65;color:#a9bbd0;margin:14px 0 16px}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;text-align:left}
+.rule{padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.rule b{display:block;font-size:12px;color:#e6eefb}
+.rule span{display:block;font-size:10px;color:var(--dim);margin-top:2px;line-height:1.4}
+.start{width:100%;padding:14px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;
+  font-size:15px;font-weight:800;letter-spacing:.02em;color:#08131f;
+  background:linear-gradient(180deg,#ffe3a3,#e9c46a 55%,#c99f42);box-shadow:0 10px 28px rgba(233,196,106,.28)}
+.start:hover{filter:brightness(1.06)}
+.intro-foot{font-size:10px;color:var(--dim2);margin-top:11px}
+.end-card h2{font-size:30px;margin:8px 0 4px;font-weight:900;letter-spacing:-.02em}
+.end-card p{margin:0 0 16px;color:#a9bbd0;font-size:12px;line-height:1.6}
+.end-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.end-stats div{padding:11px 8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.end-stats b{display:block;font-size:19px;font-weight:800;color:#eaf2fb;font-variant-numeric:tabular-nums}
+.end-stats span{font-size:9.5px;color:var(--dim)}
+
+.toast{position:fixed;left:50%;top:78px;transform:translate(-50%,-10px);
+  padding:10px 16px;border-radius:12px;background:rgba(12,20,32,.96);border:1px solid var(--line2);
+  font-size:12px;font-weight:600;color:#e7eefb;opacity:0;pointer-events:none;transition:.25s;z-index:60;
+  box-shadow:0 10px 30px rgba(0,0,0,.6);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+
+/* ── 반응형 ───────────────────────────────────────── */
+@media (max-width:1180px){
+  #logCol{flex-basis:210px;width:210px}
+  #side{flex-basis:288px;width:288px}
+  .build{width:88px}
+  #stage{gap:10px;padding:10px}
+}
+@media (max-width:980px){
+  #hud{flex-wrap:wrap;gap:6px 10px;padding:7px 10px}
+  .brandtxt p{display:none}
+  .datebox{min-width:0;padding-left:10px}
+  .datebox b{font-size:16px}
+  .stats{margin-left:0;order:3;width:100%;gap:6px}
+  .stat{flex:1;min-width:0;padding:5px 9px}
+  .stat b{font-size:13.5px}
+  .stat{padding:4px 8px}
+  .stat .lbl{font-size:9px}
+  .stat i{font-size:9px}
+  .clock{order:2;margin-left:auto;padding-left:0;border-left:none;min-width:146px;gap:3px}
+  .speeds button{height:21px;font-size:10px}
+  .prog span{font-size:8.5px}
+  .datebox b{font-size:15px}
+  .emblem{width:32px;height:32px;flex-basis:32px;border-radius:10px}
+  .emblem span{font-size:10px}
+  .brandtxt h1{font-size:12.5px}
+  #stage{padding:6px 8px 0;gap:0}
+  #logCol{flex:none;width:auto;position:absolute;left:8px;right:76px;top:4px;z-index:6;display:block;background:rgba(7,13,22,.86);
+    border-radius:11px;border:1px solid var(--line);pointer-events:none;max-height:56px}
+  #logCol .panel-h{display:none}
+  #logCol .timeline{padding:8px 13px 10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:1px}
+.tl{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--dim2);position:relative;padding:3px 0 3px 2px}
+.tl i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.14);flex:0 0 7px;position:relative}
+.tl::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.07)}
+.tl:first-child::before{top:50%}
+.tl:last-child::before{bottom:50%}
+.tl .tld{font-variant-numeric:tabular-nums;min-width:63px;letter-spacing:-.01em}
+.tl .tll{color:#8fa2b8}
+.tl.done i{background:var(--gold);box-shadow:0 0 7px rgba(233,196,106,.8)}
+.tl.done .tld{color:#d8c48e}
+.tl.done .tll{color:#dbe6f3}
+.tl.near i{background:#ff8a80;box-shadow:0 0 8px rgba(255,120,110,.9);animation:pulsehint 1.4s infinite}
+.forces{display:none}
+  #logList{padding:0}
+  .logitem{display:none;padding:7px 11px;font-size:10.5px;border-left:none}
+  .logitem:first-child{display:flex;background:none}
+  .logitem .d{min-width:40px}
+  #mapWrap{position:absolute;inset:0;padding-top:0}
+  #side{flex:none;width:auto;position:absolute;left:8px;right:8px;bottom:6px;max-height:52%;z-index:9;
+    transform:translateY(112%);opacity:0;visibility:hidden;pointer-events:none;
+    transition:transform .28s cubic-bezier(.3,.9,.3,1),opacity .22s,visibility .28s;border-radius:16px}
+  #side.open{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto}
+  #dock{padding:7px 8px calc(7px + env(safe-area-inset-bottom));gap:6px}
+  .dock-sel{display:none}
+  .dock-actions{display:none}
+  .builds{gap:6px}
+  .build{width:auto;flex:1;padding:6px 2px 5px;border-radius:11px}
+  .build svg{width:17px;height:17px}
+  .build .bn{font-size:10.5px}
+  .sb-close{display:flex;align-items:center;justify-content:center;margin-left:6px;width:26px;height:26px;border-radius:50%;
+    background:rgba(255,255,255,.07);border:1px solid var(--line);color:#cddaea;font-size:15px;font-family:inherit;cursor:pointer}
+  .bigtitle{font-size:54px}
+  .rules{grid-template-columns:1fr}
+}
+@media (max-width:700px){ #stage{padding:4px 6px 0} }
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="emblem"><span>6·25</span></div>
+      <div class="brandtxt">
+        <h1>한국전쟁 <em>전략 지도</em></h1>
+        <p>KOREAN WAR · 1950—1953</p>
+      </div>
+    </div>
+    <div class="datebox">
+      <b id="dateMain">1950. 6. 24</b>
+      <span id="dateSub">전쟁 전야 · D-1</span>
+    </div>
+    <div class="stats">
+      <div class="stat coin">
+        <span class="lbl">코인</span>
+        <b id="coins">1,000</b>
+        <i id="income">+0/일</i>
+      </div>
+      <div class="stat troop">
+        <span class="lbl">아군 병력</span>
+        <b id="troops">0</b>
+        <i id="prod">+0/일</i>
+      </div>
+      <div class="stat land">
+        <span class="lbl">점령 지역</span>
+        <b id="lands">5<i>/7</i></b>
+      </div>
+    </div>
+    <div class="clock">
+      <div class="speeds" id="speeds">
+        <button data-s="0" title="일시정지">❚❚</button>
+        <button data-s="1" class="on">1×</button>
+        <button data-s="2">2×</button>
+        <button data-s="5">5×</button>
+        <button data-s="20">20×</button>
+      </div>
+      <div class="prog">
+        <div class="progline"><div class="fill" id="progFill"></div></div>
+        <span id="progTxt">정전협정까지 1,129일</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <aside id="logCol" class="panel">
+      <div class="panel-h">
+        <span class="dot"></span>전황 보고
+        <span class="tag" id="logDay">1950.6.24</span>
+      </div>
+      <div id="logList" class="loglist"></div>
+      <div class="timeline" id="timeline"></div>
+      <div class="forces" id="forces"></div>
+    </aside>
+
+    <div id="mapWrap">
+      <canvas id="map"></canvas>
+      <div id="mapHint" class="map-hint hidden">지역을 눌러 지휘하세요</div>
+    </div>
+
+    <aside id="side" class="panel">
+      <div id="sideEmpty" class="side-idle"></div>
+      <div id="sideBody" class="hidden"></div>
+    </aside>
+  </main>
+
+  <footer id="dock">
+    <div class="dock-sel" id="dockSel">
+      <span class="ds-lbl">선택</span>
+      <b id="dockName">없음</b>
+    </div>
+    <div class="builds" id="builds">
+      <button class="build" data-b="city">
+        <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l4-3v15M9 21V6l5-3v18M14 21V10l5-4v15"/><path class="f" d="M6 11h1M6 14h1M11 9h1M11 12h1M11 15h1M16 12h1M16 15h1"/></svg>
+        <span class="bn">도시</span><span class="bp">500</span>
+      </button>
+      <button class="build" data-b="school">
+        <svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M5 10v6c0 1.5 3 3 7 3s7-1.5 7-3v-6"/><path class="f" d="M12 5.2v2M10.4 6.2h3.2"/></svg>
+        <span class="bn">학교</span><span class="bp">500</span>
+      </button>
+      <button class="build" data-b="army">
+        <svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7l-8-5Z"/><path class="f" d="M12 7.5 8.6 13h6.8L12 7.5Z"/><path class="f" d="M12 13v4"/></svg>
+        <span class="bn">군대</span><span class="bp">500</span>
+      </button>
+      <button class="build" data-b="hospital">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path class="f" d="M12 8v8M8 12h8"/></svg>
+        <span class="bn">병원</span><span class="bp">500</span>
+      </button>
+    </div>
+    <div class="dock-actions">
+      <button id="btnPause" class="ghost">❚❚</button>
+      <button id="btnAuto" class="ghost">자동</button>
+    </div>
+  </footer>
+</div>
+
+<div id="intro" class="overlay">
+  <div class="intro-card">
+    <div class="rule-top">1950년 6월 24일 · 전쟁 전야</div>
+    <h2 class="bigtitle">6·25</h2>
+    <div class="subtitle">한국전쟁 <span>전략 지도</span></div>
+    <p class="intro-desc">한반도 전역을 내려다보며 7개 거점을 지휘하세요.<br>전쟁은 1953년 7월 27일 정전협정까지 이어집니다.</p>
+    <div class="rules">
+      <div class="rule"><b>1일 = 10초</b><span>기본 진행 속도</span></div>
+      <div class="rule"><b>1,000 코인</b><span>시작 자금</span></div>
+      <div class="rule"><b>7개 거점</b><span>서울·부산·인천·춘천<br>평택·평양·함경북도</span></div>
+      <div class="rule"><b>중공군 참전</b><span>북한이 밀리면 압록강을 넘어옵니다</span></div>
+    </div>
+    <button id="btnStart" class="start">전쟁 시작</button>
+    <div class="intro-foot">하단 바에서 도시·학교·군대·병원을 500코인에 건설하세요</div>
+  </div>
+</div>
+
+<div id="end" class="overlay hidden">
+  <div class="end-card">
+    <div class="rule-top" id="endTop">1953년 7월 27일 · 정전협정</div>
+    <h2 id="endTitle">정전협정</h2>
+    <p id="endDesc"></p>
+    <div class="end-stats" id="endStats"></div>
+    <button id="btnRestart" class="start">다시 전쟁</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script>// land polygons (lon,lat) clipped to map bbox
+const LAND={
+ "KOR":[[128.365,38.624,128.563,38.289,128.632,38.145,128.924,37.802,129.064,37.679,129.073,37.613,129.109,37.597,129.148,37.505,129.19,37.469,129.263,37.371,129.283,37.324,129.331,37.282,129.379,37.13,129.43,37.073,129.413,37.018,129.429,36.897,129.471,36.772,129.474,36.731,129.423,36.617,129.447,36.493,129.441,36.408,129.387,36.323,129.382,36.202,129.431,36.097,129.419,36.073,129.382,36.055,129.381,36.041,129.433,35.996,129.453,35.993,129.555,36.082,129.571,36.072,129.587,36.017,129.536,35.939,129.522,35.845,129.496,35.785,129.498,35.748,129.443,35.636,129.467,35.6,129.455,35.513,129.413,35.472,129.4,35.513,129.374,35.533,129.365,35.513,129.387,35.502,129.392,35.476,129.387,35.462,129.358,35.452,129.365,35.407,129.347,35.382,129.36,35.354,129.293,35.316,129.269,35.317,129.25,35.266,129.256,35.247,129.194,35.156,129.12,35.15,129.129,35.114,129.101,35.092,129.064,35.121,129.038,35.098,129.022,35.06,129.014,35.055,128.997,35.076,129.0,35.046,128.958,35.05,128.958,35.137,128.918,35.082,128.905,35.081,128.898,35.121,128.882,35.081,128.792,35.083,128.781,35.111,128.762,35.079,128.728,35.105,128.7,35.096,128.696,35.144,128.68,35.116,128.638,35.15,128.618,35.143,128.618,35.185,128.602,35.214,128.578,35.179,128.627,35.091,128.625,35.068,128.652,35.061,128.604,35.057,128.58,35.088,128.526,35.103,128.478,35.099,128.47,35.088,128.481,35.075,128.389,35.049,128.371,35.014,128.488,35.051,128.5,35.009,128.492,34.996,128.427,34.992,128.42,34.983,128.441,34.96,128.433,34.891,128.451,34.886,128.461,34.904,128.474,34.891,128.435,34.843,128.383,34.839,128.383,34.855,128.416,34.863,128.341,34.873,128.324,34.897,128.358,34.91,128.335,34.947,128.302,34.908,128.279,34.907,128.258,34.93,128.224,34.938,128.209,34.921,128.207,34.891,128.139,34.892,128.121,34.9,128.118,34.924,128.056,34.932,128.054,35.036,128.069,35.082,128.025,35.036,128.001,35.034,128.019,34.999,128.007,34.992,127.954,34.979,127.926,35.02,127.912,34.962,127.891,34.947,127.744,34.96,127.719,34.99,127.709,34.94,127.662,34.907,127.641,34.899,127.592,34.946,127.575,34.914,127.601,34.856,127.657,34.812,127.7,34.842,127.776,34.849,127.742,34.726,127.706,34.716,127.656,34.731,127.638,34.698,127.624,34.698,127.641,34.618,127.561,34.662,127.556,34.685,127.584,34.746,127.556,34.801,127.535,34.808,127.521,34.89,127.484,34.84,127.365,34.824,127.426,34.801,127.362,34.773,127.358,34.76,127.395,34.757,127.406,34.7,127.466,34.662,127.488,34.637,127.452,34.637,127.495,34.623,127.504,34.591,127.484,34.577,127.452,34.575,127.392,34.602,127.349,34.586,127.358,34.554,127.418,34.555,127.439,34.541,127.375,34.485,127.357,34.492,127.328,34.474,127.344,34.445,127.316,34.445,127.223,34.547,127.172,34.528,127.179,34.513,127.134,34.526,127.125,34.541,127.13,34.564,127.213,34.637,127.193,34.575,127.247,34.584,127.261,34.6,127.261,34.63,127.241,34.671,127.275,34.705,127.292,34.695,127.294,34.664,127.314,34.652,127.33,34.657,127.358,34.698,127.332,34.741,127.291,34.721,127.248,34.767,127.2,34.691,127.136,34.688,127.099,34.654,127.01,34.612,127.007,34.582,126.987,34.554,126.994,34.541,126.939,34.496,126.941,34.455,126.896,34.45,126.898,34.418,126.81,34.451,126.807,34.569,126.778,34.586,126.755,34.558,126.766,34.523,126.735,34.515,126.761,34.479,126.709,34.45,126.727,34.433,126.69,34.436,126.682,34.414,126.634,34.396,126.603,34.3,126.521,34.294,126.527,34.341,126.48,34.349,126.489,34.381,126.501,34.382,126.518,34.414,126.509,34.427,126.476,34.433,126.484,34.47,126.466,34.472,126.47,34.496,126.49,34.509,126.542,34.513,126.514,34.534,126.54,34.563,126.48,34.561,126.466,34.541,126.391,34.534,126.389,34.55,126.346,34.585,126.325,34.57,126.295,34.589,126.302,34.609,126.323,34.609,126.271,34.642,126.29,34.75,126.32,34.748,126.357,34.698,126.344,34.678,126.37,34.609,126.465,34.585,126.473,34.602,126.435,34.607,126.413,34.63,126.416,34.653,126.386,34.636,126.379,34.711,126.448,34.706,126.453,34.671,126.536,34.623,126.519,34.65,126.603,34.626,126.624,34.63,126.555,34.664,126.563,34.671,126.508,34.718,126.415,34.739,126.39,34.733,126.364,34.749,126.392,34.769,126.422,34.765,126.46,34.779,126.535,34.746,126.532,34.783,126.544,34.796,126.638,34.788,126.631,34.801,126.665,34.808,126.65,34.822,126.576,34.822,126.589,34.883,126.568,34.901,126.542,34.883,126.549,34.849,126.513,34.782,126.487,34.787,126.501,34.808,126.487,34.814,126.374,34.791,126.425,34.891,126.402,34.915,126.398,34.951,126.436,34.981,126.4,34.985,126.371,34.968,126.377,34.938,126.363,34.927,126.315,34.938,126.329,34.945,126.302,34.973,126.349,34.973,126.346,34.994,126.374,35.017,126.321,35.083,126.302,35.089,126.309,35.066,126.288,35.053,126.254,35.123,126.289,35.139,126.315,35.116,126.343,35.157,126.345,35.096,126.357,35.096,126.365,35.074,126.411,35.061,126.407,35.039,126.425,35.02,126.45,35.067,126.452,35.1,126.414,35.12,126.371,35.174,126.364,35.188,126.377,35.212,126.364,35.239,126.309,35.233,126.377,35.253,126.357,35.26,126.38,35.284,126.381,35.327,126.411,35.37,126.432,35.349,126.459,35.345,126.418,35.394,126.493,35.525,126.594,35.542,126.643,35.573,126.692,35.534,126.67,35.589,126.655,35.596,126.513,35.577,126.464,35.602,126.468,35.64,126.597,35.714,126.625,35.746,126.629,35.775,126.662,35.793,126.733,35.792,126.782,35.76,126.791,35.791,126.701,35.84,126.703,35.848,126.729,35.865,126.797,35.863,126.837,35.893,126.81,35.912,126.733,35.886,126.612,35.89,126.609,35.931,126.57,35.946,126.526,35.94,126.521,35.971,126.744,35.99,126.849,36.036,126.871,36.062,126.692,36.0,126.677,36.006,126.631,36.076,126.645,36.085,126.612,36.099,126.589,36.131,126.552,36.131,126.529,36.154,126.51,36.151,126.5,36.126,126.493,36.131,126.497,36.16,126.531,36.174,126.561,36.182,126.603,36.172,126.58,36.199,126.535,36.22,126.568,36.287,126.583,36.295,126.514,36.323,126.583,36.353,126.576,36.366,126.521,36.374,126.501,36.391,126.514,36.398,126.499,36.42,126.538,36.433,126.557,36.456,126.617,36.473,126.559,36.473,126.523,36.441,126.498,36.448,126.483,36.497,126.514,36.529,126.47,36.54,126.458,36.596,126.512,36.603,126.52,36.626,126.484,36.65,126.508,36.67,126.475,36.688,126.477,36.717,126.501,36.72,126.48,36.747,126.438,36.716,126.444,36.638,126.424,36.607,126.367,36.629,126.378,36.703,126.366,36.707,126.37,36.732,126.343,36.74,126.324,36.7,126.302,36.699,126.329,36.661,126.336,36.644,126.326,36.628,126.343,36.61,126.295,36.583,126.289,36.61,126.302,36.634,126.273,36.673,126.282,36.693,126.274,36.72,126.229,36.685,126.178,36.673,126.157,36.702,126.203,36.706,126.213,36.727,126.158,36.761,126.133,36.704,126.128,36.761,126.166,36.816,126.185,36.781,126.213,36.781,126.192,36.809,126.221,36.802,126.24,36.816,126.199,36.823,126.213,36.857,126.191,36.872,126.192,36.886,126.234,36.904,126.23,36.873,126.275,36.875,126.286,36.961,126.309,36.967,126.307,36.931,126.323,36.883,126.302,36.857,126.309,36.829,126.283,36.804,126.291,36.789,126.328,36.805,126.357,36.789,126.329,36.847,126.339,36.857,126.365,36.835,126.374,36.85,126.405,36.857,126.377,36.877,126.401,36.881,126.419,36.922,126.411,36.939,126.354,36.955,126.351,36.965,126.37,36.959,126.376,36.975,126.336,36.987,126.353,37.0,126.391,36.99,126.391,37.008,126.445,37.003,126.453,36.99,126.432,36.962,126.439,36.946,126.469,36.958,126.479,36.936,126.466,36.912,126.466,36.867,126.484,36.841,126.519,36.948,126.568,36.899,126.583,36.898,126.559,36.942,126.493,36.997,126.505,37.007,126.54,36.977,126.572,36.977,126.512,37.016,126.501,37.055,126.535,37.049,126.626,36.996,126.636,36.982,126.622,36.96,126.631,36.912,126.646,36.925,126.649,36.966,126.682,36.995,126.758,36.982,126.796,36.956,126.782,36.891,126.813,36.917,126.83,36.91,126.83,36.839,126.849,36.788,126.83,36.775,126.851,36.754,126.872,36.804,126.863,36.829,126.905,36.822,126.86,36.87,126.99,36.919,127.007,36.953,126.994,36.967,127.039,36.982,127.042,36.994,126.982,36.98,126.969,36.932,126.913,36.93,126.838,36.976,126.824,37.003,126.884,37.008,126.871,37.021,126.911,37.014,126.883,37.07,126.89,37.096,126.87,37.091,126.849,37.037,126.755,37.049,126.753,37.101,126.764,37.118,126.794,37.139,126.864,37.15,126.865,37.179,126.83,37.159,126.807,37.165,126.802,37.185,126.714,37.128,126.686,37.13,126.707,37.165,126.668,37.162,126.665,37.175,126.719,37.213,126.68,37.218,126.658,37.254,126.768,37.254,126.768,37.232,126.782,37.22,126.819,37.274,126.871,37.268,126.852,37.286,126.733,37.306,126.69,37.332,126.717,37.384,126.665,37.389,126.64,37.364,126.615,37.38,126.639,37.414,126.596,37.44,126.595,37.472,126.644,37.504,126.606,37.497,126.601,37.507,126.604,37.549,126.561,37.607,126.535,37.768,126.603,37.755,126.662,37.758,126.661,37.672,126.692,37.652,126.755,37.638,126.679,37.686,126.701,37.743,126.685,37.794,126.7,37.83,126.667,37.828,126.666,37.938,126.762,37.979,126.847,38.082,126.92,38.135,126.972,38.219,127.09,38.286,127.157,38.307,127.377,38.319,127.472,38.296,127.754,38.325,127.801,38.294,127.867,38.305,128.04,38.304,128.172,38.356,128.226,38.4,128.281,38.484,128.281,38.584,128.365,38.624],[126.946,33.478,126.954,33.465,126.932,33.451,126.939,33.431,126.874,33.373,126.841,33.31,126.78,33.306,126.742,33.28,126.641,33.265,126.607,33.241,126.471,33.229,126.333,33.238,126.27,33.198,126.171,33.269,126.161,33.301,126.196,33.367,126.241,33.393,126.271,33.436,126.298,33.442,126.311,33.464,126.459,33.502,126.485,33.521,126.582,33.529,126.649,33.553,126.792,33.564,126.823,33.559,126.85,33.535,126.898,33.519,126.932,33.465,126.946,33.478],[128.749,34.869,128.743,34.845,128.721,34.842,128.742,34.791,128.686,34.808,128.657,34.757,128.694,34.736,128.584,34.705,128.618,34.726,128.599,34.74,128.605,34.767,128.573,34.753,128.56,34.782,128.592,34.791,128.605,34.835,128.591,34.842,128.529,34.808,128.488,34.869,128.523,34.899,128.574,34.91,128.646,34.891,128.616,34.922,128.611,34.955,128.694,34.986,128.682,35.005,128.703,35.033,128.725,35.019,128.719,34.966,128.734,34.935,128.714,34.876,128.744,34.888,128.749,34.869],[126.38,34.498,126.374,34.454,126.346,34.409,126.336,34.403,126.309,34.424,126.305,34.402,126.21,34.359,126.145,34.355,126.153,34.388,126.124,34.403,126.124,34.382,126.103,34.403,126.116,34.436,126.144,34.463,126.172,34.465,126.227,34.528,126.238,34.516,126.268,34.522,126.274,34.537,126.241,34.566,126.248,34.575,126.28,34.568,126.322,34.534,126.349,34.547,126.38,34.498],[128.07,34.815,128.056,34.698,128.01,34.709,127.975,34.7,127.954,34.76,127.938,34.767,127.906,34.713,127.892,34.713,127.862,34.731,127.829,34.869,127.862,34.896,127.873,34.924,127.902,34.94,127.938,34.914,127.906,34.869,127.92,34.835,127.962,34.807,128.029,34.822,128.07,34.815],[126.508,37.597,126.476,37.611,126.41,37.602,126.37,37.631,126.417,37.652,126.367,37.727,126.374,37.796,126.407,37.821,126.425,37.824,126.516,37.767,126.514,37.724,126.542,37.631,126.508,37.597],[126.563,37.514,126.583,37.49,126.507,37.466,126.443,37.421,126.42,37.422,126.399,37.445,126.365,37.442,126.356,37.466,126.419,37.497,126.494,37.508,126.501,37.53,126.515,37.534,126.563,37.514],[126.405,36.459,126.432,36.408,126.364,36.411,126.361,36.426,126.378,36.446,126.343,36.438,126.364,36.473,126.328,36.471,126.33,36.532,126.315,36.582,126.341,36.604,126.36,36.609,126.374,36.592,126.364,36.567,126.379,36.518,126.405,36.493,126.384,36.487,126.405,36.48,126.405,36.459],[126.764,34.309,126.768,34.289,126.689,34.301,126.696,34.321,126.645,34.337,126.646,34.386,126.67,34.401,126.71,34.393,126.764,34.309],[130.904,37.546,130.921,37.536,130.919,37.51,130.897,37.463,130.852,37.459,130.811,37.487,130.814,37.523,130.904,37.546],[127.173,34.484,127.234,34.48,127.242,34.445,127.229,34.43,127.169,34.418,127.117,34.438,127.124,34.455,127.111,34.465,127.173,34.484],[127.782,34.685,127.802,34.67,127.817,34.631,127.815,34.602,127.798,34.58,127.775,34.584,127.736,34.625,127.768,34.666,127.776,34.691,127.763,34.713,127.797,34.714,127.782,34.685],[124.733,37.98,124.742,37.955,124.728,37.947,124.678,37.953,124.678,37.942,124.705,37.933,124.685,37.92,124.644,37.925,124.614,37.945,124.624,37.98,124.649,37.973,124.705,37.989,124.733,37.98],[126.111,35.051,126.056,35.061,126.069,35.102,126.129,35.143,126.165,35.144,126.128,35.121,126.145,35.082,126.111,35.051],[128.073,34.845,128.082,34.836,127.987,34.838,127.964,34.86,128.002,34.913,128.018,34.917,128.013,34.869,128.046,34.894,128.073,34.845],[126.341,34.864,126.36,34.859,126.362,34.837,126.342,34.822,126.331,34.826,126.338,34.841,126.306,34.856,126.249,34.845,126.231,34.855,126.293,34.881,126.286,34.913,126.297,34.918,126.345,34.896,126.318,34.876,126.32,34.866,126.341,34.864],[126.295,37.802,126.333,37.8,126.343,37.792,126.336,37.774,126.318,37.762,126.224,37.76,126.246,37.812,126.295,37.802],[126.762,34.383,126.753,34.387,126.782,34.427,126.823,34.44,126.835,34.438,126.837,34.419,126.861,34.393,126.825,34.395,126.776,34.355,126.762,34.383],[126.007,34.781,126.008,34.76,125.946,34.757,125.93,34.723,125.906,34.719,125.893,34.737,125.894,34.762,125.913,34.777,125.996,34.791,126.007,34.781],[126.357,37.695,126.379,37.679,126.37,37.658,126.35,37.657,126.282,37.699,126.32,37.747,126.357,37.695],[126.056,34.914,126.07,34.929,126.089,34.911,126.081,34.871,126.055,34.859,126.031,34.869,125.987,34.863,126.028,34.91,126.056,34.914],[125.989,34.713,126.005,34.693,125.977,34.656,125.925,34.671,125.916,34.688,125.977,34.728,125.989,34.713],[126.854,34.309,126.841,34.303,126.828,34.323,126.789,34.321,126.758,34.336,126.838,34.354,126.893,34.341,126.877,34.312,126.854,34.309],[126.234,35.047,126.175,35.068,126.159,35.094,126.178,35.106,126.236,35.098,126.219,35.077,126.255,35.056,126.261,35.025,126.243,35.027,126.234,35.047],[126.174,34.733,126.172,34.704,126.138,34.723,126.111,34.718,126.07,34.77,126.164,34.755,126.174,34.733],[126.614,37.255,126.614,37.233,126.539,37.198,126.56,37.239,126.543,37.285,126.577,37.288,126.578,37.271,126.614,37.255],[128.386,34.82,128.438,34.82,128.439,34.794,128.421,34.789,128.437,34.78,128.423,34.763,128.407,34.763,128.386,34.792,128.369,34.797,128.38,34.81,128.332,34.826,128.352,34.835,128.386,34.82],[126.079,34.823,126.067,34.851,126.113,34.853,126.123,34.879,126.152,34.871,126.14,34.858,126.142,34.833,126.119,34.824,126.116,34.803,126.096,34.799,126.079,34.823],[126.909,34.198,126.925,34.185,126.914,34.158,126.853,34.159,126.849,34.174,126.868,34.207,126.899,34.21,126.909,34.198],[126.599,34.169,126.614,34.153,126.582,34.157,126.537,34.126,126.507,34.139,126.515,34.169,126.533,34.179,126.599,34.169],[127.532,34.451,127.536,34.435,127.495,34.414,127.452,34.453,127.453,34.471,127.487,34.461,127.51,34.47,127.532,34.451],[127.092,34.345,127.097,34.338,127.065,34.34,127.074,34.334,127.039,34.313,127.046,34.335,126.991,34.356,127.025,34.381,127.046,34.358,127.077,34.359,127.092,34.345],[126.612,34.218,126.607,34.188,126.584,34.186,126.584,34.176,126.55,34.191,126.56,34.235,126.612,34.218],[126.1,34.597,126.099,34.559,126.058,34.533,126.035,34.534,126.054,34.549,126.031,34.556,126.065,34.564,126.081,34.581,126.06,34.621,126.1,34.597],[125.446,34.688,125.459,34.687,125.409,34.629,125.399,34.632,125.393,34.66,125.413,34.692,125.429,34.698,125.446,34.688],[127.783,34.507,127.792,34.492,127.771,34.488,127.708,34.534,127.748,34.551,127.783,34.507],[126.672,34.153,126.679,34.147,126.665,34.119,126.639,34.128,126.645,34.197,126.671,34.19,126.662,34.166,126.672,34.153],[126.1,37.228,126.089,37.226,126.105,37.268,126.159,37.232,126.122,37.211,126.1,37.228],[126.484,37.279,126.498,37.261,126.469,37.233,126.436,37.238,126.444,37.273,126.484,37.279],[126.169,34.792,126.164,34.77,126.146,34.762,126.093,34.788,126.149,34.808,126.169,34.792],[126.038,34.569,126.021,34.571,126.017,34.606,126.029,34.634,126.06,34.584,126.058,34.573,126.038,34.569],[126.089,34.308,126.089,34.29,126.069,34.279,126.022,34.296,126.033,34.315,126.089,34.308],[128.843,35.022,128.827,34.992,128.804,35.056,128.836,35.06,128.843,35.022],[128.295,34.64,128.282,34.62,128.236,34.61,128.238,34.626,128.225,34.633,128.24,34.652,128.271,34.632,128.295,34.64],[124.716,37.847,124.726,37.837,124.714,37.81,124.685,37.8,124.677,37.825,124.716,37.847],[128.24,34.836,128.261,34.815,128.238,34.797,128.206,34.816,128.227,34.839,128.24,34.836],[126.258,35.571,126.259,35.598,126.307,35.617,126.306,35.603,126.258,35.571],[125.128,34.049,125.092,34.072,125.102,34.096,125.136,34.059,125.128,34.049],[126.178,35.048,126.172,35.024,126.128,35.048,126.144,35.058,126.178,35.048],[127.309,34.02,127.323,34.006,127.296,34.014,127.28,34.057,127.296,34.061,127.309,34.02],[126.246,34.916,126.225,34.913,126.222,34.932,126.253,34.933,126.246,34.916],[125.688,37.679,125.706,37.672,125.688,37.652,125.679,37.67,125.688,37.679]],
+ "PRK":[[128.365,38.624,128.281,38.584,128.281,38.484,128.226,38.4,128.172,38.356,128.04,38.304,127.867,38.305,127.801,38.294,127.754,38.325,127.472,38.296,127.377,38.319,127.157,38.307,127.09,38.286,126.972,38.219,126.92,38.135,126.847,38.082,126.762,37.979,126.666,37.938,126.667,37.828,126.652,37.799,126.593,37.774,126.437,37.848,126.398,37.892,126.26,37.845,126.178,37.841,126.148,37.819,126.165,37.768,126.158,37.733,126.11,37.741,126.087,37.8,126.063,37.802,126.056,37.871,126.013,37.854,126.001,37.886,125.959,37.912,125.944,37.902,125.973,37.874,125.986,37.823,125.922,37.845,125.835,37.944,125.805,37.952,125.799,37.993,125.597,38.032,125.579,38.025,125.578,38.009,125.597,37.992,125.641,37.974,125.675,37.978,125.685,37.972,125.678,37.953,125.719,37.953,125.699,37.925,125.74,37.925,125.685,37.899,125.631,37.925,125.641,37.856,125.623,37.837,125.644,37.823,125.609,37.806,125.62,37.765,125.584,37.768,125.571,37.787,125.529,37.773,125.528,37.796,125.475,37.731,125.385,37.716,125.348,37.676,125.335,37.686,125.364,37.761,125.39,37.755,125.445,37.774,125.377,37.782,125.39,37.796,125.456,37.823,125.524,37.818,125.528,37.843,125.497,37.84,125.479,37.858,125.51,37.894,125.464,37.904,125.446,37.92,125.424,37.912,125.432,37.899,125.384,37.892,125.428,37.874,125.446,37.86,125.445,37.843,125.4,37.865,125.349,37.864,125.377,37.843,125.308,37.809,125.301,37.823,125.24,37.823,125.308,37.878,125.301,37.895,125.257,37.915,125.26,37.933,125.24,37.93,125.209,37.881,125.177,37.868,125.1,37.875,125.013,37.906,125.014,37.94,124.98,37.925,124.992,37.953,125.062,37.979,125.134,37.96,125.175,37.97,125.185,37.98,125.178,37.988,125.155,37.98,125.115,38.002,125.107,38.035,125.202,38.049,125.225,38.021,125.246,38.02,125.253,38.054,125.274,38.062,125.265,38.078,125.141,38.098,125.014,38.062,124.885,38.132,124.865,38.107,124.794,38.098,124.667,38.126,124.674,38.137,124.745,38.148,124.765,38.156,124.773,38.176,124.822,38.186,124.856,38.227,124.895,38.222,124.921,38.189,124.993,38.227,124.915,38.229,124.872,38.258,124.88,38.345,124.947,38.451,124.972,38.462,124.973,38.44,125.016,38.498,125.021,38.515,124.997,38.536,124.984,38.592,125.038,38.591,125.058,38.568,125.103,38.594,125.128,38.58,125.137,38.625,125.118,38.645,125.123,38.666,125.157,38.632,125.18,38.635,125.18,38.67,125.203,38.653,125.267,38.67,125.301,38.657,125.369,38.695,125.442,38.686,125.463,38.707,125.507,38.686,125.521,38.653,125.545,38.679,125.61,38.631,125.658,38.631,125.631,38.659,125.589,38.666,125.528,38.721,125.479,38.728,125.448,38.777,125.411,38.755,125.434,38.737,125.419,38.729,125.389,38.717,125.356,38.735,125.341,38.717,125.301,38.735,125.308,38.707,125.278,38.703,125.243,38.728,125.267,38.755,125.241,38.793,125.225,38.796,125.23,38.772,125.217,38.74,125.188,38.739,125.145,38.777,125.137,38.804,125.152,38.892,125.199,38.986,125.271,39.081,125.335,39.083,125.284,39.09,125.287,39.152,125.344,39.169,125.329,39.193,125.344,39.213,125.411,39.214,125.394,39.246,125.445,39.311,125.416,39.32,125.418,39.351,125.405,39.365,125.424,39.357,125.459,39.385,125.357,39.399,125.384,39.44,125.343,39.434,125.346,39.46,125.397,39.502,125.414,39.539,125.442,39.548,125.452,39.571,125.445,39.584,125.286,39.521,125.21,39.573,125.225,39.591,125.158,39.591,125.171,39.564,125.117,39.566,125.098,39.603,125.048,39.604,124.958,39.662,124.938,39.646,124.902,39.662,124.882,39.704,124.771,39.742,124.746,39.783,124.74,39.762,124.755,39.734,124.745,39.691,124.757,39.688,124.753,39.672,124.73,39.665,124.744,39.644,124.695,39.638,124.649,39.612,124.637,39.59,124.611,39.629,124.645,39.669,124.647,39.698,124.624,39.694,124.585,39.724,124.589,39.766,124.562,39.787,124.564,39.814,124.418,39.825,124.397,39.866,124.363,39.872,124.322,39.913,124.37,39.94,124.383,40.003,124.406,40.028,124.466,40.015,124.5,40.023,124.41,40.036,124.391,40.048,124.37,40.098,124.549,40.221,124.571,40.252,124.643,40.294,124.712,40.31,124.741,40.37,124.801,40.394,124.896,40.484,124.935,40.456,125.041,40.461,125.046,40.471,125.015,40.508,125.025,40.534,125.256,40.615,125.293,40.649,125.413,40.632,125.419,40.667,125.453,40.673,125.469,40.713,125.546,40.726,125.56,40.778,125.572,40.785,125.61,40.761,125.683,40.769,125.645,40.811,125.683,40.848,125.746,40.868,125.761,40.886,125.822,40.87,125.885,40.898,125.936,40.877,126.008,40.899,126.01,40.914,125.981,40.914,125.992,40.928,126.046,40.945,126.076,40.997,126.104,41.009,126.101,41.022,126.138,41.057,126.124,41.076,126.275,41.153,126.31,41.208,126.441,41.348,126.473,41.367,126.501,41.366,126.488,41.344,126.522,41.352,126.501,41.434,126.577,41.562,126.567,41.614,126.618,41.666,126.669,41.667,126.728,41.701,126.679,41.736,126.727,41.737,126.789,41.696,126.809,41.73,126.865,41.747,126.887,41.785,126.93,41.801,126.946,41.766,126.981,41.763,127.043,41.733,127.077,41.681,127.049,41.678,127.059,41.643,127.105,41.626,127.097,41.612,127.18,41.585,127.137,41.569,127.105,41.537,127.135,41.522,127.156,41.531,127.18,41.517,127.207,41.546,127.245,41.528,127.281,41.531,127.29,41.519,127.269,41.505,127.305,41.495,127.379,41.499,127.427,41.483,127.474,41.499,127.526,41.484,127.543,41.491,127.545,41.469,127.559,41.458,127.638,41.43,127.663,41.447,127.81,41.444,127.849,41.431,127.881,41.461,127.944,41.471,127.974,41.45,128.001,41.471,128.012,41.46,128.015,41.413,128.051,41.421,128.047,41.399,128.064,41.388,128.104,41.4,128.118,41.393,128.104,41.379,128.146,41.376,128.186,41.404,128.288,41.545,128.303,41.583,128.251,41.66,128.159,41.712,128.091,41.842,128.058,41.85,128.048,41.864,128.02,41.965,128.035,41.994,128.262,42.033,128.364,42.026,128.408,42.008,128.502,41.996,128.544,42.008,128.564,42.001,128.608,42.03,128.709,42.03,128.721,42.048,128.903,42.026,128.94,42.035,128.964,42.089,129.027,42.102,129.063,42.136,129.065,42.154,129.088,42.143,129.12,42.149,129.211,42.22,129.209,42.235,129.181,42.243,129.228,42.298,129.194,42.318,129.236,42.324,129.242,42.339,129.228,42.359,129.236,42.374,129.304,42.39,129.327,42.427,129.338,42.414,129.352,42.421,129.34,42.445,129.386,42.428,129.434,42.441,129.535,42.37,129.554,42.377,129.563,42.404,129.588,42.411,129.592,42.448,129.703,42.442,129.729,42.476,129.737,42.585,129.763,42.606,129.742,42.629,129.777,42.647,129.772,42.662,129.788,42.677,129.758,42.704,129.757,42.735,129.847,42.928,129.852,42.962,129.907,42.976,129.88,42.996,129.934,43.008,129.981,42.967,130.008,42.961,130.121,42.982,130.13,42.959,130.099,42.922,130.14,42.907,130.239,42.902,130.256,42.867,130.243,42.743,130.263,42.709,130.325,42.65,130.393,42.606,130.428,42.599,130.431,42.562,130.453,42.549,130.468,42.555,130.471,42.57,130.455,42.585,130.468,42.6,130.501,42.611,130.517,42.599,130.531,42.53,130.576,42.446,130.646,42.401,130.663,42.321,130.7,42.295,130.598,42.263,130.595,42.298,130.51,42.336,130.466,42.335,130.469,42.322,130.44,42.309,130.407,42.325,130.406,42.307,130.384,42.291,130.386,42.271,130.406,42.261,130.401,42.242,130.368,42.256,130.361,42.244,130.37,42.232,130.307,42.183,130.316,42.219,130.294,42.237,130.202,42.174,130.199,42.101,130.174,42.099,130.159,42.073,130.12,42.09,130.073,42.078,130.034,41.996,130.015,42.014,129.982,41.983,130.003,41.962,129.975,41.942,129.965,41.899,129.954,41.892,129.914,41.911,129.897,41.904,129.885,41.824,129.852,41.765,129.843,41.759,129.813,41.778,129.775,41.759,129.741,41.684,129.691,41.65,129.669,41.576,129.649,41.549,129.661,41.526,129.659,41.465,129.715,41.42,129.736,41.421,129.758,41.393,129.806,41.376,129.759,41.293,129.712,41.123,129.728,41.085,129.72,41.056,129.728,40.979,129.765,40.944,129.717,40.835,129.698,40.846,129.572,40.84,129.554,40.829,129.551,40.81,129.518,40.795,129.427,40.781,129.352,40.745,129.303,40.674,129.27,40.708,129.233,40.706,129.206,40.676,129.175,40.604,129.173,40.569,129.078,40.473,128.976,40.46,128.861,40.372,128.752,40.335,128.688,40.331,128.67,40.311,128.655,40.32,128.636,40.313,128.619,40.297,128.616,40.271,128.657,40.257,128.668,40.24,128.665,40.201,128.629,40.18,128.589,40.187,128.543,40.167,128.528,40.143,128.48,40.135,128.435,40.104,128.365,40.097,128.338,40.067,128.328,40.028,128.302,40.033,128.263,40.077,128.228,40.056,128.234,40.029,128.155,40.016,128.007,40.045,127.998,40.02,127.964,40.004,127.94,39.975,127.907,39.984,127.875,39.893,127.782,39.885,127.794,39.866,127.696,39.848,127.663,39.807,127.624,39.831,127.521,39.747,127.504,39.716,127.512,39.649,127.553,39.637,127.575,39.595,127.537,39.552,127.52,39.51,127.562,39.316,127.543,39.302,127.522,39.316,127.542,39.371,127.495,39.433,127.483,39.437,127.426,39.393,127.378,39.379,127.426,39.357,127.468,39.364,127.473,39.348,127.426,39.33,127.392,39.342,127.398,39.324,127.372,39.24,127.393,39.202,127.452,39.166,127.472,39.168,127.473,39.193,127.491,39.195,127.512,39.156,127.532,39.146,127.607,39.152,127.676,39.118,127.759,39.117,127.889,38.961,127.914,38.964,127.926,38.934,127.962,38.918,128.015,38.858,128.091,38.844,128.21,38.728,128.283,38.755,128.36,38.679,128.365,38.624],[124.927,39.605,124.91,39.594,124.934,39.551,124.819,39.495,124.857,39.528,124.843,39.538,124.857,39.544,124.854,39.574,124.871,39.581,124.88,39.612,124.927,39.605],[124.883,38.529,124.904,38.494,124.822,38.522,124.799,38.508,124.79,38.517,124.794,38.534,124.844,38.555,124.883,38.529],[125.329,37.767,125.338,37.769,125.296,37.728,125.247,37.7,125.221,37.704,125.25,37.732,125.275,37.734,125.279,37.749,125.329,37.767],[124.687,39.545,124.596,39.538,124.631,39.565,124.674,39.571,124.698,39.563,124.687,39.545],[124.215,39.807,124.23,39.821,124.243,39.805,124.223,39.792,124.212,39.795,124.215,39.807],[124.596,39.43,124.593,39.447,124.613,39.457,124.619,39.433,124.596,39.43],[124.688,39.527,124.708,39.53,124.698,39.503,124.68,39.508,124.688,39.527],[125.148,37.786,125.141,37.8,125.191,37.815,125.148,37.786],[125.03,37.836,125.042,37.817,124.998,37.808,125.012,37.822,125.028,37.819,125.03,37.836]],
+ "CHN":[[123.9,43.35,131.2,43.35,131.2,43.235,131.169,43.202,131.184,43.121,131.078,43.032,131.103,42.91,131.024,42.896,130.992,42.849,130.77,42.866,130.735,42.824,130.586,42.817,130.407,42.735,130.38,42.697,130.404,42.678,130.504,42.678,130.572,42.622,130.585,42.569,130.531,42.53,130.501,42.611,130.455,42.585,130.471,42.57,130.453,42.549,130.431,42.562,130.428,42.599,130.325,42.65,130.263,42.709,130.243,42.743,130.256,42.867,130.239,42.902,130.099,42.922,130.13,42.959,130.121,42.982,129.996,42.962,129.909,43.008,129.88,42.996,129.907,42.976,129.852,42.962,129.761,42.746,129.758,42.704,129.788,42.677,129.777,42.647,129.742,42.629,129.763,42.606,129.737,42.585,129.729,42.476,129.703,42.442,129.592,42.448,129.588,42.411,129.535,42.37,129.434,42.441,129.386,42.428,129.34,42.445,129.352,42.421,129.327,42.427,129.304,42.39,129.236,42.374,129.236,42.324,129.194,42.318,129.228,42.298,129.181,42.243,129.211,42.22,129.12,42.149,129.065,42.154,129.027,42.102,128.964,42.089,128.94,42.035,128.721,42.048,128.709,42.03,128.608,42.03,128.564,42.001,128.502,41.996,128.262,42.033,128.035,41.994,128.02,41.965,128.048,41.864,128.091,41.842,128.159,41.712,128.251,41.66,128.303,41.583,128.186,41.404,128.146,41.376,128.104,41.379,128.118,41.393,128.104,41.4,128.064,41.388,128.051,41.421,128.015,41.413,128.001,41.471,127.974,41.45,127.944,41.471,127.881,41.461,127.849,41.431,127.663,41.447,127.638,41.43,127.559,41.458,127.543,41.491,127.305,41.495,127.269,41.505,127.29,41.519,127.281,41.531,127.207,41.546,127.18,41.517,127.135,41.522,127.105,41.537,127.18,41.585,127.059,41.643,127.049,41.678,127.077,41.681,127.043,41.733,126.946,41.766,126.93,41.801,126.887,41.785,126.865,41.747,126.809,41.73,126.789,41.696,126.727,41.737,126.679,41.736,126.728,41.701,126.669,41.667,126.618,41.666,126.567,41.614,126.577,41.562,126.501,41.434,126.522,41.352,126.488,41.344,126.501,41.366,126.473,41.367,126.441,41.348,126.275,41.153,126.124,41.076,126.138,41.057,126.104,41.009,126.076,40.997,126.046,40.945,125.981,40.914,126.01,40.914,126.008,40.899,125.936,40.877,125.885,40.898,125.822,40.87,125.761,40.886,125.645,40.811,125.683,40.769,125.61,40.761,125.572,40.785,125.546,40.726,125.469,40.713,125.453,40.673,125.419,40.667,125.413,40.632,125.293,40.649,125.256,40.615,125.025,40.534,125.015,40.508,125.041,40.461,124.935,40.456,124.896,40.484,124.801,40.394,124.741,40.37,124.712,40.31,124.571,40.252,124.358,40.089,124.361,40.011,124.294,39.934,124.118,39.833,124.088,39.852,123.986,39.81,123.942,39.841,123.9,39.824,123.9,43.35]],
+ "JPN":[[131.2,33.0,130.427,33.0,130.421,33.088,130.379,33.108,130.365,33.14,130.29,33.15,130.241,33.188,130.151,33.112,130.128,33.121,130.198,33.0,129.651,33.0,129.682,33.094,129.72,33.079,129.735,33.047,129.76,33.048,129.738,33.0,129.766,33.018,129.807,33.0,129.947,33.0,129.881,33.063,129.824,33.043,129.798,33.077,129.775,33.058,129.746,33.066,129.733,33.102,129.749,33.098,129.759,33.139,129.729,33.122,129.723,33.158,129.71,33.163,129.704,33.112,129.667,33.101,129.662,33.127,129.687,33.142,129.653,33.19,129.552,33.226,129.565,33.272,129.591,33.283,129.571,33.321,129.58,33.371,129.644,33.362,129.673,33.399,129.677,33.362,129.701,33.353,129.744,33.364,129.807,33.348,129.82,33.305,129.852,33.28,129.841,33.316,129.869,33.397,129.787,33.455,129.818,33.484,129.849,33.442,129.871,33.443,129.837,33.513,129.853,33.553,129.942,33.532,129.961,33.513,129.941,33.48,130.017,33.446,130.055,33.495,130.168,33.534,130.174,33.547,130.13,33.54,130.093,33.573,130.157,33.607,130.16,33.63,130.198,33.634,130.208,33.665,130.237,33.644,130.231,33.619,130.272,33.612,130.265,33.589,130.29,33.574,130.315,33.597,130.391,33.605,130.399,33.669,130.349,33.641,130.289,33.682,130.345,33.662,130.445,33.718,130.47,33.763,130.45,33.802,130.489,33.855,130.508,33.849,130.548,33.881,130.633,33.882,130.684,33.934,130.756,33.944,130.828,33.94,130.821,33.92,130.861,33.926,130.881,33.896,130.914,33.891,130.949,33.938,131.007,33.966,131.019,33.956,130.993,33.898,131.0,33.874,130.985,33.874,130.962,33.816,131.007,33.813,131.01,33.746,131.081,33.635,131.2,33.613,131.2,33.0],[131.2,33.942,131.178,33.93,131.166,33.977,131.103,34.03,131.036,34.048,130.916,33.914,130.879,33.938,130.899,33.95,130.917,34.011,130.913,34.053,130.878,34.068,130.862,34.113,130.923,34.184,130.872,34.279,130.9,34.355,130.942,34.351,131.034,34.382,130.934,34.396,130.976,34.439,131.01,34.41,131.075,34.425,131.134,34.412,131.141,34.378,131.173,34.368,131.192,34.394,131.171,34.43,131.2,34.427,131.2,33.942],[129.453,34.619,129.478,34.597,129.464,34.554,129.379,34.453,129.384,34.424,129.362,34.405,129.359,34.391,129.393,34.411,129.401,34.338,129.344,34.3,129.305,34.325,129.345,34.327,129.347,34.356,129.305,34.343,129.309,34.384,129.286,34.344,129.229,34.356,129.272,34.376,129.269,34.433,129.311,34.461,129.276,34.462,129.326,34.535,129.289,34.57,129.323,34.648,129.378,34.645,129.426,34.678,129.423,34.695,129.465,34.701,129.488,34.676,129.469,34.653,129.488,34.636,129.453,34.619],[129.313,34.28,129.317,34.294,129.347,34.287,129.318,34.258,129.325,34.229,129.297,34.219,129.277,34.129,129.22,34.089,129.19,34.115,129.172,34.107,129.207,34.329,129.228,34.321,129.224,34.293,129.28,34.323,129.313,34.28],[129.556,33.411,129.562,33.366,129.493,33.245,129.413,33.178,129.343,33.18,129.35,33.213,129.385,33.183,129.407,33.194,129.378,33.215,129.394,33.24,129.417,33.237,129.406,33.275,129.437,33.297,129.443,33.348,129.495,33.358,129.508,33.382,129.523,33.368,129.539,33.379,129.525,33.405,129.556,33.411],[129.776,33.773,129.8,33.751,129.735,33.737,129.721,33.698,129.677,33.729,129.681,33.744,129.657,33.743,129.647,33.773,129.687,33.759,129.66,33.784,129.657,33.815,129.678,33.815,129.689,33.871,129.767,33.845,129.767,33.802,129.797,33.786,129.776,33.773],[129.154,33.0,129.173,33.0,129.043,33.0,129.049,33.04,129.084,33.023,129.108,33.167,129.124,33.109,129.098,33.0,129.154,33.0],[129.136,33.3,129.15,33.269,129.127,33.248,129.075,33.26,129.136,33.3],[129.556,33.494,129.576,33.488,129.503,33.474,129.542,33.507,129.556,33.494]],
+ "RUS":[[131.2,43.35,131.2,42.558,131.167,42.576,131.181,42.605,131.127,42.617,131.12,42.667,131.087,42.64,130.995,42.641,130.89,42.6,130.815,42.634,130.889,42.639,130.932,42.618,130.95,42.653,130.787,42.654,130.837,42.692,130.745,42.681,130.721,42.7,130.657,42.664,130.661,42.643,130.733,42.616,130.73,42.579,130.774,42.597,130.873,42.528,130.843,42.52,130.839,42.472,130.787,42.462,130.7,42.295,130.663,42.321,130.646,42.401,130.587,42.432,130.531,42.53,130.585,42.569,130.572,42.622,130.504,42.678,130.404,42.678,130.38,42.697,130.407,42.735,130.586,42.817,130.735,42.824,130.77,42.866,130.794,42.869,130.856,42.85,130.992,42.849,131.024,42.896,131.103,42.91,131.075,43.02,131.184,43.121,131.167,43.182,131.2,43.235,131.2,43.35]],
+};
+</script>
+<script>// ═══════ geo.js ═══════
+// ── 지형·지명 데이터 (한반도 · 실제 좌표) ────────────────────────────
+const BBOX={lon0:123.9,lat0:33.0,lon1:131.2,lat1:43.35};
+const COSLAT=Math.cos(38.2*Math.PI/180);
+
+// 산맥 능선: [lon,lat,고도m] 점들 + 폭(도) + 세기
+const RIDGES=[
+  // 함경산맥 (동해안을 따라 남서로)
+  {w:0.30,p:[[130.40,42.45,1500],[130.05,42.05,1700],[129.75,41.65,2100],[129.45,41.25,2200],[129.15,40.90,2000],[128.95,40.55,1800],[128.80,40.20,1650]]},
+  // 마천령산맥
+  {w:0.26,p:[[129.35,42.00,1600],[129.05,41.70,1500],[128.75,41.40,1450],[128.55,41.05,1400]]},
+  // 낭림산맥
+  {w:0.34,p:[[128.55,41.85,2000],[128.20,41.45,1900],[127.85,41.05,1750],[127.55,40.65,1600],[127.30,40.25,1450]]},
+  // 개마고원 (넓은 고원)
+  {w:0.55,p:[[127.55,41.75,1500],[126.90,41.55,1600],[126.40,41.20,1450],[126.15,40.80,1300]]},
+  // 묘향산맥
+  {w:0.28,p:[[127.00,40.75,1500],[126.70,40.35,1750],[126.40,39.95,1900],[126.15,39.60,1400],[125.95,39.25,1100]]},
+  // 언진산맥
+  {w:0.26,p:[[127.10,39.65,1300],[126.80,39.30,1150],[126.45,39.00,1000],[126.15,38.70,850]]},
+  // 아호비령 · 마식령
+  {w:0.22,p:[[127.30,38.95,1150],[127.00,38.70,1050],[126.70,38.50,900]]},
+  // 태백산맥 (설악~태백~소백)
+  {w:0.30,p:[[128.50,38.65,1500],[128.45,38.34,1600],[128.46,38.12,1708],[128.55,37.80,1400],[128.70,37.45,1250],[128.85,37.10,1567],[128.95,36.75,1150],[129.00,36.40,1050],[129.00,36.00,950],[128.95,35.60,800],[128.90,35.25,700]]},
+  // 소백산맥 (태백에서 지리산으로)
+  {w:0.28,p:[[128.50,37.00,1350],[128.48,36.95,1439],[128.30,36.55,1200],[128.10,36.20,1250],[127.90,35.85,1400],[127.75,35.55,1650],[127.73,35.34,1915]]},
+  // 차령산맥
+  {w:0.24,p:[[127.35,37.10,750],[127.05,36.90,650],[126.75,36.70,550],[126.45,36.55,450]]},
+  // 노령산맥
+  {w:0.22,p:[[127.30,36.25,850],[127.00,35.95,750],[126.70,35.65,600]]},
+  // 광주산맥 (서울 북동)
+  {w:0.20,p:[[127.85,37.95,900],[127.60,37.75,800],[127.40,37.55,650]]},
+  // 한라산
+  {w:0.22,p:[[126.55,33.40,1500],[126.53,33.36,1947]]},
+];
+// 개별 봉우리
+const PEAKS=[
+  [128.055,42.003,2744],  // 백두산
+  [126.331,40.018,1909],  // 묘향산
+  [129.15,41.35,2541],    // 관모봉
+  [128.46,38.12,1708],    // 설악산
+  [128.10,38.62,1638],    // 금강산
+  [128.916,37.10,1567],   // 태백산
+  [128.485,36.96,1439],   // 소백산
+  [127.730,35.34,1915],   // 지리산
+  [126.533,33.362,1947],  // 한라산
+  [127.50,40.60,2184],    // 낭림산
+];
+
+// 강: [lon,lat]
+const RIVERS=[
+  {n:'압록강',w:3.4,p:[[128.06,42.00],[127.85,41.93],[127.55,41.75],[127.25,41.52],[126.95,41.38],[126.60,41.30],[126.25,41.05],[125.90,40.85],[125.55,40.62],[125.15,40.38],[124.75,40.22],[124.45,40.12],[124.30,39.98]]},
+  {n:'두만강',w:3.0,p:[[128.35,42.00],[128.62,42.22],[128.95,42.30],[129.30,42.38],[129.65,42.45],[130.00,42.52],[130.35,42.58],[130.60,42.42],[130.62,42.25]]},
+  {n:'대동강',w:2.2,p:[[126.75,39.30],[126.55,39.10],[126.30,38.98],[126.05,38.92],[125.85,38.86],[125.72,38.80],[125.55,38.72],[125.30,38.68],[125.10,38.62]]},
+  {n:'청천강',w:1.9,p:[[126.85,40.30],[126.55,40.12],[126.25,40.00],[125.95,39.85],[125.60,39.68],[125.30,39.55]]},
+  {n:'한강',w:2.4,p:[[128.42,37.32],[128.05,37.38],[127.78,37.42],[127.50,37.48],[127.22,37.52],[126.95,37.58],[126.78,37.68],[126.62,37.76]]},
+  {n:'임진강',w:1.7,p:[[127.55,38.42],[127.35,38.25],[127.15,38.10],[126.95,37.98],[126.75,37.90]]},
+  {n:'낙동강',w:2.6,p:[[128.72,36.95],[128.62,36.65],[128.55,36.35],[128.48,36.02],[128.42,35.72],[128.35,35.42],[128.45,35.22],[128.70,35.12],[128.95,35.10]]},
+  {n:'금강',w:1.6,p:[[127.55,36.35],[127.28,36.22],[127.02,36.12],[126.75,36.02],[126.50,36.05]]},
+  {n:'섬진강',w:1.4,p:[[127.35,35.55],[127.25,35.30],[127.15,35.05],[127.05,34.85]]},
+  {n:'영산강',w:1.3,p:[[126.85,35.15],[126.70,35.00],[126.55,34.90],[126.45,34.80]]},
+];
+
+// 지역(거점) 7개 — 실제 위경도
+const CITIES=[
+  {id:'seoul',  name:'서울',    lon:126.978, lat:37.5665, tz:[0,0],dir:'r', def:1.20, start:2600},
+  {id:'incheon',name:'인천',    lon:126.705, lat:37.4563, tz:[0,0],dir:'l', def:1.05, start: 900},
+  {id:'pyeongtaek',name:'평택', lon:127.113, lat:36.992,  tz:[0,0],dir:'d', def:1.10, start:1100},
+  {id:'chuncheon',name:'춘천',  lon:127.730, lat:37.8813, tz:[0,0],dir:'r', def:1.10, start:1200},
+  {id:'busan',  name:'부산',    lon:129.076, lat:35.1796, tz:[0,0],dir:'l', def:1.20, start:1800},
+  {id:'pyongyang',name:'평양',  lon:125.762, lat:39.0392, tz:[0,0],dir:'u', def:1.15, start:4800},
+  {id:'hamgyong',name:'함경북도',lon:129.776, lat:41.7956, tz:[0,0],dir:'l', def:1.15, start:2600},
+];
+// 지도 위 작은 지명 (장식)
+const TOWNS=[
+  ['개성',126.55,37.97],['원산',127.45,39.15],['함흥',127.53,39.92],['신의주',124.40,40.10],
+  ['해주',125.71,38.04],['강릉',128.90,37.75],['대구',128.60,35.87],['광주',126.85,35.16],
+  ['목포',126.39,34.81],['전주',127.15,35.82],['청주',127.49,36.64],['수원',127.03,37.26],
+  ['제주',126.53,33.50],['포항',129.36,36.02],['안동',128.73,36.57],['속초',128.59,38.21],
+  ['단둥',124.35,40.13],['훈춘',130.36,42.87],['울릉도',130.90,37.50]
+];
+const SEAS=[['서해',125.35,36.0],['동해',129.75,37.2],['대한해협',128.65,34.15],['황해',124.9,38.35]];
+
+// ═══════ relief.js ═══════
+// ── 고도장(hillshade) ────────────────────────────────────────────
+// 실제 산맥 능선 좌표 → 가우시안 산릉 적분 + 프랙탈 잡음 → 북서 광원 사면 음영
+function hash2(x,y){
+  const n=Math.sin(x*127.1+y*311.7)*43758.5453;
+  return n-Math.floor(n);
+}
+function vnoise(x,y){
+  const xi=Math.floor(x), yi=Math.floor(y);
+  const xf=x-xi, yf=y-yi;
+  const u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf);
+  const a=hash2(xi,yi), b=hash2(xi+1,yi), c=hash2(xi,yi+1), d=hash2(xi+1,yi+1);
+  return a*(1-u)*(1-v)+b*u*(1-v)+c*(1-u)*v+d*u*v;
+}
+function fbm(x,y,oct){
+  let s=0,a=0.5,f=1,n=0;
+  for(let i=0;i<oct;i++){ s+=a*vnoise(x*f,y*f); n+=a; f*=2.03; a*=0.52; }
+  return s/n;
+}
+
+function buildRelief(W,H){
+  const GW=Math.min(460,Math.max(240,Math.round(W*0.62)));
+  const GH=Math.round(GW/MAP_ASPECT);
+  const sx=lon=>((lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0))*GW;
+  const sy=lat=>((BBOX.lat1-lat)/(BBOX.lat1-BBOX.lat0))*GH;
+  const sDeg=deg=>(deg/(BBOX.lat1-BBOX.lat0))*GH;
+  const hgt=new Float32Array(GW*GH);
+  const ridgeMask=new Float32Array(GW*GH);
+
+  function splatSeg(lon0,lat0,lon1,lat1,h0,h1,radDeg,amp,isRidge){
+    const rad=Math.max(1.5,sDeg(radDeg));
+    const x0=sx(lon0),y0=sy(lat0),x1=sx(lon1),y1=sy(lat1);
+    const bx0=Math.max(0,Math.floor(Math.min(x0,x1)-rad*2.0)), bx1=Math.min(GW-1,Math.ceil(Math.max(x0,x1)+rad*2.0));
+    const by0=Math.max(0,Math.floor(Math.min(y0,y1)-rad*2.0)), by1=Math.min(GH-1,Math.ceil(Math.max(y0,y1)+rad*2.0));
+    const dx=x1-x0, dy=y1-y0, L2=dx*dx+dy*dy||1e-6;
+    for(let y=by0;y<=by1;y++){
+      for(let x=bx0;x<=bx1;x++){
+        let t=((x-x0)*dx+(y-y0)*dy)/L2; t=t<0?0:t>1?1:t;
+        const d=Math.hypot(x-(x0+dx*t),y-(y0+dy*t))/rad;
+        if(d>2.0) continue;
+        const h=(h0+(h1-h0)*t)/2744*amp;
+        const v=h*Math.exp(-d*d*0.95);
+        const i=y*GW+x;
+        if(v>hgt[i]) hgt[i]=v;
+        if(isRidge){ const m=Math.exp(-d*d*0.45); if(m>ridgeMask[i]) ridgeMask[i]=m; }
+      }
+    }
+  }
+
+  let seed=17; const rnd=()=>{seed=(seed*48271)%2147483647; return seed/2147483647;};
+
+  // 능선 (좌표를 잡음으로 흔들어 유기적인 산줄기)
+  for(const R of RIDGES){
+    const p=R.p;
+    for(let i=0;i<p.length-1;i++){
+      const a=p[i], b=p[i+1];
+      const steps=Math.max(2,Math.round(Math.hypot((b[0]-a[0])*0.79,b[1]-a[1])/0.05));
+      for(let s2=0;s2<steps;s2++){
+        const t0=s2/steps, t1=(s2+1)/steps;
+        const w0=(0.55+0.9*Math.exp(-Math.pow((t0-0.5)*3.2,2)));
+        const jx=()=>(rnd()-0.5)*0.020;
+        splatSeg(a[0]+(b[0]-a[0])*t0+jx(), a[1]+(b[1]-a[1])*t0+jx(),
+                 a[0]+(b[0]-a[0])*t1+jx(), a[1]+(b[1]-a[1])*t1+jx(),
+                 a[2]+(b[2]-a[2])*t0, a[2]+(b[2]-a[2])*t1, R.w*w0, 1.0, true);
+      }
+    }
+    // 곁가지
+    for(let i=0;i<p.length-1;i++){
+      const a=p[i], b=p[i+1];
+      const n=Math.max(1,Math.round(Math.hypot((b[0]-a[0])*0.79,b[1]-a[1])/0.20));
+      for(let k=0;k<n;k++){
+        const t=(k+0.35+0.3*rnd())/n;
+        const lon=a[0]+(b[0]-a[0])*t, lat=a[1]+(b[1]-a[1])*t;
+        const base=a[2]+(b[2]-a[2])*t;
+        const ang=(i%2?1:-1)*(0.55+1.05*rnd())+(rnd()-0.5)*0.35;
+        const len=0.10+0.26*rnd();
+        splatSeg(lon,lat,lon+Math.cos(ang)*len*0.79,lat+Math.sin(ang)*len*0.85,
+                 base*0.90,base*(0.28+0.34*rnd()),R.w*0.42,0.92,false);
+      }
+    }
+  }
+  for(const [lon,lat,e] of PEAKS) splatSeg(lon,lat,lon,lat,e,e,0.20,1.0,true);
+
+  // 잡음: 산지에 거친 골짜기, 평지에 잔물결
+  for(let y=0;y<GH;y++){
+    for(let x=0;x<GW;x++){
+      const i=y*GW+x;
+      const u=x/GW*7.3, v=y/GH*10.35;
+      const n1=fbm(u*9.0,v*9.0,5), n2=fbm(u*26.0+5.3,v*26.0-1.7,4);
+      const m=ridgeMask[i];
+      const base=hgt[i];
+      const rough=(n1-0.5)*0.30+m*(n1-0.5)*0.55+(n2-0.5)*(0.05+0.22*m);
+      hgt[i]=Math.max(0,base*(1+rough*0.9)+(n2-0.5)*0.012);
+    }
+  }
+
+  // 색 + 음영
+  const hc=document.createElement('canvas'); hc.width=GW; hc.height=GH;
+  const hg=hc.getContext('2d');
+  const out=hg.createImageData(GW,GH); const o=out.data;
+  const Lx=-0.48, Ly=-0.58, Lz=0.66, str=58.0;
+  const ramp=[
+    [0.000, 96, 138, 68], [0.030, 88, 130, 64], [0.070, 80, 122, 58],
+    [0.120, 70, 112, 54], [0.190, 62, 102, 50], [0.280, 56, 94, 48],
+    [0.380, 56, 88, 46], [0.480, 62, 86, 48], [0.580, 74, 90, 54],
+    [0.680, 94, 100, 66], [0.780, 128, 126, 96], [0.870, 172, 168, 146],
+    [0.940, 214, 212, 200], [1.000, 244, 248, 248]
+  ];
+  function rampColor(t){
+    for(let i=0;i<ramp.length-1;i++){
+      if(t<=ramp[i+1][0]){
+        const k=(t-ramp[i][0])/(ramp[i+1][0]-ramp[i][0]);
+        return [ramp[i][1]+(ramp[i+1][1]-ramp[i][1])*k,
+                ramp[i][2]+(ramp[i+1][2]-ramp[i][2])*k,
+                ramp[i][3]+(ramp[i+1][3]-ramp[i][3])*k];
+      }
+    }
+    return [244,248,248];
+  }
+  // 평야는 남쪽이 더 밝은 논빛
+  function greenBoost(lat){ return Math.max(0,Math.min(1,(38.6-lat)/5.0)); }
+  const blur=new Float32Array(GW*GH);
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){
+    let sum=0,c=0;
+    for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){
+      const xx=x+dx,yy=y+dy; if(xx<0||yy<0||xx>=GW||yy>=GH) continue;
+      sum+=hgt[yy*GW+xx]; c++;
+    }
+    blur[y*GW+x]=sum/c;
+  }
+  for(let y=0;y<GH;y++){
+    for(let x=0;x<GW;x++){
+      const i=y*GW+x;
+      const h0=hgt[i];
+      const hl=hgt[y*GW+Math.max(0,x-1)], hr=hgt[y*GW+Math.min(GW-1,x+1)];
+      const hu=hgt[Math.max(0,y-1)*GW+x], hd=hgt[Math.min(GH-1,y+1)*GW+x];
+      let nx=-(hr-hl)*str, ny=-(hd-hu)*str, nz=1;
+      const nl=Math.hypot(nx,ny,nz); nx/=nl; ny/=nl; nz/=nl;
+      let shade=nx*Lx+ny*Ly+nz*Lz;
+      shade=Math.max(0.50,Math.min(1.42,shade*1.62+0.40));
+      const ao=Math.max(0.62,Math.min(1.12,1.0+(h0-blur[i])*26.0));
+      shade*=ao;
+      const t=Math.min(1,h0*1.05);
+      const c=rampColor(t);
+      const lat=BBOX.lat1-(y/GH)*(BBOX.lat1-BBOX.lat0);
+      const gb=greenBoost(lat)*0.16*(1-t);
+      o[i*4]  =Math.min(255,c[0]*shade*(0.94+gb*0.8));
+      o[i*4+1]=Math.min(255,c[1]*shade*(1+gb*0.5));
+      o[i*4+2]=Math.min(255,c[2]*shade*(0.96+gb*0.2));
+      o[i*4+3]=255;
+    }
+  }
+  hg.putImageData(out,0,0);
+  return hc;
+}
+
+// ═══════ terrain.js ═══════
+// ── 지형 렌더러 ───────────────────────────────────────────────────
+const MAP_ASPECT=(BBOX.lon1-BBOX.lon0)*COSLAT/(BBOX.lat1-BBOX.lat0); // 0.5545
+
+function makeProjector(W,H){
+  return {
+    x:(lon)=>((lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0))*W,
+    y:(lat)=>((BBOX.lat1-lat)/(BBOX.lat1-BBOX.lat0))*H,
+    s:(deg)=> (deg/(BBOX.lat1-BBOX.lat0))*H
+  };
+}
+
+function ringPath(ring,sx,sy){
+  const p=new Path2D();
+  for(let i=0;i<ring.length;i+=2){
+    const X=sx(ring[i]), Y=sy(ring[i+1]);
+    if(i===0)p.moveTo(X,Y); else p.lineTo(X,Y);
+  }
+  p.closePath();
+  return p;
+}
+function landPaths(W,H){
+  const sx=lon=>((lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0))*W;
+  const sy=lat=>((BBOX.lat1-lat)/(BBOX.lat1-BBOX.lat0))*H;
+  const all=new Path2D(), korea=new Path2D();
+  for(const k in LAND){
+    for(const r of LAND[k]){
+      const p=ringPath(r,sx,sy);
+      all.addPath(p);
+      if(k==='KOR'||k==='PRK') korea.addPath(p);
+    }
+  }
+  return {all,korea};
+}
+
+// ── 나무 ─────────────────────────────────────────────────────────
+function drawTree(g,x,y,s,dark){
+  g.fillStyle=dark?'rgba(18,40,24,0.85)':'rgba(30,66,34,0.92)';
+  g.beginPath();
+  g.moveTo(x,y-s*1.25);
+  g.lineTo(x+s*0.95,y+s*0.55);
+  g.lineTo(x-s*0.95,y+s*0.55);
+  g.closePath(); g.fill();
+  if(!dark){
+    g.fillStyle='rgba(86,132,58,0.85)';
+    g.beginPath();
+    g.moveTo(x,y-s*1.05);
+    g.lineTo(x+s*0.42,y+s*0.30);
+    g.lineTo(x-s*0.55,y+s*0.30);
+    g.closePath(); g.fill();
+  }
+}
+
+// ── 지형 타일 전체 빌드 ──────────────────────────────────────────
+function buildTerrain(W,H){
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const g=cv.getContext('2d');
+  const P=makeProjector(W,H);
+  const paths=landPaths(W,H);
+
+  // 1. 바다
+  const sg=g.createLinearGradient(0,0,W*0.25,H);
+  sg.addColorStop(0,'#04101c'); sg.addColorStop(0.42,'#071a2b'); sg.addColorStop(1,'#0a2434');
+  g.fillStyle=sg; g.fillRect(0,0,W,H);
+  // 바다 결 (정적인 옅은 물마루)
+  g.save(); g.globalCompositeOperation='lighter';
+  for(let i=0;i<420;i++){
+    const x=(i*97.13)%W, y=(i*211.7)%H;
+    const r=6+((i*37)%80);
+    const gr=g.createRadialGradient(x,y,0,x,y,r);
+    gr.addColorStop(0,'rgba(40,110,150,0.045)'); gr.addColorStop(1,'rgba(40,110,150,0)');
+    g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,7); g.fill();
+  }
+  g.restore();
+
+  // 2. 연안 수심 띠
+  //    (땅의 그림자를 먼저 깔아 육지가 바다 위에 떠 보이게)
+  g.save();
+  g.shadowColor='rgba(0,0,0,0.55)'; g.shadowBlur=Math.max(10,W*0.030); g.shadowOffsetX=0; g.shadowOffsetY=Math.max(3,W*0.010);
+  g.fillStyle='rgba(0,0,0,0.5)'; g.fill(paths.all);
+  g.restore();
+  g.save();
+  const bands=[[Math.max(24,W*0.075),'rgba(52,150,186,0.055)'],[Math.max(14,W*0.042),'rgba(60,168,200,0.07)'],
+               [Math.max(7,W*0.020),'rgba(86,196,216,0.09)'],[Math.max(3,W*0.008),'rgba(140,224,232,0.12)']];
+  for(const [lw,col] of bands){ g.strokeStyle=col; g.lineWidth=lw; g.stroke(paths.all); }
+  g.restore();
+  // 수심 등고선
+  g.save(); g.strokeStyle='rgba(120,200,225,0.10)'; g.lineWidth=1;
+  for(const [lw] of [[W*0.11],[W*0.055],[W*0.025]]){ g.lineWidth=Math.max(1,W*0.0016); g.strokeStyle='rgba(126,205,230,0.09)'; g.stroke(paths.all); }
+  g.restore();
+
+  // 3. 땅 기본색
+  const landK=()=>{g.fillStyle='#3d5a34'; g.fill(paths.korea);};
+  // 중국(건조한 황토색) — 영토 전체
+  g.save(); g.clip(paths.all);
+  g.fillStyle='#6a5a41'; g.fill(new Path2D());
+  g.restore();
+  const grad=g.createLinearGradient(0,H*0.02,0,H);
+  grad.addColorStop(0,'#4e6236'); grad.addColorStop(0.35,'#46603a'); grad.addColorStop(0.62,'#41603c'); grad.addColorStop(1,'#3c5f3a');
+  g.fillStyle=grad; g.fill(paths.korea);
+  // 중국·러시아·일본
+  const countryFill={CHN:'#6b5a41',RUS:'#4a5a48',JPN:'#43604a'};
+  for(const k in countryFill){
+    if(k==='KOR'||k==='PRK') continue;
+    const p=new Path2D();
+    const sx=lon=>((lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0))*W, sy=lat=>((BBOX.lat1-lat)/(BBOX.lat1-BBOX.lat0))*H;
+    for(const r of LAND[k]) p.addPath(ringPath(r,sx,sy));
+    g.fillStyle=countryFill[k]; g.fill(p);
+  }
+
+  // 4. 기복 음영
+  const relief=buildRelief(W,H);
+  g.save(); g.clip(paths.all);
+  g.globalAlpha=0.97; g.drawImage(relief,0,0,W,H);
+  g.globalAlpha=1;
+  g.restore();
+
+  // 4-b. 나라별 색조 (중국은 황토빛, 일본·러시아는 뒤로 물러나게)
+  const sx2=lon=>((lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0))*W, sy2=lat=>((BBOX.lat1-lat)/(BBOX.lat1-BBOX.lat0))*H;
+  const pathOf=k=>{const p=new Path2D(); for(const r of LAND[k]) p.addPath(ringPath(r,sx2,sy2)); return p;};
+  g.save();
+  g.globalCompositeOperation='multiply';
+  g.fillStyle='rgba(212,176,126,0.92)'; g.fill(pathOf('CHN'));
+  g.globalCompositeOperation='source-over';
+  g.fillStyle='rgba(6,16,24,0.42)'; g.fill(pathOf('JPN')); g.fill(pathOf('RUS'));
+  g.fillStyle='rgba(14,28,36,0.18)'; g.fill(pathOf('CHN'));
+  g.restore();
+
+  // 5. 숲 — 덩어리(군락) + 개별 나무 질감
+  let seed=99; const rnd=()=>{seed=(seed*48271)%2147483647; return seed/2147483647;};
+  const treeS=Math.max(1.9,W*0.0052);
+  const forest=(lon,lat)=>0.5+0.5*Math.sin(lon*5.9+lat*2.7)+0.45*Math.sin(lon*11.3-lat*7.7+1.7)+0.25*Math.sin(lon*21.1+lat*15.3);
+  const inKorea=(lon,lat)=>{
+    if(lon<124||lon>131||lat<33||lat>43.4) return false;
+    return true;
+  };
+  g.save(); g.clip(paths.korea);
+  // 5-a. 숲 군락 (짙은 초록 덩어리)
+  for(let i=0;i<5200;i++){
+    const lon=BBOX.lon0+rnd()*(BBOX.lon1-BBOX.lon0);
+    const lat=BBOX.lat0+rnd()*(BBOX.lat1-BBOX.lat0);
+    let dens=0.10+0.62*Math.max(0,forest(lon,lat)-0.40);
+    if(lon>127.4&&lat<38.5&&lat>34.9) dens+=0.18;
+    if(lat>40.2) dens+=0.12;
+    if(lon<126.9&&lat>36.4&&lat<38.2) dens*=0.30;
+    if(lat<35.2&&lon>126.6&&lon<127.6) dens*=0.45;
+    if(rnd()>dens) continue;
+    const x=P.x(lon),y=P.y(lat), r=treeS*(2.2+rnd()*4.4);
+    const gr=g.createRadialGradient(x,y,0,x,y,r);
+    gr.addColorStop(0,'rgba(22,48,26,0.30)'); gr.addColorStop(0.6,'rgba(24,52,28,0.18)'); gr.addColorStop(1,'rgba(24,52,28,0)');
+    g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,7); g.fill();
+  }
+  // 5-b. 개별 나무
+  const trees=[];
+  for(let i=0;i<30000;i++){
+    const lon=BBOX.lon0+rnd()*(BBOX.lon1-BBOX.lon0);
+    const lat=BBOX.lat0+rnd()*(BBOX.lat1-BBOX.lat0);
+    let dens=0.12+0.60*Math.max(0,forest(lon,lat)-0.42);
+    if(lon>127.4&&lat<38.5&&lat>34.9) dens+=0.16;
+    if(lat>40.2) dens+=0.10;
+    if(lon<126.9&&lat>36.4&&lat<38.2) dens*=0.28;
+    if(lat<35.2&&lon>126.6&&lon<127.6) dens*=0.45;
+    if(rnd()>dens*0.7) continue;
+    trees.push([P.x(lon),P.y(lat)]);
+  }
+  trees.sort((a,b)=>a[1]-b[1]);
+  for(const [x,y] of trees){ const s=treeS*(0.85+rnd()*0.5); drawTree(g,x,y+s*0.35,s+0.5,true); }
+  for(const [x,y] of trees){ const s=treeS*(0.80+rnd()*0.45); drawTree(g,x,y,s,false); }
+  g.restore();
+
+  // 중국 쪽 백두산 산림 살짝
+  g.save(); g.clip(paths.all);
+  for(let i=0;i<900;i++){
+    const lon=127.4+rnd()*1.5, lat=41.8+rnd()*1.3;
+    if(rnd()<0.5) drawTree(g,P.x(lon),P.y(lat),treeS*0.85,false);
+  }
+  g.restore();
+
+  // 6. 강
+  g.save(); g.lineCap='round'; g.lineJoin='round';
+  for(const r of RIVERS){
+    const wpx=Math.max(0.9,W*0.0022)*r.w*0.55;
+    // 부드러운 곡선으로
+    const pts=r.p.map(p=>[P.x(p[0]),P.y(p[1])]);
+    g.beginPath(); g.moveTo(pts[0][0],pts[0][1]);
+    for(let i=1;i<pts.length-1;i++){
+      const mx=(pts[i][0]+pts[i+1][0])/2, my=(pts[i][1]+pts[i+1][1])/2;
+      g.quadraticCurveTo(pts[i][0],pts[i][1],mx,my);
+    }
+    g.lineTo(pts[pts.length-1][0],pts[pts.length-1][1]);
+    g.strokeStyle='rgba(8,18,26,0.40)'; g.lineWidth=wpx+1.6; g.stroke();
+    g.strokeStyle='rgba(52,120,142,0.95)'; g.lineWidth=wpx; g.stroke();
+    g.strokeStyle='rgba(150,214,226,0.16)'; g.lineWidth=Math.max(0.5,wpx*0.30); g.stroke();
+  }
+  g.restore();
+  // 국경 하천(압록강·두만강)은 조금 더 밝게
+  g.save(); g.globalCompositeOperation='lighter';
+  for(const r of RIVERS.slice(0,2)){
+    g.beginPath(); r.p.forEach((p,i)=>{const X=P.x(p[0]),Y=P.y(p[1]); i?g.lineTo(X,Y):g.moveTo(X,Y);});
+    g.strokeStyle='rgba(120,200,220,0.22)'; g.lineWidth=Math.max(1.6,W*0.004); g.stroke();
+  }
+  g.restore();
+
+  // 7. 해안선
+  g.save();
+  g.strokeStyle='rgba(120,208,225,0.28)'; g.lineWidth=Math.max(1.4,W*0.0035); g.stroke(paths.all);
+  g.strokeStyle='rgba(226,248,252,0.34)'; g.lineWidth=Math.max(0.7,W*0.0012); g.stroke(paths.all);
+  g.restore();
+
+  // 8. 위도·경도 격자
+  g.save(); g.strokeStyle='rgba(150,200,220,0.055)'; g.lineWidth=1; g.setLineDash([3,7]);
+  for(let lon=124;lon<=131;lon++){ const x=P.x(lon); g.beginPath(); g.moveTo(x,0); g.lineTo(x,H); g.stroke(); }
+  for(let lat=34;lat<=43;lat++){ const y=P.y(lat); g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke(); }
+  g.restore();
+
+  // 9. 휴전선(군사분계선) 점선
+  const mdl=[[126.68,37.77],[126.95,37.90],[127.20,38.05],[127.48,38.20],[127.78,38.30],[128.05,38.33],[128.32,38.38],[128.58,38.45],[128.85,38.52],[129.10,38.58],[129.35,38.62]];
+  g.save();
+  g.beginPath(); mdl.forEach((p,i)=>{const X=P.x(p[0]),Y=P.y(p[1]); i?g.lineTo(X,Y):g.moveTo(X,Y);});
+  g.setLineDash([Math.max(3,W*0.010),Math.max(3,W*0.010)]);
+  g.strokeStyle='rgba(255,240,210,0.30)'; g.lineWidth=Math.max(1.2,W*0.0028); g.stroke();
+  g.restore();
+
+  // 10. 바다·나라 이름
+  g.save();
+  g.textAlign='center'; g.textBaseline='middle';
+  for(const [t,lon,lat] of SEAS){
+    g.fillStyle='rgba(150,205,225,0.20)';
+    g.font=`500 ${Math.round(W*0.052)}px "Noto Sans KR",system-ui,sans-serif`;
+    g.fillText(t.replace(' ',''),P.x(lon),P.y(lat));
+  }
+  g.fillStyle='rgba(214,182,132,0.30)';
+  g.font=`600 ${Math.round(W*0.040)}px "Noto Sans KR",system-ui,sans-serif`;
+  g.fillText('중 화 인 민 공 화 국',P.x(127.55),P.y(43.10));
+  g.fillText('러시아',P.x(130.62),P.y(43.02));
+  g.fillStyle='rgba(160,200,180,0.22)';
+  g.fillText('일 본',P.x(130.62),P.y(34.55));
+  g.restore();
+
+  // 11. 지도 테두리 안쪽 그늘
+  const vg=g.createRadialGradient(W*0.5,H*0.5,H*0.28,W*0.5,H*0.5,H*0.72);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.42)');
+  g.fillStyle=vg; g.fillRect(0,0,W,H);
+
+  return cv;
+}
+
+// ═══════ flags.js ═══════
+// ── 국기 스프라이트 ───────────────────────────────────────────────
+function starPath(g,cx,cy,r,points,inner){
+  for(let i=0;i<points*2;i++){
+    const a=-Math.PI/2+i*Math.PI/points;
+    const rr=i%2?r*inner:r;
+    const x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr;
+    i?g.lineTo(x,y):g.moveTo(x,y);
+  }
+  g.closePath();
+}
+
+function makeFlag(kind,w,h){
+  const c=document.createElement('canvas');
+  const S=4; c.width=w*S; c.height=h*S;
+  const g=c.getContext('2d'); g.scale(S,S);
+  g.fillStyle='#fff'; g.fillRect(0,0,w,h);
+  if(kind==='ROK'){
+    const cx=w*0.5, cy=h*0.5, r=h*0.27;
+    // 태극
+    g.save(); g.beginPath(); g.arc(cx,cy,r,0,7); g.clip();
+    g.fillStyle='#0f4c81'; g.fillRect(0,0,w,h);
+    g.fillStyle='#cd2e3a'; g.fillRect(cx-r,cy-r,r*2,r*2);
+    g.fillStyle='#0f4c81';
+    g.beginPath();
+    g.arc(cx,cy,r,Math.PI,0,false);
+    g.arc(cx+r/2,cy,r/2,0,Math.PI,false);
+    g.arc(cx-r/2,cy,r/2,Math.PI,0,true);
+    g.closePath(); g.fill();
+    g.restore();
+    // 괘
+    g.strokeStyle='#121417'; g.lineWidth=Math.max(0.8,h*0.070); g.lineCap='butt';
+    const bars=(bx,by,ang)=>{
+      for(let i=-1;i<=1;i++){
+        g.save(); g.translate(bx,by); g.rotate(ang);
+        g.beginPath(); g.moveTo(-h*0.09,i*h*0.055); g.lineTo(h*0.09,i*h*0.055); g.stroke();
+        g.restore();
+      }
+    };
+    bars(w*0.20,h*0.24,-Math.PI/5.4); bars(w*0.80,h*0.24,Math.PI/5.4);
+    bars(w*0.20,h*0.76,Math.PI/5.4); bars(w*0.80,h*0.76,-Math.PI/5.4);
+  } else if(kind==='NK'){
+    const bh=h*0.135;
+    g.fillStyle='#0b57a4'; g.fillRect(0,0,w,bh*1.35);
+    g.fillStyle='#fff'; g.fillRect(0,bh*1.35,w,bh*0.45);
+    g.fillStyle='#e01f26'; g.fillRect(0,bh*1.8,w,h-bh*3.6);
+    g.fillStyle='#fff'; g.fillRect(0,h-bh*1.8,w,bh*0.45);
+    g.fillStyle='#0b57a4'; g.fillRect(0,h-bh*1.35,w,bh*1.35);
+    // 흰 원 + 붉은 별
+    g.fillStyle='#fff'; g.beginPath(); g.arc(w*0.255,h*0.5,h*0.21,0,7); g.fill();
+    g.fillStyle='#e01f26'; g.beginPath(); starPath(g,w*0.255,h*0.5,h*0.155,5,0.45); g.fill();
+  } else { // CN
+    g.fillStyle='#de2910'; g.fillRect(0,0,w,h);
+    g.fillStyle='#ffde00';
+    g.beginPath(); starPath(g,w*0.17,h*0.30,h*0.155,5,0.42); g.fill();
+    const sm=[[0.35,0.15],[0.42,0.27],[0.42,0.45],[0.35,0.57]];
+    for(const [px,py] of sm){ g.beginPath(); starPath(g,w*px,h*py,h*0.058,5,0.45); g.fill(); }
+  }
+  // 테두리
+  g.strokeStyle='rgba(0,0,0,0.35)'; g.lineWidth=Math.max(0.4,h*0.035);
+  g.strokeRect(0,0,w,h);
+  return c;
+}
+
+const FLAGS={ROK:makeFlag('ROK',44,30),NK:makeFlag('NK',44,30),CN:makeFlag('CN',44,30)};
+
+// ── 아이콘(하단 바·건물) ──────────────────────────────────────────
+function drawBuildingIcon(g,kind,x,y,s,alpha){
+  g.save(); g.globalAlpha=alpha==null?1:alpha; g.translate(x,y); g.scale(s,s);
+  if(kind==='city'){
+    g.fillStyle='#cfd9e6';
+    g.fillRect(-1.0,0.1,0.62,1.0); g.fillRect(-0.3,-0.5,0.62,1.6); g.fillRect(0.4,0.25,0.55,0.85);
+    g.fillStyle='#7fb2e8';
+    g.fillRect(-0.16,-0.36,0.16,0.18); g.fillRect(0.06,-0.36,0.16,0.18);
+    g.fillRect(-0.16,-0.06,0.16,0.18); g.fillRect(0.06,-0.06,0.16,0.18);
+    g.fillRect(0.5,0.42,0.16,0.16); g.fillRect(-0.9,0.28,0.16,0.16);
+  } else if(kind==='school'){
+    g.fillStyle='#cfd9e6'; g.fillRect(-0.85,0.05,1.7,0.95);
+    g.fillStyle='#8fd0a0'; g.beginPath(); g.moveTo(-1.0,0.05); g.lineTo(0,-0.55); g.lineTo(1.0,0.05); g.closePath(); g.fill();
+    g.fillStyle='#4c6a86'; g.fillRect(-0.22,0.42,0.44,0.58);
+    g.fillStyle='#e8c168'; g.fillRect(-0.05,-1.05,0.1,0.55); g.fillRect(0.05,-1.05,0.32,0.20);
+  } else if(kind==='army'){
+    g.fillStyle='#c7d3e0';
+    g.beginPath(); g.moveTo(-0.05,-1.05); g.lineTo(0.34,-0.42); g.lineTo(-0.44,-0.42); g.closePath(); g.fill();
+    g.fillStyle='#9fb0c4'; g.fillRect(-0.5,0.0,1.0,0.62);
+    g.fillStyle='#6d7f95'; g.fillRect(-0.14,-0.16,0.28,1.1);
+    g.fillStyle='#e8c168'; g.beginPath(); starPath(g,0,-0.66,0.16,5,0.45); g.fill();
+  } else {
+    g.fillStyle='#e8eef6'; g.fillRect(-0.95,-0.35,1.9,1.35);
+    g.fillStyle='#e0554f'; g.fillRect(-0.16,-0.78,0.32,1.9); g.fillRect(-0.85,-0.06,1.7,0.34);
+  }
+  g.restore();
+}
+
+// ═══════ game.js ═══════
+// ── 게임 상태 · 시뮬레이션 ────────────────────────────────────────
+const FACTION={
+  ROK:{id:'ROK',name:'대한민국',label:'아군',color:'#3f8dff',rgb:'63,141,255'},
+  NK:{id:'NK',name:'북한',label:'북한군',color:'#e8504a',rgb:'232,80,74'},
+  CN:{id:'CN',name:'중공군',label:'중공군',color:'#f0ab35',rgb:'240,171,53'}
+};
+const BUILDINGS={
+  city:{name:'도시',price:500,desc:'수입 +40 /일'},
+  school:{name:'학교',price:500,desc:'효율 +10%'},
+  army:{name:'군대',price:500,desc:'병력 +70 /일'},
+  hospital:{name:'병원',price:500,desc:'병력 회복 +55 /일'}
+};
+const K={
+  atkLoss:0.150, defLoss:0.160, prodBase:12, prodArmy:55, hosp:45, maxRegion:8000,
+  incomeBase:80, incomeRegion:22, incomeCity:40, schoolEff:0.07, captureBonus:250,
+  maxPerType:1
+};
+const DAY0=new Date(1950,5,24);           // 1950-06-24
+const TOTAL_DAYS=1129;                     // 1953-07-27 정전협정
+const SEC_PER_DAY=10;                      // 1일 = 10초 (기본)
+
+const GW=172, GH=Math.round(GW/MAP_ASPECT);
+const game={
+  day:0, started:false, ended:false, paused:true, speed:1,
+  coins:1000, battles:[], log:[], effects:[], sel:null, hover:null,
+  china:false, chinaPending:0, incheon:false, aiTimer:0, evIdx:0, wave:0,
+  captured:0, lost:0, result:null, tickAcc:0, flash:0
+};
+let regions=[], regionAt=null, adj={}, disp=null, landMask=null, terrCv=null, terrCtx=null;
+
+function noise2(x,y){
+  const xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi;
+  const u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf);
+  const h=(a,b)=>{const n=Math.sin(a*127.1+b*311.7)*43758.5453; return n-Math.floor(n);};
+  const a=h(xi,yi), b=h(xi+1,yi), c=h(xi,yi+1), d=h(xi+1,yi+1);
+  return a*(1-u)*(1-v)+b*u*(1-v)+c*(1-u)*v+d*u*v;
+}
+
+// ── 땅·지역 격자 만들기 ─────────────────────────────────────────
+function buildRegions(){
+  const cv=document.createElement('canvas'); cv.width=GW; cv.height=GH;
+  const g=cv.getContext('2d');
+  const P=landPaths(GW,GH);
+  g.fillStyle='#fff'; g.fill(P.korea);
+  const d=g.getImageData(0,0,GW,GH).data;
+  landMask=new Uint8Array(GW*GH);
+  for(let i=0;i<GW*GH;i++) landMask[i]=d[i*4+3]>110?1:0;
+
+  regions=CITIES.map((c,i)=>({
+    idx:i, id:c.id, name:c.name, lon:c.lon, lat:c.lat, tz:c.tz, dir:c.dir, def:c.def,
+    owner:(c.id==='pyongyang'||c.id==='hamgyong')?'NK':'ROK',
+    troops:0, b:{city:0,school:0,army:0,hospital:0}, cells:[], max:8000, flip:null
+  }));
+  const base={seoul:2600,incheon:900,pyeongtaek:1100,chuncheon:1200,busan:1800,pyongyang:4800,hamgyong:2600};
+  regions.forEach(r=>r.troops=base[r.id]||1000);
+  // 수도·낙동강 방어선 초기 시설
+  regions.find(r=>r.id==='seoul').b.hospital=1;
+  regions.find(r=>r.id==='busan').b.army=1;
+
+  // 격자 → 가장 가까운 도시(유기적 경계)
+  regionAt=new Int16Array(GW*GH).fill(-1);
+  disp=new Uint8Array(GW*GH);
+  const cxy=regions.map(r=>[ (r.lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0)*GW, (BBOX.lat1-r.lat)/(BBOX.lat1-BBOX.lat0)*GH ]);
+  for(let y=0;y<GH;y++){
+    for(let x=0;x<GW;x++){
+      const i=y*GW+x;
+      if(!landMask[i]) continue;
+      let best=-1,bd=1e9;
+      for(let k=0;k<regions.length;k++){
+        const dx=(x-cxy[k][0])*0.80, dy=y-cxy[k][1];
+        const n=0.80+0.42*noise2(x*0.13+k*3.1, y*0.13+k*7.7);
+        const dd=(dx*dx+dy*dy)*n;
+        if(dd<bd){bd=dd;best=k;}
+      }
+      regionAt[i]=best;
+      regions[best].cells.push(i);
+      disp[i]=regions[best].owner==='ROK'?1:2;
+    }
+  }
+  // 인접 지역
+  adj={};
+  regions.forEach(r=>adj[r.id]=new Set());
+  const pairs=new Set();
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){
+    const i=y*GW+x; const a=regionAt[i]; if(a<0) continue;
+    if(x<GW-1){const b2=regionAt[i+1]; if(b2>=0&&b2!==a) pairs.add(a+','+b2);}
+    if(y<GH-1){const b2=regionAt[i+GW]; if(b2>=0&&b2!==a) pairs.add(a+','+b2);}
+  }
+  pairs.forEach(p=>{const [a,b]=p.split(',').map(Number); adj[regions[a].id].add(regions[b].id); adj[regions[b].id].add(regions[a].id);});
+
+  // 영토 캔버스
+  terrCv=document.createElement('canvas'); terrCv.width=GW; terrCv.height=GH;
+  terrCtx=terrCv.getContext('2d');
+  terrCtx.clearRect(0,0,GW,GH);
+  regions.forEach(r=>{ for(const i of r.cells) paintCell(i); });
+
+  // 초기 전선
+  frontDirty=true;
+}
+function facIdx(f){ return f==='ROK'?1:f==='NK'?2:3; }
+function paintCell(i){
+  const o=disp[i]; if(!o) return;
+  terrCtx.fillStyle=o===1?'#3b8dff':o===2?'#ff5a4e':'#f2b13c';
+  terrCtx.fillRect(i%GW,Math.floor(i/GW),1,1);
+}
+let frontDirty=true;
+
+// ── 날짜 ─────────────────────────────────────────────────────────
+function dateOf(day){
+  const d=new Date(DAY0.getTime()+Math.floor(day)*86400000);
+  return {y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate()};
+}
+function dateLabel(day){
+  const t=dateOf(day);
+  return `${t.y}. ${t.m}. ${String(t.d).padStart(2,'0')}`;
+}
+
+// ── 진행 ─────────────────────────────────────────────────────────
+function addLog(text,kind){
+  game.log.unshift({day:game.day,text,kind:kind||'info'});
+  if(game.log.length>26) game.log.pop();
+  if(typeof renderLog==='function') renderLog();
+}
+
+function launchAttack(fromId,toId,commit,byPlayer){
+  const from=regions.find(r=>r.id===fromId), to=regions.find(r=>r.id===toId);
+  if(!from||!to) return false;
+  if(from.owner===to.owner) return false;
+  if(game.battles.some(b=>b.to===toId&&b.fac===from.owner)) return false;
+  if(from.troops<300) return false;
+  const amt=Math.floor(from.troops*commit);
+  if(amt<250) return false;
+  from.troops-=amt;
+  game.battles.push({
+    id:'b'+Math.random().toString(36).slice(2,7), from:fromId, to:toId, fac:from.owner,
+    pool:amt, startAmt:amt, defStart:to.troops, t:0, byPlayer:!!byPlayer,
+    jit:0.88+Math.random()*0.24
+  });
+  game.effects.push({kind:'attack',x:from.idx,y:to.idx,t:0,dur:1.1});
+  if(byPlayer) addLog(`${from.name}에서 ${to.name}으로 진격 — ${amt.toLocaleString()}명 투입`,'rok');
+  return true;
+}
+
+// ── 지역 점령 ────────────────────────────────────────────────────
+function captureRegion(to, fac, survivorPool, fromId){
+  const from=regions.find(r=>r.id===fromId);
+  to.owner=fac;
+  to.troops=Math.max(220,Math.round(survivorPool*0.55));
+  // 셀 점령 애니메이션
+  const origin=cellNearestTo(to, from);
+  const cells=to.cells.slice().sort((a,b)=>{
+    const ax=a%GW-origin.x, ay=Math.floor(a/GW)-origin.y;
+    const bx=b%GW-origin.x, by=Math.floor(b/GW)-origin.y;
+    return (ax*ax+ay*ay*1.6)-(bx*bx+by*by*1.6);
+  });
+  to.flip={cells,ptr:0,t0:game.day,dur:2.0,to:facIdx(fac)};
+  frontDirty=true;
+  if(fac==='ROK'&&regions.every(r=>r.owner==='ROK')){ endGame('unify'); return; }
+  if(fac==='ROK'){
+    game.coins+=K.captureBonus; game.captured++;
+    addLog(`${to.name} 탈환! 점령 보상 +${K.captureBonus}코인`,'rok');
+    game.effects.push({kind:'capture',x:to.idx,t:0,dur:2.2});
+  } else {
+    game.lost++;
+    addLog(`${to.name} 함락 — ${FACTION[fac].label} 점령`,'bad');
+    game.effects.push({kind:'capture',x:to.idx,t:0,dur:2.2});
+    if(regions.every(r=>r.owner!=='ROK')) endGame(false);
+  }
+}
+function cellNearestTo(to,from){
+  const c=from?{x:(from.lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0)*GW,y:(BBOX.lat1-from.lat)/(BBOX.lat1-BBOX.lat0)*GH}
+               :{x:GW/2,y:GH/2};
+  let best={x:0,y:0},bd=1e9;
+  for(const i of to.cells){
+    const x=i%GW, y=Math.floor(i/GW);
+    const d=(x-c.x)**2+(y-c.y)**2;
+    if(d<bd){bd=d;best={x,y};}
+  }
+  return best;
+}
+
+// ── 한 틱 (dt: 게임 내 일수) ─────────────────────────────────────
+function update(dt){
+  if(!game.started||game.ended||game.paused) return;
+  game.day+=dt;
+
+  // 경제
+  const rok=regions.filter(r=>r.owner==='ROK');
+  const cities=rok.reduce((a,r)=>a+r.b.city,0);
+  const schools=rok.reduce((a,r)=>a+r.b.school,0);
+  const income=(K.incomeBase+K.incomeRegion*rok.length+K.incomeCity*cities)*(1+K.schoolEff*schools);
+  game.coins+=income*dt;
+  game.incomeNow=income;
+
+  // 생산
+  for(const r of regions){
+    if(r.owner==='ROK'){
+      const eff=1+K.schoolEff*schools;
+      r.troops+=(K.prodBase+K.prodArmy*r.b.army)*eff*dt;
+      r.troops+=K.hosp*r.b.hospital*dt;
+      if(r.troops>r.max) r.troops=r.max;
+    } else {
+      r.troops+=(game.china?30:34)*dt;
+      if(r.troops>r.max) r.troops=r.max;
+    }
+  }
+
+  // 전투
+  for(let i=game.battles.length-1;i>=0;i--){
+    const b=game.battles[i];
+    const from=regions.find(r=>r.id===b.from), to=regions.find(r=>r.id===b.to);
+    if(!from||!to){ game.battles.splice(i,1); continue; }
+    if(to.owner===b.fac){ game.battles.splice(i,1); continue; }
+    b.t+=dt;
+    const schoolAtk=(b.fac==='ROK'?schools*K.schoolEff*0.8:(game.china&&b.fac==='CN'?0.10:0));
+    const schoolDef=(to.owner==='ROK'?schools*K.schoolEff*0.8:0);
+    const atkPow=b.pool*(1+schoolAtk)*(1+0.05*(from.b.army));
+    const defPow=to.troops*to.def*(1+schoolDef);
+    const dDef=atkPow*K.defLoss*b.jit*dt;
+    const dAtk=defPow*K.atkLoss/b.jit*dt;
+    to.troops-=dDef; b.pool-=dAtk;
+    if(to.troops<=0){
+      game.battles.splice(i,1);
+      captureRegion(to,b.fac,Math.max(0,b.pool),b.from);
+      continue;
+    }
+    if(b.pool<=0){
+      game.battles.splice(i,1);
+      game.effects.push({kind:'fail',x:to.idx,t:0,dur:1.4});
+      if(b.fac!=='ROK') addLog(`${from.name}의 공격이 ${to.name}에서 격퇴됐다`,'ok');
+      else addLog(`${to.name} 공격 실패 — 병력이 소진됐다`,'bad');
+    }
+  }
+
+  // 중공군 도착
+  if(game.chinaPending>0){
+    game.chinaPending-=dt;
+    if(game.chinaPending<=0){ game.chinaPending=0; applyChina(); }
+  }
+  // AI
+  game.aiTimer+=dt;
+  if(game.aiTimer>=1.2){
+    game.aiTimer=0;
+    aiStep();
+  }
+
+  // 이벤트
+  events();
+  if(game.day>=TOTAL_DAYS) endGame(true);
+}
+
+function aiStep(){
+  const attackers=regions.filter(r=>(r.owner==='NK'||r.owner==='CN')&&r.troops>700);
+  for(const r of attackers){
+    if(game.battles.some(b=>b.from===r.id)) continue;
+    let best=null,bs=0;
+    for(const id of adj[r.id]){
+      const t=regions.find(x=>x.id===id);
+      if(!t||t.owner===r.owner) continue;
+      if(t.owner!=='ROK') continue;
+      if(game.battles.some(b=>b.to===t.id)) continue;
+      const pool=r.troops*0.62;
+      const need=(t.troops*t.def+120)*1.10;
+      if(pool>need&&pool>900){ const score=pool-need; if(score>bs){bs=score;best=t;} }
+    }
+    if(best) launchAttack(r.id,best.id,0.62,false);
+  }
+}
+
+// ── 역사 이벤트 ──────────────────────────────────────────────────
+function events(){
+  if(game.evIdx===0&&game.day>=1){
+    game.evIdx=1;
+    addLog('1950년 6월 25일 새벽 — 북한군이 38선 전역에서 공격을 시작했다','bad');
+    launchAttack('pyongyang','seoul',0.72,false);
+    launchAttack('hamgyong','chuncheon',0.62,false);
+    game.flash=1;
+  }
+  if(game.evIdx===1&&game.day>=83){
+    game.evIdx=2;
+    incheonLanding();
+  }
+  // 북한·중공군 주기적 공세 (90일 간격)
+  if(game.day>=150){
+    const wave=Math.floor((game.day-150)/60);
+    if(wave>game.wave){
+      game.wave=wave;
+      const north=regions.filter(r=>(r.owner==='NK'||r.owner==='CN'));
+      if(north.length){
+        for(const r of north) r.troops=Math.min(r.max,r.troops+4000);
+        addLog('적 공세 — 북부 전선에서 대규모 공격이 시작됐다','bad');
+        game.flash=1;
+        const cand=north.filter(r=>[...adj[r.id]].some(id=>{const x=regions.find(y=>y.id===id);return x&&x.owner==='ROK';}));
+        const src=cand.sort((a,b)=>b.troops-a.troops)[0];
+        if(src){
+          const targets=[...adj[src.id]].map(id=>regions.find(r=>r.id===id)).filter(r=>r&&r.owner==='ROK');
+          const t=targets.sort((a,b)=>a.troops*b.def-b.troops*a.def)[0];
+          if(t) launchAttack(src.id,t.id,0.90,false);
+        }
+      }
+    }
+  }
+  if(!game.china){
+    const nkRegions=regions.filter(r=>r.owner==='NK'||r.owner==='CN');
+    const pyongyang=regions.find(r=>r.id==='pyongyang');
+    if((nkRegions.length<=1||pyongyang.owner==='ROK'||game.day>=123)&&game.day>20){
+      chinaJoin();
+    }
+  }
+}
+function incheonLanding(){
+  const incheon=regions.find(r=>r.id==='incheon');
+  const busan=regions.find(r=>r.id==='busan');
+  if(busan.owner!=='ROK') return;
+  game.incheon=true;
+  if(incheon.owner!=='ROK'){
+    const from=regions.find(r=>r.id==='busan');
+    captureRegion(incheon,'ROK',6500,from.id);
+    incheon.troops=3600;
+    addLog('인천상륙작전 성공 — 유엔군이 인천에 상륙해 서울 방면으로 북진한다','rok');
+  } else {
+    incheon.troops+=1800;
+    addLog('인천상륙작전 — 유엔군 증원 1,800명이 인천에 도착했다','rok');
+  }
+  regions.forEach(r=>{ if(r.owner==='ROK') r.troops+=600; });
+  game.coins+=500;
+  game.flash=1;
+}
+function chinaJoin(){
+  game.china=true; game.chinaPending=3;
+  addLog('중공군 참전 — 압록강을 넘어 북한군을 돕기 시작했다','bad');
+  game.effects.push({kind:'yalu',t:0,dur:6});
+  game.flash=1;
+}
+function applyChina(){
+  const north=regions.filter(r=>r.owner==='NK');
+  if(!north.length) return;
+  const per=Math.round(9000/north.length);
+  north.forEach((r,i)=>{ r.troops=Math.min(r.max,r.troops+per); });
+  addLog(`중공군 9,000명이 북부 전선에 투입됐다`,'bad');
+}
+
+function endGame(armistice){
+  game.ended=true; game.paused=true;
+  const held=regions.filter(r=>r.owner==='ROK').length;
+  game.result={armistice,held,day:game.day,captured:game.captured,lost:game.lost,
+    win:armistice==='unify'||(armistice===true&&held>=5)};
+  addLog(armistice==='unify'?'모든 거점을 수복했다 — 압록강까지':'1953년 7월 27일 — 정전협정이 조인됐다','info');
+  if(typeof showEnd==='function') showEnd();
+}
+
+function reinforce(regionId){
+  const r=regions.find(x=>x.id===regionId);
+  if(!r||r.owner!=='ROK') return {ok:false,msg:'아군 지역만 충원할 수 있어'};
+  if(game.coins<500) return {ok:false,msg:'코인이 부족해 (500)'};
+  if(r.troops>=r.max-10) return {ok:false,msg:'이미 최대 병력이야'};
+  game.coins-=500;
+  r.troops=Math.min(r.max,r.troops+1200);
+  game.effects.push({kind:'reinforce',x:r.idx,t:0,dur:1.4});
+  addLog(`${r.name}에 예비군 1,200명 충원 (−500코인)`,'rok');
+  return {ok:true};
+}
+
+// ── 코인/병력 ────────────────────────────────────────────────────
+function tryBuild(regionId,kind){
+  const r=regions.find(x=>x.id===regionId);
+  if(!r||r.owner!=='ROK') return {ok:false,msg:'아군 지역에만 지을 수 있어'};
+  if(r.b[kind]>=K.maxPerType) return {ok:false,msg:'이 지역에 더 지을 수 없어'};
+  if(game.coins<BUILDINGS[kind].price) return {ok:false,msg:'코인이 부족해'};
+  game.coins-=BUILDINGS[kind].price;
+  r.b[kind]++;
+  game.effects.push({kind:'build',x:r.idx,t:0,dur:1.6,build:kind});
+  addLog(`${r.name}에 ${BUILDINGS[kind].name} 건설 (−${BUILDINGS[kind].price}코인)`,'rok');
+  return {ok:true};
+}
+
+// ═══════ render.js ═══════
+// ── 지도 렌더러 ──────────────────────────────────────────────────
+let _origBuild=null;
+const MAP={w:0,h:0,dpr:1,terrain:null,W:0,H:0,fx:0,fy:0};
+const CELL=GW*GH;
+let frontPaths={},frontFlags=[],frontLen=0,frontTimer=0,flipTimer=0;
+let wavePts=[];
+let T0=performance.now();
+
+function initMap(canvas){
+  _origBuild=buildTerrain;
+  MAP.canvas=canvas;
+  MAP.ctx=canvas.getContext('2d');
+}
+
+function layout(){
+  const stage=document.getElementById('stage');
+  const cs=getComputedStyle(stage);
+  const padX=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
+  const padY=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+  const gap=parseFloat(cs.columnGap)||0;
+  const narrow=window.innerWidth<=980;
+  let usedX=padX;
+  if(!narrow){
+    const l=document.getElementById('logCol'), sd=document.getElementById('side');
+    usedX+=l.offsetWidth+gap+sd.offsetWidth+gap;
+  }
+  const availW=stage.clientWidth-usedX;
+  const availH=stage.clientHeight-padY;
+  let w=Math.min(availW, availH*MAP_ASPECT);
+  w=Math.max(200,w);
+  const h=w/MAP_ASPECT;
+  MAP.dpr=Math.min(2.5,window.devicePixelRatio||1);
+  MAP.w=w; MAP.h=h;
+  const cv=MAP.canvas;
+  cv.style.width=w.toFixed(1)+'px'; cv.style.height=h.toFixed(1)+'px';
+  const pw=Math.round(w*MAP.dpr), ph=Math.round(h*MAP.dpr);
+  if(cv.width!==pw||cv.height!==ph){
+    cv.width=pw; cv.height=ph;
+    MAP.terrain=_origBuild(pw,ph);
+    wavePts=[];
+    let seed=3;
+    const rnd=()=>{seed=(seed*48271)%2147483647; return seed/2147483647;};
+    for(let i=0;i<320;i++){
+      const lon=BBOX.lon0+rnd()*(BBOX.lon1-BBOX.lon0);
+      const lat=BBOX.lat0+rnd()*(BBOX.lat1-BBOX.lat0);
+      const gi=Math.floor(((BBOX.lat1-lat)/(BBOX.lat1-BBOX.lat0))*GH)*GW+Math.floor(((lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0))*GW);
+      if(gi>=0&&gi<CELL&&!landMask[gi]) wavePts.push([(lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0),(BBOX.lat1-lat)/(BBOX.lat1-BBOX.lat0),rnd()*6.28,0.6+rnd()*0.9]);
+    }
+    frontDirty=true;
+  }
+}
+
+const gx=x=>x/GW*MAP.w, gy=y=>y/GH*MAP.h;
+const gxw=v=>v/GW*MAP.w;
+
+// ── 전선 계산 ────────────────────────────────────────────────────
+function computeFront(){
+  const segs=[[],[],[]]; // ROK, NK, CN
+  const cands=[];
+  for(let y=0;y<GH;y++){
+    for(let x=0;x<GW;x++){
+      const i=y*GW+x, a=disp[i];
+      if(!a) continue;
+      if(x<GW-1){ const b=disp[i+1]; if(b&&b!==a){ segs[a-1].push(x+1,y,x+1,y+1); cands.push([x+1,y+0.5,a]); } }
+      if(y<GH-1){ const b=disp[i+GW]; if(b&&b!==a){ segs[a-1].push(x,y+1,x+1,y+1); cands.push([x+0.5,y+1,a]); } }
+    }
+  }
+  frontPaths={};
+  ['ROK','NK','CN'].forEach((f,idx)=>{
+    const p=new Path2D(); const arr=segs[idx];
+    for(let k=0;k<arr.length;k+=4){
+      p.moveTo(gx(arr[k]),gy(arr[k+1])); p.lineTo(gx(arr[k+2]),gy(arr[k+3]));
+    }
+    frontPaths[f]=p;
+  });
+  // 길이 → 깃발 개수
+  let len=0;
+  const arrAll=segs.flat();
+  for(let k=0;k<arrAll.length;k+=4){
+    len+=Math.hypot(gxw(arrAll[k+2]-arrAll[k]), (arrAll[k+3]-arrAll[k+1])/GH*MAP.h);
+  }
+  frontLen=len;
+  const flagW=Math.max(10,Math.min(19,MAP.w*0.045));
+  const want=Math.max(13,Math.min(26,Math.round(len/(flagW*0.95))));
+  const spacing=Math.max(3.2,(flagW*0.62)/Math.max(0.6,gxw(1)));
+  // 깃발 배치 — 최소 간격 유지
+  const flags=[];
+  const hsh=(x,y)=>{ const n=Math.sin(x*12.9898+y*78.233)*43758.5453; return n-Math.floor(n); };
+  cands.sort((p,q)=>hsh(p[0],p[1])-hsh(q[0],q[1]));
+  const sp2=spacing*spacing;
+  for(const [x,y,f] of cands){
+    let ok=true;
+    for(const a2 of flags){ if((a2.x-x)**2+(a2.y-y)**2<sp2){ ok=false; break; } }
+    if(!ok) continue;
+    flags.push({x,y,f,ph:(x*1.7+y*2.3)%6.28});
+    if(flags.length>=want) break;
+  }
+  // 중공군 참전 시 북부 전선에 오성홍기 섞기
+  if(game.china){
+    for(const fl of flags){
+      const lat=BBOX.lat1-(fl.y/GH)*(BBOX.lat1-BBOX.lat0);
+      if(fl.f===2&&lat>37.6&&((fl.x*13+fl.y*7)%10)<5) fl.f=3;
+    }
+  }
+  frontFlags=flags;
+  frontDirty=false;
+}
+
+// ── 그리기 ───────────────────────────────────────────────────────
+function render(dt){
+  const ctx=MAP.ctx, W=MAP.w, H=MAP.h;
+  if(!MAP.terrain||!MAP.terrain.width) return;
+  const now=performance.now();
+  const t=(now-T0)/1000;
+  ctx.setTransform(MAP.dpr,0,0,MAP.dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  ctx.drawImage(MAP.terrain,0,0,W,H);
+
+  // 바다 물결
+  ctx.save();
+  ctx.lineCap='round'; ctx.lineWidth=1.15;
+  const batches=[new Path2D(),new Path2D(),new Path2D()];
+  for(const [px,py,ph,amp] of wavePts){
+    const x=px*W, y=py*H;
+    const w=Math.sin(t*0.9+ph);
+    const b=w<-0.3?0:(w<0.4?1:2);
+    const s=1.6+2.6*amp;
+    batches[b].moveTo(x-s,y);
+    batches[b].quadraticCurveTo(x,y-1.5*Math.sin(t*1.4+ph),x+s,y);
+  }
+  ctx.strokeStyle='rgba(150,220,240,0.07)'; ctx.stroke(batches[0]);
+  ctx.strokeStyle='rgba(150,220,240,0.12)'; ctx.stroke(batches[1]);
+  ctx.strokeStyle='rgba(170,232,248,0.17)'; ctx.stroke(batches[2]);
+  ctx.restore();
+
+  // 영토
+  ctx.save();
+  ctx.imageSmoothingEnabled=true;
+  ctx.globalAlpha=0.28;
+  ctx.drawImage(terrCv,0,0,GW,GH,0,0,W,H);
+  ctx.globalCompositeOperation='lighter';
+  ctx.globalAlpha=0.07;
+  ctx.drawImage(terrCv,0,0,GW,GH,0,0,W,H);
+  ctx.restore();
+
+  // 전선
+  ctx.save();
+  ctx.lineCap='round';
+  for(const f of ['ROK','NK','CN']){
+    const p=frontPaths[f]; if(!p) continue;
+    const col=FACTION[f].rgb;
+    ctx.save();
+    ctx.shadowColor=`rgba(${col},0.85)`; ctx.shadowBlur=9;
+    ctx.strokeStyle=`rgba(${col},0.30)`; ctx.lineWidth=8; ctx.stroke(p);
+    ctx.restore();
+    ctx.strokeStyle=`rgba(${col},0.75)`; ctx.lineWidth=2.4; ctx.stroke(p);
+    ctx.strokeStyle='rgba(255,255,255,0.45)'; ctx.lineWidth=0.9; ctx.stroke(p);
+  }
+  ctx.restore();
+
+  // 깃발
+  const fw=Math.max(11,Math.min(21,W*0.048));
+  const fh=fw*0.66;
+  const stepPx=frontFlags.length?Math.min(fw*1.1,Math.max(6,frontLen/Math.max(1,frontFlags.length))):fw;
+  frontFlags.forEach((fl,i)=>{
+    const x=gx(fl.x), y=gy(fl.y);
+    drawFlagPole(ctx,x,y-fh*0.35,fl.f===1?'ROK':fl.f===2?'NK':'CN',fw,fh,t+fl.ph);
+    // 두 번째 줄 — 촘촘한 깃발 열
+    const x2=x+stepPx*0.5, y2=y+fh*0.85;
+    const opp=fl.f===1?'NK':(fl.f===2&&game.china&&(fl.y/GH)<0.42?'CN':'ROK');
+    if(x2<MAP.w-8) drawFlagPole(ctx,x2,y2,opp,fw*0.88,fh*0.88,t+fl.ph+1.7);
+  });
+
+  drawCities(ctx,t);
+  drawEffects(ctx,t);
+  drawSelection(ctx,t);
+  drawFrame(ctx,t);
+}
+
+function drawFrame(ctx,t){
+  const W=MAP.w,H=MAP.h;
+  ctx.save();
+  // 안쪽 테두리
+  ctx.strokeStyle='rgba(150,196,235,0.16)'; ctx.lineWidth=1;
+  ctx.strokeRect(0.5,0.5,W-1,H-1);
+  // 모서리 브래킷
+  const L=Math.min(26,W*0.09), o=6;
+  ctx.strokeStyle='rgba(233,196,106,0.55)'; ctx.lineWidth=1.6;
+  [[o,o,1,1],[W-o,o,-1,1],[o,H-o,1,-1],[W-o,H-o,-1,-1]].forEach(([x,y,sx,sy])=>{
+    ctx.beginPath(); ctx.moveTo(x+sx*L,y); ctx.lineTo(x,y); ctx.lineTo(x,y+sy*L); ctx.stroke();
+  });
+  const mobile=window.innerWidth<=980;
+  // 제목
+  const fs=Math.max(8.5,Math.min(11,W*0.028));
+  if(!mobile){
+  ctx.font=`700 ${fs}px "Noto Sans KR",system-ui,sans-serif`;
+  const tw=ctx.measureText('한반도 전역').width;
+  ctx.fillStyle='rgba(5,10,18,0.55)';
+  roundRect(ctx,10,10,tw+18,fs*2.75,5); ctx.fill();
+  ctx.fillStyle='rgba(220,236,250,0.75)'; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillText('한반도 전역',19,10+fs*1.25);
+  ctx.font=`600 ${fs*0.70}px "Noto Sans KR",system-ui,sans-serif`;
+  ctx.fillStyle='rgba(150,180,210,0.55)';
+  ctx.fillText('KOREAN WAR MAP · 1950—1953',19,10+fs*2.25);
+  }
+  // 축척
+  const km=100, wpx=km/637*W;
+  const bx=W-16-wpx, by=H-16;
+  ctx.strokeStyle='rgba(200,225,245,0.5)'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(bx,by-4); ctx.lineTo(bx,by); ctx.lineTo(bx+wpx,by); ctx.lineTo(bx+wpx,by-4); ctx.stroke();
+  ctx.fillStyle='rgba(200,225,245,0.5)'; ctx.font=`600 ${fs*0.75}px system-ui,sans-serif`; ctx.textAlign='center';
+  ctx.fillText('100 km',bx+wpx/2,by-7);
+  // 나침반
+  const cx=W-26, cy=34;
+  ctx.save(); ctx.translate(cx,cy);
+  ctx.strokeStyle='rgba(200,225,245,0.30)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.arc(0,0,11,0,7); ctx.stroke();
+  ctx.fillStyle='rgba(233,196,106,0.75)';
+  ctx.beginPath(); ctx.moveTo(0,-9); ctx.lineTo(3.6,0); ctx.lineTo(0,9); ctx.lineTo(-3.6,0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='rgba(200,225,245,0.55)'; ctx.font=`700 ${fs*0.72}px system-ui,sans-serif`; ctx.textAlign='center';
+  ctx.fillText('N',0,-14);
+  ctx.restore();
+  ctx.restore();
+}
+
+function drawFlagPole(ctx,x,y,fac,fw,fh,t){
+  const spr=FLAGS[fac==='ROK'?'ROK':fac==='NK'?'NK':'CN'];
+  const poleH=fh*2.05;
+  const wav=Math.sin(t*2.4)*0.09;
+  ctx.save();
+  // 그림자
+  ctx.fillStyle='rgba(0,0,0,0.32)';
+  ctx.beginPath(); ctx.ellipse(x+2,y+0.6,fw*0.28,fh*0.13,0,0,7); ctx.fill();
+  // 깃대
+  ctx.strokeStyle='rgba(226,236,246,0.55)'; ctx.lineWidth=Math.max(0.8,fw*0.065);
+  ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y-poleH); ctx.stroke();
+  // 깃발 (물결)
+  const slices=6, sw=fw/slices;
+  for(let i=0;i<slices;i++){
+    const sy=-poleH+Math.sin(t*2.2+i*0.9)*fh*0.10;
+    const sk=1-Math.abs(wav)*0.15;
+    ctx.drawImage(spr,(i/slices)*spr.width,0,spr.width/slices,spr.height,
+      x+i*sw, y-poleH+sy*0.2, sw*1.04, fh*(1+Math.sin(t*2.0+i*0.7)*0.035));
+  }
+  ctx.restore();
+}
+
+function drawCities(ctx,t){
+  const s=Math.max(9,Math.min(15,MAP.w*0.030));
+  for(const r of regions){
+    const x=(r.lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0)*MAP.w;
+    const y=(BBOX.lat1-r.lat)/(BBOX.lat1-BBOX.lat0)*MAP.h;
+    r.sx=x; r.sy=y;
+    const f=FACTION[r.owner];
+    const under=game.battles.filter(b=>b.to===r.id);
+    // 점령 애니메이션 링
+    if(r.flip){
+      const pr=Math.min(1,(game.day-r.flip.t0)/r.flip.dur);
+      ctx.save();
+      ctx.strokeStyle=`rgba(${FACTION[r.owner].rgb},${(0.7*(1-pr)).toFixed(3)})`;
+      ctx.lineWidth=2.2;
+      ctx.beginPath(); ctx.arc(x,y,s*(1+2.6*pr),0,7); ctx.stroke();
+      ctx.restore();
+    }
+    // 도시 표식
+    ctx.save();
+    ctx.shadowColor=`rgba(${f.rgb},0.9)`; ctx.shadowBlur=10;
+    ctx.fillStyle=`rgba(${f.rgb},0.92)`;
+    ctx.beginPath(); ctx.arc(x,y,s*0.42,0,7); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle='rgba(255,255,255,0.85)'; ctx.lineWidth=1.1;
+    ctx.beginPath(); ctx.arc(x,y,s*0.42,0,7); ctx.stroke();
+    ctx.save();
+    ctx.strokeStyle=`rgba(${f.rgb},0.55)`; ctx.lineWidth=1.4;
+    ctx.beginPath(); ctx.arc(x,y,s*0.78,0,7); ctx.stroke();
+    ctx.restore();
+
+    if(r.id==='seoul'&&r.owner==='ROK'&&game.started&&game.day<14){
+      const pu=0.5+0.5*Math.sin(t*3.4);
+      ctx.save();
+      ctx.strokeStyle=`rgba(255,90,82,${0.35+pu*0.5})`; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.arc(x,y,s*(1.35+pu*0.55),0,7); ctx.stroke();
+      ctx.restore();
+    }
+    if(under.length){
+      const bs=s*1.15+Math.sin(t*9)*s*0.14;
+      ctx.save();
+      ctx.translate(x,y-s*1.55);
+      ctx.globalCompositeOperation='lighter';
+      ctx.fillStyle='rgba(255,150,60,0.85)';
+      ctx.beginPath();
+      for(let i=0;i<12;i++){
+        const a=i*Math.PI/6+t*3, rr=i%2?bs*0.42:bs*0.95;
+        const px=Math.cos(a)*rr, py=Math.sin(a)*rr*0.85;
+        i?ctx.lineTo(px,py):ctx.moveTo(px,py);
+      }
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle='rgba(255,240,210,0.95)';
+      ctx.beginPath(); ctx.arc(0,0,bs*0.26,0,7); ctx.fill();
+      ctx.restore();
+    }
+    // 라벨
+    const lx=x, ly=y;
+    drawRegionLabel(ctx,r,lx,ly,f,s,under.length>0,t);
+    // 건물
+    drawBuildings(ctx,r,x,y,s);
+  }
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+
+function drawRegionLabel(ctx,r,x,y,f,dot,battle,t){
+  const nameSize=Math.max(9,Math.min(12.5,MAP.w*0.031));
+  const numSize=nameSize*0.84;
+  ctx.save();
+  ctx.font=`700 ${nameSize}px "Noto Sans KR",system-ui,sans-serif`;
+  const tw=ctx.measureText(r.name).width;
+  const troop=Math.round(r.troops).toLocaleString();
+  ctx.font=`600 ${numSize}px "Noto Sans KR",system-ui,sans-serif`;
+  const nw=ctx.measureText(troop).width;
+  const padX=nameSize*0.5, gap=nameSize*0.38;
+  const w=tw+gap+nw+padX*2+nameSize*0.5, h=nameSize*1.75;
+  const dir=r.dir||'r';
+  const gapPx=Math.max(9,dot*0.95);
+  let bx,by;
+  if(dir==='r'){ bx=x+gapPx; by=y-h/2; }
+  else if(dir==='l'){ bx=x-gapPx-w; by=y-h/2; }
+  else if(dir==='u'){ bx=x-w/2; by=y-gapPx-h; }
+  else { bx=x-w/2; by=y+gapPx; }
+  bx=Math.max(3,Math.min(MAP.w-w-3,bx));
+  by=Math.max(3,Math.min(MAP.h-h-3,by));
+  // 지시선
+  ctx.strokeStyle=`rgba(${f.rgb},0.45)`; ctx.lineWidth=0.9; ctx.setLineDash([2,2.5]);
+  ctx.beginPath();
+  const ex=Math.max(bx,Math.min(bx+w,x)), ey=Math.max(by,Math.min(by+h,y));
+  ctx.moveTo(x,y); ctx.lineTo(ex,ey); ctx.stroke();
+  ctx.setLineDash([]);
+  // 배경
+  ctx.fillStyle='rgba(5,11,19,0.82)';
+  roundRect(ctx,bx,by,w,h,h*0.32); ctx.fill();
+  ctx.strokeStyle=`rgba(${f.rgb},0.8)`; ctx.lineWidth=1.05;
+  roundRect(ctx,bx+0.5,by+0.5,w-1,h-1,h*0.32); ctx.stroke();
+  // 국가 점
+  ctx.fillStyle=f.color;
+  ctx.beginPath(); ctx.arc(bx+padX+nameSize*0.12,by+h/2,nameSize*0.21,0,7); ctx.fill();
+  // 이름
+  ctx.fillStyle='#eaf1fa'; ctx.textBaseline='middle'; ctx.textAlign='left';
+  ctx.font=`700 ${nameSize}px "Noto Sans KR",system-ui,sans-serif`;
+  ctx.fillText(r.name,bx+padX+nameSize*0.38,by+h/2+0.5);
+  // 병력
+  ctx.font=`600 ${numSize}px "Noto Sans KR",system-ui,sans-serif`;
+  ctx.fillStyle=`rgba(${f.rgb},0.98)`;
+  ctx.fillText(troop,bx+w-padX-nw,by+h/2+0.5);
+  ctx.restore();
+  r.labelRect={x:bx,y:by,w,h};
+}
+
+function drawBuildings(ctx,r,x,y,s){
+  const list=[];
+  for(const k of ['city','school','army','hospital']) for(let i=0;i<r.b[k];i++) list.push(k);
+  if(!list.length) return;
+  const ic=s*0.62;
+  const total=list.length;
+  const startX=x-(total-1)*ic*0.62;
+  const by=y+s*1.25;
+  list.forEach((k,i)=>{
+    ctx.save();
+    ctx.fillStyle='rgba(8,15,24,0.72)';
+    ctx.beginPath(); ctx.arc(startX+i*ic*1.24,by,ic*0.55,0,7); ctx.fill();
+    ctx.restore();
+    drawBuildingIcon(ctx,k,startX+i*ic*1.24,by,ic*0.52,1);
+  });
+}
+
+// ── 효과 ────────────────────────────────────────────────────────
+function drawEffects(ctx,t){
+  if(game.effects.length>36) game.effects.splice(0,game.effects.length-36);
+  for(let i=game.effects.length-1;i>=0;i--){
+    const e=game.effects[i];
+    e.t+=1/60;
+    if(e.t>e.dur){ game.effects.splice(i,1); continue; }
+    const p=e.t/e.dur;
+    if(e.kind==='attack'){
+      const a=regions[e.x], b=regions[e.y];
+      if(!a||!b) continue;
+      ctx.save();
+      ctx.strokeStyle=`rgba(255,180,90,${0.7*(1-p)})`;
+      ctx.lineWidth=2; ctx.setLineDash([6,6]); ctx.lineDashOffset=-t*40;
+      ctx.beginPath(); ctx.moveTo(a.sx,a.sy); ctx.lineTo(b.sx,b.sy); ctx.stroke();
+      ctx.restore();
+    } else if(e.kind==='capture'){
+      const r=regions[e.x];
+      if(!r) continue;
+      ctx.save();
+      ctx.globalCompositeOperation='lighter';
+      const pp=p;
+      ctx.strokeStyle=`rgba(255,238,196,${(0.35*(1-pp)).toFixed(3)})`;
+      ctx.lineWidth=2.0*(1-pp)+0.4;
+      ctx.beginPath(); ctx.arc(r.sx,r.sy,6+pp*46,0,7); ctx.stroke();
+      ctx.restore();
+    } else if(e.kind==='build'){
+      const r=regions[e.x];
+      if(!r) continue;
+      ctx.save();
+      ctx.globalAlpha=1-p;
+      drawBuildingIcon(ctx,e.build,r.sx,r.sy-24-p*22,7,1);
+      ctx.fillStyle='rgba(120,230,150,0.9)';
+      ctx.font='700 11px system-ui,sans-serif'; ctx.textAlign='center';
+      ctx.fillText('+1',r.sx,r.sy-38-p*22);
+      ctx.restore();
+    } else if(e.kind==='yalu'){
+      // 압록강 건너 중공군 진입 화살표
+      const sx=(127.55-BBOX.lon0)/(BBOX.lon1-BBOX.lon0)*MAP.w;
+      const sy=(BBOX.lat1-41.75)/(BBOX.lat1-BBOX.lat0)*MAP.h;
+      const tx=(128.2-BBOX.lon0)/(BBOX.lon1-BBOX.lon0)*MAP.w;
+      const ty=(BBOX.lat1-40.2)/(BBOX.lat1-BBOX.lat0)*MAP.h;
+      ctx.save();
+      ctx.lineCap='round';
+      for(let k=0;k<5;k++){
+        const off=(k-2)*9;
+        const q=Math.min(1,p*1.15+k*0.03);
+        ctx.strokeStyle=`rgba(255,190,70,${0.75*(1-p*0.5)})`;
+        ctx.lineWidth=3.2;
+        ctx.beginPath(); ctx.moveTo(sx+off,sy);
+        ctx.quadraticCurveTo(sx+off*1.4,(sy+ty)/2,tx+off*1.2,ty+q*(ty-sy)*0.0+(ty-sy)*0.0);
+        ctx.lineTo(tx+off,ty);
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if(e.kind==='fail'){
+      const r=regions[e.x];
+      if(!r) continue;
+      ctx.save(); ctx.globalAlpha=(1-p)*0.7;
+      ctx.fillStyle='rgba(200,200,200,0.8)';
+      ctx.beginPath(); ctx.arc(r.sx,r.sy,10+p*30,0,7); ctx.fill();
+      ctx.restore();
+    }
+  }
+}
+
+function drawSelection(ctx,t){
+  const r=game.sel?regions.find(x=>x.id===game.sel):null;
+  if(!r) return;
+  const pulse=0.5+0.5*Math.sin(t*3);
+  const rad=26+pulse*5;
+  ctx.save();
+  ctx.strokeStyle=`rgba(255,255,255,${0.55+pulse*0.35})`;
+  ctx.lineWidth=1.6;
+  for(let k=0;k<4;k++){
+    const a=k*Math.PI/2+Math.PI/4;
+    ctx.beginPath();
+    ctx.arc(r.sx,r.sy,rad,a-0.28,a+0.28);
+    ctx.stroke();
+  }
+  ctx.strokeStyle=`rgba(${FACTION[r.owner].rgb},0.35)`;
+  ctx.lineWidth=1;
+  ctx.beginPath(); ctx.arc(r.sx,r.sy,rad+7,0,7); ctx.stroke();
+  ctx.restore();
+}
+
+// ═══════ ui.js ═══════
+// ── UI 연결 ──────────────────────────────────────────────────────
+const $=id=>document.getElementById(id);
+let uiT=0, frontT=0, lastNow=0, hintShown=false;
+
+function toast(msg){
+  const el=$('toast'); el.textContent=msg; el.classList.add('on');
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),1700);
+}
+
+const FLAG_URL={};
+function flagURL(fac){
+  if(!FLAG_URL[fac]){
+    const c=document.createElement('canvas'); c.width=68; c.height=46;
+    c.getContext('2d').drawImage(FLAGS[fac],0,0,68,46);
+    FLAG_URL[fac]=c.toDataURL();
+  }
+  return FLAG_URL[fac];
+}
+
+// ── 시작/재시작 ─────────────────────────────────────────────────
+function startWar(){
+  $('intro').classList.add('hidden');
+  game.started=true; game.paused=false; game.speed=1;
+  document.querySelectorAll('#speeds button').forEach(b=>b.classList.toggle('on',b.dataset.s==='1'));
+  addLog('전쟁 전야 — 38선에 긴장이 흐른다. 서울과 춘천 방면을 지켜야 한다.','info');
+  setTimeout(()=>toast('서울이 곧 공격받습니다 — 군대·병원을 건설하세요'),1500);
+  setTimeout(()=>{ $('mapHint').classList.remove('hidden'); },600);
+  setTimeout(()=>{ $('mapHint').classList.add('hidden'); },6500);
+}
+function showEnd(){
+  const r=game.result;
+  const unify=r.armistice==='unify';
+  $('endTop').textContent=unify?'압록강 · 전 지역 수복':(r.armistice?'1953년 7월 27일 · 정전협정':'전선 붕괴');
+  $('endTitle').textContent=unify?'통일':(r.armistice?(r.held>=5?'휴전선 사수':'정전협정'):'패배');
+  $('endDesc').textContent=unify
+    ? '북한 전역을 수복하고 압록강 국경에 도달했습니다.'
+    : (r.armistice
+      ? `정전협정이 조인되었습니다. 최종 휴전선은 ${r.held}개 지역을 지키는 선에서 확정됐습니다.`
+      : '모든 거점을 상실했습니다. 대한민국 정부는 부산으로 후퇴했습니다.');
+  $('endStats').innerHTML=`
+    <div><b>${Math.floor(r.day).toLocaleString()}</b><span>전쟁 일수</span></div>
+    <div><b>${r.held}/7</b><span>최종 사수 지역</span></div>
+    <div><b>${r.captured}</b><span>탈환한 지역</span></div>`;
+  $('end').classList.remove('hidden');
+}
+
+// ── 전선/점령 애니메이션 ────────────────────────────────────────
+function stepFlips(){
+  let dirty=false;
+  for(const r of regions){
+    if(!r.flip) continue;
+    const p=Math.min(1,(game.day-r.flip.t0)/r.flip.dur);
+    const n=Math.floor(p*r.flip.cells.length);
+    while(r.flip.ptr<n){
+      const i=r.flip.cells[r.flip.ptr++];
+      disp[i]=r.flip.to; paintCell(i); dirty=true;
+    }
+    if(r.flip.ptr>=r.flip.cells.length) r.flip=null;
+  }
+  if(dirty) frontDirty=true;
+}
+
+// ── HUD ─────────────────────────────────────────────────────────
+function updateHUD(){
+  const rok=regions.filter(r=>r.owner==='ROK');
+  const coins=Math.floor(game.coins);
+  $('coins').textContent=coins.toLocaleString();
+  const cities=rok.reduce((a,r)=>a+r.b.city,0), schools=rok.reduce((a,r)=>a+r.b.school,0);
+  const income=(K.incomeBase+K.incomeRegion*rok.length+K.incomeCity*cities)*(1+K.schoolEff*schools);
+  $('income').textContent='+'+Math.round(income).toLocaleString()+'/일';
+  const total=rok.reduce((a,r)=>a+r.troops,0);
+  $('troops').textContent=Math.round(total).toLocaleString();
+  const prod=rok.reduce((a,r)=>a+(K.prodBase+K.prodArmy*r.b.army)*(1+K.schoolEff*schools)+K.hosp*r.b.hospital,0);
+  $('prod').textContent='+'+Math.round(prod).toLocaleString()+'/일';
+  $('lands').innerHTML=rok.length+'<i>/7</i>';
+  const t=dateOf(game.day);
+  $('dateMain').textContent=`${t.y}. ${t.m}. ${String(t.d).padStart(2,'0')}`;
+  $('dateSub').textContent=game.day<1?'전쟁 전야 · D-1':`전쟁 ${Math.floor(game.day)}일차`;
+  $('logDay').textContent=`${t.m}.${t.d}`;
+  const pct=Math.min(100,game.day/TOTAL_DAYS*100);
+  $('progFill').style.width=pct.toFixed(1)+'%';
+  const remain=Math.max(0,Math.ceil(TOTAL_DAYS-game.day));
+  $('progTxt').textContent=game.ended?'정전':`정전협정까지 ${remain.toLocaleString()}일 · 1일=${(SEC_PER_DAY/game.speed).toFixed(game.speed>=20?2:1)}초`;
+  // 건설 버튼 상태
+  const sel=game.sel?regions.find(r=>r.id===game.sel):null;
+  document.querySelectorAll('#builds .build').forEach(b=>{
+    const poor=coins<500;
+    b.classList.toggle('poor',poor);
+    b.classList.toggle('dim',!sel||sel.owner!=='ROK'||poor);
+  });
+  $('dockName').textContent=sel?sel.name:'없음';
+  updateSide(sel);
+}
+
+// ── 지역 정보 패널 ──────────────────────────────────────────────
+function renderIdleSide(){
+  const el=$('sideEmpty');
+  const tot=f=>regions.filter(r=>r.owner===f).reduce((a,r)=>a+r.troops,0);
+  const cnt=f=>regions.filter(r=>r.owner===f).length;
+  const rows=[['ROK','대한민국 · 유엔군'],['NK','조선인민군'],['CN','중국인민지원군']]
+    .filter(([f])=>f!=='CN'||game.china||cnt('CN')>0);
+  let html=`<div class="panel-h"><span class="dot"></span>참전 현황<span class="tag">${dateLabel(game.day)}</span></div><div class="ws-wrap">`;
+  for(const [f,label] of rows){
+    html+=`<div class="ws-row"><div class="ws-flag" data-f="${f}"></div>
+      <div class="ws-meta"><b>${label}</b><span>${cnt(f)}개 지역</span></div>
+      <div class="ws-num" style="color:${FACTION[f].color}">${Math.round(tot(f)).toLocaleString()}<i>명</i></div></div>`;
+  }
+  html+=`</div><div class="panel-h sub"><span class="dot" style="background:rgba(233,196,106,.9);box-shadow:0 0 8px rgba(233,196,106,.7)"></span>거점 현황</div>
+    <div class="ws-grid">`;
+  for(const r of regions){
+    const f=FACTION[r.owner];
+    html+=`<button class="chip" data-r="${r.id}"><span class="cflag" data-f="${r.owner}"></span>${r.name}
+      <i style="color:${f.color}">${Math.round(r.troops).toLocaleString()}</i></button>`;
+  }
+  html+=`</div>
+    <div class="ws-tip"><p>지역을 누르면 건설·진격을 지휘할 수 있습니다. 점령 지역 1곳당 <b class="inl">+${K.incomeRegion}코인/일</b></p></div>
+    <div class="panel-h sub"><span class="dot" style="background:rgba(79,157,255,.9);box-shadow:0 0 8px rgba(79,157,255,.7)"></span>건설 효과 <span class="tag">각 500코인</span></div>
+    <div class="ws-eff">
+      <div><i class="e c"></i>도시<b>+${K.incomeCity}/일</b></div>
+      <div><i class="e s"></i>학교<b>+${Math.round(K.schoolEff*100)}%</b></div>
+      <div><i class="e a"></i>군대<b>+${K.prodArmy}/일</b></div>
+      <div><i class="e h"></i>병원<b>+${K.hosp}/일</b></div>
+    </div>`;
+  if(el._sig===html) return;
+  el._sig=html;
+  el.innerHTML=html;
+  el.querySelectorAll('.ws-flag,.cflag').forEach(n=>{
+    const f=n.dataset.f; if(FLAGS[f]) n.style.backgroundImage=`url(${flagURL(f)})`;
+  });
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>selectRegion(b.dataset.r));
+}
+
+function updateSide(sel){
+  const body=$('sideBody'), empty=$('sideEmpty');
+  if(!sel){ body.classList.add('hidden'); empty.classList.remove('hidden'); renderIdleSide(); return; }
+  body.classList.remove('hidden'); empty.classList.add('hidden');
+  const f=FACTION[sel.owner];
+  const isMine=sel.owner==='ROK';
+  const myAtt=game.battles.filter(b=>b.to===sel.id&&b.fac!=='ROK');
+  const attacking=game.battles.filter(b=>b.from===sel.id&&b.fac==='ROK');
+  let html='';
+  html+=`<div class="sb-head">
+    <div class="sb-flag" id="sbFlag"></div>
+    <div>
+      <div class="sb-name">${sel.name} <i style="background:rgba(${f.rgb},.18);color:${f.color}">${f.label}</i></div>
+      <div class="sb-sub">${isMine?'아군 점령지':'적성 지역'} · 방어력 ×${sel.def.toFixed(2)}</div>
+    </div>
+    <div class="sb-troop"><b style="color:${f.color}">${Math.round(sel.troops).toLocaleString()}</b><span>주둔 병력</span></div>
+    <button class="sb-close" aria-label="닫기">×</button>
+  </div>`;
+
+  if(myAtt.length){
+    const b=myAtt[0];
+    const pr=Math.max(0,Math.min(1,1-sel.troops/Math.max(1,b.defStart)));
+    html+=`<div class="sb-sec"><h4>방어전</h4><div class="battlebox">
+      ${FACTION[b.fac].label} ${Math.round(b.pool).toLocaleString()}명이 공격 중<br>
+      <span style="color:#ffd9a0">${b.byPlayer?'내 공격':'적 공격'} · 남은 병력 ${Math.round(sel.troops).toLocaleString()}</span>
+      <div class="bbar"><i style="width:${(pr*100).toFixed(0)}%"></i></div></div></div>`;
+  }
+
+  if(isMine){
+    html+=`<div class="sb-sec"><h4>건설된 시설</h4><div class="bgrid">
+      ${bcell('city','도시',sel.b.city)}
+      ${bcell('school','학교',sel.b.school)}
+      ${bcell('army','군대',sel.b.army)}
+      ${bcell('hospital','병원',sel.b.hospital)}
+    </div></div>`;
+    const targets=[...adj[sel.id]].map(id=>regions.find(r=>r.id===id)).filter(r=>r&&r.owner!=='ROK');
+    html+=`<div class="sb-sec"><h4>진격 가능</h4>`;
+    if(!targets.length) html+=`<div class="sb-empty-note">인접한 적 지역이 없습니다.</div>`;
+    else{
+      html+='<div class="attack-list">';
+      for(const t of targets){
+        const commit=Math.floor(sel.troops*0.7);
+        const dis=commit<250?'disabled':'';
+        html+=`<button class="attackbtn" data-from="${sel.id}" data-to="${t.id}" ${dis}>
+          ${t.name} 공격 <span>${FACTION[t.owner].label} ${Math.round(t.troops).toLocaleString()} · 투입 ${commit.toLocaleString()}</span></button>`;
+      }
+      html+='</div>';
+    }
+    html+=`</div>`;
+    if(sel.troops<sel.max-60){
+      html+=`<div class="sb-sec"><h4>예비군 충원</h4>
+        <button class="reinforce" data-r="${sel.id}">+1,200명 즉시 충원 <span>500코인</span></button></div>`;
+    }
+  } else {
+    const srcs=[...adj[sel.id]].map(id=>regions.find(r=>r.id===id)).filter(r=>r&&r.owner==='ROK');
+    html+=`<div class="sb-sec"><h4>공격 경로</h4>`;
+    if(!srcs.length) html+=`<div class="sb-empty-note">인접한 아군 지역이 없습니다. 다른 전선을 노리세요.</div>`;
+    else{
+      html+='<div class="attack-list">';
+      for(const s of srcs){
+        const commit=Math.floor(s.troops*0.7);
+        html+=`<button class="attackbtn" data-from="${s.id}" data-to="${sel.id}" ${commit<250?'disabled':''}>
+          ${s.name}에서 진격 <span>투입 ${commit.toLocaleString()}명</span></button>`;
+      }
+      html+='</div>';
+    }
+    html+=`</div>`;
+  }
+  if(body._sig!==html+sel.id){
+    body._sig=html+sel.id;
+    body.innerHTML=html;
+  }
+  const fc=body.querySelector('#sbFlag'); if(fc) fc.style.backgroundImage=`url(${flagURL(sel.owner)})`;
+  const cb=body.querySelector('.sb-close'); if(cb) cb.onclick=()=>selectRegion(null);
+  body.querySelectorAll('.reinforce').forEach(b=>{
+    b.onclick=()=>{ const res=reinforce(b.dataset.r); if(!res.ok) toast(res.msg); else { toast('예비군 1,200명 충원'); refreshSide(); } };
+  });
+  body.querySelectorAll('.attackbtn').forEach(b=>{
+    b.onclick=()=>{
+      const ok=launchAttack(b.dataset.from,b.dataset.to,0.7,true);
+      if(!ok) toast('지금은 진격할 수 없어');
+      else { toast('진격 명령 — 병력이 이동합니다'); refreshSide(); }
+    };
+  });
+}
+function bcell(k,name,n){
+  const ic={city:'<path d="M3 21h18M5 21V9l4-3v15M9 21V6l5-3v18M14 21V10l5-4v15"/>',
+    school:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M5 10v6c0 1.5 3 3 7 3s7-1.5 7-3v-6"/>',
+    army:'<path d="M12 2 4 7v10l8 5 8-5V7l-8-5Z"/>',
+    hospital:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>'}[k];
+  return `<div class="bcell ${n?'on':''}"><svg viewBox="0 0 24 24">${ic}</svg>${name}<i>${n}</i></div>`;
+}
+function refreshSide(){
+  const sel=game.sel?regions.find(r=>r.id===game.sel):null;
+  updateSide(sel);
+}
+
+const TIMELINE=[
+  {d:1,date:'1950.6.25',label:'전쟁 발발'},
+  {d:83,date:'1950.9.15',label:'인천상륙작전'},
+  {d:123,date:'1950.10.25',label:'중공군 참전'},
+  {d:381,date:'1951.7.10',label:'정전회담 개시'},
+  {d:1129,date:'1953.7.27',label:'정전협정'}
+];
+function renderTimeline(){
+  const el=$('timeline'); if(!el) return;
+  const html=TIMELINE.map(t=>{
+    const done=game.day>=t.d;
+    const near=!done&&game.day>=t.d-25;
+    return `<div class="tl ${done?'done':''} ${near?'near':''}"><i></i>
+      <span class="tld">${t.date}</span><span class="tll">${t.label}</span></div>`;
+  }).join('');
+  if(el._sig!==html){ el._sig=html; el.innerHTML=html; }
+}
+
+function renderLog(){
+  const list=$('logList');
+  list.innerHTML=game.log.slice(0,14).map(l=>{
+    const t=dateOf(l.day);
+    return `<div class="logitem ${l.kind||'info'}"><span class="d">${t.m}.${String(t.d).padStart(2,'0')}</span><span>${l.text}</span></div>`;
+  }).join('');
+  // 세력 현황
+  const tot=f=>regions.filter(r=>r.owner===f).reduce((a,r)=>a+r.troops,0);
+  const rok=tot('ROK'), nk=tot('NK')+tot('CN'), cn=tot('CN');
+  const max=Math.max(1,rok,nk);
+  renderTimeline();
+  $('forces').innerHTML=`
+    <div class="frow"><span style="color:#4f9dff">■</span> 아군 <b>${Math.round(rok).toLocaleString()}</b></div>
+    <div class="fbar"><i style="width:${rok/max*100}%;background:linear-gradient(90deg,#3f8dff,#7fc0ff)"></i></div>
+    <div class="frow"><span style="color:#e8504a">■</span> 북한 <b>${Math.round(tot('NK')).toLocaleString()}</b></div>
+    <div class="fbar"><i style="width:${tot('NK')/max*100}%;background:linear-gradient(90deg,#e8504a,#ff8b84)"></i></div>
+    ${game.china?`<div class="frow"><span style="color:#f0ab35">■</span> 중공군 <b>${Math.round(cn).toLocaleString()}</b></div>
+    <div class="fbar"><i style="width:${cn/max*100}%;background:linear-gradient(90deg,#f0ab35,#ffd38a)"></i></div>`:''}`;
+}
+
+// ── 자동 지휘 ───────────────────────────────────────────────────
+let autoOn=false, autoT=0;
+function autoStep(dt){
+  if(!autoOn||game.ended) return;
+  autoT+=dt;
+  if(autoT<3) return;
+  autoT=0;
+  const rok=regions.filter(r=>r.owner==='ROK');
+  if(!rok.length) return;
+  // 건설
+  if(game.coins>=500){
+    const threat=rok.slice().sort((a,b)=>{
+      const ta=game.battles.some(x=>x.to===a.id)?1:0, tb=game.battles.some(x=>x.to===b.id)?1:0;
+      return tb-ta;
+    })[0];
+    const kind=threat.b.army<2?'army':threat.b.hospital<1?'hospital':threat.b.city<2?'city':threat.b.school<2?'school':null;
+    if(kind) tryBuild(threat.id,kind);
+  }
+  // 공격
+  for(const r of rok){
+    if(game.battles.some(b=>b.from===r.id)) continue;
+    for(const id of adj[r.id]){
+      const t=regions.find(x=>x.id===id);
+      if(!t||t.owner==='ROK') continue;
+      if(r.troops>t.troops*t.def*1.9&&r.troops>900){ launchAttack(r.id,t.id,0.75,true); break; }
+    }
+  }
+}
+
+// ── 입력 ────────────────────────────────────────────────────────
+function pickRegion(cx,cy){
+  const cv=MAP.canvas, rect=cv.getBoundingClientRect();
+  const x=cx-rect.left, y=cy-rect.top;
+  if(x<0||y<0||x>rect.width||y>rect.height) return null;
+  // 라벨 우선
+  for(const r of regions){
+    const lr=r.labelRect;
+    if(lr&&x>lr.x-4&&x<lr.x+lr.w+4&&y>lr.y-4&&y<lr.y+lr.h+4) return r.id;
+  }
+  const gxi=Math.floor(x/rect.width*GW), gyi=Math.floor(y/rect.height*GH);
+  if(gxi>=0&&gyi>=0&&gxi<GW&&gyi<GH){
+    const idx=regionAt[gyi*GW+gxi];
+    if(idx>=0) return regions[idx].id;
+  }
+  // 가까운 도시
+  let best=null,bd=1e9;
+  for(const r of regions){
+    const d=(r.sx-x)**2+(r.sy-y)**2;
+    if(d<bd){bd=d;best=r;}
+  }
+  if(best&&Math.sqrt(bd)<42) return best.id;
+  return null;
+}
+function selectRegion(id){
+  game.sel=id;
+  const side=$('side');
+  if(window.innerWidth<=980){ side.classList.toggle('open',!!id); }
+  refreshSide();
+  updateHUD();
+}
+
+function initUI(){
+  initMap($('map'));
+  buildRegions();
+  layout();
+  window.addEventListener('resize',()=>{ layout(); });
+  renderLog();
+
+  const cv=$('map');
+  cv.addEventListener('pointerdown',e=>{
+    if(!game.started){ return; }
+    const id=pickRegion(e.clientX,e.clientY);
+    selectRegion(id);
+  });
+
+  $('btnStart').onclick=()=>{ startWar(); };
+  $('btnRestart').onclick=()=>location.reload();
+  $('btnPause').onclick=()=>{
+    game.paused=!game.paused;
+    $('btnPause').textContent=game.paused?'▶':'❚❚';
+  };
+  $('btnAuto').onclick=()=>{
+    autoOn=!autoOn;
+    $('btnAuto').style.color=autoOn?'#9ad0ff':'';
+    $('btnAuto').style.borderColor=autoOn?'rgba(79,157,255,.6)':'';
+    toast(autoOn?'자동 지휘 켜짐':'자동 지휘 꺼짐');
+  };
+  document.querySelectorAll('#speeds button').forEach(b=>{
+    b.onclick=()=>{
+      const s=Number(b.dataset.s);
+      if(s===0){ game.paused=true; game.speed=game.speed||1; }
+      else { game.paused=false; game.speed=s; }
+      document.querySelectorAll('#speeds button').forEach(x=>x.classList.toggle('on',x===b));
+      $('btnPause').textContent=game.paused?'▶':'❚❚';
+    };
+  });
+  document.querySelectorAll('#builds .build').forEach(b=>{
+    b.onclick=()=>{
+      const kind=b.dataset.b;
+      let target=game.sel?regions.find(r=>r.id===game.sel):null;
+      if(!target||target.owner!=='ROK'){
+        const mine=regions.filter(r=>r.owner==='ROK');
+        if(!mine.length) return;
+        target=mine.sort((a,b2)=>b2.b[kind]-a.b[kind])[mine.length-1]||mine[0];
+        target=mine.find(r=>r.b[kind]<K.maxPerType)||mine[0];
+        selectRegion(target.id);
+      }
+      const res=tryBuild(target.id,kind);
+      if(!res.ok) toast(res.msg);
+      else { toast(`${target.name}에 ${BUILDINGS[kind].name} 건설`); flashBuild(kind); }
+    };
+  });
+  // 지도 밖 클릭 시 선택 해제
+  document.addEventListener('pointerdown',e=>{
+    if(e.target.closest('#builds')||e.target.closest('#side')||e.target.closest('#hud')||e.target.closest('#dock')) return;
+    if(e.target.id==='map') return;
+    selectRegion(null);
+  });
+}
+function flashBuild(kind){
+  document.querySelectorAll('#builds .build').forEach(b=>{
+    if(b.dataset.b===kind){ b.classList.add('sel'); setTimeout(()=>b.classList.remove('sel'),260); }
+  });
+}
+
+// ── 메인 루프 ───────────────────────────────────────────────────
+function loop(now){
+  const dt=Math.min(0.06,(now-lastNow)/1000||0); lastNow=now;
+  if(game.started&&!game.ended){
+    const days=dt*game.speed/SEC_PER_DAY;
+    update(days);
+    autoStep(days);
+  }
+  stepFlips();
+  if(frontDirty&&(frontT+=dt)>0.18){ computeFront(); frontT=0; }
+  render(dt);
+  if((uiT+=dt)>0.14){ updateHUD(); uiT=0; }
+  requestAnimationFrame(loop);
+}
+
+window.addEventListener('load',()=>{
+  initUI();
+  requestAnimationFrame(t=>{ lastNow=t; requestAnimationFrame(loop); });
+});
+</script>
+</body>
+</html>
