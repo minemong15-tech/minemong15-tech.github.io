@@ -454,7 +454,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .custom-foot .start{flex:1;padding:11px}
 
 /* 전력 그래프 */
-.chartbox{padding:0 0 6px;border-top:1px solid var(--line)}
+.chartbox{flex:0 0 auto;padding:0 0 6px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(8,14,24,.35),rgba(6,11,19,.55))}
 .chartbox canvas{display:block;width:100%;height:76px}
 .chartkey{display:flex;gap:8px;align-items:center;padding:0 13px 4px;font-size:8.5px;color:var(--dim2)}
 .chartkey .k{font-weight:800}
@@ -4501,18 +4501,15 @@ function syncWxBadge(){
 
 // ── 전력 그래프 ─────────────────────────────────────────────────
 function mountChart(){
-  const idle=document.getElementById('sideEmpty');
-  if(!idle||document.getElementById('chart')) return;
+  if(document.getElementById('chart')) return;
+  const side=document.getElementById('side');
+  if(!side) return;
   const box=document.createElement('div');
   box.className='chartbox';
   box.innerHTML=`<div class="panel-h sub"><span class="dot" style="background:rgba(120,200,255,.9);box-shadow:0 0 8px rgba(120,200,255,.7)"></span>전력 추이 <span class="tag">병력 · 영토</span></div>
     <canvas id="chart" height="76"></canvas>
     <div class="chartkey"><span class="k mine">■ 아군</span><span class="k foe">■ 적군</span><span class="dim">— 병력 / ┈ 영토</span></div>`;
-  const grid=idle.querySelector('.ws-grid');
-  const hdr=grid?grid.previousElementSibling:null;
-  if(hdr&&hdr.classList.contains('panel-h')) idle.insertBefore(box,hdr);
-  else idle.appendChild(box);
-  // 패널이 다시 그려질 때마다 즉시 차트를 채운다
+  side.appendChild(box);
   requestAnimationFrame(()=>{ try{ drawChart(); }catch(_){} });
 }
 
