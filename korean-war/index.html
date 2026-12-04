@@ -4512,6 +4512,8 @@ function mountChart(){
   const hdr=grid?grid.previousElementSibling:null;
   if(hdr&&hdr.classList.contains('panel-h')) idle.insertBefore(box,hdr);
   else idle.appendChild(box);
+  // 패널이 다시 그려질 때마다 즉시 차트를 채운다
+  requestAnimationFrame(()=>{ try{ drawChart(); }catch(_){} });
 }
 
 // ── 커스텀 설정 ─────────────────────────────────────────────────
