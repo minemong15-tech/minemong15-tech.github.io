@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#150c07">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="내가 판사다 — 대법원 재판 시뮬레이터. 사건을 읽고 증거를 추궁해 진실을 밝혀라.">
+<title>⚖️ 내가 판사다 — 대법원 재판 시뮬레이터</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d110a'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle'%3E%E2%9A%96%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>/* ⚖️ 내가 판사다 — 대법원 재판 시뮬레이터 */
+:root{
+  --gold:#ecc98a; --gold-2:#c99a52; --gold-3:#8a6329;
+  --wood-0:#120a06; --wood-1:#1d110a; --wood-2:#2b180e; --wood-3:#3d2314;
+  --txt:#f7ecd9; --dim:#b49b7f; --dim2:#8a7359;
+  --red:#e0524a; --red-d:#8c2a24; --blue:#6fa3e0; --green:#5cc98f;
+  --line:rgba(236,201,138,.18); --line-2:rgba(236,201,138,.34);
+  --sh:0 12px 30px rgba(0,0,0,.55);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;overflow-x:hidden;background:#0d0704}
+body{
+  color:var(--txt);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:14px; line-height:1.45; -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+#app{position:relative;width:100%;min-height:100dvh;overflow-x:hidden}
+
+/* ---------- 공통 버튼 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;letter-spacing:.01em;
+  background:linear-gradient(180deg,#3a2314,#26160d);border:1px solid var(--line-2);color:var(--txt);
+  transition:transform .12s ease,filter .15s ease; white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn.gold{
+  background:linear-gradient(180deg,#f3d79b,#c99a52 60%,#a87a35);
+  color:#2a1707;border-color:#f7e4bb;box-shadow:0 6px 18px rgba(201,154,82,.35),inset 0 1px 0 rgba(255,255,255,.6);
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+}
+.btn.ghost{background:rgba(255,255,255,.03);border-color:var(--line)}
+.btn.red{background:linear-gradient(180deg,#b8403a,#7d241f);border-color:#e07a72;color:#fff2ee}
+.btn.blue{background:linear-gradient(180deg,#3d6ba6,#25406a);border-color:#7ea9dd;color:#eef6ff}
+.btn:disabled{opacity:.42;filter:grayscale(.6)}
+
+/* ---------- 화면 전환 ---------- */
+.screen{display:none;width:100%}
+.screen.on{display:flex}
+
+/* ================= 로비 ================= */
+#scr-lobby{
+  flex-direction:column;align-items:center;justify-content:center;
+  min-height:100dvh;padding:28px 20px calc(24px + var(--safe-b));position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 70% at 50% -10%,#5a3a1c 0%,#2a1810 42%,#120a06 78%);
+}
+#scr-lobby::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 26px),
+    radial-gradient(70% 40% at 50% 26%,rgba(255,214,150,.16),transparent 70%);
+  mix-blend-mode:screen;opacity:.55;
+}
+#scr-lobby::after{
+  content:"";position:absolute;left:50%;top:-30%;width:120vw;height:70vw;
+  background:conic-gradient(from 200deg at 50% 50%,transparent 0deg,rgba(255,220,160,.07) 12deg,transparent 26deg,transparent 340deg,rgba(255,220,160,.05) 352deg,transparent 360deg);
+  transform:translateX(-50%);pointer-events:none;
+}
+.lobby{position:relative;z-index:2;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center}
+.emblem-big{
+  width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:44px;
+  background:radial-gradient(circle at 35% 30%,#5c3c1e,#2a1709 70%);
+  border:2px solid rgba(236,201,138,.5);
+  box-shadow:0 0 0 6px rgba(236,201,138,.06),0 0 44px rgba(236,201,138,.28),inset 0 0 24px rgba(0,0,0,.8);
+  animation:emblemFloat 5s ease-in-out infinite;
+}
+@keyframes emblemFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.app-title{
+  margin-top:18px;font-size:31px;font-weight:900;letter-spacing:-.02em;line-height:1.1;
+  background:linear-gradient(180deg,#fff6e2 10%,#ecc98a 52%,#a8793e 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 10px rgba(236,201,138,.28));
+  font-family:Georgia,"Nanum Myeongjo","Batang",serif;
+}
+.app-sub{font-size:12.5px;color:var(--dim);letter-spacing:.32em;margin-top:8px;text-transform:uppercase}
+.app-sub b{color:var(--gold);font-weight:600}
+
+.rank-card{
+  width:100%;margin-top:24px;padding:14px;border-radius:16px;
+  background:linear-gradient(150deg,rgba(236,201,138,.10),rgba(255,255,255,.02) 55%,rgba(0,0,0,.25));
+  border:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.rank-chip{
+  width:48px;height:48px;flex:0 0 48px;border-radius:13px;display:grid;place-items:center;font-size:24px;
+  background:linear-gradient(150deg,#3e2716,#20120a);border:1px solid var(--line-2);
+}
+.rank-body{flex:1;min-width:0}
+.rank-name{font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px}
+.rank-name .up{display:inline-block;font-size:10px;color:#2a1707;background:linear-gradient(180deg,#f3d79b,#c99a52);padding:2px 6px;border-radius:5px;font-weight:800}
+.rank-title{font-size:11.5px;color:var(--gold-2);margin-top:2px;letter-spacing:.02em}
+.rank-meter{margin-top:8px;height:6px;border-radius:99px;background:rgba(0,0,0,.5);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.7)}
+.rank-meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#a8793e,#f3d79b);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.rank-next{font-size:10px;color:var(--dim2);margin-top:5px;display:flex;justify-content:space-between}
+
+.stat-row{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{
+  padding:10px 8px;border-radius:13px;text-align:center;border:1px solid rgba(236,201,138,.12);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.18));
+}
+.stat b{display:block;font-size:17px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat span{font-size:10.5px;color:var(--dim2);letter-spacing:.08em}
+
+.btn-start{
+  width:100%;margin-top:22px;padding:17px;border-radius:15px;font-size:17px;font-weight:900;letter-spacing:.06em;
+  background:linear-gradient(180deg,#f7e0ae,#e2b96f 46%,#b4833a);
+  color:#2a1707;border:1px solid #fdf0d2;
+  box-shadow:0 10px 26px rgba(200,150,80,.36),inset 0 1px 0 #fffbe9,inset 0 -3px 0 rgba(120,80,30,.35);
+  position:relative;overflow:hidden;
+}
+.btn-start::after{
+  content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+  animation:sheen 3.4s ease-in-out infinite;
+}
+@keyframes sheen{0%{left:-60%}46%{left:130%}100%{left:130%}}
+.btn-start:active{transform:scale(.985)}
+.lobby-mini{width:100%;display:flex;gap:8px;margin-top:10px}
+.mini-btn{
+  flex:1;padding:11px 6px;border-radius:12px;font-size:12.5px;font-weight:600;color:var(--dim);
+  border:1px solid rgba(236,201,138,.14);background:rgba(255,255,255,.025);
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.mini-btn:active{background:rgba(255,255,255,.06)}
+.mini-btn.warn{color:#c98d86}
+.foot-note{margin-top:18px;font-size:11px;color:#6a5642;text-align:center;letter-spacing:.04em}
+
+/* ================= 사건 목록 ================= */
+#scr-cases{
+  flex-direction:column;min-height:100dvh;
+  background:radial-gradient(120% 60% at 50% 0%,#3a2415,#180e08 60%,#0f0805);
+}
+.cases-head{
+  position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
+  padding:14px 16px 12px;background:linear-gradient(180deg,#20130b 60%,rgba(32,19,11,.86));
+  border-bottom:1px solid var(--line);backdrop-filter:blur(10px);
+}
+.back-btn{
+  width:36px;height:36px;flex:0 0 36px;border-radius:10px;display:grid;place-items:center;font-size:17px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);
+}
+.cases-title{flex:1;min-width:0}
+.cases-title h2{font-size:16.5px;font-weight:800;letter-spacing:.01em}
+.cases-title p{font-size:11px;color:var(--dim2);margin-top:1px}
+.case-progress{
+  font-size:11px;color:var(--gold-2);font-weight:700;padding:6px 9px;border-radius:8px;
+  border:1px solid var(--line);background:rgba(236,201,138,.06);white-space:nowrap;
+}
+.case-grid{
+  padding:14px 16px calc(26px + var(--safe-b));
+  display:grid;grid-template-columns:1fr;gap:10px;max-width:720px;width:100%;margin:0 auto;
+}
+@media(min-width:760px){ .case-grid{grid-template-columns:1fr 1fr;max-width:980px} }
+.case-card{
+  position:relative;display:flex;gap:12px;align-items:center;text-align:left;
+  padding:13px;border-radius:15px;border:1px solid rgba(236,201,138,.13);
+  background:linear-gradient(120deg,rgba(255,255,255,.045),rgba(0,0,0,.22));
+  transition:transform .14s ease,border-color .14s ease,background .14s ease;overflow:hidden;
+}
+.case-card:active{transform:scale(.985)}
+.case-card:hover{border-color:var(--line-2);background:linear-gradient(120deg,rgba(236,201,138,.09),rgba(0,0,0,.2))}
+.case-card.done{opacity:.94}
+.cc-emoji{
+  width:46px;height:46px;flex:0 0 46px;border-radius:12px;display:grid;place-items:center;font-size:23px;
+  background:linear-gradient(150deg,#3d2514,#1e110a);border:1px solid var(--line);
+}
+.cc-main{flex:1;min-width:0}
+.cc-top{display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.cc-genre{font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--gold-2);border:1px solid rgba(236,201,138,.22);padding:1px 5px;border-radius:4px}
+.cc-diff{font-size:9px;color:#8a6f52;letter-spacing:.06em}
+.cc-title{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-charge{display:block;font-size:11px;color:var(--dim2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-stamp{
+  flex:0 0 auto;font-size:10px;font-weight:900;letter-spacing:.04em;padding:4px 7px;border-radius:6px;
+  border:1.5px solid;transform:rotate(-7deg);
+}
+.cc-stamp.inn{color:#7fd6a4;border-color:rgba(92,201,143,.55);background:rgba(92,201,143,.1)}
+.cc-stamp.gui{color:#f08a82;border-color:rgba(224,82,74,.55);background:rgba(224,82,74,.1)}
+.cc-stamp.non{color:#7d6a56;border-color:rgba(125,106,86,.4);background:rgba(0,0,0,.15)}
+
+/* ================= 법정 ================= */
+#scr-court{
+  flex-direction:column;height:100dvh;height:100svh;overflow:hidden;
+  background:#150c07;
+}
+.hud{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 10px;
+  background:linear-gradient(180deg,#2a180e,#1b100a);border-bottom:1px solid var(--line);
+  position:relative;z-index:20;
+}
+.hud-back{
+  width:32px;height:32px;flex:0 0 32px;border-radius:9px;display:grid;place-items:center;font-size:15px;
+  border:1px solid rgba(236,201,138,.16);background:rgba(255,255,255,.03);
+}
+.rank-mini{display:flex;align-items:center;gap:6px;min-width:0}
+.rank-mini .ic{font-size:16px}
+.rank-mini .tx{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:96px}
+.hud-stats{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim)}
+.hud-stats b{color:var(--gold);font-variant-numeric:tabular-nums;font-size:12px}
+.hud-btn{
+  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:14px;
+  border:1px solid rgba(236,201,138,.16);background:rgba(255,255,255,.03);
+}
+.court-main{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+
+/* --- 무대 --- */
+.stage{
+  position:relative;flex:0 0 auto;height:min(38vh,302px);min-height:206px;
+  overflow:hidden;background:#140b06;border-bottom:1px solid rgba(236,201,138,.22);
+  touch-action:manipulation;
+}
+.stage::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(90% 70% at 50% 30%,transparent 40%,rgba(0,0,0,.55) 100%);
+}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bubbles{position:absolute;inset:0;pointer-events:none;z-index:6}
+.bub{
+  position:absolute;max-width:74%;padding:8px 11px;border-radius:12px;
+  font-size:11.5px;line-height:1.4;font-weight:600;color:#20130a;
+  background:linear-gradient(180deg,#fff8e8,#eddcc0);border:1.5px solid #c9a468;
+  box-shadow:0 8px 20px rgba(0,0,0,.5);transform-origin:50% 100%;
+  animation:bubIn .26s cubic-bezier(.2,1.4,.5,1) both;
+}
+.bub::after{
+  content:"";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%) rotate(45deg);
+  width:11px;height:11px;background:#f3e6cf;border-right:1.5px solid #c9a468;border-bottom:1.5px solid #c9a468;
+}
+@keyframes bubIn{from{opacity:0;transform:translate(-50%,8px) scale(.86)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.bub.def{left:50%;top:5%}
+.bub.pros{left:16%;top:12%;max-width:52%}
+.bub.atty{right:12%;top:12%;max-width:52%}
+.bub.wit{left:30%;top:16%;max-width:52%}
+.bub .who{
+  display:block;font-size:9px;font-weight:900;letter-spacing:.06em;margin-bottom:2px;color:#8a6329;
+}
+.bub.key{border-color:#e0a53c;box-shadow:0 0 0 2px rgba(224,165,60,.3),0 8px 20px rgba(0,0,0,.5)}
+
+/* 이펙트 레이어 */
+.fx{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,rgba(255,240,200,.95),rgba(255,200,120,.4) 40%,transparent 70%);animation:flashOut .34s ease-out forwards}
+@keyframes flashOut{from{opacity:1}to{opacity:0}}
+.ring{
+  position:absolute;left:49%;top:86%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;
+  border:3px solid rgba(255,224,160,.85);animation:ringOut .6s cubic-bezier(.1,.7,.3,1) forwards;
+}
+.ring.r2{border-width:2px;animation-delay:.06s;border-color:rgba(255,200,120,.5)}
+.ring.r3{border-width:1px;animation-delay:.12s;border-color:rgba(255,200,120,.32)}
+@keyframes ringOut{from{transform:scale(.3);opacity:1}to{transform:scale(4.6);opacity:0}}
+.spark{
+  position:absolute;left:49%;top:86%;width:4px;height:4px;border-radius:1px;
+  background:#ffe4a8;box-shadow:0 0 8px #ffc970;animation:sparkOut .58s ease-out forwards;
+}
+@keyframes sparkOut{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(.2);opacity:0}}
+.slam-txt{
+  position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);
+  font-size:34px;font-weight:900;letter-spacing:-.04em;color:#fff2cf;
+  text-shadow:0 0 18px rgba(255,190,90,.9),0 3px 0 #8a4a12,0 6px 14px rgba(0,0,0,.6);
+  animation:slamTxt .62s cubic-bezier(.16,1.2,.3,1) forwards;white-space:nowrap;
+}
+@keyframes slamTxt{0%{opacity:0;transform:translate(-50%,-50%) scale(2.2) rotate(-8deg)}30%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1.06) rotate(-4deg)}}
+.shake{animation:shk .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{
+  0%,100%{transform:translate3d(0,0,0)}
+  12%{transform:translate3d(-6px,3px,0) rotate(-.5deg)}
+  26%{transform:translate3d(5px,-4px,0) rotate(.4deg)}
+  42%{transform:translate3d(-4px,2px,0)}
+  60%{transform:translate3d(3px,-2px,0) rotate(-.2deg)}
+  78%{transform:translate3d(-2px,1px,0)}
+}
+.vignette-red{position:absolute;inset:0;box-shadow:inset 0 0 60px 18px rgba(190,40,30,.55);animation:flashOut .7s ease-out forwards}
+
+/* --- 판사봉 --- */
+.gavel-layer{position:absolute;inset:0;z-index:7;pointer-events:none}
+.gavel-layer.armed{pointer-events:auto;cursor:pointer}
+.gav{
+  position:absolute;left:50%;bottom:-2px;width:124px;height:60px;margin-left:-62px;
+  transform-origin:93% 72%;transition:transform .18s ease;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));
+}
+.gav svg{width:100%;height:100%;display:block;overflow:visible}
+.gav-g{transition:transform .1s}
+.gavel-layer.armed .gav{animation:gavIdle 1.5s ease-in-out infinite}
+@keyframes gavIdle{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-7deg) translateY(-5px)}}
+.gav.slam,.gavel-layer.armed .gav.slam{animation:gavSlam .26s cubic-bezier(.6,0,.9,.4) forwards}
+.gav.slam .gav-g{animation:gavArm .26s cubic-bezier(.6,0,.9,.4) forwards}
+@keyframes gavArm{0%{transform:rotate(-20deg)}62%{transform:rotate(5deg)}80%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+@keyframes gavSlam{
+  0%{transform:rotate(-34deg) translateY(-8px)}
+  62%{transform:rotate(9deg) translateY(2px)}
+  80%{transform:rotate(5deg) translateY(0)}
+  100%{transform:rotate(-3deg) translateY(0)}
+}
+.gav-count{
+  position:absolute;left:50%;top:6px;transform:translateX(-50%);
+  display:flex;gap:7px;align-items:center;padding:7px 14px;border-radius:99px;
+  background:rgba(20,11,6,.86);border:1px solid rgba(236,201,138,.4);backdrop-filter:blur(6px);
+  font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#f7dba6;white-space:nowrap;
+  box-shadow:0 6px 20px rgba(0,0,0,.5);
+}
+.gav-count .dots{display:flex;gap:4px}
+.gav-count i{width:7px;height:7px;border-radius:50%;background:rgba(236,201,138,.22);transition:all .2s}
+.gav-count i.on{background:#ffd98a;box-shadow:0 0 8px #ffc35c}
+.gav-count.hide{opacity:0;transform:translate(-50%,-8px);transition:.3s}
+
+/* 판결 모드 · 판사봉 */
+#figWit.wit{opacity:0;transition:opacity .35s}
+#figWit.wit.in{opacity:1}
+#figWit.wit.in .wit-in{animation:witRise .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes witRise{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.stage.verdict-mode #scene{filter:brightness(.52) saturate(.75);transition:filter .4s}
+.stage.verdict-mode::before{
+  content:"";position:absolute;z-index:5;left:50%;bottom:0;width:78%;height:58%;transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 100%,rgba(255,215,150,.32),rgba(255,190,110,.08) 45%,transparent 72%);
+  pointer-events:none;animation:fadeIn .5s ease both;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.gav{opacity:0;transition:opacity .3s}
+.gavel-layer.armed .gav{opacity:1}
+.gavel-layer.armed .gav{animation:gavIdle 1.5s ease-in-out infinite}
+.stage.verdict-mode .gav{opacity:1}
+
+/* 판결 스탬프 */
+.stamp{
+  position:absolute;left:50%;top:44%;width:190px;height:190px;margin:-95px 0 0 -95px;
+  border-radius:50%;border:7px double #e8503f;color:#f4503f;
+  display:grid;place-items:center;text-align:center;z-index:9;
+  background:radial-gradient(circle,rgba(255,240,230,.06),rgba(120,20,10,.16));
+  box-shadow:0 0 0 3px rgba(240,80,60,.22),0 0 40px rgba(240,80,60,.4);
+  animation:stampDrop .55s cubic-bezier(.2,1.5,.4,1) both;
+  transform:rotate(-13deg);
+}
+.stamp.inn{border-color:#54c58a;color:#6ee2a4;box-shadow:0 0 0 3px rgba(84,197,138,.2),0 0 40px rgba(84,197,138,.35)}
+.stamp .st1{font-size:40px;font-weight:900;letter-spacing:.06em;line-height:1;font-family:Georgia,"Nanum Myeongjo","Batang",serif}
+.stamp .st2{font-size:11px;font-weight:800;letter-spacing:.22em;margin-top:6px;opacity:.9}
+@keyframes stampDrop{0%{opacity:0;transform:rotate(-13deg) scale(3.2)}55%{opacity:1;transform:rotate(-13deg) scale(.94)}75%{transform:rotate(-13deg) scale(1.06)}100%{transform:rotate(-13deg) scale(1)}}
+
+/* --- 무대 인물(SVG) --- */
+.fig .f-sweat,.fig .f-tear,.fig .f-angry,.fig .f-shock{opacity:0;transition:opacity .24s}
+.fig[data-mood="nervous"] .f-sweat{opacity:1;animation:sweatDrop 1.6s ease-in-out infinite}
+.fig[data-mood="sad"] .f-tear{opacity:1;animation:tearDrop 2.2s ease-in-out infinite}
+.fig[data-mood="angry"] .f-angry{opacity:1}
+.fig[data-mood="shock"] .f-shock{opacity:1}
+@keyframes sweatDrop{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(3px);opacity:.55}}
+@keyframes tearDrop{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(9px);opacity:0}}
+.fig .eyes-open,.fig .eyes-closed,.fig .mouth-a,.fig .mouth-b,.fig .mouth-c,.fig .brow-a,.fig .brow-b{transition:opacity .2s}
+/* 표정별 스왑 */
+.fig .eyes-closed,.fig .mouth-b,.fig .mouth-c,.fig .brow-b{opacity:0}
+.fig[data-mood="nervous"] .eyes-open{opacity:.55}
+.fig[data-mood="shock"] .mouth-a{opacity:0}
+.fig[data-mood="shock"] .mouth-b{opacity:1}
+.fig[data-mood="sad"] .brow-a{opacity:0}
+.fig[data-mood="sad"] .brow-b{opacity:1}
+.fig[data-mood="sad"] .mouth-a{opacity:0}
+.fig[data-mood="sad"] .mouth-c{opacity:1}
+.fig[data-mood="angry"] .eyes-open{opacity:.9}
+.fig[data-mood="angry"] .brow-a{opacity:0}
+.fig[data-mood="angry"] .brow-b{opacity:1}
+.fig[data-mood="smug"] .eyes-open{opacity:0}
+.fig[data-mood="smug"] .eyes-closed{opacity:1}
+.fig .f-body{transition:transform .3s ease}
+.fig.breathe{animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+
+/* --- 패널 --- */
+.side{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,#1c110a,#120b07)}
+.tabs{flex:0 0 auto;display:flex;gap:5px;padding:8px 10px 0;background:#1a0f09}
+.tab{
+  flex:1;padding:8px 4px;border-radius:9px 9px 0 0;font-size:11.5px;font-weight:700;color:var(--dim2);
+  border:1px solid transparent;border-bottom:none;display:flex;align-items:center;justify-content:center;gap:4px;
+  position:relative;white-space:nowrap;
+}
+.tab.on{
+  color:var(--gold);background:linear-gradient(180deg,rgba(236,201,138,.14),rgba(236,201,138,.02));
+  border-color:var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+}
+.tab .cnt{font-size:9px;background:rgba(236,201,138,.16);border-radius:99px;padding:1px 4px;color:var(--gold-2)}
+.tab.on .cnt{background:rgba(236,201,138,.28);color:#ffe6b8}
+.panel{
+  flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:12px 12px 16px;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  border-top:1px solid var(--line);background:
+    radial-gradient(120% 50% at 50% 0%,rgba(236,201,138,.05),transparent 70%);
+}
+.panel::-webkit-scrollbar{width:5px}
+.panel::-webkit-scrollbar-thumb{background:rgba(236,201,138,.22);border-radius:9px}
+
+.case-hero{margin-bottom:10px}
+.genre-chip{
+  display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#2a1707;
+  background:linear-gradient(180deg,#f3d79b,#c99a52);padding:2px 7px;border-radius:4px;margin-bottom:6px;
+}
+.case-hero h3{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.28;margin-bottom:4px}
+.charge-line{font-size:11px;color:#d79a92;display:flex;gap:5px;align-items:flex-start;margin-bottom:8px}
+.charge-line span{color:var(--dim2);flex:0 0 auto}
+.overview-txt{font-size:12.5px;line-height:1.62;color:#dccbb4}
+.guide{
+  margin-top:10px;padding:9px 10px;border-radius:10px;font-size:11px;line-height:1.5;
+  color:#c9b193;background:rgba(236,201,138,.06);border:1px dashed rgba(236,201,138,.24);
+}
+.guide b{color:var(--gold)}
+
+.speech-card{
+  position:relative;padding:10px 11px 10px 13px;border-radius:11px;margin-bottom:8px;
+  background:linear-gradient(120deg,rgba(255,255,255,.045),rgba(0,0,0,.16));
+  border:1px solid rgba(255,255,255,.06);border-left:3px solid var(--dim2);
+}
+.speech-card .who{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.03em;margin-bottom:4px}
+.speech-card .who .role{font-size:9px;font-weight:600;color:var(--dim2);border:1px solid rgba(255,255,255,.1);padding:1px 4px;border-radius:3px}
+.speech-card p{font-size:12px;line-height:1.6;color:#e2d2bc}
+.speech-card.pros{border-left-color:var(--red)}
+.speech-card.pros .who{color:#f0928a}
+.speech-card.def{border-left-color:var(--blue)}
+.speech-card.def .who{color:#9cc4f0}
+.speech-card.acc{border-left-color:var(--gold-2)}
+.speech-card.acc .who{color:var(--gold)}
+
+.ask-rec{
+  padding:9px 11px;border-radius:10px;margin-bottom:7px;font-size:11.5px;line-height:1.55;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);color:#dccbb4;
+  animation:fadeUp .3s ease both;
+}
+.ask-rec .rw{font-size:10px;font-weight:800;color:var(--gold-2);display:flex;align-items:center;gap:5px;margin-bottom:3px}
+.ask-rec.key{background:linear-gradient(120deg,rgba(236,201,138,.14),rgba(236,201,138,.03));border-color:rgba(236,201,138,.4);box-shadow:0 0 0 1px rgba(236,201,138,.1) inset}
+.ask-rec.key .rw{color:#ffd98a}
+.tag-key{font-size:8.5px;font-weight:900;letter-spacing:.06em;color:#2a1707;background:linear-gradient(180deg,#ffe1a3,#d2a052);padding:1px 5px;border-radius:4px;margin-left:auto}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.empty-note{font-size:11.5px;color:#7c6853;text-align:center;padding:18px 8px;line-height:1.7}
+
+/* 증거 카드 */
+.ev-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ev-head h4{font-size:12px;font-weight:800;letter-spacing:.02em}
+.ev-count{font-size:10.5px;color:var(--gold-2);font-weight:700}
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ev-card{
+  position:relative;padding:10px 9px;border-radius:11px;text-align:left;
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(0,0,0,.24));
+  border:1px solid rgba(236,201,138,.16);overflow:hidden;transition:transform .13s ease,border-color .13s ease;
+}
+.ev-card:active{transform:scale(.97)}
+.ev-card:hover{border-color:rgba(236,201,138,.42)}
+.ev-card .ev-ic{font-size:22px;display:block;margin-bottom:4px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.ev-card .ev-nm{font-size:11.5px;font-weight:700;line-height:1.3;display:block;color:#f0e2cd}
+.ev-card .ev-tg{position:absolute;top:7px;right:7px;font-size:8.5px;color:var(--dim2);border:1px solid rgba(255,255,255,.12);padding:0 4px;border-radius:3px}
+.ev-card.found{border-color:rgba(236,201,138,.55);background:linear-gradient(160deg,rgba(236,201,138,.16),rgba(0,0,0,.26))}
+.ev-card.found::after{
+  content:"🔍";position:absolute;bottom:5px;right:5px;font-size:11px;opacity:.9;
+}
+.ev-card .glow{position:absolute;inset:0;background:radial-gradient(circle at 30% 10%,rgba(255,220,150,.22),transparent 60%);opacity:0;transition:.3s}
+.ev-card:hover .glow{opacity:1}
+
+/* 심문 */
+.ask-list{display:flex;flex-direction:column;gap:7px}
+.ask-item{
+  display:flex;gap:10px;align-items:center;padding:11px;border-radius:12px;text-align:left;
+  background:linear-gradient(120deg,rgba(255,255,255,.05),rgba(0,0,0,.2));
+  border:1px solid rgba(236,201,138,.16);transition:transform .12s ease,border-color .15s;
+}
+.ask-item:active{transform:scale(.985)}
+.ask-item:not(.done):hover{border-color:rgba(236,201,138,.5);background:linear-gradient(120deg,rgba(236,201,138,.1),rgba(0,0,0,.18))}
+.ask-item .ai-ic{font-size:19px;width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;background:rgba(0,0,0,.3);border:1px solid rgba(236,201,138,.18)}
+.ask-item .ai-tx{flex:1;min-width:0}
+.ask-item .ai-t{display:block;font-size:12.5px;font-weight:800}
+.ask-item .ai-d{display:block;font-size:10.5px;color:var(--dim2);margin-top:1px}
+.ask-item.done{opacity:.5}
+.ask-item.done .ai-t::after{content:" · 완료";font-size:9px;color:var(--green);font-weight:700}
+.verdict-cta{margin-top:10px}
+
+/* 하단 액션 바 */
+.actions{
+  flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  padding:8px 9px calc(8px + var(--safe-b));background:linear-gradient(180deg,#1d110a,#140c07);
+  border-top:1px solid rgba(236,201,138,.2);z-index:10;
+}
+.act-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:8px 2px;border-radius:10px;font-size:10px;font-weight:700;letter-spacing:-.01em;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.24));
+  border:1px solid rgba(236,201,138,.2);color:#e9d8bf;transition:transform .1s ease;
+  min-height:48px;line-height:1.1;
+}
+.act-btn .ic{font-size:15px;line-height:1.1}
+.act-btn:active{transform:scale(.95)}
+.act-btn.done{opacity:.42}
+.act-btn.gold{
+  background:linear-gradient(180deg,#f3d79b,#c99a52 62%,#a87a35);color:#2a1707;border-color:#f7e4bb;
+  box-shadow:0 4px 14px rgba(201,154,82,.3),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.act-btn.gold.locked{filter:grayscale(.75) brightness(.72);box-shadow:none}
+.act-btn.pulse{animation:actPulse 1.9s ease-in-out infinite}
+@keyframes actPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,217,138,.5)}50%{box-shadow:0 0 0 8px rgba(255,217,138,0)}}
+
+/* ================= 오버레이 ================= */
+.overlay{
+  position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  padding:16px;background:rgba(6,3,2,.82);backdrop-filter:blur(7px);
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.overlay.on{display:flex}
+.ov-card{
+  width:100%;max-width:440px;border-radius:18px;overflow:hidden;position:relative;
+  background:linear-gradient(170deg,#2a1a0f,#180f09 60%,#120b07);
+  border:1px solid rgba(236,201,138,.32);box-shadow:0 24px 60px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);
+  animation:ovIn .28s cubic-bezier(.2,1.1,.4,1) both;margin:auto;
+}
+@keyframes ovIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.ov-head{
+  padding:14px 16px 10px;display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid rgba(236,201,138,.16);background:linear-gradient(180deg,rgba(236,201,138,.1),transparent);
+}
+.ov-head h3{font-size:15px;font-weight:800;flex:1;min-width:0;letter-spacing:-.01em}
+.ov-head .sub{font-size:10px;color:var(--dim2);letter-spacing:.1em}
+.ov-x{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:15px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--dim)}
+.ov-body{padding:14px 16px 16px;font-size:13px;line-height:1.6;color:#e6d6c0}
+.ov-foot{padding:12px 16px calc(14px + var(--safe-b));display:flex;gap:8px;border-top:1px solid rgba(236,201,138,.14);background:rgba(0,0,0,.2)}
+.ov-foot .btn{flex:1}
+
+/* 증거 확대 */
+.ev-view{position:relative}
+.ev-zoom{
+  position:relative;height:180px;border-radius:14px;overflow:hidden;margin-bottom:12px;
+  background:
+    radial-gradient(circle at 50% 38%,rgba(255,235,190,.18),transparent 62%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px),
+    linear-gradient(160deg,#3a2415,#150c07);
+  border:1px solid rgba(236,201,138,.3);display:grid;place-items:center;
+}
+.ev-zoom .big-ic{font-size:74px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.7));animation:zoomArt .5s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes zoomArt{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
+.ev-zoom .scan{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(255,220,150,.18),transparent);background-size:100% 40%;animation:scan 3.2s linear infinite;opacity:.5}
+@keyframes scan{0%{background-position:0 -100%}100%{background-position:0 200%}}
+.ev-zoom .lens{
+  position:absolute;width:104px;height:104px;border-radius:50%;border:2px solid rgba(255,225,170,.6);
+  box-shadow:0 0 0 999px rgba(0,0,0,.28),inset 0 0 24px rgba(255,225,170,.2);pointer-events:none;
+  animation:lensMove 5s ease-in-out infinite;
+}
+@keyframes lensMove{0%,100%{transform:translate(-28px,-10px)}50%{transform:translate(30px,12px)}}
+.ev-zoom .corner{position:absolute;width:16px;height:16px;border:2px solid rgba(236,201,138,.55)}
+.ev-zoom .corner.tl{top:10px;left:10px;border-right:0;border-bottom:0}
+.ev-zoom .corner.tr{top:10px;right:10px;border-left:0;border-bottom:0}
+.ev-zoom .corner.bl{bottom:10px;left:10px;border-right:0;border-top:0}
+.ev-zoom .corner.br{bottom:10px;right:10px;border-left:0;border-top:0}
+.ev-name-row{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.ev-name-row .tag{font-size:9px;font-weight:700;color:var(--gold-2);border:1px solid rgba(236,201,138,.3);padding:1px 5px;border-radius:3px}
+.ev-name-row h4{font-size:14px;font-weight:800}
+.ev-desc{font-size:12px;line-height:1.6;color:#d9c7ae;margin-bottom:9px}
+.ev-zoomtx{
+  font-size:11.5px;line-height:1.6;color:#a9967e;padding:9px 10px;border-radius:9px;
+  background:rgba(255,255,255,.03);border-left:2px solid rgba(236,201,138,.3);margin-bottom:10px;
+}
+.clue-box{
+  padding:11px;border-radius:11px;font-size:12px;line-height:1.6;
+  background:linear-gradient(120deg,rgba(236,201,138,.16),rgba(236,201,138,.04));
+  border:1px solid rgba(236,201,138,.44);color:#ffe8c0;box-shadow:0 0 24px rgba(236,201,138,.14);
+  animation:clueIn .45s ease both;
+}
+@keyframes clueIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.clue-box b{display:block;font-size:10px;letter-spacing:.14em;color:#ffcf80;margin-bottom:4px}
+.no-clue{font-size:11.5px;color:#8a7359;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,.025);border:1px dashed rgba(255,255,255,.1)}
+
+/* 판결 선택 */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:4px 0 12px}
+.choice{
+  padding:16px 10px;border-radius:14px;border:1.5px solid rgba(255,255,255,.12);text-align:center;
+  background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(0,0,0,.22));transition:.15s;
+}
+.choice .ci{font-size:26px;display:block;margin-bottom:6px}
+.choice .ct{display:block;font-size:14px;font-weight:900;letter-spacing:.02em}
+.choice .cd{display:block;font-size:10.5px;color:var(--dim2);margin-top:3px;line-height:1.4}
+.choice.sel-inn{border-color:#54c58a;background:linear-gradient(170deg,rgba(84,197,138,.2),rgba(0,0,0,.2));box-shadow:0 0 22px rgba(84,197,138,.2)}
+.choice.sel-gui{border-color:#e0524a;background:linear-gradient(170deg,rgba(224,82,74,.2),rgba(0,0,0,.2));box-shadow:0 0 22px rgba(224,82,74,.2)}
+.sent-title{font-size:11.5px;font-weight:800;color:var(--gold-2);letter-spacing:.06em;margin:12px 0 7px}
+.sent-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sent{
+  padding:11px 8px;border-radius:11px;border:1px solid rgba(255,255,255,.12);text-align:center;
+  background:rgba(255,255,255,.03);font-size:12px;font-weight:700;transition:.14s;
+}
+.sent .si{display:block;font-size:17px;margin-bottom:3px}
+.sent.on{border-color:var(--gold);background:linear-gradient(170deg,rgba(236,201,138,.2),rgba(0,0,0,.2));box-shadow:0 0 18px rgba(236,201,138,.18)}
+.year-wrap{margin-top:10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(236,201,138,.2)}
+.year-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.year-top span{font-size:11px;color:var(--dim2);font-weight:700}
+.year-val{font-size:24px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.year-val small{font-size:12px;color:var(--dim);margin-left:2px;font-weight:700}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;outline:none;
+  background:linear-gradient(90deg,#c99a52 var(--p,30%),rgba(255,255,255,.12) var(--p,30%));
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffeec4,#c99a52 70%);border:2px solid #fff3d6;
+  box-shadow:0 3px 10px rgba(0,0,0,.6);cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#e8c37a;border:2px solid #fff3d6}
+.chips{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.chip{
+  padding:5px 9px;border-radius:7px;font-size:11px;font-weight:700;color:var(--dim);
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);
+}
+.chip.on{color:#2a1707;background:linear-gradient(180deg,#f3d79b,#c99a52);border-color:#ffeec4}
+
+/* ================= 결과 ================= */
+.res-wrap{max-width:460px}
+.res-verdict{
+  text-align:center;padding:18px 16px 14px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 0%,rgba(224,82,74,.28),transparent 68%);
+}
+.res-verdict.inn{background:radial-gradient(circle at 50% 0%,rgba(84,197,138,.24),transparent 68%)}
+.res-verdict .big{
+  font-size:30px;font-weight:900;letter-spacing:.03em;line-height:1.1;
+  font-family:Georgia,"Nanum Myeongjo","Batang",serif;
+  color:#ffb0a8;text-shadow:0 0 26px rgba(224,82,74,.5);animation:resIn .5s cubic-bezier(.2,1.3,.4,1) both;
+}
+.res-verdict.inn .big{color:#9ff0c4;text-shadow:0 0 26px rgba(84,197,138,.45)}
+@keyframes resIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.res-verdict .sent-line{font-size:13px;font-weight:700;color:#f0dcc0;margin-top:5px}
+.res-verdict .case-line{font-size:10.5px;color:var(--dim2);margin-top:4px;letter-spacing:.03em}
+.res-tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.res-tag{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;letter-spacing:.03em}
+.res-tag.ok{color:#8ee9b6;background:rgba(84,197,138,.14);border:1px solid rgba(84,197,138,.4)}
+.res-tag.no{color:#f3a29a;background:rgba(224,82,74,.14);border:1px solid rgba(224,82,74,.4)}
+.res-tag.mid{color:#f0cf90;background:rgba(236,201,138,.12);border:1px solid rgba(236,201,138,.35)}
+
+.res-sec{padding:0 16px 14px}
+.res-sec h4{
+  font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--gold-2);margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;
+}
+.res-sec h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(236,201,138,.3),transparent)}
+.truth-box{
+  padding:12px;border-radius:12px;background:linear-gradient(150deg,rgba(236,201,138,.09),rgba(0,0,0,.25));
+  border:1px solid rgba(236,201,138,.22);font-size:12.5px;line-height:1.72;color:#e8d8c0;
+}
+.truth-box .tl{opacity:0;animation:truthLine .5s ease forwards}
+@keyframes truthLine{to{opacity:1}}
+.paper{
+  border-radius:12px;overflow:hidden;border:1px solid rgba(236,201,138,.3);
+  background:linear-gradient(170deg,#f6efdf,#e6dcc6);color:#231a10;
+  box-shadow:0 10px 26px rgba(0,0,0,.45);
+}
+.paper-head{
+  display:flex;align-items:center;justify-content:space-between;padding:7px 11px;
+  background:#231a10;color:#f3e3c4;font-size:9px;letter-spacing:.2em;font-weight:800;
+}
+.paper-head .live{color:#ff8f7f;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.paper-body{padding:11px 12px 12px}
+.paper-title{
+  font-family:Georgia,"Nanum Myeongjo","Batang",serif;font-size:16.5px;font-weight:900;line-height:1.32;
+  letter-spacing:-.02em;margin-bottom:6px;
+}
+.paper-text{font-size:11px;line-height:1.62;color:#4a3c2b}
+.paper-meta{font-size:8.5px;color:#8a7a62;margin-top:7px;border-top:1px dashed rgba(0,0,0,.2);padding-top:5px}
+.gallery-react{display:flex;flex-direction:column;gap:6px}
+.gr-item{
+  display:flex;gap:7px;align-items:center;padding:8px 10px;border-radius:9px;font-size:11.5px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:#dccbb4;
+  animation:fadeUp .4s ease both;
+}
+.gr-item .em{font-size:15px}
+.res-score{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 14px}
+.sc-item{
+  padding:11px;border-radius:12px;text-align:center;border:1px solid rgba(236,201,138,.18);
+  background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(0,0,0,.2));
+}
+.sc-item .lb{font-size:9.5px;letter-spacing:.12em;color:var(--dim2);font-weight:700}
+.sc-item .vl{font-size:19px;font-weight:900;color:var(--gold);margin-top:2px;font-variant-numeric:tabular-nums}
+.sc-item .dt{font-size:9.5px;color:var(--dim2);margin-top:1px}
+.sc-item .vl.neg{color:#f08a82}
+.sc-item .vl.pos{color:#7fd6a4}
+.rank-prog{padding:0 16px 16px}
+.rank-prog .top{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim2);margin-bottom:5px}
+.rank-prog .top b{color:var(--gold-2)}
+.rank-bar{height:7px;border-radius:99px;background:rgba(0,0,0,.5);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+.rank-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#a8793e,#f3d79b);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+
+/* 승진 */
+.promo{position:relative;text-align:center;padding:26px 18px 20px;overflow:hidden}
+.promo .rays{
+  position:absolute;left:50%;top:0;width:520px;height:520px;margin-left:-260px;
+  background:conic-gradient(from 0deg,rgba(255,220,150,.26) 0 6deg,transparent 6deg 24deg);
+  animation:spin 22s linear infinite;pointer-events:none;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.promo .pbadge{
+  position:relative;font-size:52px;width:96px;height:96px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 40% 30%,#5c3c1e,#2a1709);
+  border:2px solid rgba(236,201,138,.6);box-shadow:0 0 40px rgba(236,201,138,.45);
+  animation:badgePop .6s cubic-bezier(.2,1.6,.4,1) both;
+}
+@keyframes badgePop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+.promo h3{position:relative;font-size:12px;letter-spacing:.3em;color:var(--gold-2);font-weight:900}
+.promo .pnew{position:relative;font-size:26px;font-weight:900;margin-top:6px;background:linear-gradient(180deg,#fff3d6,#e2b96f,#a8793e);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:Georgia,"Nanum Myeongjo",serif}
+.promo p{position:relative;font-size:12px;color:#d9c7ae;margin-top:8px;line-height:1.6}
+
+/* 도감 */
+.dex-wrap{max-width:520px}
+.dex-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px 14px;background:rgba(0,0,0,.2)}
+.dex-stat{text-align:center;padding:8px 4px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.dex-stat b{display:block;font-size:16px;color:var(--gold);font-weight:900}
+.dex-stat span{font-size:9.5px;color:var(--dim2)}
+.title-card{
+  margin:10px 14px 0;padding:12px;border-radius:12px;
+  background:linear-gradient(120deg,rgba(236,201,138,.14),rgba(0,0,0,.2));border:1px solid rgba(236,201,138,.3);
+}
+.title-card .tc-lb{font-size:9.5px;letter-spacing:.16em;color:var(--gold-2);font-weight:800}
+.title-card .tc-nm{font-size:17px;font-weight:900;color:#ffe3ab;margin-top:3px}
+.title-card .tc-ds{font-size:11px;color:var(--dim);margin-top:3px;line-height:1.5}
+.dex-list{padding:12px 14px calc(18px + var(--safe-b));display:flex;flex-direction:column;gap:6px;max-height:none}
+.dex-item{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+}
+.dex-item .di-em{font-size:17px;width:26px;text-align:center}
+.dex-item .di-tx{flex:1;min-width:0}
+.dex-item .di-t{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dex-item .di-s{font-size:9.5px;color:var(--dim2);margin-top:1px}
+.dex-item .di-r{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.di-r.ok{color:#8ee9b6;background:rgba(84,197,138,.12);border:1px solid rgba(84,197,138,.3)}
+.di-r.no{color:#f3a29a;background:rgba(224,82,74,.12);border:1px solid rgba(224,82,74,.3)}
+.di-r.non{color:#7d6a56;border:1px solid rgba(125,106,86,.3)}
+.dex-empty{padding:30px 20px;text-align:center;font-size:12px;color:#7c6853;line-height:1.8}
+
+/* 토스트 */
+#toast{
+  position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translate(-50%,14px);
+  z-index:80;padding:9px 15px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;
+  background:rgba(26,15,9,.95);border:1px solid rgba(236,201,138,.42);color:#ffe3ab;
+  box-shadow:0 10px 26px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.24s ease;
+  max-width:90vw;overflow:hidden;text-overflow:ellipsis;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 데스크톱 */
+@media(min-width:900px){
+  #scr-court{padding:0 18px 18px;align-items:center}
+  .hud{width:100%;max-width:1240px;border-radius:0 0 12px 12px;margin-bottom:14px}
+  .court-main{flex-direction:row;gap:16px;width:100%;max-width:1240px;min-height:0}
+  .stage{
+    flex:1 1 auto;height:auto;min-height:0;aspect-ratio:5/4;align-self:center;max-height:100%;
+    border-radius:16px;border:1px solid rgba(236,201,138,.24);
+    box-shadow:0 20px 50px rgba(0,0,0,.55);
+  }
+  .side{flex:0 0 432px;border-radius:16px;overflow:hidden;border:1px solid rgba(236,201,138,.24);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .tabs{padding:10px 12px 0}
+  .panel{padding:14px 16px 18px}
+  .actions{grid-template-columns:repeat(4,1fr);padding:9px 12px 12px}
+  .bub{font-size:12.5px}
+  .case-grid{padding:20px 24px}
+}
+@media(min-width:900px) and (max-height:720px){
+  .hud{margin-bottom:10px}
+}
+@media(max-width:359px){
+  .act-btn{font-size:9px}
+  .tab{font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 로비 ================= -->
+  <section id="scr-lobby" class="screen on">
+    <div class="lobby">
+      <div class="emblem-big" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="52" height="52">
+          <g stroke="#f0d49a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 12 V46"/><path d="M18 20 H46"/>
+            <path d="M18 20 L11 34 H25 Z" fill="rgba(240,212,154,.18)"/>
+            <path d="M46 20 L39 34 H53 Z" fill="rgba(240,212,154,.18)"/>
+            <path d="M24 46 H40"/><path d="M32 46 V50"/><path d="M22 52 H42"/>
+          </g>
+        </svg>
+      </div>
+      <h1 class="app-title">내가 판사다</h1>
+      <p class="app-sub">Supreme Court <b>Simulator</b></p>
+
+      <div class="rank-card">
+        <div class="rank-chip" id="lobbyRankIc">📗</div>
+        <div class="rank-body">
+          <div class="rank-name" id="lobbyRank">수습 판사</div>
+          <div class="rank-title" id="lobbyTitle">성향 · 신참 판사</div>
+          <div class="rank-meter"><i id="lobbyMeter"></i></div>
+          <div class="rank-next"><span id="lobbyNextA">명성 0 / 70</span><span id="lobbyNextB">다음 · 단독 판사</span></div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat"><b id="lobbyRep">0</b><span>명성</span></div>
+        <div class="stat"><b id="lobbyOp">50</b><span>여론</span></div>
+        <div class="stat"><b id="lobbySolved">0</b><span>판결</span></div>
+      </div>
+
+      <button class="btn-start" id="btnStart">재판 시작</button>
+      <div class="lobby-mini">
+        <button class="mini-btn" id="btnDex">📖 판결 도감</button>
+        <button class="mini-btn" id="btnSound">🔊 소리</button>
+        <button class="mini-btn warn" id="btnReset">기록 초기화</button>
+      </div>
+      <p class="foot-note">당신의 판결이 한 사람의 인생을 바꿉니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 사건 목록 ================= -->
+  <section id="scr-cases" class="screen">
+    <div class="cases-head">
+      <button class="back-btn" id="casesBack">‹</button>
+      <div class="cases-title">
+        <h2>오늘의 사건 배당</h2>
+        <p>사건을 골라 법정으로 들어가세요</p>
+      </div>
+      <div class="case-progress" id="caseProgress">0 / 22</div>
+    </div>
+    <div class="case-grid" id="caseGrid"></div>
+  </section>
+
+  <!-- ================= 법정 ================= -->
+  <section id="scr-court" class="screen">
+    <header class="hud">
+      <button class="hud-back" id="hudBack">‹</button>
+      <div class="rank-mini">
+        <span class="ic" id="hudRankIc">📗</span>
+        <span class="tx" id="hudName">수습 판사</span>
+      </div>
+      <div class="hud-stats">
+        <span>명성 <b id="hudRep">0</b></span>
+        <span>여론 <b id="hudOp">50</b></span>
+        <button class="hud-btn" id="btnSound2">🔊</button>
+      </div>
+    </header>
+
+    <div class="court-main">
+      <div class="stage" id="stage">
+        <svg id="scene" viewBox="0 0 400 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+        <div class="bubbles" id="bubbles"></div>
+        <div class="fx" id="fx"></div>
+        <div class="gavel-layer" id="gavelLayer"></div>
+      </div>
+
+      <div class="side">
+        <div class="tabs" id="tabs">
+          <button class="tab on" data-tab="case">📜 사건</button>
+          <button class="tab" data-tab="battle">💬 공방</button>
+          <button class="tab" data-tab="ev">🔎 증거 <span class="cnt" id="tabEvCnt">0</span></button>
+          <button class="tab" data-tab="ask">💥 심문 <span class="cnt" id="tabAskCnt">0</span></button>
+        </div>
+        <div class="panel" id="panel"></div>
+        <div class="actions" id="actions">
+          <button class="act-btn" data-act="evidence"><span class="ic">🔍</span>증거 추궁</button>
+          <button class="act-btn" data-act="witness"><span class="ic">🗣</span>목격자</button>
+          <button class="act-btn" data-act="lie"><span class="ic">⚡</span>거짓말</button>
+          <button class="act-btn gold locked" id="actVerdict"><span class="ic">⚖️</span>판결</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<div id="overlay" class="overlay"></div>
+<div id="toast"></div>
+<script>/* 사건 데이터 1~11 */
+window.CASES = [
+{
+  id:'chicken', emoji:'🍗', genre:'코미디', diff:1, title:'두 마리 치킨의 비밀',
+  charge:'절도 및 업무상 횡령', look:'hoodie',
+  overview:'배달원이 치킨 한 마리를 배달했는데, 고객은 "두 마리를 시켰는데 하나만 왔다"며 배달원을 고소했다. 가게 CCTV에는 두 마리가 포장되는 장면이 찍혀 있고, 배달 가방에서 사라진 치킨 한 마리의 행방은 아직 밝혀지지 않았다.',
+  accName:'박기범', accMeta:'24세 · 배달원', accQuote:'"가게에서 두 개를 넣어 준 걸 그대로 갖다 드렸습니다. 한 개도 안 먹었어요."',
+  pros:'"주문서에는 한 마리, 그런데 가게 포장 영상에는 두 마리. 사라진 한 마리의 행방을 아는 사람은 피고뿐입니다. 배달 중에 빼돌려 먹은 것으로 보입니다."',
+  def:'"고객 집 앞 CCTV를 보면 피고의 가방에서 치킨 두 마리가 그대로 나옵니다. 빼돌렸다면 나올 수 없는 장면이죠. 그리고 영수증에는 아주 흐릿한 글씨가 하나 더 있습니다."',
+  evidence:[
+    {icon:'🧾', tag:'서류', name:'주문 영수증', desc:'후라이드 1마리, 콜라 1.25L. 22:09 결제. 총액 18,000원.', zoom:'영수증 최하단, 프린터 잉크가 번진 자리에 "서비스 1"이라는 글자가 겨우 읽힌다.', clue:'영수증에 "서비스 1"이 찍혀 있다. 가게가 한 마리를 더 넣어 준 것.'},
+    {icon:'📹', tag:'영상', name:'가게 CCTV', desc:'22:14, 점장이 치킨 두 마리를 한 봉투에 담는다.', zoom:'두 번째 치킨을 넣으며 점장이 옆 직원에게 고개를 끄덕인다. 입 모양이 "서비스"라고 말하는 듯하다.', clue:'점장이 "서비스"라고 말하며 두 번째 치킨을 넣는 장면.'},
+    {icon:'📱', tag:'진술', name:'고객 주문 캡처', desc:'"후라이드 1마리" 주문 화면. 22:31 촬영.', zoom:'캡처 시각 22:31. 주문 시각은 22:09. 배달이 끝난 뒤에 찍은 화면이고, 상태 표시줄에는 "배달 완료" 알림이 떠 있다.', clue:'배달이 끝난 뒤 다시 연 주문 화면. 증거로 쓰려고 찍은 캡처다.'},
+    {icon:'🦴', tag:'물증', name:'쓰레기봉투', desc:'고객 집 앞에서 수거된 닭뼈.', zoom:'뼈를 맞춰 보면 다리 4개, 날개 4개. 한 마리 분량이 아니다. 옆에는 2호점 영수증도 함께 버려져 있다.', clue:'두 마리 분량의 뼈. 치킨은 전부 고객 집에서 사라졌다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"영수증을 확대해 보시죠. 하단에 ‘서비스 1’. 가게가 한 마리를 더 넣어 준 겁니다. 그런데 고객은 두 마리를 다 받고도 한 마리만 왔다고 했습니다."', key:true, mood:'shock'},
+    witness:{who:'옆집 배달원', text:'"그 집은 2호점 단골이에요. 점장이 늘 서비스 한 마리 얹어 줍니다. 저도 몇 번 봤어요."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"두 마리 다 드리셨죠?" 하고 묻자 피고인은 "그, 그건…" 말을 잇지 못한다. 쓰레기봉투에서는 두 마리 분량의 뼈가 나왔다."', key:false, mood:'nervous'}
+  },
+  truth:'가게 점장은 단골에게 늘 서비스 치킨 한 마리를 더 넣어 주고 있었다. 고객은 두 마리를 모두 받아 먹고도 배달원에게 책임을 돌려 치킨값을 돌려받으려 했다. 배달원은 처음부터 두 마리를 그대로 배달했을 뿐이다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'"두 마리 다 고객이 먹었다"… 치킨 배달원 무죄', guilty:'치킨 한 마리에 징역형… 법정 술렁'},
+  gallery:{innocent:['배달원 억울했네','그럼 두 마리 다 드신 거 아님?','치킨값이나 물어내야지'], guilty:['한 마리 때문에?','배달원이 그랬다고?','억울한 사람 나오네']}
+},
+{
+  id:'account', emoji:'🎮', genre:'사이버', diff:2, title:'빌려준 계정, 사라진 전설',
+  charge:'정보통신망 침해 및 재물손괴', look:'student',
+  overview:'고등학생이 친구의 게임 계정에 무단 접속해 200만 원 상당의 전설 아이템을 팔아치운 혐의로 기소됐다. 접속 IP는 피고의 자택, 판매 대금은 피고 명의 계좌로 입금됐다.',
+  accName:'정우진', accMeta:'17세 · 고등학생', accQuote:'"계정은 친구가 먼저 빌려준 거예요. 그날도 허락받고 들어갔습니다."',
+  pros:'"접속 IP가 피고 자택, 판매 대금이 피고 계좌로 들어왔습니다. 피해자는 계정을 빌려준 적이 없다고 합니다."',
+  def:'"사건 시각 피고는 PC방 CCTV에 찍혀 있습니다. 그리고 접속에 쓰인 기기는 피고가 한 번도 써 본 적 없는 안드로이드 폰입니다."',
+  evidence:[
+    {icon:'🌐', tag:'기록', name:'접속 로그', desc:'22:41, 피고 자택 IP에서 로그인. 기기명 Galaxy A21.', zoom:'피고는 아이폰을 쓴다. 그 안드로이드 폰의 등록 명의는 피해자의 형. 같은 기기로 3일 전에도 접속한 기록이 있다.', clue:'피고가 쓰지 않는 기기. 그 폰의 주인은 피해자의 형이다.'},
+    {icon:'💳', tag:'금융', name:'입금 내역', desc:'200만 원이 피고 명의 계좌로 입금.', zoom:'그 계좌는 피해자와 함께 쓰던 용돈 계좌다. 입금 10분 뒤 200만 원이 피해자의 휴대폰으로 이체됐다.', clue:'돈은 피고가 아니라 피해자 쪽으로 다시 빠져나갔다.'},
+    {icon:'🎥', tag:'영상', name:'PC방 CCTV', desc:'22:30~23:20, 피고가 좌석에 앉아 있다.', zoom:'피고는 자리에서 일어나지 않았다. 화장실에 다녀온 40초를 빼면 계속 화면 앞이다.', clue:'범행 시각 내내 PC방에 있었다.'},
+    {icon:'💬', tag:'진술', name:'메신저 기록', desc:'22:10 "계정 빌려줄게".', zoom:'보낸 사람은 피해자다. 그 뒤 "오늘 밤에 좀 쓸게"라는 답장까지 이어져 있다.', clue:'피해자가 먼저 빌려주겠다고 보낸 메시지.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"접속 기기를 확인해 보겠습니다. 피고는 아이폰을 쓰는데, 접속은 안드로이드 폰으로 이뤄졌습니다. 그 폰의 명의는 피해자의 형입니다."', key:true, mood:'shock'},
+    witness:{who:'PC방 알바', text:'"그 학생이요? 계속 앞자리에 앉아 있었어요. 화장실 한 번 갔고, 30초도 안 됐을걸요."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"피해자에게 형의 휴대폰을 본 적 있냐고 묻자, 피고인은 "그, 형은…" 하고 말을 흐린다. 그날 형도 그 집에 있었다."', key:false, mood:'nervous'}
+  },
+  truth:'아이템을 판 사람은 피해자의 형이었다. 형은 동생 계정으로 아이템을 팔아 돈을 챙겼고, 동생은 친구에게 책임을 돌렸다. 피고는 그날 PC방에 있었을 뿐이다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'"범인은 피해자의 형"… 게임 아이템 누명 벗은 고교생', guilty:'게임 계정 해킹에 징역형… "아이템 200만 원"'},
+  gallery:{innocent:['형이 그랬네','동생이 친구한테 뒤집어씌운 거임?','피시방 알리바이 무섭다'], guilty:['고등학생이 징역형?','계정은 빌린 거 아님?','돈은 누가 가져갔대']}
+},
+{
+  id:'dog', emoji:'🐕', genre:'일상', diff:2, title:'목줄은 풀리지 않았다',
+  charge:'동물보호법 위반 및 과실치상', look:'suit',
+  overview:'산책로에서 대형견이 행인을 물어 전치 8주 부상을 입혔다. 신고자는 "목줄이 풀려 있었다"고 주장한다. 견주가 기소됐다.',
+  accName:'이서연', accMeta:'31세 · 견주', accQuote:'"목줄은 계속 채워져 있었어요. 개가 사람에게 달려간 적도 없습니다."',
+  pros:'"목격자 세 명이 일관되게 ‘큰 개가 달려들었다’고 진술했습니다. 전치 8주 진단서도 있습니다."',
+  def:'"현장 CCTV에는 개가 벤치 옆에 앉아 있는 장면이 있습니다. 그리고 부상 부위는 이빨이 아니라 계단 모서리와 일치합니다."',
+  evidence:[
+    {icon:'🎥', tag:'영상', name:'산책로 CCTV', desc:'사고 시각, 개가 벤치 옆에 앉아 있다.', zoom:'개는 3분 동안 자세를 바꾸지 않았다. 그 사이 행인이 계단에서 발을 헛디뎌 넘어진다. 개는 고개만 든다.', clue:'개가 움직이지 않았다. 행인은 계단에서 넘어졌다.'},
+    {icon:'🏥', tag:'서류', name:'진단서', desc:'우측 팔 전치 8주.', zoom:'상처 형태란에 "둔기 또는 모서리에 의한 접촉"이라고 적혀 있다. 이빨에 물린 자국에 대한 언급은 없다.', clue:'상처는 이빨이 아니라 모서리에 부딪힌 형태.'},
+    {icon:'📸', tag:'사진', name:'목격자 사진', desc:'흐릿한 대형견 사진.', zoom:'사진 정보를 열어 보니 촬영일이 3년 전이다. 그 산책로가 생기기 전에 찍힌 사진이다.', clue:'3년 전 사진. 이번 사고와 무관하다.'},
+    {icon:'🦮', tag:'물증', name:'목줄과 잠금쇠', desc:'현장에서 회수된 목줄.', zoom:'잠금쇠는 정상 작동하고 끊어진 섬유 흔적이 없다. 힘껏 당긴 자국만 남아 있다.', clue:'목줄은 풀린 적이 없다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"진단서의 상처 형태를 보시죠. ‘둔기 또는 모서리’. 개 이빨에 물린 상처가 아닙니다. CCTV의 개는 그 시간 동안 한 걸음도 움직이지 않았습니다."', key:true, mood:'shock'},
+    witness:{who:'목격자', text:'"사실… 개는 직접 못 봤어요. 앞에서 누가 ‘개가 물었다’고 해서 같이 그렇게 말한 거예요."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"개가 무셨습니까, 아니면 계단에서 넘어지셨습니까?" 하고 묻자 행인은 한참 침묵하다 고개를 숙인다."', key:false, mood:'sad'}
+  },
+  truth:'행인은 계단에서 넘어져 다쳤다. 보험 처리를 위해 개 탓으로 돌렸고, 목격자들은 아무도 개를 직접 보지 않은 채 소문만 옮겼다. 개와 견주에게는 아무 잘못이 없다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'"개는 앉아 있었다"… 견주, 8주 부상 누명 벗어', guilty:'목줄 풀린 대형견에 벌금형… 견주 책임 인정'},
+  gallery:{innocent:['개가 억울하겠다','계단에서 넘어진 거였네','보험 때문에 그랬대'], guilty:['목줄 안 채웠으면 죄지','개 주인도 힘들겠다','8주면 큰일인데']}
+},
+{
+  id:'chaebol', emoji:'💰', genre:'재벌', diff:3, title:'새벽 3시의 검은 세단',
+  charge:'특정범죄가중처벌법 위반(도주치사)', look:'suit',
+  overview:'그룹 상무의 검은 세단이 새벽 3시 배달 오토바이를 들이받아 기사가 숨졌다. 차량은 현장에 남았지만 블랙박스는 비어 있었다. 피고는 "대리기사가 운전했다"고 주장한다.',
+  accName:'구태호', accMeta:'38세 · 그룹 상무', accQuote:'"운전은 대리기사가 했습니다. 저는 뒷자리에 있었습니다."',
+  pros:'"목격자는 ‘운전석에서 내린 남성은 키가 컸다’고 진술했습니다. 차량 소유주는 피고입니다."',
+  def:'"대리 호출 기록, 결제 영수증, 사고 직후의 119 신고 기록이 모두 남아 있습니다. 도주한 사람의 기록이 아닙니다."',
+  evidence:[
+    {icon:'🎥', tag:'영상', name:'옆 건물 CCTV', desc:'사고 직후 운전석에서 내리는 남성.', zoom:'문틀과 키를 비교하면 172cm 정도. 피고는 185cm다. 걸음걸이도 피고의 최근 영상과 다르다.', clue:'운전석에서 내린 사람은 피고가 아니다.'},
+    {icon:'🧾', tag:'서류', name:'대리 정산서', desc:'03:10 결제 완료.', zoom:'사고 시각은 03:06. 정산서에는 주행 거리와 대기 시간이 분 단위로 찍혀 있다. 그 시간 운전대를 잡고 있던 사람은 대리기사다.', clue:'사고 시각에 운전대를 잡고 있던 것은 대리기사.'},
+    {icon:'🩸', tag:'감정', name:'음주 측정', desc:'피고 0.02%, 기사 0.00%.', zoom:'피고의 수치는 면허 정지 기준에도 못 미친다. 기사는 전혀 마시지 않았다.', clue:'피고는 음주운전이 아니다.'},
+    {icon:'📞', tag:'기록', name:'119 신고', desc:'03:07, 피고 명의로 신고.', zoom:'신고 음성에 "사람이 쓰러져 있어요, 빨리요"라는 남성 목소리와 함께 "기사님, 괜찮아요?"라는 말이 남아 있다.', clue:'도주했다면 남을 수 없는 신고 기록.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"CCTV의 인물 키를 차량 문틀과 대조해 보겠습니다. 172cm. 피고는 185cm입니다. 운전석에서 내린 사람은 피고가 아닙니다."', key:true, mood:'shock'},
+    witness:{who:'대리기사', text:'"제가 운전했습니다. 사고 나고 상무님이 바로 구급차 부르라고 하셨어요. 도망가라고 한 적 없습니다."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"사고 직전에 핸들을 넘기셨죠?" 하고 묻자 피고인은 "…네. 술이 조금 있어서요."라고 인정한다."', key:false, mood:'sad'}
+  },
+  truth:'실제 운전자는 대리기사였다. 피고는 사고 직후 직접 119에 신고하고 현장에 남았다. 회사 이미지를 걱정한 임원들이 "내가 운전했다"는 진술서를 만들라고 지시했지만, 대리기사가 거부했다. 피고에게 도주치사의 책임은 없다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'검은 세단의 진짜 운전자는 대리기사… 재벌 상무 무죄', guilty:'재벌 3세 도주치사 유죄… "대리기사에게 뒤집어씌워"'},
+  gallery:{innocent:['이번엔 진짜 아니었네','대리기사가 운전했대','회사가 덮으려 한 게 문제지'], guilty:['역시 재벌은 다르네','돈으로 사람 죽였네','대리기사만 불쌍하다']}
+},
+{
+  id:'convenience', emoji:'🧾', genre:'일상', diff:1, title:'세 개의 삼각김밥',
+  charge:'절도', look:'student',
+  overview:'편의점 아르바이트생이 삼각김밥 3개를 계산 없이 가방에 넣고 나갔다. 점장의 신고로 기소됐다.',
+  accName:'김하늘', accMeta:'19세 · 아르바이트생', accQuote:'"제가 산 겁니다. 그날 계산대가 다운돼서 나중에 계산하기로 했어요."',
+  pros:'"CCTV 22:31, 계산 없이 가방에 넣고 출입했습니다. 피해 품목은 3개입니다."',
+  def:'"그날 22:18부터 22:52까지 POS가 전원 다운됐습니다. 점장의 문자와 다음 날 정산 기록이 있습니다."',
+  evidence:[
+    {icon:'🎥', tag:'영상', name:'매장 CCTV', desc:'22:31, 가방에 삼각김밥을 넣는다.', zoom:'계산대로 향했다가 되돌아 나오는 장면이 함께 찍혀 있다. 화면 속 POS 화면은 검게 꺼져 있다.', clue:'그 시각 계산대는 꺼져 있었다.'},
+    {icon:'📱', tag:'진술', name:'점장 문자', desc:'"시스템 다운. 급한 것 먼저 가져가고 내일 정산해."', zoom:'받은 시각 21:40, 단체 채팅방. 다른 아르바이트생 두 명도 같은 문자를 받았다.', clue:'점장이 직접 허락한 문자.'},
+    {icon:'🧾', tag:'기록', name:'POS 로그', desc:'22:18~22:52 전원 꺼짐.', zoom:'결제가 아예 불가능한 시간대다. 복구 시각은 22:53.', clue:'계산 자체가 불가능했다.'},
+    {icon:'💳', tag:'금융', name:'다음 날 결제', desc:'3,600원 결제 완료.', zoom:'다음 날 09:12, 편의점 POS에서 결제됐다. 품목은 삼각김밥 3개로 일치한다.', clue:'다음 날 정상적으로 계산했다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"POS 로그를 보시죠. 22:18부터 22:52까지 전원이 꺼져 있습니다. 이 시간에 계산을 하라는 게 더 이상합니다."', key:true, mood:'shock'},
+    witness:{who:'동료 아르바이트생', text:'"저도 그 문자 받았어요. 점장님이 ‘나중에 정산하라’고 단체로 보냈어요."', key:false, mood:'calm'},
+    lie:{who:'피고인', text:'"점장에게 왜 신고했냐고 묻자, 점장은 "본사 감사가 다음 주라서…"라며 말끝을 흐린다."', key:false, mood:'nervous'}
+  },
+  truth:'POS 장애 때의 관행이었다. 피고는 점장의 문자대로 물건을 가져갔고 다음 날 전부 계산했다. 점장은 본사 감사에서 재고 손실을 설명하기 위해 피고를 신고했다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'삼각김밥 3개 절도 혐의… "점장이 허락했다" 무죄', guilty:'삼각김밥 3개에 벌금형… 알바생 울상'},
+  gallery:{innocent:['3,600원에 재판까지','점장이 나쁘네','알바생 편이다'], guilty:['3개는 좀 심하지','가난하면 죄인가','점장도 한몫했네']}
+},
+{
+  id:'idol', emoji:'📱', genre:'연예', diff:2, title:'새벽 4시의 문자 2,000통',
+  charge:'정보통신망법 위반(스토킹)', look:'jacket',
+  overview:'아이돌의 개인 번호로 3개월간 2,000통의 문자를 보내고 자택을 40번 찾아간 팬이 스토킹 혐의로 기소됐다. 피고는 "상대가 먼저 번호를 줬다"고 주장한다.',
+  accName:'오세린', accMeta:'22세 · 대학생', accQuote:'"콘서트에서 직접 번호를 적어 준 쪽지였어요. 처음엔 답장도 왔습니다."',
+  pros:'"피해자는 모르는 사람이라고 진술합니다. 문자에는 사적인 내용이 담겨 있고, 새벽 4시에도 계속됐습니다."',
+  def:'"쪽지의 필체와 서명, 초반의 답장, 두 사람이 실제로 만난 정황이 모두 남아 있습니다. 단순한 팬심이 아닙니다."',
+  evidence:[
+    {icon:'📝', tag:'물증', name:'손편지', desc:'번호와 하트가 적힌 쪽지.', zoom:'번호는 소속사 대표번호가 아닌 개인 번호. 필체 감정 결과 아이돌 본인의 필체로 나왔다.', clue:'번호는 아이돌이 직접 적어 준 개인 번호.'},
+    {icon:'💬', tag:'기록', name:'초반 문자', desc:'"저녁에 연락할게" (아이돌 발신).', zoom:'그날 밤 두 사람은 실제로 40분간 통화했다. 이후 만남 약속 문자도 세 번 있다.', clue:'아이돌이 먼저 답장하고 만남을 약속했다.'},
+    {icon:'🏠', tag:'기록', name:'방문 40회', desc:'자택 방문 기록.', zoom:'40회 중 31회는 택배 수령 대행. 경비실 기록에 피고의 이름이 적혀 있다. 나머지 9회는 헤어진 뒤의 방문이다.', clue:'대부분은 택배 수령. 문제는 헤어진 뒤의 9회다.'},
+    {icon:'🚨', tag:'진술', name:'피해자 진술서', desc:'"한 번도 만난 적 없다."', zoom:'진술서 작성일은 헤어진 지 두 달 뒤. 같은 날짜의 문자에는 "우리 그만 만나자"는 말이 남아 있다.', clue:'진술서는 헤어진 뒤 작성됐다. 만난 적 없다는 말은 사실이 아니다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"쪽지 필체 감정 결과, 아이돌 본인의 필체입니다. 개인 번호를 직접 적어 준 것이 확인됩니다. 초반의 관계는 인정됩니다."', key:false, mood:'nervous'},
+    witness:{who:'소속사 매니저', text:'"두 사람이 실제로 교제했습니다. 회사가 막았고, 헤어진 건 두 달 전입니다. 그 뒤로 문자가 폭발적으로 늘었어요."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"헤어진 뒤에도 새벽 4시에 40통씩 보내셨죠?" 하고 묻자, 피고인은 "그 사람이 먼저…"라며 고개를 떨군다. 기록은 2,000통이다."', key:true, mood:'sad'}
+  },
+  truth:'두 사람은 실제로 3개월 교제했고, 번호도 아이돌이 먼저 줬다. 그러나 헤어진 뒤 피고는 3개월 동안 2,000통의 문자와 9번의 심야 방문을 계속했다. 교제 사실은 스토킹을 없애 주지 않는다.',
+  verdict:'guilty', ideal:{kind:'prison', years:1},
+  headline:{innocent:'"교제했던 사이"… 아이돌 스토킹 혐의 무죄', guilty:'아이돌 스토킹 유죄… "교제했어도 집착은 범죄"'},
+  gallery:{innocent:['둘이 사귄 거였네','그럼 팬 잘못은 아니지','회사가 숨긴 거 아님?'], guilty:['2,000통은 무섭다','헤어지면 끝인데','새벽 4시는 선 넘었지']}
+},
+{
+  id:'lunch', emoji:'🏫', genre:'학교', diff:2, title:'영수증 없는 1,200만 원',
+  charge:'업무상 횡령', look:'jacket',
+  overview:'학교 영양사가 급식비 1,200만 원을 횡령했다는 감사 결과가 나왔다. 영수증이 없는 현금 지출이 12건이다.',
+  accName:'최미란', accMeta:'44세 · 영양사', accQuote:'"전부 급식 현장에서 쓴 돈입니다. 영수증을 못 받은 것뿐입니다."',
+  pros:'"12건의 현금 인출이 확인됩니다. 사용처를 증명할 서류가 한 장도 없습니다."',
+  def:'"인출 당일 시장 상인 9명이 현금으로 받았다고 확인했습니다. 특식은 실제로 아이들에게 제공됐습니다."',
+  evidence:[
+    {icon:'🧾', tag:'서류', name:'감사 보고서', desc:'영수증 누락 12건, 1,200만 원.', zoom:'누락 건의 날짜를 나열해 보면 전부 장날이다. 같은 날짜의 급식 일지에는 특식이 기록돼 있다.', clue:'누락된 날은 모두 장날이자 특식일.'},
+    {icon:'📊', tag:'기록', name:'급식 일지', desc:'400인분 특식 12회.', zoom:'특식 재료비는 1회 100만 원. 12회면 정확히 1,200만 원이다.', clue:'금액이 특식 예산과 정확히 일치.'},
+    {icon:'💰', tag:'금융', name:'계좌 인출', desc:'12회, 100만 원씩.', zoom:'인출 시각은 모두 오전 8시 40분경. 같은 시각 피고의 휴대폰 위치 기록은 시장 입구를 가리킨다.', clue:'인출 직후 시장에 있었다.'},
+    {icon:'💬', tag:'진술', name:'학부모 메시지', desc:'"이번 특식 정말 맛있었어요."', zoom:'12번의 특식 날짜에 모두 같은 반응이 남아 있다. 아이들이 먹은 기록이 사진으로도 있다.', clue:'특식은 실제로 제공됐다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"급식 일지와 인출 날짜를 대조해 보시죠. 12번 모두 특식 날입니다. 금액도 1,200만 원으로 정확히 맞습니다."', key:true, mood:'shock'},
+    witness:{who:'시장 상인', text:'"매달 장날마다 현금으로 받았어요. 영수증은 안 떼주죠. 그 선생님은 늘 값을 깎아 달라고 했어요."', key:false, mood:'calm'},
+    lie:{who:'피고인', text:'"회계 담당자에게 영수증 정리를 맡았냐고 묻자, "그건… 제 업무가 아닌데…"라며 말을 흐린다. 창고에서 폐기된 영수증 뭉치가 나왔다."', key:false, mood:'nervous'}
+  },
+  truth:'돈은 전부 아이들의 특식에 쓰였다. 회계 담당자가 증빙 서류를 방치하다 감사 직전에 폐기했고, 그 책임을 영양사에게 돌렸다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'"1,200만 원은 아이들 밥값"… 영양사 횡령 누명 벗어', guilty:'급식비 1,200만 원 횡령… 영양사 징역형'},
+  gallery:{innocent:['아이들 밥값이었네','회계 담당자가 문제지','영양사가 제일 억울하다'], guilty:['급식비를 왜','아이들한테 무슨 죄','학교 회계 다 뒤져봐야']}
+},
+{
+  id:'shark', emoji:'🦈', genre:'황당', diff:2, title:'수족관의 상어',
+  charge:'재물손괴', look:'hoodie',
+  overview:'횟집 수족관에 상어가 들어가 옆 수조의 고급 어류 40마리가 사라졌다. 상어를 옮겨 넣은 피고가 재물손괴로 기소됐다. 피고는 "술김에 한 장난"이라고 말했다.',
+  accName:'서동혁', accMeta:'27세 · 무직', accQuote:'"술김에 장난친 건 맞습니다. 하지만 물고기를 먹일 생각은 아니었어요."',
+  pros:'"40마리, 시가 800만 원입니다. 피고가 상어를 옮기는 장면이 CCTV에 그대로 찍혔습니다."',
+  def:'"상어는 30분 만에 회수됐고, 실제로 사라진 물고기는 12마리입니다. 나머지는 사고 전에 다른 수조로 옮겨져 있었습니다."',
+  evidence:[
+    {icon:'🎥', tag:'영상', name:'수족관 CCTV', desc:'새벽 2시, 상어를 옮기는 피고.', zoom:'피고가 상어를 들고 옆 수조에 넣는 장면이 선명하다. 부인할 수 없는 직접 증거다.', clue:'상어를 옮긴 것은 피고 본인.'},
+    {icon:'🐟', tag:'기록', name:'재고 대장', desc:'40마리 실종 신고.', zoom:'사고 전날 오후, 24마리가 다른 지점 수조로 이동된 기록이 있다. 이동 확인서에 점장 서명이 있다.', clue:'실종 40마리 중 24마리는 이미 다른 곳에 있었다.'},
+    {icon:'💰', tag:'서류', name:'피해 견적서', desc:'800만 원.', zoom:'견적서 작성일은 사고 이틀 전. 40마리 기준으로 미리 만들어 둔 서류다.', clue:'사고 전에 만들어진 부풀린 견적서.'},
+    {icon:'🦈', tag:'물증', name:'상어 상태', desc:'회수된 상어.', zoom:'상어의 위에서는 물고기 비늘이 거의 나오지 않았다. 30분 사이 먹을 수 있는 양은 3~4마리 수준이다.', clue:'상어가 먹은 양은 12마리에 못 미친다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"재고 대장을 보시죠. 사고 전날 24마리가 다른 지점으로 옮겨졌습니다. 점장 서명까지 있습니다. 실제 피해는 12마리입니다."', key:true, mood:'shock'},
+    witness:{who:'옆 수조 주인', text:'"그날 아침에 물고기 절반은 제가 옮겼어요. 새로 들어온 애들이라 따로 적응시킨다고요."', key:false, mood:'calm'},
+    lie:{who:'피고인', text:'"왜 상어를 옮겼습니까?" 하고 묻자 피고인은 "그냥… 재밌어 보여서요."라고 답한다. 장난은 인정된다."', key:false, mood:'nervous'}
+  },
+  truth:'피고가 장난으로 상어를 옮긴 것은 사실이고 재물손괴가 성립한다. 다만 실제 피해는 40마리가 아니라 12마리(약 240만 원)였고, 견적서는 사고 전에 부풀려 만들어졌다. 죄는 인정되지만 형은 가볍다.',
+  verdict:'guilty', ideal:{kind:'fine'},
+  headline:{innocent:'"장난이었지만 죄는 아냐"… 상어 사건 무죄', guilty:'상어 장난에 벌금형… "피해 800만 원은 부풀려졌다"'},
+  gallery:{innocent:['상어가 무슨 죄','40마리는 거짓말이네','점장이 더 문제'], guilty:['장난에도 책임은 있다','벌금이면 다행이지','상어한테 미안하다']}
+},
+{
+  id:'rocket', emoji:'🚀', genre:'사기', diff:3, title:'화성 이주 1호 시민권',
+  charge:'특정경제범죄가중처벌법 위반(사기)', look:'suit',
+  overview:'‘화성 이주 1호 시민권’을 판다며 300명에게 12억 원을 받은 우주 스타트업 대표가 사기 혐의로 기소됐다.',
+  accName:'한도윤', accMeta:'41세 · 스타트업 대표', accQuote:'"특허도 있고 엔지니어도 있습니다. 사업이 안 된 것과 사기는 다릅니다."',
+  pros:'"우주센터는 발사 신청 기록이 없다고 회신했습니다. 12억 중 9억이 대표 개인 법인으로 흘러갔습니다."',
+  def:'"설계 특허 2건, 엔지니어 3명 고용 계약, 시제품 발사 영상이 있습니다. 실패한 창업을 사기로 몰고 있습니다."',
+  evidence:[
+    {icon:'📄', tag:'서류', name:'특허증 2건', desc:'소형 발사체 설계.', zoom:'특허 원부를 조회하면 두 건 모두 출원 후 취소됐다. 등록료가 납부되지 않았다.', clue:'특허는 등록되지 않고 취소됐다.'},
+    {icon:'🏠', tag:'서류', name:'별장 매매 계약', desc:'투자금으로 구입한 건물.', zoom:'계약서상 용도는 ‘연구소’. 현장 사진에는 수영장과 바비큐장이 찍혀 있다.', clue:'투자금으로 산 것은 연구소가 아니라 별장.'},
+    {icon:'💬', tag:'진술', name:'투자자 문자', desc:'"3개월 안에 발사합니다."', zoom:'같은 문구가 2년째 반복된다. 날짜만 바뀌고 발사체 사진은 한 장도 없다.', clue:'2년간 같은 약속만 반복.'},
+    {icon:'🧮', tag:'금융', name:'자금 흐름', desc:'12억 중 9억 이동.', zoom:'9억은 대표가 혼자 소유한 법인으로 이체됐다. 그 법인의 지출 내역은 별장 관리비와 법인카드다.', clue:'투자금 대부분이 개인 법인으로.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"특허 원부를 조회했습니다. 두 건 모두 취소됐습니다. 등록료를 내지 않았습니다. 그리고 9억은 대표 개인 법인으로 갔습니다."', key:true, mood:'shock'},
+    witness:{who:'전 직원', text:'"설계도는 해외 사이트에서 산 겁니다. 발사 영상은 편집한 거고요. 저는 3개월 만에 그만뒀어요."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"발사 신청은 하셨습니까?" 하고 묻자 "절차가… 복잡해서…"라며 답을 피한다. 신청 기록은 어디에도 없다."', key:false, mood:'nervous'}
+  },
+  truth:'처음부터 발사 계획은 없었다. 시제품 영상은 편집본, 설계도는 구매한 자료였고, 특허는 취소됐다. 12억 중 9억으로 별장과 법인 운영비를 썼다. 투자자 300명 대부분은 학생과 은퇴자였다.',
+  verdict:'guilty', ideal:{kind:'prison', years:7},
+  headline:{innocent:'"꿈을 판 것 뿐"… 화성 시민권 사기 무죄', guilty:'화성 시민권 사기 유죄… 대표 징역 7년'},
+  gallery:{innocent:['꿈은 무죄 아닌가','투자도 리스크지','별장은 좀…'], guilty:['학생 돈을 왜','화성 갈 놈이 여기 있네','7년은 맞다']}
+},
+{
+  id:'audition', emoji:'🎤', genre:'연예', diff:2, title:'순위표 위의 손',
+  charge:'업무방해 및 배임수재', look:'suit',
+  overview:'오디션 프로그램 PD가 순위를 조작하고 참가자 후원금 2억 원을 받은 혐의로 기소됐다.',
+  accName:'배정후', accMeta:'36세 · 방송 PD', accQuote:'"편집은 연출입니다. 순위는 시청자 투표로 정해졌습니다."',
+  pros:'"문자 투표 집계 서버 로그와 방송 화면이 다릅니다. 후원금 2억이 PD의 형 명의 계좌로 입금됐습니다."',
+  def:'"생방송 특성상 집계 오차가 있을 수 있습니다. 후원금은 제작비로 쓴 것입니다."',
+  evidence:[
+    {icon:'🖥', tag:'기록', name:'서버 로그', desc:'최종 집계 1위는 A 참가자.', zoom:'방송 화면에서는 A가 3위로 발표됐다. 집계 시각과 발표 시각 사이에 관리자 계정으로 수정 기록이 남아 있다.', clue:'집계 1위가 방송에서 3위로 바뀌었다.'},
+    {icon:'💰', tag:'금융', name:'후원금 2억', desc:'형 명의 계좌 입금.', zoom:'제작비 계좌가 아니다. 입금 후 3일 안에 현금으로 인출됐고, 같은 날 PD가 고급 시계를 구매했다.', clue:'후원금은 제작비가 아니라 개인 용도로.'},
+    {icon:'💬', tag:'진술', name:'제작진 채팅', desc:'"3번은 빼."', zoom:'PD가 보낸 메시지. 다음 줄에 "광고주가 그 애 밀어달래"라고 적혀 있다.', clue:'광고주 요청으로 순위를 조작.'},
+    {icon:'📺', tag:'영상', name:'방송 화면', desc:'A 참가자 3위 발표.', zoom:'발표 직전 자막이 한 번 깜빡인다. 편집본에는 1위 자막이 0.3초 남아 있다.', clue:'편집 전 1위 자막의 흔적.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"서버 로그의 최종 집계는 A가 1위입니다. 방송은 3위로 나갔고, 그 사이 관리자 계정으로 수정 기록이 남아 있습니다."', key:true, mood:'shock'},
+    witness:{who:'제작진', text:'"피디님이 ‘광고주가 그 애 밀어달래’라고 했어요. 저희는 그냥 따랐습니다."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"후원금 2억은 어디에 쓰셨습니까?" 하고 묻자 "제작비…"라며 말끝을 흐린다. 인출 당일 명품 매장 영수증이 있다."', key:false, mood:'nervous'}
+  },
+  truth:'PD는 광고주 요청을 받고 순위를 조작했고, 후원금 2억을 개인적으로 사용했다. 참가자 한 명은 조작으로 탈락한 뒤 활동을 접었다.',
+  verdict:'guilty', ideal:{kind:'prison', years:3},
+  headline:{innocent:'"연출의 영역"… 오디션 조작 무죄', guilty:'오디션 순위 조작 유죄… PD 징역 3년'},
+  gallery:{innocent:['방송은 원래 그렇다며','증거가 약한가','광고주가 문제지'], guilty:['아이 인생을 가지고','2억은 어디에 썼대','징역 3년 부족하다']}
+},
+{
+  id:'campus', emoji:'🎓', genre:'학교', diff:2, title:'대리 시험의 12분',
+  charge:'업무방해', look:'student',
+  overview:'대학원 입시 대리시험이 적발됐다. 응시생 신분증의 주인인 피고가 브로커에게 돈을 주고 시험을 대신 보게 했다는 혐의다.',
+  accName:'윤재현', accMeta:'24세 · 대학생', accQuote:'"저는 대리시험을 부탁받고 거절했습니다. 시험장에도 가지 않았습니다."',
+  pros:'"시험장 좌석에 피고의 수험표가 있었고, 감독관이 신분증을 확인했습니다."',
+  def:'"시험 당일 피고는 병원 응급실에 있었습니다. 진료 기록과 CCTV, 접수증이 모두 있습니다."',
+  evidence:[
+    {icon:'🎫', tag:'물증', name:'수험표', desc:'3고사장 17번 좌석.', zoom:'좌석표에는 피고의 이름. 그런데 같은 자리의 답안지 필체는 피고의 평소 필체와 다르다.', clue:'앉아 있던 사람은 피고가 아니다.'},
+    {icon:'🏥', tag:'서류', name:'응급실 기록', desc:'09:10 접수, 11:40 퇴원.', zoom:'시험 시간은 09:00~10:00. 접수증과 수액 투여 기록, CCTV가 모두 남아 있다.', clue:'시험 시간 내내 병원에 있었다.'},
+    {icon:'📱', tag:'기록', name:'브로커 문자', desc:'"자리만 잡아주면 500."', zoom:'피고의 답장은 "안 하겠습니다. 그만 보내세요." 세 번 반복된다. 브로커는 답장을 읽고도 계속 보냈다.', clue:'피고는 분명히 거절했다.'},
+    {icon:'🧑‍💼', tag:'진술', name:'감독관 메모', desc:'"신분증 사진과 얼굴이 다름."', zoom:'감독관은 당일 메모를 남겼다. “17번 응시생, 신분증과 인상이 다름. 확인 요청.” 그러나 시험은 그대로 진행됐다.', clue:'감독관도 얼굴이 다르다고 의심했다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"응급실 기록을 보시죠. 09:10 접수, 11:40 퇴원. 시험 시간 내내 병원에 있었습니다. 그럼 시험장에 있던 사람은 누구입니까?"', key:true, mood:'shock'},
+    witness:{who:'브로커', text:'"그 학생은 거절했어요. 그래서 다른 학생을 구했죠. 수험표랑 신분증은 제가 가져갔습니다."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"시험장에 가셨습니까?" 하고 묻자 "아니요. 한 번도요."라고 답한다. 병원 CCTV와 일치한다."', key:false, mood:'calm'}
+  },
+  truth:'브로커가 피고의 수험표와 신분증을 훔쳐 다른 사람을 시험장에 보냈다. 피고는 그날 응급실에 있었다. 감독관이 이상을 눈치챘지만 확인 절차를 생략했다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'"시험장엔 다른 사람이"… 대리시험 누명 벗은 응시생', guilty:'대리시험 적발… 응시생 업무방해 유죄'},
+  gallery:{innocent:['응급실에 있었는데','브로커가 다 한 거네','감독관이 눈치챘잖아'], guilty:['입시는 공정해야지','돈으로 시험을 사다니','다른 학생은 어쩌고']}
+}
+];
+
+/* 사건 데이터 12~22 */
+(function(){
+var add = [
+{
+  id:'cat', emoji:'🐈', genre:'일상', diff:1, title:'창문을 부순 이유',
+  charge:'재물손괴 및 절도', look:'jacket',
+  overview:'이웃집 창문을 부수고 고양이를 데려간 피고가 재물손괴·절도로 기소됐다. 피고는 "고양이가 목에 줄이 걸려 죽어가고 있었다"고 주장한다.',
+  accName:'문가영', accMeta:'29세 · 회사원', accQuote:'"고양이가 목줄에 걸려 매달려 있었어요. 부수지 않으면 죽었습니다."',
+  pros:'"창문 안의 고양이는 편안히 앉아 있었습니다. 피고는 이웃과 3년간 다퉈 온 사이입니다."',
+  def:'"고양이 목에 줄 자국이 있고, 동물병원 치료 기록이 있습니다. 3년간의 다툼도 고양이 학대 신고에서 시작됐습니다."',
+  evidence:[
+    {icon:'🎥', tag:'영상', name:'이웃집 CCTV', desc:'고양이가 창가에서 자고 있다.', zoom:'영상 정보를 열어 보면 촬영일이 사고 하루 전이다. 사고 당일 영상은 저장 공간 부족으로 덮어씌워졌다.', clue:'그 영상은 하루 전 것. 사고 당일이 아니다.'},
+    {icon:'🐈', tag:'서류', name:'동물병원 기록', desc:'목 부위 질식 손상 치료.', zoom:'진료 시각은 창문을 부순 시각 14분 뒤. 수의사 소견은 "질식 직전 상태, 10분만 늦었으면 사망".', clue:'구조 직후 실제로 응급 치료를 받았다.'},
+    {icon:'🏠', tag:'진술', name:'이웃 진술', desc:'"3년간 다퉜다."', zoom:'다툼의 시작은 3년 전 피고가 찍은 학대 신고 사진. 경비실에 신고 접수증이 세 장 남아 있다.', clue:'다툼의 원인은 피고의 학대 신고였다.'},
+    {icon:'🧵', tag:'물증', name:'창틀의 끈', desc:'빨랫줄 조각.', zoom:'고양이 목에 감긴 끈과 창틀에 묶인 끈의 재질과 마모 상태가 일치한다. 이웃집 빨랫줄이다.', clue:'고양이는 이웃집 끈에 묶여 있었다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"CCTV를 다시 보시죠. 고양이는 편안히 자고 있습니다." — 영상 정보를 확인하자 촬영일이 사고 전날입니다. 사고 당일 영상은 존재하지 않습니다.', key:true, mood:'shock'},
+    witness:{who:'동물병원 수의사', text:'"왔을 때 목에 줄 자국이 있었고 호흡이 거의 멈춘 상태였습니다. 10분만 늦었으면 살리지 못했어요."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"이웃에게 고양이를 창틀에 묶어 둔 적 있냐고 묻자, 이웃은 "그, 그건 잠깐…"이라며 말을 잇지 못한다."', key:false, mood:'sad'}
+  },
+  truth:'이웃은 고양이를 창틀에 짧은 끈으로 묶어 두고 돌봤다. 고양이가 뛰어내리며 목이 조여졌고, 피고가 창문을 부수고 구조했다. 피고의 학대 신고는 세 번 묵살됐다. 구조를 위한 손괴는 위법성이 없다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'"고양이를 살리려 창문을 부쉈다"… 구조자 무죄', guilty:'이웃 창문 부순 구조자… 재물손괴 유죄'},
+  gallery:{innocent:['고양이가 먼저 위험했네','이웃이 학대한 거임?','창문보다 목숨이지'], guilty:['창문은 창문이지','마음은 알겠는데','신고는 왜 묵살됐대']}
+},
+{
+  id:'parcel', emoji:'📦', genre:'일상', diff:1, title:'사라진 택배 300개',
+  charge:'절도', look:'hoodie',
+  overview:'택배 기사가 300개 택배를 빼돌려 중고로 판매한 혐의로 기소됐다. 분류 센터 CCTV에 가방에 물건을 담는 장면이 찍혔다.',
+  accName:'강민수', accMeta:'38세 · 택배기사', accQuote:'"분류 오류로 다른 지역에 간 겁니다. 저는 아무것도 팔지 않았습니다."',
+  pros:'"중고 거래 계정에서 300건이 판매됐고 900만 원이 입금됐습니다. 계정 명의는 피고입니다."',
+  def:'"그 계정은 6년 전에 해지된 번호로 만든 것입니다. 현재 피고가 쓰는 번호가 아닙니다."',
+  evidence:[
+    {icon:'💻', tag:'기록', name:'중고 계정', desc:'300건 판매, 가입 번호 010-42XX.', zoom:'그 번호는 6년 전 해지됐다. 현재 피고의 번호는 010-55XX. 계정 프로필 사진은 피고가 아니다.', clue:'판매 계정은 피고 것이 아니다.'},
+    {icon:'💳', tag:'금융', name:'입금 계좌', desc:'900만 원 입금.', zoom:'예금주는 ‘강민수’지만 생년월일이 다르다. 동명이인이며, 그 계좌는 대포통장 신고 이력이 있다.', clue:'동명이인의 계좌. 피고 계좌가 아니다.'},
+    {icon:'🎥', tag:'영상', name:'분류센터 CCTV', desc:'가방에 물건을 담는 피고.', zoom:'가방은 피고의 것이 맞다. 그러나 그 안에는 반송품 스티커가 붙은 상자만 담긴다. 다음 장면에서 반송 구역으로 옮긴다.', clue:'담은 것은 반송품. 절도가 아니다.'},
+    {icon:'🚚', tag:'기록', name:'배송 조회', desc:'300건의 최종 상태.', zoom:'300건 모두 다른 지역에서 ‘배송 완료’로 찍혀 있다. 수령인 서명도 남아 있다.', clue:'택배는 사라지지 않고 배송 완료됐다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"중고 계정의 가입 번호를 조회했습니다. 6년 전 해지된 번호입니다. 피고의 현재 번호가 아닙니다. 예금주도 동명이인입니다."', key:true, mood:'shock'},
+    witness:{who:'분류센터 직원', text:'"그날 라벨기가 오작동해서 300개가 엉뚱한 지역으로 갔어요. 기사님이 밤새 다시 분류했어요."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"택배를 판 적 있냐고 묻자 피고인은 "한 번도 없습니다"라고 답한다. 300건은 다른 지역에서 배송 완료로 남아 있다."', key:false, mood:'calm'}
+  },
+  truth:'300개는 라벨기 오작동으로 다른 지역에 배송됐고, 모두 수령인에게 도착했다. 판매 계정과 계좌는 피고와 무관한 동명이인이었다. 피고는 밤새 반송품을 다시 분류했다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'"택배는 다 배송됐다"… 300개 절도 누명 벗은 기사', guilty:'택배 300개 빼돌린 기사… 징역 1년'},
+  gallery:{innocent:['동명이인 무섭다','라벨기 오작동이었네','기사님 밤새 일했네'], guilty:['300개면 큰일이지','중고로 다 팔았대','택배 믿고 시키는데']}
+},
+{
+  id:'doctor', emoji:'🧑‍⚕️', genre:'의료', diff:3, title:'수술실의 3분',
+  charge:'업무상과실치사', look:'suit',
+  overview:'수술 중 3분간 자리를 비운 사이 환자가 사망했다. 집도의가 업무상과실치사로 기소됐다.',
+  accName:'정하람', accMeta:'45세 · 외과 의사', accQuote:'"옆 수술실 환자가 심정지였습니다. 그 3분은 그 환자를 살린 시간입니다."',
+  pros:'"피고가 휴게실에서 커피를 마시고 있었다는 진술이 있습니다. 담당 환자는 3분 뒤 사망했습니다."',
+  def:'"옆 수술실 CCTV와 간호 기록이 있습니다. 사망 원인은 예측 불가능한 약물 알레르기 반응입니다."',
+  evidence:[
+    {icon:'🎥', tag:'영상', name:'옆 수술실 CCTV', desc:'피고가 심폐소생술을 하고 있다.', zoom:'시각은 사망 3분 전부터. 피고가 가운을 입은 채 가슴압박을 계속한다. 마취과 의사가 옆에서 약을 준비한다.', clue:'그 3분 동안 다른 환자를 살리고 있었다.'},
+    {icon:'☕', tag:'금융', name:'휴게실 카드 결제', desc:'커피 2잔 결제.', zoom:'결제 시각은 사고 1시간 20분 전. 사고 시각과 무관하다.', clue:'커피는 사고 훨씬 전. 휴게실에 있지 않았다.'},
+    {icon:'💉', tag:'기록', name:'투약 기록', desc:'사망 환자의 마취 기록.', zoom:'사용한 약물은 수천 건에서 안전성이 확인된 종류. 사전 알레르기 반응은 기록에도, 문진에도 없었다.', clue:'예측할 수 없는 약물 반응.'},
+    {icon:'📋', tag:'서류', name:'간호 일지', desc:'"3분간 옆방 지원."', zoom:'간호사 2명의 서명이 있다. 병원 시스템에는 이 기록이 삭제된 흔적이 남아 있다.', clue:'지원 사실이 기록에서 지워졌다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"옆 수술실 CCTV를 확인했습니다. 사망 3분 전부터 피고는 다른 환자의 심폐소생술을 하고 있었습니다. 휴게실이 아닙니다."', key:true, mood:'shock'},
+    witness:{who:'간호사', text:'"그날 옆방 환자가 심정지였어요. 교수님이 뛰어가서 살렸습니다. 기록은… 병원에서 지우라고 했어요."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"왜 자리를 비웠습니까?" 하고 묻자 피고인은 "환자가… 아니, 다른 환자가 죽어가고 있었습니다."라며 목소리를 낮춘다."', key:false, mood:'sad'}
+  },
+  truth:'집도의는 옆 수술실의 심정지 환자를 살리러 갔다. 사망 환자의 사인은 예측 불가능한 약물 알레르기였고, 의료 과실은 없었다. 병원은 책임을 의사에게 돌리기 위해 간호 기록을 삭제했다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'"3분은 다른 환자를 살린 시간"… 집도의 무죄', guilty:'수술 중 이탈… 집도의 업무상과실치사 유죄'},
+  gallery:{innocent:['두 사람 중 한 명은 살린 거네','병원이 기록을 지웠다고?','의사가 제일 힘들겠다'], guilty:['수술 중에 자리를?','환자는 억울하지','3분이면 충분히 큰일']}
+},
+{
+  id:'fake', emoji:'🎨', genre:'예술', diff:3, title:'위작의 서명',
+  charge:'사기 및 저작권법 위반', look:'suit',
+  overview:'유명 화가의 미공개작이라며 위작을 8억 원에 판매한 화가가 기소됐다.',
+  accName:'노상현', accMeta:'52세 · 화가', accQuote:'"제가 그린 그림입니다. 제 그림을 제 이름으로 판 게 무슨 사기입니까?"',
+  pros:'"유족은 그런 작품이 없다고 진술했습니다. 안료 분석 결과 현대 합성 안료가 검출됐습니다."',
+  def:'"작품의 진위는 감정 기관에 맡겨야 합니다. 아직 공식 감정서가 없습니다."',
+  evidence:[
+    {icon:'🎨', tag:'감정', name:'안료 분석', desc:'현대 합성 안료 검출.', zoom:'문제의 화가는 1985년에 사망했다. 검출된 안료는 1992년에 처음 생산된 종류다.', clue:'화가가 죽은 뒤에 만들어진 안료.'},
+    {icon:'✍️', tag:'감정', name:'서명 감정', desc:'필체 감정 결과.', zoom:'감정서 결론은 "위조". 붓이 아닌 펜으로 덧그린 흔적이 적외선 촬영에서 드러난다.', clue:'서명은 나중에 덧그린 것.'},
+    {icon:'📷', tag:'사진', name:'제작 중인 피고', desc:'작업실 사진.', zoom:'사진 정보의 촬영일은 2021년. 문제의 작품이 완성된 시점과 일치한다.', clue:'피고가 직접 그린 것이 확인된다.'},
+    {icon:'🧾', tag:'서류', name:'판매 계약서', desc:'8억 원, 유족 감정서 첨부.', zoom:'첨부된 감정서의 발급 번호를 조회하면 존재하지 않는 번호다. 감정 기관 직인도 위조됐다.', clue:'감정서 자체가 위조됐다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"안료 분석을 보시죠. 1992년에 생산된 안료입니다. 화가는 1985년에 사망했습니다. 이 그림은 화가가 그릴 수 없습니다."', key:true, mood:'shock'},
+    witness:{who:'감정 기관 관계자', text:'"그 발급 번호는 저희 기록에 없습니다. 직인도 저희 것이 아닙니다. 위조된 감정서입니다."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"이 그림을 언제 그리셨습니까?" 하고 묻자 피고인은 "그건… 오래전에…"라며 시선을 피한다. 사진은 2021년이다."', key:false, mood:'nervous'}
+  },
+  truth:'피고는 2021년에 위작을 그리고, 유족 명의의 감정서를 위조해 8억 원에 팔았다. 구매자는 평생 모은 돈을 넣었다.',
+  verdict:'guilty', ideal:{kind:'prison', years:5},
+  headline:{innocent:'"내 그림일 뿐"… 위작 사기 무죄', guilty:'8억 원 위작 유죄… 화가 징역 5년'},
+  gallery:{innocent:['그림은 그림 아닌가','감정서가 없어서','예술은 원래 비싸지'], guilty:['8억이면 인생 건 돈','감정서까지 위조했네','5년은 줘야지']}
+},
+{
+  id:'bus', emoji:'🚌', genre:'교통', diff:2, title:'멈추지 않은 버스',
+  charge:'교통사고처리특례법 위반(치상)', look:'suit',
+  overview:'시내버스가 횡단보도에서 행인을 치어 중상을 입혔다. 기사는 "신호는 초록이었다"고 주장한다.',
+  accName:'백종석', accMeta:'55세 · 버스기사', accQuote:'"제 신호는 초록이었습니다. 30년간 사고가 없었습니다."',
+  pros:'"행인 신호도 초록이었다는 목격자 진술이 있습니다. 버스는 감속하지 않았습니다."',
+  def:'"신호등 고장으로 양쪽에 초록이 들어왔습니다. 교차로 신호 제어 기록을 확인해야 합니다."',
+  evidence:[
+    {icon:'🚦', tag:'기록', name:'신호 제어 기록', desc:'사고 시각 양방향 초록.', zoom:'제어 서버에는 3일 전부터 오류 코드가 반복된다. 수리 신고는 접수됐지만 출동 기록이 없다.', clue:'신호등은 실제로 고장이었다.'},
+    {icon:'📹', tag:'영상', name:'버스 블랙박스', desc:'사고 12분 구간이 삭제됨.', zoom:'파일 목록에 03:41~03:53 구간이 비어 있다. 삭제 명령은 차고지 관리 프로그램에서 내려졌다.', clue:'회사가 사고 구간을 지웠다. 그 안에 속도 기록이 있었다.'},
+    {icon:'🛠', tag:'서류', name:'수리 이력', desc:'3일 전 신고, 미수리.', zoom:'신고 접수 번호와 담당자 이름이 남아 있다. 출동은 없었다. 도로공사는 "인력 부족"이라고 해명했다.', clue:'고장 신고가 방치됐다.'},
+    {icon:'🧑‍🦯', tag:'진술', name:'행인 진술', desc:'"버스가 갑자기 왔다."', zoom:'행인은 횡단보도에서 4m 떨어진 곳에서 도로를 건넜다. 이어폰을 착용하고 있었다.', clue:'행인도 횡단보도가 아닌 곳에서 건넜다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"블랙박스 12분이 삭제됐습니다. 복원된 프레임에는 시속 58km가 찍혀 있습니다. 제한속도 30km 구간입니다."', key:true, mood:'shock'},
+    witness:{who:'도로공사 직원', text:'"고장 신고는 받았는데 인력이 없어서 못 갔습니다. 그 신호등은 원래 문제가 많았어요."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"사고 전에 속도를 줄이셨습니까?" 하고 묻자 피고인은 "신호가 초록이라서…"라며 대답을 피한다. 복원된 속도는 58km다."', key:false, mood:'nervous'}
+  },
+  truth:'신호등 고장은 사실이지만, 기사는 제한속도 30km 구간에서 58km로 주행했고 회사는 사고 구간을 삭제했다. 행인도 횡단보도 밖에서 건넜지만, 기사의 과속이 사고를 피할 수 없게 만들었다. 과실은 인정된다.',
+  verdict:'guilty', ideal:{kind:'prison', years:2},
+  headline:{innocent:'"신호등 고장 탓"… 버스기사 무죄', guilty:'58km 과속 버스기사 유죄… "신호등 탓만은 아니다"'},
+  gallery:{innocent:['신호등이 고장이었대','회사가 기록 지운 게 문제지','30년 무사고면 억울하겠다'], guilty:['30km 구간에서 58km면','블랙박스 지운 건 왜','행인도 안타깝다']}
+},
+{
+  id:'bank', emoji:'🏦', genre:'사이버', diff:3, title:'사라진 45억',
+  charge:'특정경제범죄가중처벌법 위반(횡령)', look:'suit',
+  overview:'은행 전산 직원이 45억 원을 가상계좌로 빼돌린 혐의로 기소됐다. 서버 로그에는 피고의 계정으로 접속한 기록이 남아 있다.',
+  accName:'고지훈', accMeta:'33세 · 전산팀 대리', accQuote:'"제 계정은 팀 7명이 공용으로 썼습니다. 비밀번호도 다 알고 있었어요."',
+  pros:'"접속 시간은 피고의 근무 시간이고, 출금된 계좌는 피고가 담당했습니다."',
+  def:'"그 시간 피고는 본사 교육에 참석 중이었습니다. 교육 영상과 출입 기록이 있습니다."',
+  evidence:[
+    {icon:'🖥', tag:'기록', name:'서버 로그', desc:'피고 계정, 3층 전산실 IP.', zoom:'접속 시각 10:12. 교육장이 아닌 본관 3층에서 접속했다. 같은 계정으로 09:58에도 접속했다.', clue:'교육장이 아닌 전산실에서 접속.'},
+    {icon:'🎥', tag:'영상', name:'교육 영상', desc:'09:00~18:00 피고가 앞자리.', zoom:'영상을 0.5초 단위로 넘겨 보면 10:07에 화면이 한 번 끊긴다. 같은 동작이 8번 반복된다. 하단 시계는 10:00에 멈춰 있다.', clue:'교육 영상은 반복 재생된 편집본.'},
+    {icon:'🏢', tag:'기록', name:'출입 기록', desc:'교육장 입실 09:00.', zoom:'퇴실 기록이 없다. 본관 후문 CCTV에는 10:05에 나가는 피고가 찍혀 있다.', clue:'교육장을 몰래 빠져나갔다.'},
+    {icon:'💻', tag:'서류', name:'공용 계정 규정', desc:'팀 7명이 같은 비밀번호.', zoom:'비밀번호 변경 기록은 사건 전날. 변경한 사람은 피고 본인이다.', clue:'사건 전날 피고가 비밀번호를 바꿨다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"교육 영상을 프레임 단위로 확인했습니다. 10:07에 화면이 끊기고 같은 동작이 8번 반복됩니다. 하단 시계는 10:00에 멈춰 있습니다."', key:true, mood:'shock'},
+    witness:{who:'교육 강사', text:'"그는 앞자리에 있었어요. 그런데 10시쯤 화장실 간다더니 20분 넘게 안 왔습니다."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"교육장을 나가셨습니까?" 하고 묻자 피고인은 "아니요, 계속 있었습니다."라고 답한다. 후문 CCTV는 10:05를 가리킨다."', key:false, mood:'nervous'}
+  },
+  truth:'피고는 교육 영상을 미리 편집해 반복 재생하고, 교육장을 빠져나와 전산실에서 45억을 송금했다. 30억은 해외 계좌로 이미 빠져나갔다. 완벽해 보인 알리바이는 스스로 만든 것이었다.',
+  verdict:'guilty', ideal:{kind:'prison', years:10},
+  headline:{innocent:'"교육 중이었다"… 45억 횡령 무죄', guilty:'45억 횡령 유죄… "교육 영상도 조작" 징역 10년'},
+  gallery:{innocent:['알리바이가 완벽한데','공용 계정이 문제지','45억이 어디로'], guilty:['영상까지 만들었네','30억은 못 찾겠네','10년은 당연하지']}
+},
+{
+  id:'bee', emoji:'🐝', genre:'황당', diff:1, title:'벌통 도둑',
+  charge:'절도', look:'elder',
+  overview:'새벽에 이웃 양봉장의 벌통 20개를 트럭에 실어간 혐의로 기소됐다.',
+  accName:'유만석', accMeta:'61세 · 양봉업자', accQuote:'"제 벌통입니다. 노란 띠 표식이 다 있습니다."',
+  pros:'"피해자의 신고와 차량 번호 CCTV가 있습니다. 20개가 사라졌습니다."',
+  def:'"벌통에는 피고의 노란 띠가 있습니다. 두 농장은 꿀벌 분봉 문제로 오래 다퉈 왔습니다."',
+  evidence:[
+    {icon:'🟨', tag:'물증', name:'노란 띠 표식', desc:'벌통에 붙은 피고의 표식.', zoom:'띠를 뜯어 보면 그 아래에 다른 색 띠의 흔적이 남아 있다. 피해자 농장의 파란 띠 자국이다.', clue:'피고의 띠가 나중에 붙었다.'},
+    {icon:'📹', tag:'영상', name:'농장 CCTV', desc:'새벽 2시, 트럭에 싣는 피고.', zoom:'피고는 벌통을 하나씩 옮기며 띠를 붙이는 장면이 찍혀 있다. 20개 중 8개에만 띠가 없다.', clue:'8개에는 원래 띠가 없었다.'},
+    {icon:'🐝', tag:'기록', name:'분봉 기록', desc:'피고의 벌이 이웃 벌통으로.', zoom:'피고 벌통의 여왕벌 표식이 이웃 벌통에서 발견됐다. 두 농장의 벌통이 섞인 것은 사실이다.', clue:'벌통이 섞인 것은 사실이다.'},
+    {icon:'🧾', tag:'서류', name:'구매 영수증', desc:'벌통 12개 구매.', zoom:'3년 전 구매한 벌통은 12개. 피고가 주장하는 20개와 맞지 않는다.', clue:'피고의 벌통은 12개뿐이다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"표식을 뜯어 보겠습니다. 그 아래에 피해자 농장의 파란 띠 자국이 있습니다. 화면에는 피고가 밤에 띠를 붙이는 장면이 찍혀 있습니다."', key:true, mood:'shock'},
+    witness:{who:'이웃 양봉업자', text:'"제 벌통에 누가 노란 띠를 붙여 놨어요. 분봉 때문에 다툰 건 맞지만, 가져갈 일은 없었어요."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"벌통이 몇 개입니까?" 하고 묻자 "스무 개… 아니, 열두 개요."라며 말이 바뀐다. 영수증은 12개다."', key:false, mood:'nervous'}
+  },
+  truth:'피고는 이웃 벌통 8개에 자기 띠를 붙여 가져갔다. 분봉으로 섞인 벌통이 있던 것은 사실이지만, 스스로 확인하지 않고 8개를 가져간 것은 절도다.',
+  verdict:'guilty', ideal:{kind:'fine'},
+  headline:{innocent:'"내 벌통"… 양봉업자 절도 무죄', guilty:'벌통 8개에 표식 붙여 가져가… 벌금형'},
+  gallery:{innocent:['벌통이 섞였으면 헷갈리지','노란 띠가 있잖아','분봉은 원래 그렇다'], guilty:['8개는 훔친 거네','밤에 띠 붙인 게 결정적','벌들도 어이없겠다']}
+},
+{
+  id:'shaman', emoji:'👻', genre:'사기', diff:1, title:'3억 원의 굿',
+  charge:'사기', look:'elder',
+  overview:'‘돈이 들어오는 굿’이라며 1년간 34회, 3억 원을 받은 무당이 사기 혐의로 기소됐다.',
+  accName:'박선녀', accMeta:'58세 · 무당', accQuote:'"의뢰인이 먼저 부탁했습니다. 굿값은 제가 정한 게 아닙니다."',
+  pros:'"의뢰인은 대출까지 받아 3억을 냈습니다. 굿값은 매번 올라갔습니다."',
+  def:'"굿은 전통 종교 행위입니다. 소비자가 만족했다면 사기로 볼 수 없습니다."',
+  evidence:[
+    {icon:'💸', tag:'금융', name:'입금 내역 34회', desc:'3억 원.', zoom:'1회 300만 원에서 시작해 마지막 회는 3,000만 원. 매번 "더 큰 굿을 해야 한다"는 메시지가 함께 왔다.', clue:'굿값이 계속 올라갔다.'},
+    {icon:'📱', tag:'기록', name:'문자 "이번 굿은 3천"', desc:'단계적 요구.', zoom:'"이번 굿을 안 하면 네 아들이 크게 다친다"는 문장이 열두 번 반복된다.', clue:'불안을 이용한 협박.'},
+    {icon:'🏠', tag:'서류', name:'의뢰인 신용 기록', desc:'대출 2억 4천.', zoom:'대출 실행일이 모두 굿값 입금 전날이다. 생활비 계좌 잔액은 4만 원.', clue:'대출받아 굿값을 냈다.'},
+    {icon:'📿', tag:'사진', name:'굿 현장 사진', desc:'제단과 촛불.', zoom:'의뢰인이 참석하지 않은 날에도 굿값이 청구됐다. 사진 속 제단은 같은 사진이 재사용됐다.', clue:'굿을 하지 않은 날도 돈을 받았다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"의뢰인이 참석하지 않은 날에도 청구됐습니다. 사진은 같은 것이 재사용됐고, 대출은 매번 굿값 전날 실행됐습니다."', key:true, mood:'shock'},
+    witness:{who:'의뢰인', text:'"안 하면 아들이 다친다고 해서 무서웠어요. 빌려서라도 드렸습니다. 지금은 빚만 남았어요."', key:false, mood:'sad'},
+    lie:{who:'피고인', text:'"협박하신 적 있습니까?" 하고 묻자 "그건 조언이지 협박이 아닙니다."라고 답한다. 문자에는 열두 번의 같은 문장이 있다."', key:false, mood:'nervous'}
+  },
+  truth:'피고는 굿을 하지 않은 날에도 청구했고, 의뢰인의 불안을 이용해 대출까지 받게 했다. 의뢰인은 3억의 빚을 지고 가족과 연락이 끊겼다. 종교 행위가 아니라 기망이었다.',
+  verdict:'guilty', ideal:{kind:'fine'},
+  headline:{innocent:'"굿은 종교"… 3억 굿 사기 무죄', guilty:'3억 굿 사기 유죄… "불안 이용한 기망" 벌금형'},
+  gallery:{innocent:['믿은 사람 잘못 아닌가','굿값은 원래 비싸지','증거가 약한데'], guilty:['아들 협박은 선 넘었지','대출까지 받게 하고','벌금으로 끝나나']}
+},
+{
+  id:'subway', emoji:'🚇', genre:'일상', diff:2, title:'끼인 가방, 부서진 문',
+  charge:'재물손괴', look:'student',
+  overview:'지하철 문에 가방이 낀 채 열차가 출발해 문이 파손됐다. 운영기관이 승객을 고소했다. 수리비 400만 원.',
+  accName:'임도현', accMeta:'19세 · 학생', accQuote:'"환자가 쓰러져 있었어요. 문이 닫히지 않게 막은 겁니다."',
+  pros:'"CCTV에 피고가 문에 발을 넣는 장면이 있습니다. 문은 완전히 파손됐습니다."',
+  def:'"같은 칸에 승객이 쓰러졌고 119 신고 기록이 있습니다. 문은 사고 전에도 일곱 번 고장 났습니다."',
+  evidence:[
+    {icon:'🎥', tag:'영상', name:'객실 CCTV', desc:'문에 발을 넣는 피고.', zoom:'화면 뒤쪽에 승객이 바닥에 쓰러져 있다. 다른 승객 두 명도 손으로 문을 잡고 있다. 피고만의 행동이 아니다.', clue:'쓰러진 승객을 막으려던 행동.'},
+    {icon:'📞', tag:'기록', name:'119 신고', desc:'08:41 신고.', zoom:'신고자는 피고. "지하철 안에 사람이 쓰러졌는데 문이 닫혀요"라고 말한다. 출동 기록 4분.', clue:'피고가 직접 구조를 요청했다.'},
+    {icon:'🧾', tag:'서류', name:'수리 견적서', desc:'400만 원.', zoom:'견적서에는 문 전체 교체가 포함된다. 정비 기록을 보면 사고 전부터 문 닫힘 센서가 고장이었다.', clue:'문은 이미 고장이었다.'},
+    {icon:'🚉', tag:'기록', name:'역무원 일지', desc:'문 고장 신고 3건.', zoom:'같은 달에 3건. 모두 "센서 오작동"으로 기록됐고 수리는 이뤄지지 않았다.', clue:'반복된 고장, 방치된 수리.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"객실 CCTV를 넓게 보시죠. 뒤쪽에 승객이 쓰러져 있습니다. 문을 잡고 있는 사람은 피고만이 아닙니다. 119 신고자도 피고입니다."', key:true, mood:'shock'},
+    witness:{who:'역무원', text:'"그 문은 원래 문제였어요. 신고가 세 번 들어왔는데 부품이 없다고 수리를 못 했습니다."', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"왜 문에 발을 넣었습니까?" 하고 묻자 "사람이 쓰러져 있었어요. 문이 닫히면…"이라며 말을 잇지 못한다."', key:false, mood:'nervous'}
+  },
+  truth:'문은 이미 고장이었고, 피고는 쓰러진 승객을 보호하려 문이 닫히지 않게 했다. 119 신고와 구조까지 이어졌다. 긴급피난으로 위법성이 없다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'"사람을 살리려 문을 막았다"… 승객 무죄', guilty:'지하철 문 파손… 400만 원 배상 판결'},
+  gallery:{innocent:['사람 살린 게 죄냐','문은 원래 고장이었네','119 신고까지 했는데'], guilty:['문을 부순 건 사실이지','400만 원은 누가 물어','기관도 할 말 있겠다']}
+},
+{
+  id:'toyfire', emoji:'🧸', genre:'황당', diff:2, title:'장난감 공장의 불',
+  charge:'실화죄', look:'elder',
+  overview:'야간 경비원이 장난감 공장에 불을 낸 혐의로 기소됐다. 발화 지점 근처에서 담배꽁초가 발견됐다.',
+  accName:'조병철', accMeta:'63세 · 경비원', accQuote:'"저는 불이 난 걸 보고 신고했습니다. 담배는 피우지도 않습니다."',
+  pros:'"발화 지점에서 담배꽁초가 나왔고, 야간에 공장에 있던 사람은 피고뿐입니다."',
+  def:'"배전반에서 합선 흔적이 나왔습니다. 점검 기록은 2년째 없습니다."',
+  evidence:[
+    {icon:'🚬', tag:'물증', name:'담배꽁초', desc:'발화 지점 옆에서 발견.', zoom:'브랜드는 피고가 피우지 않는 종류. 공장 직원의 최근 구매 기록과 일치한다. 피고의 집 쓰레기에서는 다른 브랜드만 나온다.', clue:'피고의 담배가 아니다.'},
+    {icon:'⚡', tag:'감정', name:'배전반 합선', desc:'배선에서 용융 흔적.', zoom:'발화 지점은 배전반 내부. 합선으로 생긴 구리 용융구가 확인된다. 담배꽁초는 3m 떨어져 있다.', clue:'불은 배전반에서 시작됐다.'},
+    {icon:'📋', tag:'서류', name:'점검 기록', desc:'2년간 점검 없음.', zoom:'마지막 점검은 2년 전. 그 뒤로 서명란이 비어 있다. 공장주는 보험금 12억을 청구했다.', clue:'점검은 2년째 없었다.'},
+    {icon:'🎥', tag:'영상', name:'공장 CCTV', desc:'피고가 소화기를 들고 뛴다.', zoom:'불이 난 시각 02:14. 피고는 02:15에 소화기를 들고 뛰고, 02:16에 119 신고가 접수됐다.', clue:'가장 먼저 불을 발견하고 신고했다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"감정 결과를 보시죠. 발화점은 배전반 내부입니다. 구리 용융구가 확인됩니다. 담배꽁초는 3m 밖에 떨어져 있습니다."', key:true, mood:'shock'},
+    witness:{who:'공장 직원', text:'"그 담배는 제 거예요. 배전반에서 타는 냄새가 난다고 몇 번 말씀드렸는데…"', key:false, mood:'nervous'},
+    lie:{who:'피고인', text:'"담배를 피우십니까?" 하고 묻자 "평생 안 피웁니다. 경비실에도 금연 스티커가 붙어 있습니다."라고 답한다."', key:false, mood:'calm'}
+  },
+  truth:'불은 노후 배전반 합선으로 시작됐다. 공장주는 점검을 미루다 불이 나자 보험금을 받기 위해 경비원에게 책임을 돌렸다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'"불은 배전반에서"… 경비원 실화 누명 벗어', guilty:'장난감 공장 화재… 경비원 실화죄 유죄'},
+  gallery:{innocent:['경비원이 신고했잖아','배전반이 원인이네','보험금 노린 거 아님?'], guilty:['야간에 혼자 있었네','불은 무섭다','아이들 장난감이 다 탔대']}
+},
+{
+  id:'bicycle', emoji:'🚲', genre:'일상', diff:1, title:'내 자전거',
+  charge:'절도', look:'student',
+  overview:'편의점 앞 자전거를 타고 간 피고가 절도 혐의로 기소됐다. 피해자는 같은 학교 학생이다.',
+  accName:'한지우', accMeta:'17세 · 고등학생', accQuote:'"제 자전거예요. 잠금장치까지 제 겁니다."',
+  pros:'"피해자는 자신의 자전거가 사라졌다고 신고했습니다. 모델과 색상이 완전히 같습니다."',
+  def:'"프레임 번호가 피고의 구매 영수증과 일치합니다. 같은 모델이 두 대 있었을 뿐입니다."',
+  evidence:[
+    {icon:'🔢', tag:'물증', name:'프레임 번호', desc:'하단 프레임 각인.', zoom:'번호 끝 네 자리는 7741. 피고의 구매 영수증에 적힌 번호와 한 자리도 다르지 않다.', clue:'피고가 산 자전거와 같은 번호.'},
+    {icon:'🎨', tag:'물증', name:'스티커', desc:'안장 아래 스티커.', zoom:'2024년 학교 축제 스티커. 피고의 학급 번호가 적혀 있다. 피해자 자전거에는 같은 자리에 흠집만 있다.', clue:'피고만의 표식이 남아 있다.'},
+    {icon:'📹', tag:'영상', name:'편의점 CCTV', desc:'피고가 자전거를 타고 간다.', zoom:'피고는 열쇠를 꽂아 잠금장치를 직접 풀었다. 절도라면 열쇠가 있을 수 없다.', clue:'자기 열쇠로 잠금을 풀었다.'},
+    {icon:'🧾', tag:'서류', name:'구매 영수증', desc:'2년 전, 피고 명의.', zoom:'카드 결제 기록과 판매점 대장이 일치한다. 같은 날 피해자도 같은 모델을 샀다는 기록이 있다.', clue:'같은 모델을 같은 날 두 명이 샀다.'}
+  ],
+  asks:{
+    evidence:{who:'검사', text:'"프레임 번호를 대조했습니다. 피고 영수증의 번호와 일치합니다. 편의점 CCTV에서 피고는 자기 열쇠로 잠금을 풀었습니다."', key:true, mood:'shock'},
+    witness:{who:'자전거 가게 사장', text:'"그날 같은 모델 두 대를 팔았어요. 한 대는 이 학생, 한 대는 다른 학생. 색이 똑같아서 제가 헷갈렸을 정도예요."', key:false, mood:'calm'},
+    lie:{who:'피고인', text:'"피해자에게 자전거를 잃어버린 날짜를 물으니, "한 달 전쯤…"이라며 정확히 기억하지 못한다."', key:false, mood:'nervous'}
+  },
+  truth:'피고와 피해자는 같은 날 같은 모델의 자전거를 샀다. 피해자는 한 달 전 자신의 자전거를 잃어버리고, 피고의 자전거를 보고 착각해 신고했다.',
+  verdict:'innocent', ideal:{kind:'innocent'},
+  headline:{innocent:'"같은 자전거가 두 대"… 절도 누명 벗은 고교생', guilty:'자전거 절도… 고교생 벌금형'},
+  gallery:{innocent:['프레임 번호가 다 맞는데','같은 날 같은 모델이라니','피해자도 억울하겠네'], guilty:['자전거는 남의 것이지','같은 색이면 헷갈리지','한 대는 어디 갔대']}
+}
+];
+for (var i = 0; i < add.length; i++) window.CASES.push(add[i]);
+})();
+</script>
+<script>/* Web Audio — 법정 효과음 (모든 소리 합성, 외부 파일 없음) */
+window.SND = (function () {
+  var ctx = null, master = null, noiseBuf = null, muted = false;
+
+  function ensure() {
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch (e) { return null; }
+      master = ctx.createGain();
+      master.gain.value = 0.85;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e) {} }
+    return ctx;
+  }
+  function noise() {
+    if (!noiseBuf) {
+      var len = Math.floor(ctx.sampleRate * 1.2);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    var s = ctx.createBufferSource();
+    s.buffer = noiseBuf;
+    return s;
+  }
+  function ok() { return !muted && ensure(); }
+  function gain(v) { var g = ctx.createGain(); g.gain.value = v == null ? 0.5 : v; return g; }
+
+  var api = {
+    setMuted: function (m) { muted = !!m; },
+    isMuted: function () { return muted; },
+    resume: function () { ensure(); },
+    state: function () { return ctx ? ctx.state : null; },
+
+    /* 묵직한 판사봉 타격 */
+    gavel: function (power) {
+      if (!ok()) return;
+      power = power || 1;
+      var t = ctx.currentTime;
+      // 1) 임팩트 노이즈
+      var n = noise(), nf = ctx.createBiquadFilter(), ng = ctx.createGain();
+      nf.type = 'lowpass'; nf.frequency.setValueAtTime(2600, t); nf.frequency.exponentialRampToValueAtTime(320, t + 0.12);
+      ng.gain.setValueAtTime(0.9 * power, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+      n.connect(nf); nf.connect(ng); ng.connect(master); n.start(t); n.stop(t + 0.24);
+      // 2) 나무 몸통 공명
+      var o1 = ctx.createOscillator(), g1 = ctx.createGain();
+      o1.type = 'sine'; o1.frequency.setValueAtTime(74, t); o1.frequency.exponentialRampToValueAtTime(42, t + 0.32);
+      g1.gain.setValueAtTime(0.95 * power, t); g1.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+      o1.connect(g1); g1.connect(master); o1.start(t); o1.stop(t + 0.52);
+      // 3) 단단한 나무 클릭
+      var o2 = ctx.createOscillator(), g2 = ctx.createGain(), bp = ctx.createBiquadFilter();
+      o2.type = 'triangle'; o2.frequency.setValueAtTime(196, t); o2.frequency.exponentialRampToValueAtTime(120, t + 0.15);
+      bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 1.1;
+      g2.gain.setValueAtTime(0.42 * power, t); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+      o2.connect(bp); bp.connect(g2); g2.connect(master); o2.start(t); o2.stop(t + 0.26);
+      // 4) 아주 짧은 고역 트랜지언트
+      var o3 = ctx.createOscillator(), g3 = ctx.createGain();
+      o3.type = 'square'; o3.frequency.value = 1180;
+      g3.gain.setValueAtTime(0.09 * power, t); g3.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      o3.connect(g3); g3.connect(master); o3.start(t); o3.stop(t + 0.06);
+    },
+
+    /* 서류 넘김 */
+    paper: function () {
+      if (!ok()) return;
+      var t = ctx.currentTime;
+      for (var i = 0; i < 2; i++) {
+        var n = noise(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        f.type = 'bandpass'; f.frequency.setValueAtTime(2400 + i * 700, t + i * 0.09); f.Q.value = 0.9;
+        g.gain.setValueAtTime(0.0001, t + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.22, t + i * 0.09 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.09 + 0.1);
+        n.connect(f); f.connect(g); g.connect(master);
+        n.start(t + i * 0.09); n.stop(t + i * 0.09 + 0.12);
+      }
+    },
+
+    /* 이의 있음! — 짧은 금관 스탭 */
+    objection: function () {
+      if (!ok()) return;
+      var t = ctx.currentTime;
+      [196, 294, 392].forEach(function (f, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+        o.type = i === 0 ? 'sawtooth' : 'square';
+        o.frequency.setValueAtTime(f, t);
+        lp.type = 'lowpass'; lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(900, t + 0.35);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.16, t + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+        o.connect(lp); lp.connect(g); g.connect(master);
+        o.start(t); o.stop(t + 0.45);
+      });
+    },
+
+    /* 방청석 술렁임 */
+    murmur: function (strong) {
+      if (!ok()) return;
+      var t = ctx.currentTime, dur = strong ? 1.7 : 1.2;
+      var n = noise(), f = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+      f.type = 'bandpass'; f.frequency.value = 620; f.Q.value = 0.8;
+      lfo.type = 'sine'; lfo.frequency.value = 5.5; lg.gain.value = 0.06;
+      lfo.connect(lg); lg.connect(g.gain);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(strong ? 0.2 : 0.13, t + 0.18);
+      g.gain.linearRampToValueAtTime(0.0001, t + dur);
+      n.connect(f); f.connect(g); g.connect(master);
+      n.start(t); n.stop(t + dur + 0.05);
+      lfo.start(t); lfo.stop(t + dur);
+    },
+
+    /* 단서 발견 차임 */
+    chime: function () {
+      if (!ok()) return;
+      var t = ctx.currentTime;
+      [1046, 1568].forEach(function (f, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + i * 0.07);
+        g.gain.exponentialRampToValueAtTime(0.16, t + i * 0.07 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.07 + 0.5);
+        o.connect(g); g.connect(master); o.start(t + i * 0.07); o.stop(t + i * 0.07 + 0.52);
+      });
+    },
+
+    /* 선고 팡파르 */
+    fanfare: function (kind) {
+      if (!ok()) return;
+      var t = ctx.currentTime;
+      var notes = kind === 'innocent'
+        ? [523.25, 659.25, 783.99, 1046.5]
+        : [220, 261.63, 311.13, 392];
+      notes.forEach(function (f, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = i === 3 ? 'triangle' : 'sine';
+        o.frequency.value = f;
+        var st = t + i * 0.13;
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.19, st + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + (i === 3 ? 1.15 : 0.4));
+        o.connect(g); g.connect(master); o.start(st); o.stop(st + (i === 3 ? 1.2 : 0.42));
+      });
+      // 마지막 화음
+      var st2 = t + notes.length * 0.13;
+      (kind === 'innocent' ? [523.25, 659.25, 783.99] : [220, 261.63, 329.63]).forEach(function (f) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, st2);
+        g.gain.exponentialRampToValueAtTime(0.12, st2 + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, st2 + 1.1);
+        o.connect(g); g.connect(master); o.start(st2); o.stop(st2 + 1.2);
+      });
+    },
+
+    /* 도장 쾅 */
+    stamp: function () {
+      if (!ok()) return;
+      var t = ctx.currentTime;
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(58, t); o.frequency.exponentialRampToValueAtTime(34, t + 0.4);
+      g.gain.setValueAtTime(0.85, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.6);
+      var n = noise(), f = ctx.createBiquadFilter(), g2 = ctx.createGain();
+      f.type = 'lowpass'; f.frequency.value = 900;
+      g2.gain.setValueAtTime(0.5, t); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      n.connect(f); f.connect(g2); g2.connect(master); n.start(t); n.stop(t + 0.18);
+    },
+
+    /* UI */
+    tap: function () {
+      if (!ok()) return;
+      var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(760, t); o.frequency.exponentialRampToValueAtTime(520, t + 0.06);
+      g.gain.setValueAtTime(0.07, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.1);
+    },
+    whoosh: function () {
+      if (!ok()) return;
+      var t = ctx.currentTime, n = noise(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      f.type = 'bandpass'; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(2200, t + 0.26); f.Q.value = 1.4;
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.14, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+      n.connect(f); f.connect(g); g.connect(master); n.start(t); n.stop(t + 0.32);
+    },
+    fail: function () {
+      if (!ok()) return;
+      var t = ctx.currentTime;
+      [180, 140].forEach(function (f, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'square'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + i * 0.1);
+        g.gain.exponentialRampToValueAtTime(0.09, t + i * 0.1 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.1 + 0.16);
+        o.connect(g); g.connect(master); o.start(t + i * 0.1); o.stop(t + i * 0.1 + 0.18);
+      });
+    },
+    promo: function () {
+      if (!ok()) return;
+      var t = ctx.currentTime;
+      [392, 523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle'; o.frequency.value = f;
+        var st = t + i * 0.085;
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.15, st + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + 0.7);
+        o.connect(g); g.connect(master); o.start(st); o.stop(st + 0.75);
+      });
+    }
+  };
+  return api;
+})();
+</script>
+<script>/* ⚖️ 내가 판사다 — 대법원 재판 시뮬레이터 */
+(function () {
+  'use strict';
+
+  var CASES = window.CASES || [];
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+
+  /* ---------------- 저장 ---------------- */
+  var KEY = 'judge_save_j1';
+  function blank() {
+    return {
+      rep: 0, op: 50, muted: false, records: {},
+      stats: { solved: 0, correct: 0, guilty: 0, innocent: 0, harsh: 0, lenient: 0, asks: 0, clues: 0 }
+    };
+  }
+  var S = (function () {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!raw || typeof raw !== 'object') return blank();
+      var b = blank();
+      b.rep = Number(raw.rep) || 0;
+      b.op = Number(raw.op); if (isNaN(b.op)) b.op = 50;
+      b.muted = !!raw.muted;
+      b.records = raw.records && typeof raw.records === 'object' ? raw.records : {};
+      if (raw.stats) for (var k in b.stats) if (typeof raw.stats[k] === 'number') b.stats[k] = raw.stats[k];
+      return b;
+    } catch (e) { return blank(); }
+  })();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  /* ---------------- 등급 / 성향 ---------------- */
+  var RANKS = [
+    { name: '수습 판사', ic: '📗', need: 0 },
+    { name: '단독 판사', ic: '📘', need: 70 },
+    { name: '부장 판사', ic: '📙', need: 170 },
+    { name: '고등법원 판사', ic: '📕', need: 300 },
+    { name: '대법관', ic: '⚖️', need: 450 }
+  ];
+  function rankIdx(rep) { var i = 0; for (var k = 0; k < RANKS.length; k++) if (rep >= RANKS[k].need) i = k; return i; }
+  function rankOf(rep) { return RANKS[rankIdx(rep)]; }
+  function titleOf() {
+    var st = S.stats, n = st.solved;
+    if (n === 0) return { name: '신참 판사', desc: '아직 첫 판결을 내리지 않았습니다. 법정에 들어가 보세요.' };
+    var acc = st.correct / Math.max(1, n);
+    var harsh = st.guilty ? st.harsh / st.guilty : 0;
+    var mercy = (st.innocent + st.lenient) / n;
+    if (n >= 3 && acc < 0.45) return { name: '막장 판사', desc: '진실을 자주 놓쳤습니다. 증거를 더 열어 보고 심문을 끝까지 해 보세요.' };
+    if (st.guilty >= 3 && harsh >= 0.5) return { name: '냉혈한 철퇴', desc: '무거운 형을 즐겨 선고합니다. 정의롭지만 여론은 차갑습니다.' };
+    if (n >= 3 && mercy >= 0.5) return { name: '자비로운 천사', desc: '무죄와 가벼운 처분을 선호합니다. 방청석이 따뜻합니다.' };
+    if (n >= 4 && acc >= 0.8) return { name: '명탐정 솔로몬', desc: '증거의 모순을 꿰뚫고 진실을 정확히 가려냅니다.' };
+    return { name: '균형의 저울', desc: '사건마다 신중하게 양쪽을 저울질하는 판사입니다.' };
+  }
+
+  /* ---------------- 캐릭터 ---------------- */
+  var LOOKS = {
+    suit:    { skin: '#f0c9a8', hair: '#2b2119', cloth: '#2c3a52', shirt: '#e9eef6', tie: '#8c2a24', style: 'short' },
+    hoodie:  { skin: '#eec3a0', hair: '#241a14', cloth: '#4b4b54', shirt: '#70707a', tie: '#5a5a62', style: 'short' },
+    student: { skin: '#f2cfae', hair: '#1f1710', cloth: '#3b3f52', shirt: '#dfe6f0', tie: '#3d6ba6', style: 'short' },
+    jacket:  { skin: '#f3d3b4', hair: '#3a2a1e', cloth: '#5a3a2c', shirt: '#efe2d0', tie: '#a8793e', style: 'long' },
+    elder:   { skin: '#e8c3a0', hair: '#cfc7bd', cloth: '#4a4438', shirt: '#e8e0d0', tie: '#7a6a52', style: 'bald' }
+  };
+  function hairPath(style, color) {
+    var cap = '<path d="M-19.4 -72 A19.4 20.6 0 0 1 19.4 -72 Q11 -85.5 0 -85.5 Q-11 -85.5 -19.4 -72 Z" fill="' + color + '"/>';
+    if (style === 'bald') {
+      return '<path d="M-17 -77 Q-19 -90 0 -91 Q19 -90 17 -77 Q9 -85 0 -85 Q-9 -85 -17 -77 Z" fill="' + color + '"/>';
+    }
+    if (style === 'long') {
+      return cap +
+        '<path d="M-19.2 -71 Q-23.5 -48 -19.5 -33 L-12 -35 Q-16 -52 -14.5 -70 Z" fill="' + color + '"/>' +
+        '<path d="M19.2 -71 Q23.5 -48 19.5 -33 L12 -35 Q16 -52 14.5 -70 Z" fill="' + color + '"/>';
+    }
+    return cap;
+  }
+  function figure(lookKey, mood, glass) {
+    var L = LOOKS[lookKey] || LOOKS.suit;
+    return '' +
+      '<g class="fig breathe" data-mood="' + (mood || 'calm') + '">' +
+        '<ellipse cx="0" cy="1" rx="26" ry="5" fill="rgba(0,0,0,.42)"/>' +
+        '<path d="M-25 0 C-25 -33 -15 -45 0 -45 C15 -45 25 -33 25 0 Z" fill="' + L.cloth + '"/>' +
+        '<path d="M-25 0 C-25 -33 -15 -45 0 -45 C15 -45 25 -33 25 0 Z" fill="url(#figShade)"/>' +
+        '<path d="M-8.5 -44 L8.5 -44 L11 -21 L0 -14 L-11 -21 Z" fill="' + L.shirt + '"/>' +
+        '<path d="M-3.1 -43.5 L3.1 -43.5 L5 -25 L0 -18 L-5 -25 Z" fill="' + L.tie + '"/>' +
+        '<rect x="-5.5" y="-57" width="11" height="14" rx="4.5" fill="' + L.skin + '"/>' +
+        '<path d="M-5.5 -48 Q0 -42 5.5 -48 L5.5 -44 Q0 -38 -5.5 -44 Z" fill="rgba(0,0,0,.12)"/>' +
+        '<ellipse cx="-19" cy="-71" rx="3.4" ry="4.2" fill="' + L.skin + '"/>' +
+        '<ellipse cx="19" cy="-71" rx="3.4" ry="4.2" fill="' + L.skin + '"/>' +
+        '<ellipse cx="0" cy="-71" rx="19" ry="20.4" fill="' + L.skin + '"/>' +
+        hairPath(L.style, L.hair) +
+        '<g class="eyes-open">' +
+          '<ellipse cx="-7" cy="-73" rx="2.5" ry="3.1" fill="#1d1512"/>' +
+          '<ellipse cx="7" cy="-73" rx="2.5" ry="3.1" fill="#1d1512"/>' +
+        '</g>' +
+        '<g class="eyes-closed">' +
+          '<path d="M-10 -73 q3 -2.6 6 0" stroke="#1d1512" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
+          '<path d="M4 -73 q3 -2.6 6 0" stroke="#1d1512" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
+        '</g>' +
+        '<g class="brow-a">' +
+          '<path d="M-11 -80.5 q4 -2 6.5 -1" stroke="' + L.hair + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
+          '<path d="M4.5 -81.5 q4 -1 6.5 1" stroke="' + L.hair + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
+        '</g>' +
+        '<g class="brow-b">' +
+          '<path d="M-11.5 -82 q4 2 6.5 3" stroke="' + L.hair + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
+          '<path d="M5 -79 q3.5 -3 6 -1.5" stroke="' + L.hair + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
+        '</g>' +
+        '<g class="mouth-a"><path d="M-4 -61.5 q4 2.8 8 0" stroke="#8a4a3c" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>' +
+        '<g class="mouth-b"><ellipse cx="0" cy="-61" rx="3.6" ry="4.6" fill="#5a2a24"/><ellipse cx="0" cy="-59.6" rx="2" ry="1.6" fill="#c8756a"/></g>' +
+        '<g class="mouth-c"><path d="M-5 -60.5 q5 -3.6 10 0" stroke="#8a4a3c" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>' +
+        '<g class="f-sweat">' +
+          '<path d="M16.5 -84 q2.4 4.2 .4 6.6 q-3.2 -1.8 -.4 -6.6" fill="#9fd4ea"/>' +
+          '<path d="M-18 -60 q1.8 3.2 .3 5 q-2.4 -1.4 -.3 -5" fill="#9fd4ea"/>' +
+        '</g>' +
+        '<g class="f-tear">' +
+          '<path d="M-11 -68 q-1.6 5 .4 9" stroke="#9fd4ea" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+          '<path d="M11 -68 q1.6 5 -.4 9" stroke="#9fd4ea" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+        '</g>' +
+        '<g class="f-angry">' +
+          '<path d="M11 -88 l4.5 -4 M15 -88 l-4 -4.5" stroke="#e0524a" stroke-width="1.7" stroke-linecap="round"/>' +
+        '</g>' +
+        '<g class="f-shock">' +
+          '<path d="M-24 -86 l-5 -4 M24 -86 l5 -4 M-27 -75 l-6 -1 M27 -75 l6 -1" stroke="#ffe0a0" stroke-width="1.6" stroke-linecap="round"/>' +
+        '</g>' +
+        (glass ? '<g class="f-glasses" opacity=".85">' +
+          '<circle cx="-7" cy="-73" r="5.2" fill="none" stroke="#e0d3bc" stroke-width="1"/>' +
+          '<circle cx="7" cy="-73" r="5.2" fill="none" stroke="#e0d3bc" stroke-width="1"/>' +
+          '<path d="M-1.8 -73 h3.6" stroke="#e0d3bc" stroke-width="1"/>' +
+        '</g>' : '') +
+      '</g>';
+  }
+
+  /* ---------------- 법정 무대 ---------------- */
+  function sceneSVG(c) {
+    var gal = '';
+    for (var i = 0; i < 9; i++) {
+      var x = 12 + i * 47, r = 6 + (i % 3), op = (0.5 + (i % 3) * 0.12).toFixed(2);
+      gal += '<g opacity="' + op + '" fill="#140b07">' +
+        '<circle cx="' + x + '" cy="' + (134 - r * 0.2) + '" r="' + r + '"/>' +
+        '<path d="M' + (x - 13) + ' 154 Q' + x + ' 137 ' + (x + 13) + ' 154 Z"/>' +
+        '</g>';
+    }
+    return '' +
+      '<defs>' +
+        '<linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#4a2c1a"/><stop offset=".45" stop-color="#321c11"/><stop offset="1" stop-color="#1e110a"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#3b2415"/><stop offset="1" stop-color="#180e08"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="benchG" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#5a3820"/><stop offset=".35" stop-color="#3a2314"/><stop offset="1" stop-color="#1b0f08"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="deskG" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#5b3a22"/><stop offset="1" stop-color="#2a1810"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="coneG" cx=".5" cy="0" r=".8">' +
+          '<stop offset="0" stop-color="#ffd79a" stop-opacity=".34"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '<radialGradient id="vigG" cx=".5" cy=".45" r=".72">' +
+          '<stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/>' +
+        '</radialGradient>' +
+        '<radialGradient id="spotG" cx=".5" cy=".5" r=".5">' +
+          '<stop offset="0" stop-color="#ffd79a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '<linearGradient id="figShade" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/>' +
+        '</linearGradient>' +
+        '<pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse">' +
+          '<path d="M0 0 V7" stroke="#000" stroke-width=".6" opacity=".28"/>' +
+        '</pattern>' +
+      '</defs>' +
+      '<rect width="400" height="320" fill="url(#wallG)"/>' +
+      '<rect width="400" height="320" fill="url(#grain)" opacity=".5"/>' +
+      // 벽 패널
+      '<g stroke="#6b4126" stroke-width=".8" opacity=".35">' +
+        '<path d="M52 0 V160 M132 0 V160 M210 0 V160 M290 0 V160 M368 0 V160"/>' +
+      '</g>' +
+      '<path d="M170 0 L232 0 L310 168 L96 168 Z" fill="url(#coneG)"/>' +
+      // 대법원 휘장
+      '<g transform="translate(200 58)" opacity=".92">' +
+        '<circle r="27" fill="rgba(20,11,6,.35)" stroke="#d8b273" stroke-width="1.3" opacity=".8"/>' +
+        '<circle r="32" fill="none" stroke="#d8b273" stroke-width=".5" opacity=".32"/>' +
+        '<g stroke="#e8c88f" stroke-width="1.7" fill="none" stroke-linecap="round">' +
+          '<path d="M0 -15 L0 11"/><path d="M-15 -8 L15 -8"/>' +
+          '<path d="M-15 -8 L-20 4 L-10 4 Z" fill="#e8c88f" fill-opacity=".18"/>' +
+          '<path d="M15 -8 L10 4 L20 4 Z" fill="#e8c88f" fill-opacity=".18"/>' +
+          '<path d="M-7 11 L7 11"/>' +
+        '</g>' +
+        '<text y="23" font-size="5.2" fill="#d8b273" text-anchor="middle" letter-spacing="2.4">대 법 원</text>' +
+      '</g>' +
+      // 방청석
+      gal +
+      '<rect x="0" y="150" width="400" height="8" fill="#422716"/>' +
+      '<rect x="0" y="150" width="400" height="1.6" fill="#a8793e" opacity=".55"/>' +
+      '<g stroke="#5c3a20" stroke-width=".8" opacity=".5">' +
+        '<path d="M40 158 V166 M120 158 V166 M200 158 V166 M280 158 V166 M360 158 V166"/>' +
+      '</g>' +
+      // 바닥
+      '<path d="M0 158 L400 158 L400 320 L0 320 Z" fill="url(#floorG)"/>' +
+      '<g stroke="#8a5a33" stroke-width=".6" opacity=".2">' +
+        '<path d="M200 158 L-60 320 M200 158 L40 320 M200 158 L140 320 M200 158 L260 320 M200 158 L360 320 M200 158 L460 320"/>' +
+        '<path d="M0 190 H400 M0 224 H400 M0 258 H400 M0 288 H400"/>' +
+      '</g>' +
+      // 검사 · 변호인 데스크
+      '<g>' +
+        '<path d="M40 278 L126 278 L134 306 L32 306 Z" fill="url(#deskG)"/>' +
+        '<rect x="38" y="275" width="90" height="5" rx="2" fill="#7a4f2c"/>' +
+        '<rect x="38" y="275" width="90" height="1.4" rx="1" fill="#c99a52" opacity=".6"/>' +
+        '<path d="M280 278 L366 278 L374 306 L272 306 Z" fill="url(#deskG)"/>' +
+        '<rect x="278" y="275" width="90" height="5" rx="2" fill="#7a4f2c"/>' +
+        '<rect x="278" y="275" width="90" height="1.4" rx="1" fill="#c99a52" opacity=".6"/>' +
+      '</g>' +
+      // 피고인석
+      '<g>' +
+        '<path d="M172 282 L228 282 L234 310 L166 310 Z" fill="url(#deskG)"/>' +
+        '<rect x="170" y="279" width="60" height="4.5" rx="2" fill="#7a4f2c"/>' +
+        '<rect x="170" y="279" width="60" height="1.2" rx="1" fill="#c99a52" opacity=".55"/>' +
+        '<path d="M196 279 V266" stroke="#2a1a10" stroke-width="1.6"/>' +
+        '<ellipse cx="196" cy="264" rx="3" ry="2.2" fill="#1a0f08"/>' +
+      '</g>' +
+      // 조명
+      '<ellipse cx="200" cy="296" rx="52" ry="14" fill="url(#spotG)" opacity=".55"/>' +
+      // 인물
+      '<g id="figPros" transform="translate(83 298) scale(1.0)">' + figure('suit', 'calm', true) + '</g>' +
+      '<g id="figDef" transform="translate(200 301) scale(1.16)">' + figure(c.look, 'calm') + '</g>' +
+      '<g id="figAtty" transform="translate(318 298) scale(1.0)">' + figure('suit', 'calm') + '</g>' +
+      '<g id="figWit" class="wit" transform="translate(146 312) scale(0.9)"><g class="wit-in">' + figure('hoodie', 'nervous') + '</g></g>' +
+      // 판사석(전경)
+      '<path d="M-10 306 Q200 291 410 306 L410 330 L-10 330 Z" fill="url(#benchG)"/>' +
+      '<path d="M-10 306 Q200 291 410 306" fill="none" stroke="#b8894a" stroke-width="1.6" opacity=".75"/>' +
+      '<path d="M-10 313 Q200 299 410 313" fill="none" stroke="#000" stroke-width="1" opacity=".35"/>' +
+      // 이름패
+      '<g transform="translate(200 317)">' +
+        '<rect x="-46" y="-8" width="92" height="14" rx="3" fill="#160d07" stroke="#a8793e" stroke-width=".9"/>' +
+        '<text y="2" font-size="6.4" fill="#e8c88f" text-anchor="middle" letter-spacing="1.6">판사 김현성</text>' +
+      '</g>' +
+      // 작은 판사봉 소품
+      '<g transform="translate(352 311) rotate(-18)" opacity=".9">' +
+        '<rect x="-13" y="-3.6" width="26" height="7.2" rx="2.4" fill="#8a5426" stroke="#5a3418" stroke-width=".8"/>' +
+        '<rect x="-10" y="-3.6" width="3" height="7.2" fill="#d8a860"/>' +
+        '<rect x="7" y="-3.6" width="3" height="7.2" fill="#d8a860"/>' +
+        '<path d="M0 3.6 V10" stroke="#7a4a24" stroke-width="3" stroke-linecap="round"/>' +
+      '</g>' +
+      '<rect width="400" height="320" fill="url(#vigG)" pointer-events="none"/>';
+  }
+
+  /* ---------------- 사운드 버튼 ---------------- */
+  function updateSoundBtns() {
+    var t = S.muted ? '🔇' : '🔊';
+    var a = $('#btnSound'), b = $('#btnSound2');
+    if (a) a.textContent = t + ' 소리';
+    if (b) b.textContent = t;
+    if (window.SND) SND.setMuted(S.muted);
+  }
+  function toggleSound() {
+    S.muted = !S.muted; save(); updateSoundBtns();
+    if (window.SND) { SND.resume(); if (!S.muted) SND.tap(); }
+  }
+
+  /* ---------------- 화면 ---------------- */
+  function show(id) {
+    $$('.screen').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+    window.scrollTo(0, 0);
+  }
+
+  function renderLobby() {
+    var r = rankOf(S.rep), idx = rankIdx(S.rep), nx = RANKS[idx + 1];
+    $('#lobbyRankIc').textContent = r.ic;
+    $('#lobbyRank').textContent = r.name;
+    $('#lobbyTitle').textContent = '성향 · ' + titleOf().name;
+    var base = r.need, next = nx ? nx.need : r.need + 1;
+    var pct = clamp(((S.rep - base) / Math.max(1, next - base)) * 100, 0, 100);
+    $('#lobbyMeter').style.width = pct + '%';
+    $('#lobbyNextA').textContent = '명성 ' + S.rep + ' / ' + (nx ? nx.need : 'MAX');
+    $('#lobbyNextB').textContent = nx ? '다음 · ' + nx.name : '최고 법관';
+    $('#lobbyRep').textContent = S.rep;
+    $('#lobbyOp').textContent = S.op;
+    $('#lobbySolved').textContent = S.stats.solved;
+    updateSoundBtns();
+  }
+
+  function renderCases() {
+    var g = $('#caseGrid');
+    $('#caseProgress').textContent = S.stats.solved + ' / ' + CASES.length;
+    var html = '';
+    CASES.forEach(function (c) {
+      var rec = S.records[c.id];
+      var stamp = rec ? (rec.verdict === 'innocent' ? '무죄' : '유죄') : '미제';
+      var cls = rec ? (rec.verdict === 'innocent' ? 'inn' : 'gui') : 'non';
+      html += '<button class="case-card' + (rec ? ' done' : '') + '" data-case="' + c.id + '">' +
+        '<span class="cc-emoji">' + c.emoji + '</span>' +
+        '<span class="cc-main">' +
+          '<span class="cc-top"><span class="cc-genre">' + esc(c.genre) + '</span>' +
+          '<span class="cc-diff">' + '★'.repeat(c.diff) + '☆'.repeat(3 - c.diff) + '</span></span>' +
+          '<span class="cc-title">' + esc(c.title) + '</span>' +
+          '<span class="cc-charge">' + esc(c.charge) + '</span>' +
+        '</span>' +
+        '<span class="cc-stamp ' + cls + '">' + stamp + '</span>' +
+      '</button>';
+    });
+    g.innerHTML = html;
+    $$('.case-card', g).forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (window.SND) { SND.resume(); SND.paper(); }
+        openCase(el.getAttribute('data-case'));
+      });
+    });
+  }
+
+  /* ---------------- 사건 진행 ---------------- */
+  var C = null, cur = null;
+
+  function openCase(id) {
+    C = null;
+    for (var i = 0; i < CASES.length; i++) if (CASES[i].id === id) C = CASES[i];
+    if (!C) return;
+    cur = { tab: 'case', used: {}, found: {}, verdict: null, sentence: null, phase: 'brief', taps: 0, done: false };
+    $('#scene').innerHTML = sceneSVG(C);
+    $('#bubbles').innerHTML = '';
+    $('#fx').innerHTML = '';
+    $('#gavelLayer').innerHTML = gavelHTML();
+    $('#gavelLayer').classList.remove('armed');
+    $('#stage').classList.remove('verdict-mode');
+    var stage = $('#stage');
+    stage.style.filter = '';
+    show('scr-court');
+    switchTab('case');
+    renderActions();
+    updateHud();
+    setTimeout(function () {
+      bubble('def', C.accQuote.replace(/^"|"$/g, ''), false, 5200);
+    }, 520);
+  }
+
+  function updateHud() {
+    var r = rankOf(S.rep);
+    $('#hudRankIc').textContent = r.ic;
+    $('#hudName').textContent = r.name;
+    $('#hudRep').textContent = S.rep;
+    $('#hudOp').textContent = S.op;
+    updateSoundBtns();
+  }
+
+  function gavelHTML() {
+    return '<div class="gav" id="gavObj" aria-hidden="true">' +
+        '<svg viewBox="0 0 120 58">' +
+          '<ellipse cx="46" cy="53" rx="34" ry="4" fill="rgba(0,0,0,.5)"/>' +
+          '<rect x="16" y="38" width="60" height="16" rx="4" fill="#4a2c18" stroke="#8a5a30" stroke-width="1.2"/>' +
+          '<rect x="16" y="38" width="60" height="5.5" rx="2.4" fill="#8a5a30"/>' +
+          '<rect x="22" y="45" width="48" height="2" rx="1" fill="#d8a860" opacity=".5"/>' +
+          '<g class="gav-g">' +
+            '<path d="M64 27 L112 42" stroke="#6d411f" stroke-width="8.5" stroke-linecap="round"/>' +
+            '<path d="M64 27 L112 42" stroke="#a9713c" stroke-width="3" stroke-linecap="round" opacity=".55"/>' +
+            '<g transform="rotate(-9 44 19)">' +
+              '<rect x="21" y="9" width="46" height="20" rx="5" fill="#8a5426" stroke="#5a3418" stroke-width="1.4"/>' +
+              '<rect x="21" y="11" width="46" height="5" rx="2" fill="#c08c4a" opacity=".5"/>' +
+              '<rect x="27" y="9" width="5" height="20" fill="#d8a860" opacity=".9"/>' +
+              '<rect x="56" y="9" width="5" height="20" fill="#d8a860" opacity=".9"/>' +
+            '</g>' +
+          '</g>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="gav-count hide" id="gavCount">' +
+        '<span id="gavLabel">판사봉을 3번 내리치세요</span>' +
+        '<span class="dots" id="gavDots"><i></i><i></i><i></i></span>' +
+      '</div>';
+  }
+
+  function switchTab(name) {
+    cur.tab = name;
+    $$('.tab').forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-tab') === name); });
+    renderPanel();
+  }
+
+  function renderPanel() {
+    var p = $('#panel');
+    if (!C || !cur) { p.innerHTML = ''; return; }
+    var html = '';
+    if (cur.tab === 'case') html = tabCase();
+    else if (cur.tab === 'battle') html = tabBattle();
+    else if (cur.tab === 'ev') html = tabEvidence();
+    else html = tabAsk();
+    p.innerHTML = html;
+    p.scrollTop = 0;
+    updateBadges();
+    bindPanel();
+  }
+
+  function updateBadges() {
+    var total = C.evidence.filter(function (e) { return e.clue; }).length;
+    var found = Object.keys(cur.found).length;
+    var used = Object.keys(cur.used).length;
+    $('#tabEvCnt').textContent = found + '/' + total;
+    $('#tabAskCnt').textContent = used + '/3';
+  }
+
+  function tabCase() {
+    return '<div class="case-hero">' +
+      '<span class="genre-chip">' + esc(C.genre) + ' · 난이도 ' + '★'.repeat(C.diff) + '</span>' +
+      '<h3>' + esc(C.title) + '</h3>' +
+      '<div class="charge-line"><span>혐의</span>' + esc(C.charge) + '</div>' +
+      '<p class="overview-txt">' + esc(C.overview) + '</p>' +
+    '</div>' +
+    '<div class="guide">🔎 <b>증거 카드</b>를 눌러 확대하고 숨은 모순을 찾으세요. <b>심문 3종</b> 중 2개 이상을 하면 판결할 수 있습니다.</div>' +
+    '<div style="margin-top:10px">' +
+      '<div class="speech-card acc"><div class="who">' + esc(C.accName) + ' <span class="role">피고인</span></div><p>' + esc(C.accQuote) + '</p></div>' +
+    '</div>';
+  }
+
+  function tabBattle() {
+    var out = '<div class="speech-card pros"><div class="who">검사 <span class="role">공소사실</span></div><p>' + esc(C.pros) + '</p></div>' +
+      '<div class="speech-card def"><div class="who">변호인 <span class="role">변론</span></div><p>' + esc(C.def) + '</p></div>' +
+      '<div class="speech-card acc"><div class="who">' + esc(C.accName) + ' <span class="role">피고인 진술</span></div><p>' + esc(C.accQuote) + '</p></div>';
+    return out;
+  }
+
+  function tabEvidence() {
+    var total = C.evidence.filter(function (e) { return e.clue; }).length;
+    var found = Object.keys(cur.found).length;
+    var html = '<div class="ev-head"><h4>증거품 ' + C.evidence.length + '점</h4>' +
+      '<span class="ev-count">모순 단서 ' + found + ' / ' + total + '</span></div><div class="ev-grid">';
+    C.evidence.forEach(function (e, i) {
+      html += '<button class="ev-card' + (cur.found[i] ? ' found' : '') + '" data-ev="' + i + '">' +
+        '<span class="glow"></span>' +
+        '<span class="ev-tg">' + esc(e.tag) + '</span>' +
+        '<span class="ev-ic">' + e.icon + '</span>' +
+        '<span class="ev-nm">' + esc(e.name) + '</span>' +
+      '</button>';
+    });
+    html += '</div><div class="guide" style="margin-top:10px">카드를 누르면 확대됩니다. 모순이 있는 증거는 <b>단서</b>가 표시됩니다.</div>';
+    return html;
+  }
+
+  function tabAsk() {
+    var items = [
+      { k: 'evidence', ic: '🔍', t: '증거 추궁', d: '증거품의 모순을 들이민다' },
+      { k: 'witness', ic: '🗣', t: '목격자 소환', d: '새로운 목격자를 법정에 부른다' },
+      { k: 'lie', ic: '⚡', t: '거짓말 압박', d: '진술의 앞뒤를 집요하게 캔다' }
+    ];
+    var html = '<div class="ask-list">';
+    items.forEach(function (it) {
+      html += '<button class="ask-item' + (cur.used[it.k] ? ' done' : '') + '" data-act="' + it.k + '">' +
+        '<span class="ai-ic">' + it.ic + '</span>' +
+        '<span class="ai-tx"><span class="ai-t">' + it.t + '</span><span class="ai-d">' + it.d + '</span></span>' +
+        '<span style="color:#8a7359;font-size:15px">›</span>' +
+      '</button>';
+    });
+    html += '</div>';
+    var recs = Object.keys(cur.used);
+    if (recs.length) {
+      html += '<div style="margin-top:14px"><div class="ev-head"><h4>심문 기록</h4><span class="ev-count">' + recs.length + ' / 3</span></div>';
+      ['evidence', 'witness', 'lie'].forEach(function (k) {
+        if (!cur.used[k]) return;
+        var a = C.asks[k];
+        html += '<div class="ask-rec' + (a.key ? ' key' : '') + '">' +
+          '<div class="rw">' + esc(a.who) + (a.key ? '<span class="tag-key">결정적 반전</span>' : '') + '</div>' +
+          esc(a.text) + '</div>';
+      });
+      html += '</div>';
+    } else {
+      html += '<div class="empty-note">아직 심문을 하지 않았습니다.<br>세 가지 심문으로 숨겨진 진실을 파헤치세요.</div>';
+    }
+    if (recs.length >= 2) {
+      html += '<button class="btn gold verdict-cta" style="width:100%;margin-top:12px" data-act="verdict">⚖️ 판결 선고하기</button>';
+    }
+    return html;
+  }
+
+  function bindPanel() {
+    $$('#panel [data-ev]').forEach(function (el) {
+      el.addEventListener('click', function () { openEvidence(Number(el.getAttribute('data-ev'))); });
+    });
+    $$('#panel [data-act]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var a = el.getAttribute('data-act');
+        if (a === 'verdict') openVerdict();
+        else doAsk(a);
+      });
+    });
+  }
+
+  function renderActions() {
+    var used = Object.keys(cur.used).length;
+    $$('#actions .act-btn[data-act]').forEach(function (b) {
+      var k = b.getAttribute('data-act');
+      b.classList.toggle('done', !!cur.used[k]);
+    });
+    var v = $('#actVerdict');
+    var ready = used >= 2 && cur.phase === 'brief';
+    if (cur.phase === 'gavel') {
+      v.innerHTML = '<span class="ic">🔨</span>쾅! ' + cur.taps + '/3';
+      v.classList.remove('locked');
+      v.classList.add('pulse');
+      return;
+    }
+    v.innerHTML = '<span class="ic">⚖️</span>판결';
+    v.classList.toggle('locked', !ready);
+    v.classList.toggle('pulse', ready);
+  }
+
+  /* ---------------- 말풍선 / 이펙트 ---------------- */
+  var bubTimer = null;
+  function bubble(who, text, key, ms) {
+    var box = $('#bubbles');
+    box.innerHTML = '';
+    var el = document.createElement('div');
+    el.className = 'bub ' + who + (key ? ' key' : '');
+    var names = { def: '피고인', pros: '검사', atty: '변호인', wit: '목격자' };
+    el.innerHTML = '<span class="who">' + (names[who] || '') + '</span>' + esc(text);
+    box.appendChild(el);
+    clearTimeout(bubTimer);
+    bubTimer = setTimeout(function () {
+      el.style.transition = 'opacity .3s, transform .3s';
+      el.style.opacity = '0';
+      el.style.transform = 'translate(-50%,-8px)';
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 320);
+    }, ms || 4600);
+  }
+
+  function fxBurst(strength) {
+    var fx = $('#fx');
+    var flash = document.createElement('div');
+    flash.className = 'flash';
+    fx.appendChild(flash);
+    var ring = document.createElement('div'); ring.className = 'ring'; fx.appendChild(ring);
+    var r2 = document.createElement('div'); r2.className = 'ring r2'; fx.appendChild(r2);
+    var r3 = document.createElement('div'); r3.className = 'ring r3'; fx.appendChild(r3);
+    for (var i = 0; i < 12; i++) {
+      var sp = document.createElement('div');
+      sp.className = 'spark';
+      var ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.4;
+      var dist = 40 + Math.random() * 60 * (strength || 1);
+      sp.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+      sp.style.setProperty('--dy', (Math.sin(ang) * dist * 0.7 - 18).toFixed(1) + 'px');
+      sp.style.background = i % 3 === 0 ? '#fff6d8' : '#ffcf7a';
+      fx.appendChild(sp);
+    }
+    var txt = document.createElement('div');
+    txt.className = 'slam-txt';
+    txt.textContent = '쾅!';
+    txt.style.fontSize = (28 + Math.random() * 8) + 'px';
+    txt.style.left = (44 + Math.random() * 12) + '%';
+    fx.appendChild(txt);
+    setTimeout(function () { fx.innerHTML = ''; }, 900);
+  }
+
+  function shakeStage() {
+    var st = $('#stage');
+    st.classList.remove('shake');
+    void st.offsetWidth;
+    st.classList.add('shake');
+  }
+
+  function redVignette() {
+    var fx = $('#fx');
+    var v = document.createElement('div');
+    v.className = 'vignette-red';
+    fx.appendChild(v);
+    setTimeout(function () { if (v.parentNode) v.parentNode.removeChild(v); }, 750);
+  }
+
+  function setMood(id, mood) {
+    var g = $('#fig' + id + ' .fig');
+    if (g) g.setAttribute('data-mood', mood);
+  }
+  function moodAll(kind) {
+    if (kind === 'guilty') { setMood('Def', 'sad'); setMood('Pros', 'smug'); setMood('Atty', 'sad'); }
+    else { setMood('Def', 'calm'); setMood('Pros', 'sad'); setMood('Atty', 'smug'); }
+  }
+
+  /* ---------------- 심문 ---------------- */
+  var ASK_NAME = { evidence: '증거 추궁', witness: '목격자 소환', lie: '거짓말 압박' };
+
+  function doAsk(kind) {
+    if (!cur || cur.phase !== 'brief') return;
+    if (cur.used[kind]) { toast('이미 사용한 심문입니다'); return; }
+    var a = C.asks[kind];
+    cur.used[kind] = true;
+    S.stats.asks++;
+    save();
+    if (window.SND) {
+      SND.resume();
+      if (kind === 'evidence') SND.objection();
+      else if (kind === 'witness') SND.whoosh();
+      else SND.paper();
+    }
+    if (kind === 'witness') {
+      var wg = $('#figWit');
+      if (wg) wg.classList.add('in');
+      setTimeout(function () { if (wg) wg.classList.remove('in'); }, 6200);
+    }
+    if (kind === 'lie') {
+      redVignette();
+      var st = $('#stage');
+      st.style.transition = 'filter .2s';
+      st.style.filter = 'contrast(1.12) saturate(1.15)';
+      setTimeout(function () { st.style.filter = ''; }, 700);
+    }
+    if (kind === 'evidence') {
+      var fx = $('#fx');
+      var t = document.createElement('div');
+      t.className = 'slam-txt';
+      t.textContent = '모순!';
+      t.style.fontSize = '30px';
+      fx.appendChild(t);
+      setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 700);
+    }
+    var who = kind === 'witness' ? 'wit' : (kind === 'evidence' ? 'pros' : 'def');
+    bubble(who, a.text.replace(/^"|"$/g, ''), !!a.key, 6000);
+    if (a.mood) setMood('Def', a.mood);
+    if (a.key) {
+      setMood('Pros', 'shock');
+      if (window.SND) setTimeout(function () { SND.murmur(true); }, 500);
+    }
+    setTimeout(function () {
+      if (cur && cur.phase === 'brief') setMood('Def', a.mood === 'shock' ? 'nervous' : (a.mood || 'nervous'));
+    }, 5200);
+    switchTab('ask');
+    renderActions();
+    updateBadges();
+    if (Object.keys(cur.used).length >= 3) {
+      setTimeout(function () { toast('심리 완료 · 이제 판결할 수 있습니다'); }, 700);
+    }
+  }
+
+  /* ---------------- 증거 확대 ---------------- */
+  function openEvidence(i) {
+    var e = C.evidence[i];
+    var isNew = !!(e.clue && !cur.found[i]);
+    if (e.clue) {
+      cur.found[i] = true;
+      if (isNew) { S.stats.clues++; save(); if (window.SND) SND.chime(); }
+    }
+    var body = '<div class="ev-view">' +
+      '<div class="ev-zoom">' +
+        '<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>' +
+        '<span class="scan"></span><span class="lens"></span>' +
+        '<span class="big-ic">' + e.icon + '</span>' +
+      '</div>' +
+      '<div class="ev-name-row"><span class="tag">' + esc(e.tag) + '</span><h4>' + esc(e.name) + '</h4></div>' +
+      '<p class="ev-desc">' + esc(e.desc) + '</p>' +
+      '<p class="ev-zoomtx">🔎 확대 — ' + esc(e.zoom) + '</p>' +
+      (e.clue
+        ? '<div class="clue-box"><b>모순 단서 발견</b>' + esc(e.clue) + '</div>'
+        : '<div class="no-clue">이 증거에서는 별다른 모순이 보이지 않는다.</div>') +
+    '</div>';
+    overlay(
+      '<div class="ov-card">' +
+        '<div class="ov-head"><h3>증거품 · ' + esc(e.name) + '</h3><button class="ov-x" data-close="1">✕</button></div>' +
+        '<div class="ov-body">' + body + '</div>' +
+        '<div class="ov-foot"><button class="btn ghost" data-close="1">닫기</button>' +
+        '<button class="btn gold" data-close="1">확인</button></div>' +
+      '</div>', function () {
+        renderPanel();
+        if (isNew) toast('🔍 모순 단서를 찾았습니다 (+1)');
+        if (isNew) setMood('Def', 'nervous');
+      }
+    );
+  }
+
+  /* ---------------- 오버레이 ---------------- */
+  var ovCloseCb = null;
+  function overlay(html, onClose) {
+    ovCloseCb = onClose || null;
+    var ov = $('#overlay');
+    ov.innerHTML = html;
+    ov.classList.add('on');
+    $$('[data-close]', ov).forEach(function (b) {
+      b.addEventListener('click', closeOverlay);
+    });
+    var x = $('.ov-x', ov);
+    if (x) x.addEventListener('click', closeOverlay);
+  }
+  function closeOverlay() {
+    var ov = $('#overlay');
+    ov.classList.remove('on');
+    ov.innerHTML = '';
+    var cb = ovCloseCb; ovCloseCb = null;
+    if (cb) cb();
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------------- 판결 ---------------- */
+  function openVerdict() {
+    if (!cur || cur.phase !== 'brief') return;
+    if (Object.keys(cur.used).length < 2) {
+      toast('심문을 2회 이상 진행해야 판결할 수 있습니다');
+      if (window.SND) SND.fail();
+      return;
+    }
+    if (window.SND) { SND.resume(); SND.paper(); }
+    var state = { verdict: null, kind: null, years: 3 };
+    var body =
+      '<p style="font-size:12px;color:#b49b7f;margin-bottom:10px">모든 심리를 마쳤습니다. 피고인에게 어떤 판결을 내리시겠습니까?</p>' +
+      '<div class="choices">' +
+        '<button class="choice" data-v="innocent"><span class="ci">🕊</span><span class="ct">무죄</span><span class="cd">죄가 인정되지 않는다<br>즉시 석방</span></button>' +
+        '<button class="choice" data-v="guilty"><span class="ci">🔨</span><span class="ct">유죄</span><span class="cd">죄가 인정된다<br>형량을 선고</span></button>' +
+      '</div>' +
+      '<div id="sentArea"></div>';
+    overlay(
+      '<div class="ov-card">' +
+        '<div class="ov-head"><h3>판결 선고</h3><span class="sub">VERDICT</span><button class="ov-x" data-close="1">✕</button></div>' +
+        '<div class="ov-body">' + body + '</div>' +
+        '<div class="ov-foot"><button class="btn ghost" data-close="1">돌아가기</button>' +
+        '<button class="btn gold" id="btnConfirmVerdict" disabled>판결 확정 →</button></div>' +
+      '</div>'
+    );
+
+    var card = $('#overlay .ov-card');
+    var confirm = $('#btnConfirmVerdict');
+    var sentArea = $('#sentArea');
+
+    function refresh() {
+      $$('.choice', card).forEach(function (ch) {
+        ch.classList.remove('sel-inn', 'sel-gui');
+        if (ch.getAttribute('data-v') === state.verdict) {
+          ch.classList.add(state.verdict === 'innocent' ? 'sel-inn' : 'sel-gui');
+        }
+      });
+      if (state.verdict === 'guilty') { drawSent(); } else { sentArea.innerHTML = ''; }
+      var ok = state.verdict === 'innocent' || (state.verdict === 'guilty' && state.kind);
+      confirm.disabled = !ok;
+      confirm.textContent = state.verdict === 'guilty' && state.kind ? '판결 확정 · ' + sentenceLabel({ kind: state.kind, years: state.years }) + ' →' : '판결 확정 →';
+    }
+
+    function drawSent() {
+      if (sentArea.getAttribute('data-drawn') === '1') {
+        var vv = $('#yearVal'); if (vv) vv.innerHTML = state.years + '<small>년</small>';
+        $$('.sent', sentArea).forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-k') === state.kind); });
+        $$('.chip', sentArea).forEach(function (ch) { ch.classList.toggle('on', Number(ch.getAttribute('data-y')) === state.years); });
+        var r = $('#yearRange'); if (r) { r.value = state.years; r.style.setProperty('--p', ((state.years - 1) / 29 * 100) + '%'); }
+        var yw = $('#yearWrap'); if (yw) yw.style.display = state.kind === 'prison' ? 'block' : 'none';
+        confirm.disabled = !(state.verdict === 'guilty' && state.kind);
+        return;
+      }
+      sentArea.setAttribute('data-drawn', '1');
+      sentArea.innerHTML =
+        '<div class="sent-title">형량 선택</div>' +
+        '<div class="sent-grid">' +
+          '<button class="sent" data-k="fine"><span class="si">💵</span>벌금형</button>' +
+          '<button class="sent" data-k="community"><span class="si">🧹</span>사회봉사</button>' +
+          '<button class="sent" data-k="prison"><span class="si">🔒</span>징역</button>' +
+          '<button class="sent" data-k="life"><span class="si">⛓</span>무기징역</button>' +
+        '</div>' +
+        '<div class="year-wrap" id="yearWrap" style="display:none">' +
+          '<div class="year-top"><span>징역 기간</span><span class="year-val" id="yearVal">' + state.years + '<small>년</small></span></div>' +
+          '<input type="range" id="yearRange" min="1" max="30" step="1" value="' + state.years + '" style="--p:6%">' +
+          '<div class="chips">' +
+            [1, 2, 3, 5, 7, 10, 15, 20, 30].filter(function (v, i, arr) { return arr.indexOf(v) === i; }).map(function (y) {
+              return '<button class="chip" data-y="' + y + '">' + y + '년</button>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+      $$('.sent', sentArea).forEach(function (s) {
+        s.addEventListener('click', function () {
+          state.kind = s.getAttribute('data-k');
+          if (window.SND) SND.tap();
+          if (state.kind === 'prison' && !state.years) state.years = 3;
+          drawSent(); refresh2();
+        });
+      });
+      var range = $('#yearRange');
+      if (range) {
+        range.addEventListener('input', function () {
+          state.years = Number(range.value);
+          $('#yearVal').innerHTML = state.years + '<small>년</small>';
+          range.style.setProperty('--p', ((state.years - 1) / 29 * 100) + '%');
+          $$('.chip', sentArea).forEach(function (ch) { ch.classList.toggle('on', Number(ch.getAttribute('data-y')) === state.years); });
+          confirm.textContent = '판결 확정 · 징역 ' + state.years + '년 →';
+        });
+      }
+      $$('.chip', sentArea).forEach(function (ch) {
+        ch.addEventListener('click', function () {
+          state.years = Number(ch.getAttribute('data-y'));
+          state.kind = 'prison';
+          if (window.SND) SND.tap();
+          drawSent(); refresh2();
+        });
+      });
+      drawSent();
+      refresh2();
+    }
+    function refresh2() {
+      $$('.sent', sentArea).forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-k') === state.kind); });
+      var yw = $('#yearWrap'); if (yw) yw.style.display = state.kind === 'prison' ? 'block' : 'none';
+      var r = $('#yearRange');
+      if (r) { r.value = state.years; r.style.setProperty('--p', ((state.years - 1) / 29 * 100) + '%'); }
+      var yv = $('#yearVal'); if (yv) yv.innerHTML = state.years + '<small>년</small>';
+      confirm.disabled = !(state.verdict === 'guilty' && state.kind);
+      confirm.textContent = state.verdict === 'guilty' && state.kind ? '판결 확정 · ' + sentenceLabel({ kind: state.kind, years: state.years }) + ' →' : '판결 확정 →';
+    }
+
+    $$('.choice', card).forEach(function (ch) {
+      ch.addEventListener('click', function () {
+        state.verdict = ch.getAttribute('data-v');
+        if (state.verdict === 'guilty' && !state.kind) state.kind = 'fine';
+        if (window.SND) SND.tap();
+        refresh();
+      });
+    });
+
+    confirm.addEventListener('click', function () {
+      if (!state.verdict) return;
+      if (state.verdict === 'guilty' && !state.kind) { toast('형량을 선택하세요'); return; }
+      cur.verdict = state.verdict;
+      cur.sentence = state.verdict === 'guilty' ? { kind: state.kind, years: state.years } : null;
+      closeOverlay();
+      startGavel();
+    });
+
+    refresh();
+  }
+
+  function sentenceLabel(s) {
+    if (!s) return '';
+    if (s.kind === 'fine') return '벌금형';
+    if (s.kind === 'community') return '사회봉사';
+    if (s.kind === 'prison') return '징역 ' + s.years + '년';
+    if (s.kind === 'life') return '무기징역';
+    return '';
+  }
+
+  /* ---------------- 판사봉 ---------------- */
+  function startGavel() {
+    cur.phase = 'gavel';
+    cur.taps = 0;
+    $('#bubbles').innerHTML = '';
+    $('#gavelLayer').classList.add('armed');
+    var st = $('#stage');
+    st.classList.add('verdict-mode');
+    var cnt = $('#gavCount');
+    cnt.classList.remove('hide');
+    $('#gavLabel').textContent = '판사봉을 3번 내리치세요';
+    updateDots();
+    setMood('Def', cur.verdict === 'guilty' ? 'nervous' : 'calm');
+    renderActions();
+    $('#actVerdict').classList.add('pulse');
+    if (window.SND) SND.resume();
+  }
+
+  function updateDots() {
+    $$('#gavDots i').forEach(function (d, i) { d.classList.toggle('on', i < cur.taps); });
+  }
+
+  function tapGavel() {
+    if (!cur || cur.phase !== 'gavel') return;
+    if (cur.taps >= 3) return;
+    cur.taps++;
+    updateDots();
+    renderActions();
+    if (window.SND) SND.gavel(cur.taps === 3 ? 1.15 : 1);
+    fxBurst(1);
+    shakeStage();
+    setMood('Def', cur.taps >= 2 ? 'shock' : (cur.verdict === 'guilty' ? 'nervous' : 'shock'));
+    if (cur.taps >= 3) {
+      $('#gavLabel').textContent = '선고';
+      $('#gavCount').classList.add('hide');
+      $('#gavelLayer').classList.remove('armed');
+      setTimeout(sealVerdict, 380);
+    }
+  }
+
+  function sealVerdict() {
+    var inn = cur.verdict === 'innocent';
+    var stamp = document.createElement('div');
+    stamp.className = 'stamp' + (inn ? ' inn' : '');
+    stamp.innerHTML = '<div>' +
+      '<div class="st1">' + (inn ? '무죄' : '유죄') + '</div>' +
+      '<div class="st2">' + (inn ? '석 방' : esc(sentenceLabel(cur.sentence))) + '</div>' +
+      '</div>';
+    $('#stage').appendChild(stamp);
+    if (window.SND) { SND.stamp(); setTimeout(function () { SND.fanfare(inn ? 'innocent' : 'guilty'); }, 180); }
+    fxBurst(1.1);
+    shakeStage();
+    if (!inn) { SND && SND.murmur(true); }
+    moodAll(cur.verdict);
+    setTimeout(function () {
+      if (stamp.parentNode) stamp.parentNode.removeChild(stamp);
+      finishCase();
+    }, 1900);
+  }
+
+  /* ---------------- 채점 ---------------- */
+  function judgeSentence(ideal, s) {
+    if (!ideal || !s) return { label: '형량 미정', rep: 0, op: 0 };
+    if (ideal.kind === 'fine') {
+      if (s.kind === 'fine') return { label: '형량 적절', rep: 6, op: 3 };
+      if (s.kind === 'community') return { label: '형량이 가볍다', rep: 3, op: 1 };
+      if (s.kind === 'life') return { label: '형량이 지나치게 무겁다', rep: 1, op: -3 };
+      return { label: '형량이 무겁다', rep: 2, op: -1 };
+    }
+    if (ideal.kind === 'community') {
+      if (s.kind === 'community') return { label: '형량 적절', rep: 6, op: 3 };
+      if (s.kind === 'fine') return { label: '형량이 가볍다', rep: 3, op: 0 };
+      return { label: '형량이 무겁다', rep: 2, op: -2 };
+    }
+    if (ideal.kind === 'life') {
+      if (s.kind === 'life') return { label: '형량 적절', rep: 6, op: 3 };
+      if (s.kind === 'prison' && s.years >= 20) return { label: '형량이 다소 가볍다', rep: 3, op: 0 };
+      return { label: '형량이 가볍다', rep: 1, op: -3 };
+    }
+    // prison
+    var want = ideal.years || 1;
+    if (s.kind === 'prison') {
+      var d = Math.abs(s.years - want);
+      if (d <= 2) return { label: '형량 적절', rep: 6, op: 3 };
+      if (d <= 6) return { label: s.years > want ? '형량이 다소 무겁다' : '형량이 다소 가볍다', rep: 2, op: 0 };
+      return { label: s.years > want ? '형량이 지나치게 무겁다' : '형량이 지나치게 가볍다', rep: 0, op: -3 };
+    }
+    if (s.kind === 'life') return { label: '형량이 지나치게 무겁다', rep: 1, op: -2 };
+    return { label: '형량이 가볍다', rep: 2, op: -3 };
+  }
+
+  function finishCase() {
+    var asked = Object.keys(cur.used).length;
+    var clues = Object.keys(cur.found).length;
+    var correct = cur.verdict === C.verdict;
+    var rep = correct ? 14 : 4;
+    var op = correct ? (4 + C.diff) : -(4 + C.diff);
+    if (asked >= 3) { rep += 4; op += 2; }
+    if (clues >= 3) rep += 2;
+    var sentScore = null;
+    if (cur.verdict === 'guilty' && correct) {
+      sentScore = judgeSentence(C.ideal, cur.sentence);
+      rep += sentScore.rep; op += sentScore.op;
+    }
+    rep = Math.max(0, rep);
+    var prevRank = rankIdx(S.rep);
+
+    S.rep = Math.max(0, S.rep + rep);
+    S.op = clamp(S.op + op, 0, 100);
+    S.records[C.id] = {
+      verdict: cur.verdict, sentence: cur.sentence, correct: correct,
+      rep: rep, op: op, asked: asked, clues: clues, date: Date.now()
+    };
+    var st = S.stats;
+    st.solved++;
+    if (correct) st.correct++;
+    if (cur.verdict === 'guilty') {
+      st.guilty++;
+      if (cur.sentence && (cur.sentence.kind === 'life' || (cur.sentence.kind === 'prison' && cur.sentence.years >= 10))) st.harsh++;
+      if (cur.sentence && (cur.sentence.kind === 'fine' || cur.sentence.kind === 'community')) st.lenient++;
+    } else {
+      st.innocent++;
+    }
+    save();
+    cur.phase = 'done';
+    var newRank = rankIdx(S.rep);
+
+    renderResult({
+      rep: rep, op: op, correct: correct, sentScore: sentScore,
+      asked: asked, clues: clues, prevRank: prevRank, newRank: newRank
+    });
+  }
+
+  /* ---------------- 결과 ---------------- */
+  function countTo(el, to, dur) {
+    var from = 0, t0 = performance.now();
+    dur = dur || 700;
+    function tick(t) {
+      var k = clamp((t - t0) / dur, 0, 1);
+      var v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      el.textContent = (to > 0 ? '+' : '') + v;
+      if (k < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function renderResult(r) {
+    var inn = cur.verdict === 'innocent';
+    var galleryKey = inn ? 'innocent' : 'guilty';
+    var gallery = (C.gallery && C.gallery[galleryKey]) || [];
+    var headline = C.headline[galleryKey] || '';
+    var truthParts = (C.truth.match(/[^.!?]+[.!?]?/g) || [C.truth]).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (truthParts.length < 2) truthParts = [C.truth];
+    var truthHTML = truthParts.map(function (p, i) {
+      return '<span class="tl" style="animation-delay:' + (0.15 + i * 0.18) + 's">' + esc(p) + ' </span>';
+    }).join('');
+
+    var tags = '';
+    tags += '<span class="res-tag ' + (r.correct ? 'ok' : 'no') + '">' + (r.correct ? '진실을 맞혔다' : '진실을 놓쳤다') + '</span>';
+    if (r.sentScore) tags += '<span class="res-tag mid">' + esc(r.sentScore.label) + '</span>';
+    tags += '<span class="res-tag mid">심문 ' + r.asked + '/3 · 단서 ' + r.clues + '</span>';
+
+    var gHTML = gallery.map(function (g, i) {
+      var em = ['🗣', '😮', '📣', '🤔'][i % 4];
+      return '<div class="gr-item" style="animation-delay:' + (0.1 + i * 0.1) + 's"><span class="em">' + em + '</span>' + esc(g) + '</div>';
+    }).join('');
+
+    var rk = rankOf(S.rep), idx = rankIdx(S.rep), nx = RANKS[idx + 1];
+    var base = rk.need, next = nx ? nx.need : rk.need + 1;
+    var pct = clamp(((S.rep - base) / Math.max(1, next - base)) * 100, 0, 100);
+
+    var date = new Date();
+    var ds = date.getMonth() + 1 + '월 ' + date.getDate() + '일 ' + String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes()).padStart(2, '0');
+
+    var html = '<div class="ov-card res-wrap">' +
+      '<div class="res-verdict ' + (inn ? 'inn' : '') + '">' +
+        '<div class="big">' + (inn ? '무죄 석방' : '유죄') + '</div>' +
+        '<div class="sent-line">' + (inn ? '피고인을 즉시 석방합니다' : esc(sentenceLabel(cur.sentence))) + '</div>' +
+        '<div class="case-line">' + C.emoji + ' ' + esc(C.title) + ' · ' + esc(C.charge) + '</div>' +
+        '<div class="res-tags">' + tags + '</div>' +
+      '</div>' +
+      '<div class="res-sec"><h4>진실</h4><div class="truth-box">' + truthHTML + '</div></div>' +
+      '<div class="res-sec"><h4>속보</h4>' +
+        '<div class="paper">' +
+          '<div class="paper-head"><span>법정 속보</span><span class="live">● LIVE</span></div>' +
+          '<div class="paper-body">' +
+            '<div class="paper-title">' + esc(headline) + '</div>' +
+            '<div class="paper-text">' + esc(C.title) + ' 선고 직후 법정은 술렁였다. ' + esc(gallery[0] || '') + '</div>' +
+            '<div class="paper-meta">' + ds + ' · 서울중앙지방법원 · 판사 김현성</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="res-sec"><h4>방청석</h4><div class="gallery-react">' + gHTML + '</div></div>' +
+      '<div class="res-score">' +
+        '<div class="sc-item"><div class="lb">명성</div><div class="vl ' + (r.rep >= 10 ? 'pos' : '') + '" id="scRep">+0</div><div class="dt">누적 ' + S.rep + '</div></div>' +
+        '<div class="sc-item"><div class="lb">여론</div><div class="vl ' + (r.op >= 0 ? 'pos' : 'neg') + '" id="scOp">+0</div><div class="dt">현재 ' + S.op + ' / 100</div></div>' +
+      '</div>' +
+      '<div class="rank-prog">' +
+        '<div class="top"><span>' + rk.ic + ' ' + rk.name + '</span><span><b>' + S.rep + '</b> / ' + (nx ? nx.need : 'MAX') + '</span></div>' +
+        '<div class="rank-bar"><i id="rankFill"></i></div>' +
+      '</div>' +
+      '<div class="ov-foot"><button class="btn ghost" id="btnResDex">📖 도감</button>' +
+      '<button class="btn gold" id="btnResNext">다음 사건 →</button></div>' +
+    '</div>';
+
+    overlay(html);
+    var rep0 = S.rep - r.rep, op0 = clamp(S.op - r.op, 0, 100);
+    var repEl = $('#scRep'), opEl = $('#scOp');
+    repEl.textContent = '+' + r.rep;
+    opEl.textContent = (r.op >= 0 ? '+' : '') + r.op;
+    $('#rankFill').style.width = clamp(((rep0 - base) / Math.max(1, next - base)) * 100, 0, 100) + '%';
+    setTimeout(function () { $('#rankFill').style.width = pct + '%'; }, 60);
+
+    $('#btnResDex').addEventListener('click', function () { overlayDex(); });
+    $('#btnResNext').addEventListener('click', function () {
+      var nxCase = nextUnjudged(C.id);
+      closeOverlay();
+      if (nxCase) openCase(nxCase.id); else { renderCases(); show('scr-cases'); toast('모든 사건을 판결했습니다'); }
+    });
+    var x = $('#overlay .ov-x');
+    if (x) x.addEventListener('click', function () {
+      closeOverlay(); renderCases(); show('scr-cases');
+    });
+
+    if (r.newRank > r.prevRank) {
+      setTimeout(function () { showPromo(r.newRank); }, 1500);
+    }
+  }
+
+  function nextUnjudged(afterId) {
+    var start = 0;
+    for (var i = 0; i < CASES.length; i++) if (CASES[i].id === afterId) start = i + 1;
+    for (var k = 0; k < CASES.length; k++) {
+      var c = CASES[(start + k) % CASES.length];
+      if (!S.records[c.id]) return c;
+    }
+    return null;
+  }
+
+  function showPromo(newRank) {
+    var r = RANKS[newRank];
+    if (window.SND) SND.promo();
+    overlay(
+      '<div class="ov-card"><div class="promo">' +
+        '<div class="rays"></div>' +
+        '<div class="pbadge">' + r.ic + '</div>' +
+        '<h3>승 진</h3>' +
+        '<div class="pnew">' + r.name + '</div>' +
+        '<p>명성 ' + S.rep + '을 쌓아 승진했습니다.<br>이제 더 무거운 사건이 배당됩니다.</p>' +
+        '<div class="ov-foot" style="border:0;background:none;padding-top:16px">' +
+          '<button class="btn gold" id="promoOk" style="flex:1">계속</button>' +
+        '</div>' +
+      '</div></div>'
+    );
+    $('#promoOk').addEventListener('click', function () { closeOverlay(); });
+  }
+
+  /* ---------------- 도감 ---------------- */
+  function overlayDex() {
+    var afterDone = !!(cur && cur.phase === 'done');
+    var st = S.stats;
+    var acc = st.solved ? Math.round((st.correct / st.solved) * 100) : 0;
+    var t = titleOf();
+    var list = '';
+    CASES.forEach(function (c) {
+      var rec = S.records[c.id];
+      var status = rec
+        ? (rec.verdict === 'innocent' ? '무죄' : esc(sentenceLabel(rec.sentence))) + (rec.correct ? ' · 적중' : ' · 오판')
+        : '아직 판결하지 않음';
+      var cls = rec ? (rec.correct ? 'ok' : 'no') : 'non';
+      var rb = rec ? (rec.correct ? '적중' : '오판') : '미제';
+      list += '<div class="dex-item">' +
+        '<span class="di-em">' + c.emoji + '</span>' +
+        '<span class="di-tx"><span class="di-t">' + esc(c.title) + '</span><span class="di-s">' + status + '</span></span>' +
+        '<span class="di-r ' + cls + '">' + rb + '</span>' +
+      '</div>';
+    });
+    var wasOn = $('#overlay').classList.contains('on');
+    overlay(
+      '<div class="ov-card dex-wrap">' +
+        '<div class="ov-head"><h3>📖 판결 도감</h3><span class="sub">' + st.solved + ' / ' + CASES.length + '</span>' +
+          '<button class="ov-x" data-close="1">✕</button></div>' +
+        '<div class="dex-stats">' +
+          '<div class="dex-stat"><b>' + st.solved + '</b><span>총 판결</span></div>' +
+          '<div class="dex-stat"><b>' + acc + '%</b><span>정확도</span></div>' +
+          '<div class="dex-stat"><b>' + st.clues + '</b><span>찾은 단서</span></div>' +
+        '</div>' +
+        '<div class="title-card"><div class="tc-lb">나의 판결 성향</div><div class="tc-nm">' + t.name + '</div><div class="tc-ds">' + t.desc + '</div></div>' +
+        '<div class="dex-list">' + list + '</div>' +
+      '</div>'
+    );
+    if (afterDone) {
+      var xb = $('#overlay .ov-x');
+      if (xb) xb.addEventListener('click', function () { renderCases(); show('scr-cases'); });
+    }
+    if (window.SND) SND.paper();
+  }
+
+  /* ---------------- 초기화 ---------------- */
+  function confirmReset() {
+    overlay(
+      '<div class="ov-card">' +
+        '<div class="ov-head"><h3>기록 초기화</h3><button class="ov-x" data-close="1">✕</button></div>' +
+        '<div class="ov-body"><p>명성, 여론, 승진, 판결 도감이 <b>모두 사라집니다.</b><br>되돌릴 수 없습니다. 정말 초기화할까요?</p></div>' +
+        '<div class="ov-foot"><button class="btn ghost" data-close="1">취소</button>' +
+        '<button class="btn red" id="btnDoReset">초기화</button></div>' +
+      '</div>'
+    );
+    $('#btnDoReset').addEventListener('click', function () {
+      S = blank();
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      save();
+      closeOverlay();
+      renderLobby();
+      renderCases();
+      show('scr-lobby');
+      toast('모든 기록을 초기화했습니다');
+    });
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function bind() {
+    $('#btnStart').addEventListener('click', function () {
+      if (window.SND) { SND.resume(); SND.tap(); }
+      renderCases(); show('scr-cases');
+    });
+    $('#casesBack').addEventListener('click', function () {
+      renderLobby(); show('scr-lobby');
+    });
+    $('#hudBack').addEventListener('click', function () {
+      if (cur && cur.phase === 'gavel') { toast('선고를 마쳐 주세요'); return; }
+      if (window.SND) SND.tap();
+      renderCases(); show('scr-cases');
+    });
+    $('#btnDex').addEventListener('click', function () { if (window.SND) SND.resume(); overlayDex(); });
+    $('#btnSound').addEventListener('click', toggleSound);
+    $('#btnSound2').addEventListener('click', toggleSound);
+    $('#btnReset').addEventListener('click', confirmReset);
+
+    $$('#tabs .tab').forEach(function (t) {
+      t.addEventListener('click', function () {
+        if (!cur) return;
+        if (window.SND) SND.tap();
+        switchTab(t.getAttribute('data-tab'));
+      });
+    });
+    $$('#actions .act-btn[data-act]').forEach(function (b) {
+      b.addEventListener('click', function () { doAsk(b.getAttribute('data-act')); });
+    });
+    $('#actVerdict').addEventListener('click', function () {
+      if (cur && cur.phase === 'gavel') { tapGavel(); return; }
+      openVerdict();
+    });
+
+    var stage = $('#stage');
+    stage.addEventListener('click', function (e) {
+      if (cur && cur.phase === 'gavel') { tapGavel(); }
+    });
+    stage.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { if (cur && cur.phase === 'gavel') { e.preventDefault(); tapGavel(); } } });
+
+    document.addEventListener('click', function () { if (window.SND) SND.resume(); }, { once: true });
+
+    $('#overlay').addEventListener('click', function (e) {
+      if (e.target === $('#overlay')) {
+        if (cur && cur.phase === 'gavel') return;
+        if (cur && cur.phase === 'done') {
+          closeOverlay(); renderCases(); show('scr-cases'); return;
+        }
+        closeOverlay();
+      }
+    });
+  }
+
+  /* ---------------- 시작 ---------------- */
+  bind();
+  renderLobby();
+  renderCases();
+  updateSoundBtns();
+  if (window.SND) SND.setMuted(S.muted);
+  window.JUDGE = { S: S, CASES: CASES, openCase: openCase, doAsk: doAsk, openVerdict: openVerdict, tapGavel: tapGavel };
+})();
+</script>
+</body>
+</html>
