@@ -371,6 +371,117 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   .diffpick button b{font-size:12px}
 }
 
+
+/* ═══════════ 작전 · 특수전 ═══════════ */
+.build.ops{border-color:rgba(233,196,106,.42);background:linear-gradient(180deg,rgba(233,196,106,.16),rgba(233,196,106,.04))}
+.build.ops svg{stroke:#e9c46a}
+.build.ops svg .f{stroke:#e9c46a}
+.build.ops:hover{background:rgba(233,196,106,.24);border-color:rgba(233,196,106,.7)}
+.build.ops.hot{border-color:rgba(255,120,110,.8);box-shadow:0 0 0 1px rgba(255,120,110,.5),0 0 18px rgba(255,120,110,.35)}
+.build.ops .bp{color:#ffd98a}
+
+.sheet{position:fixed;inset:0;z-index:58;display:flex;align-items:flex-end;justify-content:center;padding:0;
+  background:rgba(3,7,13,.62);backdrop-filter:blur(3px)}
+.sheet.hidden{display:none}
+.sheet-card{width:min(560px,100%);margin:0 8px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(16,25,40,.98),rgba(8,14,24,.99));border:1px solid var(--line2);
+  border-radius:18px;box-shadow:0 -20px 60px rgba(0,0,0,.7);overflow:hidden;animation:sheetUp .22s ease-out}
+@keyframes sheetUp{from{transform:translateY(16px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.sheet-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.sheet-head b{font-size:13px;font-weight:800;letter-spacing:.02em}
+.sheet-sub{font-size:9.5px;color:var(--dim2);margin-left:auto}
+.sheet-x{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);
+  color:#cddaea;font-size:15px;font-family:inherit;cursor:pointer;line-height:1}
+.ops-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:11px}
+.op{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:11px;cursor:pointer;text-align:left;font-family:inherit;
+  background:rgba(255,255,255,.045);border:1px solid var(--line);color:#dbe7f5;transition:.14s}
+.op:hover{background:rgba(255,255,255,.1);border-color:var(--line2)}
+.op.off{opacity:.42}
+.op.sel{border-color:rgba(255,120,110,.7);background:rgba(255,90,80,.14)}
+.op-ico{font-size:17px;flex:0 0 auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.op-body{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.op-body b{font-size:11.5px;font-weight:800}
+.op-body i{font-style:normal;font-size:8.5px;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.op-cost{margin-left:auto;font-size:9px;font-weight:800;color:#ffd98a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.op.off .op-cost{color:#ff9a90}
+.sheet-foot{display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid var(--line)}
+.sndbtn{display:flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:#cfe0f5;font-size:10.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.sndbtn:hover{background:rgba(255,255,255,.11)}
+.sheet-tip{font-size:9px;color:var(--dim2);margin-left:auto;text-align:right;line-height:1.3}
+
+/* 날씨 배지 */
+.wx-chip{position:absolute;left:10px;top:56px;z-index:6;display:flex;align-items:center;gap:5px;
+  padding:4px 8px;border-radius:99px;background:rgba(6,12,20,.72);border:1px solid var(--line2);
+  backdrop-filter:blur(8px);pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.wx-chip span{font-size:12px;line-height:1}
+.wx-chip b{font-size:10px;font-weight:800;color:#dbe7f5}
+.wx-chip i{font-style:normal;font-size:9px;color:#93a8bf}
+.wx-chip.night{border-color:rgba(120,150,255,.45);background:rgba(10,16,38,.82)}
+.wx-chip.rain{border-color:rgba(110,170,220,.45)}
+.wx-chip.snow{border-color:rgba(200,225,255,.55)}
+.wx-chip.fog{border-color:rgba(190,200,210,.45)}
+@media (max-width:980px){ .wx-chip{left:8px;top:auto;bottom:calc(96px + env(safe-area-inset-bottom))} }
+
+/* 커스텀 설정 */
+.customlink{display:block;width:100%;margin:0 0 10px;padding:9px 10px;border-radius:11px;cursor:pointer;font-family:inherit;
+  font-size:11px;font-weight:700;color:#e8d9a8;background:rgba(233,196,106,.10);border:1px dashed rgba(233,196,106,.45)}
+.customlink:hover{background:rgba(233,196,106,.20)}
+.custom-ov{z-index:70}
+.custom-card{width:min(520px,100%);max-height:92dvh;overflow:auto;background:linear-gradient(180deg,rgba(16,25,40,.99),rgba(8,14,24,.99));
+  border:1px solid var(--line2);border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.8);padding-bottom:12px}
+.custom-card .sheet-head{border-bottom:1px solid var(--line)}
+.crow{display:flex;align-items:center;gap:10px;padding:9px 14px}
+.crow label{font-size:11px;color:#b9c8db;min-width:74px;font-weight:700}
+.crow input[type=range]{flex:1;accent-color:#e9c46a;height:4px}
+.crow b{font-size:11.5px;font-weight:800;color:#ffe6ad;min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.crow.ccol{display:block}
+.seg{display:flex;gap:5px;flex:1}
+.seg button{flex:1;height:28px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:#b9c8db;font-size:10.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.seg button.on{background:rgba(233,196,106,.22);border-color:rgba(233,196,106,.6);color:#ffe6ad}
+.own-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}
+.ow{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:10.5px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfdcec;text-align:left}
+.ow .ow-n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ow .ow-t{margin-left:auto;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:5px}
+.ow.a{border-color:rgba(79,157,255,.5);background:rgba(79,157,255,.12)}
+.ow.a .ow-t{background:rgba(79,157,255,.25);color:#bcd9ff}
+.ow.b{border-color:rgba(255,90,82,.5);background:rgba(255,90,82,.12)}
+.ow.b .ow-t{background:rgba(255,90,82,.25);color:#ffd0cc}
+.custom-foot{display:flex;gap:8px;padding:12px 14px 4px}
+.custom-foot .ghost{flex:0 0 90px}
+.custom-foot .start{flex:1;padding:11px}
+
+/* 전력 그래프 */
+.chartbox{padding:0 0 6px;border-top:1px solid var(--line)}
+.chartbox canvas{display:block;width:100%;height:76px}
+.chartkey{display:flex;gap:8px;align-items:center;padding:0 13px 4px;font-size:8.5px;color:var(--dim2)}
+.chartkey .k{font-weight:800}
+.chartkey .mine{color:#7fb6ff}
+.chartkey .foe{color:#ff8b84}
+.chartkey .dim{margin-left:auto;color:#5d6f86}
+@media (max-width:980px){
+  .ops-grid{grid-template-columns:1fr 1fr;gap:6px;padding:9px}
+  .op{padding:8px}
+  .op-body i{display:none}
+  .sheet-card{margin:0 6px calc(6px + env(safe-area-inset-bottom))}
+  .build.ops{flex:0 0 auto;width:auto;padding:6px 8px}
+  .build.ops .bn{font-size:10px}
+  .build.ops .bp{font-size:8.5px}
+  .chartbox canvas{height:64px}
+}
+
+/* 모바일 현황 버튼 */
+.statbtn{position:absolute;right:10px;top:56px;z-index:7;width:32px;height:32px;border-radius:10px;
+  display:none;align-items:center;justify-content:center;font-size:15px;cursor:pointer;
+  background:rgba(8,14,24,.75);border:1px solid var(--line2);color:#cfe0f5;backdrop-filter:blur(8px)}
+.statbtn:hover{background:rgba(255,255,255,.12)}
+@media (max-width:980px){
+  .statbtn{display:flex;top:auto;bottom:calc(140px + env(safe-area-inset-bottom));right:8px}
+  body.panelOpen .statbtn{opacity:0;pointer-events:none}
+}
+
 </style>
 </head>
 <body>
@@ -1222,7 +1333,7 @@ const ABSORB_DEFAULT=900;
 function absorbCost(r){ return ABSORB_COST[r.id]||ABSORB_DEFAULT; }
 const DAY0=new Date(1950,5,24);           // 1950-06-24
 const TOTAL_DAYS=1129;                     // 1953-07-27 정전협정
-const SEC_PER_DAY=10;                      // 1일 = 10초 (기본)
+let SEC_PER_DAY=10;                      // 1일 = 10초 (기본)
 
 const GW=172, GH=Math.round(GW/MAP_ASPECT);
 const game={
@@ -1253,10 +1364,17 @@ function buildRegions(){
   const cv=document.createElement('canvas'); cv.width=GW; cv.height=GH;
   const g=cv.getContext('2d');
   const P=landPaths(GW,GH);
-  g.fillStyle='#fff'; g.fill(P.korea);
+  g.fillStyle='#fff'; g.fill(P.all);
   const d=g.getImageData(0,0,GW,GH).data;
   landMask=new Uint8Array(GW*GH);
   for(let i=0;i<GW*GH;i++) landMask[i]=d[i*4+3]>110?1:0;
+  // 영토는 한반도(남·북) 땅으로만 제한 — 중국·러시아 본토는 중립
+  const tcv=document.createElement('canvas'); tcv.width=GW; tcv.height=GH;
+  const tg=tcv.getContext('2d');
+  tg.fillStyle='#fff'; tg.fill(P.korea);
+  const td=tg.getImageData(0,0,GW,GH).data;
+  const theatreMask=new Uint8Array(GW*GH);
+  for(let i=0;i<GW*GH;i++) theatreMask[i]=td[i*4+3]>110?1:0;
 
   regions=CITIES.map((c,i)=>{
     const owner=(c.id==='pyongyang'||c.id==='hamgyong'||c.id==='kaesong'||c.id==='wonsan')?'NK':'ROK';
@@ -1268,7 +1386,7 @@ function buildRegions(){
   });
   const base={seoul:4300,incheon:1600,pyeongtaek:2100,chuncheon:2300,daegu:2500,busan:3300,
     kaesong:1500,wonsan:1700,pyongyang:4200,hamgyong:2300};
-  regions.forEach(r=>r.troops=base[r.id]||1000);
+  regions.forEach(r=>{ r.troops=base[r.id]||1000; r.owner0=r.owner; });
   // 수도·낙동강 방어선 초기 시설
   regions.find(r=>r.id==='seoul').b.hospital=1;
   regions.find(r=>r.id==='busan').b.army=1;
@@ -1279,22 +1397,27 @@ function buildRegions(){
   regionAt=new Int16Array(GW*GH).fill(-1);
   disp=new Uint8Array(GW*GH);
   const cxy=regions.map(r=>[ (r.lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0)*GW, (BBOX.lat1-r.lat)/(BBOX.lat1-BBOX.lat0)*GH ]);
-  for(let y=0;y<GH;y++){
-    for(let x=0;x<GW;x++){
-      const i=y*GW+x;
-      if(!landMask[i]) continue;
-      let best=-1,bd=1e9;
-      for(let k=0;k<regions.length;k++){
-        const dx=(x-cxy[k][0])*0.80, dy=y-cxy[k][1];
-        const n=0.80+0.42*noise2(x*0.13+k*3.1, y*0.13+k*7.7);
-        const dd=(dx*dx+dy*dy)*n;
-        if(dd<bd){bd=dd;best=k;}
+  const assign=mask=>{
+    regions.forEach(r=>r.cells=[]); regionAt.fill(-1); disp.fill(0);
+    for(let y=0;y<GH;y++){
+      for(let x=0;x<GW;x++){
+        const i=y*GW+x;
+        if(!mask[i]) continue;
+        let best=-1,bd=1e9;
+        for(let k=0;k<regions.length;k++){
+          const dx=(x-cxy[k][0])*0.80, dy=y-cxy[k][1];
+          const n=0.80+0.42*noise2(x*0.13+k*3.1, y*0.13+k*7.7);
+          const dd=(dx*dx+dy*dy)*n;
+          if(dd<bd){bd=dd;best=k;}
+        }
+        regionAt[i]=best;
+        regions[best].cells.push(i);
+        disp[i]=regions[best].owner==='ROK'?1:2;
       }
-      regionAt[i]=best;
-      regions[best].cells.push(i);
-      disp[i]=regions[best].owner==='ROK'?1:2;
     }
-  }
+  };
+  assign(theatreMask);
+  if(regions.some(r=>r.cells.length===0)) assign(landMask);
   // 인접 지역
   adj={};
   regions.forEach(r=>adj[r.id]=new Set());
@@ -1464,8 +1587,8 @@ function update(dt){
     b.t+=dt;
     const schoolAtk=(b.fac===game.side?schools*K.schoolEff*0.8:0);
     const schoolDef=(to.owner===game.side?schools*K.schoolEff*0.8:0);
-    const atkPow=b.pool*(1+schoolAtk)*(1+0.05*(from.b.army))*atkMul(b.fac);
-    const defPow=to.troops*to.def*(1+schoolDef)*defMul(to.owner);
+    const atkPow=b.pool*(1+schoolAtk)*(1+0.05*(from.b.army))*atkMul(b.fac)*WX.atk*WX.move;
+    const defPow=to.troops*to.def*(1+schoolDef)*defMul(to.owner)*WX.def*((to.fortDown&&to.fortDown>game.day)?0.62:1);
     const dDef=atkPow*K.defLoss*b.jit*dt*lossMul(to.owner);
     const dAtk=defPow*K.atkLoss/b.jit*dt;
     to.troops-=dDef; b.pool-=dAtk;
@@ -2062,6 +2185,8 @@ function render(dt){
   ctx.imageSmoothingQuality='high';
   ctx.drawImage(MAP.terrain,0,0,W,H);
 
+  if(typeof drawCloudsFx==='function') drawCloudsFx(ctx,t);
+
   // 확대 시 해안선·국경선을 벡터로 다시 그려 선명하게
   if(coastPath&&z>1.15){
     const k=Math.min(1,(z-1.15)/1.6);
@@ -2073,6 +2198,8 @@ function render(dt){
     ctx.lineWidth=0.85/z; ctx.stroke(coastPath);
     ctx.restore();
   }
+
+  if(typeof drawShoreFx==='function') drawShoreFx(ctx,t);
 
   // 바다 물결
   ctx.save();
@@ -2121,9 +2248,11 @@ function render(dt){
 
   // ── 화면 레이어 ──
   drawFrontFlags(ctx,t);
+  if(typeof drawUnitsFx==='function') drawUnitsFx(ctx,t);
   drawCities(ctx,t);
   drawEffects(ctx,t);
   drawSelection(ctx,t);
+  if(typeof drawWeatherFx==='function') drawWeatherFx(ctx,t);
   drawFrame(ctx,t);
   zoomLabel();
 }
@@ -2580,9 +2709,20 @@ function startWar(side){
     // 북한 진영으로 출전할 때는 초기 병력을 좀 더 쥐여 준다
     regions.forEach(r=>{ if(r.owner==='NK') r.troops=Math.round(r.troops*1.28); });
   }
+  if(typeof applyCustom==='function'&&CUSTOM.active){
+    game.coins=CUSTOM.coins;
+    SEC_PER_DAY=CUSTOM.daySec;
+    applyCustom();
+  }
+  if(typeof mountExtraUI==='function') mountExtraUI();
+  if(typeof audioResume==='function'){ audioResume(); if(SOUND_ON&&typeof bgmStart==='function') bgmStart(); }
   $('intro').classList.add('hidden');
   document.body.dataset.side=game.side;
   game.started=true; game.paused=false; game.speed=1;
+  if(typeof CHART!=='undefined'){ CHART.data=[]; CHART.last=-99; }
+  if(typeof STRIKES!=='undefined') STRIKES.length=0;
+  if(typeof SUPPORT!=='undefined'){ SUPPORT.ready=-999; SPY.ready=-999; NAVAL.ready=-999; }
+  if(typeof syncTacUI==='function') syncTacUI();
   document.querySelectorAll('#speeds button').forEach(b=>b.classList.toggle('on',b.dataset.s==='1'));
   const brandP=document.querySelector('.brandtxt p');
   if(brandP) brandP.textContent=`KOREAN WAR · 1950—1953 · ${FACTION[game.side].name} 진영`;
@@ -2654,7 +2794,7 @@ function updateHUD(){
   $('progTxt').textContent=game.ended?'정전':`정전협정까지 ${remain.toLocaleString()}일 · 1일=${(SEC_PER_DAY/game.speed).toFixed(game.speed>=20?2:1)}초`;
   // 건설 버튼 상태
   const sel=game.sel?regions.find(r=>r.id===game.sel):null;
-  document.querySelectorAll('#builds .build').forEach(b=>{
+  document.querySelectorAll('#builds .build[data-b]').forEach(b=>{
     const poor=coins<500;
     b.classList.toggle('poor',poor);
     b.classList.toggle('dim',!sel||sel.owner!==game.side||poor);
@@ -2707,6 +2847,7 @@ function renderIdleSide(){
   if(el._sig===html) return;
   el._sig=html;
   el.innerHTML=html;
+  if(typeof mountChart==='function') mountChart();
   el.querySelectorAll('.ws-flag,.cflag').forEach(n=>{
     const f=n.dataset.f; if(FLAGS[f]) n.style.backgroundImage=`url(${flagURL(f)})`;
   });
@@ -2934,6 +3075,7 @@ function initUI(){
   initMap($('map'));
   buildRegions();
   layout();
+  if(typeof mountExtraUI==='function') mountExtraUI();
   window.addEventListener('resize',()=>{ layout(); });
   renderLog();
 
@@ -2944,6 +3086,10 @@ function initUI(){
 
   function handleTap(e){
     const id=pickRegion(e.clientX,e.clientY);
+    if(typeof strikeMode!=='undefined'&&strikeMode){
+      if(!id){ strikeMode=null; if(typeof syncTacUI==='function') syncTacUI(); return; }
+      if(typeof onStrikeClick==='function'&&onStrikeClick(id)) return;
+    }
     if(!id){ selectRegion(null); return; }
     const r=regions.find(x=>x.id===id);
     if(!r) return;
@@ -3114,7 +3260,7 @@ function initUI(){
       $('btnPause').textContent=game.paused?'▶':'❚❚';
     };
   });
-  document.querySelectorAll('#builds .build').forEach(b=>{
+  document.querySelectorAll('#builds .build[data-b]').forEach(b=>{
     b.onclick=()=>{
       const kind=b.dataset.b;
       let target=game.sel?regions.find(r=>r.id===game.sel):null;
@@ -3138,7 +3284,7 @@ function initUI(){
   });
 }
 function flashBuild(kind){
-  document.querySelectorAll('#builds .build').forEach(b=>{
+  document.querySelectorAll('#builds .build[data-b]').forEach(b=>{
     if(b.dataset.b===kind){ b.classList.add('sel'); setTimeout(()=>b.classList.remove('sel'),260); }
   });
 }
@@ -3150,6 +3296,7 @@ function loop(now){
     const days=dt*game.speed/SEC_PER_DAY;
     update(days);
     autoStep(days);
+    if(typeof extraTick==='function') extraTick(dt);
   }
   stepFlips();
   if(frontDirty&&(frontT+=dt)>0.16){ computeFront(); frontT=0; }
@@ -3164,6 +3311,1360 @@ window.addEventListener('load',()=>{
   initUI();
   requestAnimationFrame(t=>{ lastNow=t; requestAnimationFrame(loop); });
 });
+
+// ═══════ fx.js ═══════
+// ════════════════════════════════════════════════════════════════
+//  전장 연출 확장 — 날씨·밤낮·구름·파도·유닛·포격·공습·미사일·지원
+//  (korean-war / world-war 공용)
+// ════════════════════════════════════════════════════════════════
+function XW(){ return (typeof SIDES!=='undefined') && SIDES && SIDES.A; }
+function xSideKey(){ return XW()? game.side : (game.side==='ROK'?'A':'B'); }
+function xFoeKey(){ return xSideKey()==='A'?'B':'A'; }
+function xColor(f){ return XW()? facColor(f) : (typeof FACTION!=='undefined'&&FACTION[f]?FACTION[f].color:'#cfd9e6'); }
+function xRgb(f){ return XW()? facRgb(f) : (typeof FACTION!=='undefined'&&FACTION[f]?FACTION[f].rgb:'207,217,230'); }
+function xName(f){ return XW()? (SIDES[f]?SIDES[f].name:f) : (typeof FACTION!=='undefined'&&FACTION[f]?FACTION[f].name:f); }
+function xShort(f){
+  if(XW()) return SIDES[f]?(SIDES[f].short||SIDES[f].name):f;
+  return typeof FACTION!=='undefined'&&FACTION[f]?FACTION[f].label:f;
+}
+function xMine(){ return regions.filter(r=>r.owner===game.side); }
+function xAllyName(){
+  try{
+    if(XW()) return game.side==='A'?SIDES.HA.name:SIDES.HB.name;
+    return game.side==='ROK'?'미국·유엔군':'중공군';
+  }catch(_){ return '동맹군'; }
+}
+function xAllyFlag(){
+  try{
+    if(XW()) return game.side==='A'?SIDES.HA.flag:SIDES.HB.flag;
+    return game.side==='ROK'?'UN':'CN';
+  }catch(_){ return 'UN'; }
+}
+function xScreen(r){
+  const wx=(r.lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0)*MAP.w;
+  const wy=(BBOX.lat1-r.lat)/(BBOX.lat1-BBOX.lat0)*MAP.h;
+  return toScreen(wx,wy);
+}
+function xLonLat(lon,lat){ return toScreen((lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0)*MAP.w,(BBOX.lat1-lat)/(BBOX.lat1-BBOX.lat0)*MAP.h); }
+
+// ── 상태 ────────────────────────────────────────────────────────
+const WX={weather:'clear', tod:0.34, timer:0, atk:1, def:1, move:1, since:0, season:'summer'};
+const STRIKES=[];
+const DROPS=[];
+let strikeMode=null;
+const SUPPORT={ready:-999, cool:22};
+const TAC={air:800, missile:1600};
+
+const WEATHER_INFO={
+  clear:{name:'맑음', icon:'☀️', atk:1, def:1, move:1},
+  rain: {name:'비',   icon:'🌧️', atk:0.94, def:1.0, move:0.92},
+  snow: {name:'눈',   icon:'🌨️', atk:0.92, def:1.02, move:0.86},
+  fog:  {name:'안개', icon:'🌫️', atk:0.96, def:1.08, move:0.94}
+};
+
+function monthOf(day){
+  const d=new Date(DAY0.getTime()+Math.floor(day)*86400000);
+  return d.getMonth()+1;
+}
+function pickWeather(){
+  const m=monthOf(game.day);
+  const winter=(m===12||m===1||m===2);
+  const desert=(typeof SCEN!=='undefined'&&SCEN&&(SCEN.key==='napoleon'?false:false));
+  const pool=winter?['clear','clear','snow','snow','snow','fog','rain']
+                   :['clear','clear','clear','rain','rain','fog','clear'];
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function setWeather(w){
+  WX.weather=WEATHER_INFO[w]?w:'clear';
+  WX.since=game.day;
+  const info=WEATHER_INFO[WX.weather];
+  WX.atk=info.atk; WX.def=info.def; WX.move=info.move;
+  if(typeof syncWxBadge==='function') syncWxBadge();
+}
+function wxTick(dt){
+  // 밤낮: 실제 시간 기준 약 100초에 한 바퀴
+  WX.tod=(WX.tod+dt/100)%1;
+  WX.timer+=dt;
+  if(WX.timer>0.35){
+    WX.timer=0;
+    if(typeof syncWxBadge==='function') syncWxBadge();
+  }
+  if(game.started&&!game.ended){
+    if(game.day-WX.since>=(14+Math.random()*16)){
+      setWeather(pickWeather());
+      if(typeof toast==='function'&&Math.random()<0.9){
+        const i=WEATHER_INFO[WX.weather];
+        toast('날씨 변화 · '+i.icon+' '+i.name, WX.weather==='clear'?'ok':'warn');
+      }
+    }
+  }
+}
+function phaseInfo(){
+  const t=WX.tod;
+  if(t<0.10||t>=0.90) return {key:'night', name:'밤', icon:'🌙', dark:1};
+  if(t<0.20) return {key:'dawn', name:'새벽', icon:'🌅', dark:0.72};
+  if(t<0.62) return {key:'day', name:'낮', icon:'☀️', dark:0};
+  if(t<0.76) return {key:'dusk', name:'노을', icon:'🌇', dark:0.28};
+  return {key:'night', name:'밤', icon:'🌙', dark:0.85};
+}
+
+// ── 구름 그림자 ─────────────────────────────────────────────────
+let CLOUD=null;
+function buildCloudCanvas(){
+  const S=256;
+  const c=document.createElement('canvas'); c.width=S; c.height=S;
+  const g=c.getContext('2d');
+  g.clearRect(0,0,S,S);
+  let seed=7; const rnd=()=>{seed=(seed*48271)%2147483647; return seed/2147483647;};
+  for(let i=0;i<26;i++){
+    const x=rnd()*S, y=rnd()*S, r=18+rnd()*54;
+    // 타일 경계를 넘어도 이어지도록 4번 찍는다
+    for(const [ox,oy] of [[0,0],[S,0],[-S,0],[0,S],[0,-S],[S,S],[-S,-S],[S,-S],[-S,S]]){
+      const gr=g.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,r);
+      gr.addColorStop(0,'rgba(0,0,0,0.55)');
+      gr.addColorStop(0.55,'rgba(0,0,0,0.30)');
+      gr.addColorStop(1,'rgba(0,0,0,0)');
+      g.fillStyle=gr; g.beginPath(); g.arc(x+ox,y+oy,r,0,7); g.fill();
+    }
+  }
+  CLOUD=c;
+}
+function drawCloudsFx(ctx,t){
+  const ph=phaseInfo();
+  if(ph.key==='night') return;
+  if(!CLOUD) buildCloudCanvas();
+  const tile=Math.max(170,MAP.w*0.42);
+  const offx=(t*5.5)%tile, offy=(t*2.4)%tile;
+  ctx.save();
+  ctx.globalAlpha=0.22;
+  ctx.beginPath(); ctx.rect(0,0,MAP.w,MAP.h); ctx.clip();
+  for(let i=-1;i<=Math.ceil(MAP.w/tile);i++){
+    for(let j=-1;j<=Math.ceil(MAP.h/tile);j++){
+      ctx.drawImage(CLOUD,i*tile-offx,j*tile-offy,tile,tile);
+    }
+  }
+  ctx.restore();
+}
+
+// ── 해안 물거품 ─────────────────────────────────────────────────
+function drawShoreFx(ctx,t){
+  if(!coastPath) return;
+  const z=Math.max(0.3,_ez||1);
+  ctx.save();
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  // 밀려오는 거품 두 겹
+  ctx.setLineDash([Math.max(4,9/z),Math.max(6,14/z)]);
+  ctx.lineDashOffset=-t*16/z;
+  ctx.strokeStyle='rgba(198,238,250,0.26)';
+  ctx.lineWidth=Math.max(1.2,2.6/z);
+  ctx.stroke(coastPath);
+  ctx.lineDashOffset=t*11/z;
+  ctx.strokeStyle='rgba(255,255,255,0.22)';
+  ctx.lineWidth=Math.max(0.8,1.5/z);
+  ctx.stroke(coastPath);
+  ctx.setLineDash([]);
+  // 달빛·햇빛 반짝임
+  const ph=phaseInfo();
+  const glit=ph.key==='night'?0.10:0.16;
+  ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<42;i++){
+    const s=Math.sin(t*1.6+i*1.7);
+    if(s<0.2) continue;
+    const p=wavePts[(i*7)%Math.max(1,wavePts.length)];
+    if(!p) continue;
+    const x=p[0]*MAP.w, y=p[1]*MAP.h;
+    const r=(1.4+2.2*s)/z;
+    ctx.fillStyle=`rgba(190,235,255,${(glit*s).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
+  }
+  ctx.restore();
+}
+
+// ── 유닛 이동 + 포격 ────────────────────────────────────────────
+function drawUnitIcon(g,x,y,ang,kind,rgb,scale){
+  // 바닥 그림자 (지형 위에서 또렷하게)
+  g.save();
+  g.fillStyle='rgba(4,8,14,0.45)';
+  g.beginPath(); g.ellipse(x,y+2.4,8*scale,4.2*scale,ang,0,7); g.fill();
+  g.restore();
+  g.save(); g.translate(x,y); g.rotate(ang); g.scale(scale,scale);
+  g.lineJoin='round';
+  if(kind===0){          // 전차
+    g.fillStyle='rgba(10,14,20,0.75)';
+    g.beginPath(); g.roundRect(-7,-4.6,14,9.2,2); g.fill();
+    g.fillStyle=`rgba(${rgb},0.95)`;
+    g.fillRect(-6,-3.4,12,2.2);
+    g.fillStyle='rgba(18,24,32,0.95)';
+    g.fillRect(-5,-1.2,10,3.4);
+    g.fillStyle=`rgba(${rgb},0.9)`;
+    g.beginPath(); g.roundRect(-1.6,-2.6,4.6,3.4,1); g.fill();
+    g.fillStyle='rgba(240,244,250,0.85)';
+    g.fillRect(2.4,-1.4,4.4,0.9);
+  } else if(kind===1){   // 장갑차
+    g.fillStyle='rgba(10,14,20,0.72)';
+    g.beginPath(); g.roundRect(-6.4,-3.6,12.8,7.2,2); g.fill();
+    g.fillStyle=`rgba(${rgb},0.92)`;
+    g.fillRect(-5.4,-2.2,8.6,4.4);
+    g.fillStyle='rgba(245,248,252,0.8)';
+    g.fillRect(-4.6,-1.4,2.6,1.2);
+  } else {               // 전투기
+    g.fillStyle='rgba(8,12,18,0.7)';
+    g.beginPath(); g.moveTo(-8,0); g.lineTo(2,-2.2); g.lineTo(8,0); g.lineTo(2,2.2); g.closePath(); g.fill();
+    g.fillStyle=`rgba(${rgb},0.95)`;
+    g.beginPath(); g.moveTo(-6,0); g.lineTo(1,-1.5); g.lineTo(6.4,0); g.lineTo(1,1.5); g.closePath(); g.fill();
+    g.fillStyle='rgba(235,245,255,0.85)';
+    g.beginPath(); g.moveTo(-1,0); g.lineTo(-5,-4.6); g.lineTo(-3.2,0); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-1,0); g.lineTo(-5,4.6); g.lineTo(-3.2,0); g.closePath(); g.fill();
+  }
+  g.restore();
+}
+function smokePuff(g,x,y,r,alpha,tint){
+  const gr=g.createRadialGradient(x,y,0,x,y,r);
+  gr.addColorStop(0,`rgba(${tint||'90,88,84'},${(0.42*alpha).toFixed(3)})`);
+  gr.addColorStop(0.55,`rgba(${tint||'70,68,66'},${(0.22*alpha).toFixed(3)})`);
+  gr.addColorStop(1,`rgba(60,58,56,0)`);
+  g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,7); g.fill();
+}
+function drawUnitsFx(ctx,t){
+  if(!game.started) return;
+  const z=Math.max(0.3,_ez||1);
+  const S=Math.max(0.95,Math.min(1.85,Math.pow(z,0.35)*1.22));
+  // ① 진격 중인 부대
+  for(const b of game.battles){
+    const from=regions.find(r=>r.id===b.from), to=regions.find(r=>r.id===b.to);
+    if(!from||!to) continue;
+    const a=xScreen(from), c=xScreen(to);
+    const dx=c[0]-a[0], dy=c[1]-a[1];
+    const len=Math.hypot(dx,dy)||1;
+    const ang=Math.atan2(dy,dx);
+    const n=4;
+    for(let i=0;i<n;i++){
+      const ph=((t*0.22+(i/n))%1);
+      const px=a[0]+dx*ph, py=a[1]+dy*ph;
+      if(Math.hypot(px-c[0],py-c[1])<14) continue;
+      drawUnitIcon(ctx,px,py+Math.sin(t*6+i)*1.2,ang,i%3,xRgb(b.fac),S);
+      // 흙먼지
+      if(i===0){ ctx.save(); ctx.globalAlpha=0.25; smokePuff(ctx,px-dx/len*8,py-dy/len*8,9/z,1,'120,110,96'); ctx.restore(); }
+    }
+  }
+  // ② 포격 궤적
+  for(const b of game.battles){
+    const from=regions.find(r=>r.id===b.from), to=regions.find(r=>r.id===b.to);
+    if(!from||!to) continue;
+    const a=xScreen(from), c=xScreen(to);
+    const cycle=1.5;
+    const ph=(t*1.0+ (b.id.charCodeAt(1)%7)*0.21)%cycle/cycle;   // 0..1
+    const arcH=Math.min(90,Math.hypot(c[0]-a[0],c[1]-a[1])*0.42);
+    const px=a[0]+(c[0]-a[0])*ph;
+    const py=a[1]+(c[1]-a[1])*ph-Math.sin(Math.PI*ph)*arcH;
+    // 궤적 잔상
+    ctx.save();
+    ctx.strokeStyle=`rgba(${xRgb(b.fac)},0.34)`;
+    ctx.lineWidth=1.9/z;
+    ctx.setLineDash([3/z,5/z]);
+    ctx.beginPath(); ctx.moveTo(a[0],a[1]);
+    ctx.quadraticCurveTo((a[0]+c[0])/2,(a[1]+c[1])/2-arcH*1.25,c[0],c[1]);
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+    // 포탄
+    ctx.save();
+    ctx.fillStyle='rgba(255,236,180,0.98)';
+    ctx.beginPath(); ctx.arc(px,py,2.6,0,7); ctx.fill();
+    ctx.fillStyle='rgba(255,190,90,0.35)';
+    ctx.beginPath(); ctx.arc(px,py,7,0,7); ctx.fill();
+    ctx.restore();
+    // 발사 섬광 (출발점)
+    if(ph<0.10){
+      const k=1-ph/0.10;
+      ctx.save();
+      const gr=ctx.createRadialGradient(a[0],a[1],0,a[0],a[1],18*(1-k*0.4));
+      gr.addColorStop(0,`rgba(255,240,200,${(0.85*k).toFixed(3)})`);
+      gr.addColorStop(1,'rgba(255,150,60,0)');
+      ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(a[0],a[1],18*(1-k*0.4),0,7); ctx.fill();
+      ctx.restore();
+    }
+    // 착탄 섬광 + 연기 (주기)
+    if(ph>0.90){
+      const k=(ph-0.90)/0.10;
+      ctx.save();
+      const gr=ctx.createRadialGradient(c[0],c[1],0,c[0],c[1],26*S*(1-k*0.3));
+      gr.addColorStop(0,`rgba(255,240,190,${(0.85*(1-k)).toFixed(3)})`);
+      gr.addColorStop(0.4,`rgba(255,150,60,${(0.5*(1-k)).toFixed(3)})`);
+      gr.addColorStop(1,'rgba(255,90,40,0)');
+      ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(c[0],c[1],26*S*(1-k*0.3),0,7); ctx.fill();
+      ctx.restore();
+      for(let i=0;i<3;i++) smokePuff(ctx,c[0]+Math.cos(i*2.1)*8*S,c[1]-8*S-k*22*S-k*i*6,(9+i*4)*S,1-k);
+    }
+  }
+  // ③ 폭격기 편대(공습) / 미사일 / 낙하산
+  drawStrikes(ctx,t);
+}
+
+// ── 공습·미사일 ─────────────────────────────────────────────────
+function canStrike(kind){
+  if(game.ended) return {ok:false,msg:'전쟁이 끝났습니다'};
+  if(!game.started) return {ok:false,msg:'먼저 전쟁을 시작하세요'};
+  const cost=TAC[kind];
+  if(game.coins<cost) return {ok:false,msg:`코인이 부족합니다 · ${cost.toLocaleString()}코인 필요`};
+  return {ok:true,cost};
+}
+function startStrike(kind){
+  const c=canStrike(kind);
+  if(!c.ok){ if(typeof toast==='function') toast(c.msg,'warn'); return false; }
+  strikeMode=kind;
+  if(typeof toast==='function') toast(kind==='air'?'공습 목표를 적 거점에서 고르세요':'미사일 목표를 적 거점에서 고르세요','warn');
+  if(typeof syncTacUI==='function') syncTacUI();
+  return true;
+}
+function cancelStrike(){
+  strikeMode=null;
+  if(typeof syncTacUI==='function') syncTacUI();
+}
+function execStrike(kind,target){
+  const r=regions.find(x=>x.id===target);
+  if(!r) return {ok:false,msg:''};
+  if(r.owner===game.side) return {ok:false,msg:'아군 거점은 타격할 수 없습니다'};
+  const c=canStrike(kind);
+  if(!c.ok){ if(typeof toast==='function') toast(c.msg,'warn'); return {ok:false,msg:c.msg}; }
+  game.coins-=c.cost;
+  strikeMode=null;
+  const before=r.troops;
+  const ratio=kind==='air'?0.35:0.65;
+  r.troops=Math.max(0,Math.round(r.troops*(1-ratio)));
+  if(kind==='missile'){
+    r.fortDown=game.day+12;
+    r.max=Math.max(800,Math.round(r.max*0.9));
+  } else {
+    r.fortDown=Math.max(r.fortDown||0,game.day+5);
+  }
+  const killed=Math.round(before-r.troops);
+  const to=xScreen(r);
+  const mine=regions.filter(x=>x.owner===game.side);
+  const src=mine.length?mine.slice().sort((a,b)=>{
+    const da=(a.lon-r.lon)**2+(a.lat-r.lat)**2, db=(b.lon-r.lon)**2+(b.lat-r.lat)**2;
+    return da-db;
+  })[0]:null;
+  const from=src?xScreen(src):[MAP.w*0.5,12];
+  STRIKES.push({kind,from,to:to,tx:r.idx,t:0,dur:kind==='air'?2.6:3.4,hit:false,rgb:xRgb(game.side)});
+  addLog(kind==='air'
+    ? `${xShort(game.side)} 공습 — ${r.name}에 폭격, ${killed.toLocaleString()}명 타격`
+    : `${xShort(game.side)} 전략 미사일 — ${r.name} 직격, ${killed.toLocaleString()}명 타격·요새 무력화`,'mine');
+  if(typeof toast==='function') toast((kind==='air'?'공습':'미사일')+' 성공 · −'+c.cost.toLocaleString()+'코인','ok');
+  if(typeof sfx==='function') sfx(kind==='air'?'jet':'missile');
+  if(typeof syncTacUI==='function') syncTacUI();
+  if(r.troops<=0 && typeof absorbRegion==='function'){
+    // 병력이 0이 되면 아군이 자동으로 접수
+    const keep=Math.max(120,Math.round(before*0.06));
+    const from2=src||null;
+    captureRegion(r,game.side,keep,from2?from2.id:null,{troops:keep,fast:true});
+  }
+  return {ok:true,cost:c.cost};
+}
+function drawStrikes(ctx,t){
+  const z=Math.max(0.3,_ez||1);
+  for(let i=STRIKES.length-1;i>=0;i--){
+    const s=STRIKES[i];
+    s.t+=1/60;
+    const p=Math.min(1,s.t/s.dur);
+    if(s.t>s.dur+0.05){ STRIKES.splice(i,1); continue; }
+    if(s.kind==='air'){
+      const ap=Math.min(1,p/0.72);
+      const ease=ap*ap*(3-2*ap);
+      const ax=s.from[0]+(s.to[0]-s.from[0])*ease;
+      const ay=s.from[1]+(s.to[1]-s.from[1])*ease-60*Math.sin(Math.PI*ap);
+      const ang=Math.atan2(s.to[1]-s.from[1],s.to[0]-s.from[0]);
+      for(let k=-1;k<=1;k++){
+        const ox=-Math.sin(ang)*k*16, oy=Math.cos(ang)*k*16;
+        drawUnitIcon(ctx,ax+ox,ay+oy,ang,2,s.rgb,1.25);
+        // 애프터버너
+        ctx.save(); ctx.globalCompositeOperation='lighter';
+        ctx.fillStyle='rgba(255,190,120,0.35)';
+        ctx.beginPath(); ctx.arc(ax+ox-Math.cos(ang)*10,ay+oy-Math.sin(ang)*10,2.4,0,7); ctx.fill();
+        ctx.restore();
+      }
+      // 폭탄 투하
+      if(p>0.62&&p<0.95){
+        const bp=(p-0.62)/0.33;
+        const bx=s.to[0]+Math.sin(bp*7)*6, by=s.to[1]-70*(1-bp);
+        ctx.save();
+        ctx.fillStyle='rgba(255,240,200,0.95)';
+        ctx.beginPath(); ctx.ellipse(bx,by,1.8,4.2,0,0,7); ctx.fill();
+        ctx.restore();
+      }
+      if(p>0.78&&!s.hit){ s.hit=true; if(typeof sfx==='function') sfx('boom'); }
+      if(p>0.78){
+        const k=Math.min(1,(p-0.78)/0.22);
+        const R=(16+58*k)*Math.max(1,Math.min(1.5,z*0.6));
+        ctx.save();
+        const gr=ctx.createRadialGradient(s.to[0],s.to[1],0,s.to[0],s.to[1],R);
+        gr.addColorStop(0,`rgba(255,250,220,${(0.95*(1-k)).toFixed(3)})`);
+        gr.addColorStop(0.35,`rgba(255,170,70,${(0.8*(1-k)).toFixed(3)})`);
+        gr.addColorStop(0.7,`rgba(220,80,40,${(0.45*(1-k)).toFixed(3)})`);
+        gr.addColorStop(1,'rgba(120,40,20,0)');
+        ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(s.to[0],s.to[1],R,0,7); ctx.fill();
+        ctx.strokeStyle=`rgba(255,235,200,${(0.6*(1-k)).toFixed(3)})`;
+        ctx.lineWidth=2.4*(1-k)+0.4;
+        ctx.beginPath(); ctx.arc(s.to[0],s.to[1],R*1.15,0,7); ctx.stroke();
+        ctx.restore();
+        for(let q=0;q<4;q++) smokePuff(ctx,s.to[0]+Math.cos(q*1.7)*10+k*22,s.to[1]-10-k*34-q*4,(12+q*5)*(1+k),1-k);
+      }
+    } else if(s.kind==='missile'){
+      // 미사일: 포물선 + 마하 잔상 + 버섯구름
+      const mp=Math.min(1,p/0.62);
+      const ease=mp*mp*(3-2*mp);
+      const mx=s.from[0]+(s.to[0]-s.from[0])*ease;
+      const my=s.from[1]+(s.to[1]-s.from[1])*ease-Math.sin(Math.PI*ease)*150;
+      if(p<=0.62){
+        ctx.save();
+        ctx.strokeStyle='rgba(255,255,255,0.22)'; ctx.lineWidth=2/z;
+        ctx.beginPath(); ctx.moveTo(s.from[0],s.from[1]);
+        ctx.quadraticCurveTo((s.from[0]+s.to[0])/2,(s.from[1]+s.to[1])/2-190,s.to[0],s.to[1]);
+        ctx.stroke();
+        ctx.fillStyle='rgba(255,240,200,0.98)';
+        ctx.beginPath(); ctx.arc(mx,my,2.6,0,7); ctx.fill();
+        ctx.globalCompositeOperation='lighter';
+        for(let k=1;k<7;k++){
+          const tp=Math.max(0,mp-k*0.03);
+          const e2=tp*tp*(3-2*tp);
+          const px=s.from[0]+(s.to[0]-s.from[0])*e2;
+          const py=s.from[1]+(s.to[1]-s.from[1])*e2-Math.sin(Math.PI*e2)*150;
+          ctx.fillStyle=`rgba(255,180,120,${(0.22-k*0.03).toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(px,py,2.4-k*0.25,0,7); ctx.fill();
+        }
+        ctx.restore();
+      }
+      if(p>0.58&&!s.hit){ s.hit=true; if(typeof sfx==='function') sfx('missileBoom'); }
+      if(p>0.58){
+        const k=Math.min(1,(p-0.58)/0.42);
+        const R=(20+96*k)*Math.max(1,Math.min(1.7,z*0.65));
+        ctx.save();
+        // 충격파 링
+        ctx.strokeStyle=`rgba(255,245,220,${(0.75*(1-k)).toFixed(3)})`;
+        ctx.lineWidth=3.4*(1-k)+0.6;
+        ctx.beginPath(); ctx.arc(s.to[0],s.to[1],R*1.5,0,7); ctx.stroke();
+        const gr=ctx.createRadialGradient(s.to[0],s.to[1],0,s.to[0],s.to[1],R);
+        gr.addColorStop(0,`rgba(255,255,240,${(0.98*(1-k*0.9)).toFixed(3)})`);
+        gr.addColorStop(0.28,`rgba(255,210,120,${(0.9*(1-k)).toFixed(3)})`);
+        gr.addColorStop(0.62,`rgba(235,110,50,${(0.6*(1-k)).toFixed(3)})`);
+        gr.addColorStop(1,'rgba(90,40,25,0)');
+        ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(s.to[0],s.to[1],R,0,7); ctx.fill();
+        // 버섯구름 기둥
+        ctx.fillStyle=`rgba(120,112,104,${(0.30*(1-k*0.5)).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.ellipse(s.to[0],s.to[1]-30-k*60,18+k*16,26+k*34,0,0,7);
+        ctx.fill();
+        ctx.fillStyle=`rgba(160,150,138,${(0.22*(1-k*0.5)).toFixed(3)})`;
+        ctx.beginPath(); ctx.ellipse(s.to[0],s.to[1]-64-k*96,34+k*30,14+k*12,0,0,7); ctx.fill();
+        ctx.restore();
+        for(let q=0;q<6;q++) smokePuff(ctx,s.to[0]+Math.cos(q*1.1)*(14+k*40),s.to[1]-16-k*56-q*7,(16+q*7)*(1+k),1-k);
+      }
+    } else if(s.kind==='spy'){
+      // 스파이: 은밀 침투 + 탈취
+      const p2=Math.min(1,p/0.85);
+      const e=p2*p2*(3-2*p2);
+      const x=s.from[0]+(s.to[0]-s.from[0])*e;
+      const y=s.from[1]+(s.to[1]-s.from[1])*e - Math.sin(Math.PI*e)*26;
+      ctx.save();
+      ctx.globalAlpha=Math.max(0,0.35+0.55*Math.sin(t*9));
+      ctx.strokeStyle=`rgba(${s.rgb},0.55)`; ctx.lineWidth=1.4; ctx.setLineDash([3,4]);
+      ctx.beginPath(); ctx.moveTo(s.from[0],s.from[1]); ctx.lineTo(x,y); ctx.stroke();
+      ctx.setLineDash([]); ctx.restore();
+      ctx.save(); ctx.translate(x,y); ctx.rotate(t*1.4);
+      ctx.fillStyle='rgba(24,28,36,0.95)';
+      ctx.beginPath(); ctx.moveTo(0,-5); ctx.lineTo(4.4,0); ctx.lineTo(0,5); ctx.lineTo(-4.4,0); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle=`rgba(${s.rgb},0.92)`; ctx.lineWidth=1.1; ctx.stroke();
+      ctx.restore();
+      if(p>0.80){
+        const k=Math.min(1,(p-0.80)/0.20);
+        ctx.save();
+        ctx.globalAlpha=1-k;
+        ctx.fillStyle='#ffd76b';
+        ctx.font='800 12px "Noto Sans KR",system-ui,sans-serif'; ctx.textAlign='center';
+        ctx.fillText('+₩',s.to[0],s.to[1]-18-k*16);
+        ctx.strokeStyle='rgba(255,220,120,0.8)'; ctx.lineWidth=1.4;
+        ctx.beginPath(); ctx.arc(s.to[0],s.to[1],10+k*22,0,7); ctx.stroke();
+        ctx.restore();
+      }
+    } else if(s.kind==='naval'){
+      // 해상 상륙: 함정 편대가 바다를 가로질러 항해
+      const m=s.mid||[(s.from[0]+s.to[0])/2,(s.from[1]+s.to[1])/2];
+      const q2=(t2)=>[ (1-t2)*(1-t2)*s.from[0]+2*(1-t2)*t2*m[0]+t2*t2*s.to[0],
+                       (1-t2)*(1-t2)*s.from[1]+2*(1-t2)*t2*m[1]+t2*t2*s.to[1] ];
+      const p3=Math.min(1,p/0.78);
+      ctx.save();
+      ctx.strokeStyle=`rgba(${s.rgb},0.28)`; ctx.lineWidth=1.4; ctx.setLineDash([5,6]);
+      ctx.beginPath();
+      for(let q=0;q<=20;q++){ const pt=q2(q/20); q?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]); }
+      ctx.stroke(); ctx.setLineDash([]);
+      for(let i=0;i<3;i++){
+        const pp=Math.max(0,Math.min(1,p3-i*0.07));
+        const cur=q2(pp), nxt=q2(Math.min(1,pp+0.02));
+        const ang=Math.atan2(nxt[1]-cur[1],nxt[0]-cur[0]);
+        const off=(i-1)*7;
+        const x=cur[0]-Math.sin(ang)*off, y=cur[1]+Math.cos(ang)*off;
+        drawUnitIcon(ctx,x,y,ang,1,s.rgb,0.95);
+        // 항적 물보라
+        ctx.strokeStyle='rgba(210,240,255,0.45)'; ctx.lineWidth=1.2;
+        ctx.beginPath(); ctx.moveTo(x-Math.cos(ang)*7,y-Math.sin(ang)*7); ctx.lineTo(x-Math.cos(ang)*16,y-Math.sin(ang)*16); ctx.stroke();
+        if(i===0){
+          ctx.fillStyle='rgba(235,248,255,0.55)';
+          ctx.beginPath(); ctx.arc(x,y,1.8,0,7); ctx.fill();
+        }
+      }
+      if(p3>=0.99){
+        const k=Math.min(1,(p-0.78)/0.22);
+        ctx.strokeStyle=`rgba(255,255,255,${(0.7*(1-k)).toFixed(3)})`;
+        ctx.lineWidth=2.2*(1-k)+0.5;
+        ctx.beginPath(); ctx.arc(s.to[0],s.to[1],10+k*40,0,7); ctx.stroke();
+        ctx.fillStyle=`rgba(${s.rgb},${(0.35*(1-k)).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(s.to[0],s.to[1],14+k*26,0,7); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+}
+
+// ── 동맹국 긴급 지원 ────────────────────────────────────────────
+function supportReadyIn(){ return Math.max(0,Math.ceil(SUPPORT.cool-(game.day-SUPPORT.ready))); }
+function requestSupport(){
+  if(!game.started||game.ended) return {ok:false,msg:'전쟁 중에만 요청할 수 있습니다'};
+  const wait=supportReadyIn();
+  if(wait>0){ if(typeof toast==='function') toast(`동맹국 지원까지 ${wait}일 남았습니다`,'warn'); return {ok:false,msg:'cooldown'}; }
+  const mine=xMine();
+  if(!mine.length) return {ok:false,msg:'거점이 없습니다'};
+  SUPPORT.ready=game.day;
+  const troops=3000+Math.round(game.day*3);
+  const coins=350+Math.round(game.day*1.2);
+  const per=Math.round(troops/mine.length);
+  mine.forEach(r=>{ r.troops=Math.min(r.max,r.troops+per); });
+  game.coins+=coins;
+  // 낙하산 강하 연출
+  const tgt=mine.slice().sort((a,b)=>b.troops-a.troops)[0];
+  const p=xScreen(tgt);
+  for(let i=0;i<7;i++){
+    DROPS.push({x:p[0]+(Math.random()-0.5)*70,y:-20-Math.random()*60,vy:38+Math.random()*16,
+      sway:Math.random()*6.28,land:p[1],rgb:xRgb(game.side),t:0});
+  }
+  addLog(`${xAllyName()} 긴급 지원 — 병력 ${troops.toLocaleString()}명·물자 ${coins.toLocaleString()}코인 도착`,'ok');
+  if(typeof toast==='function') toast(`${xAllyName()} 지원 도착 · +${coins.toLocaleString()}코인`,'ok');
+  if(typeof sfx==='function') sfx('support');
+  if(typeof syncTacUI==='function') syncTacUI();
+  return {ok:true};
+}
+function drawDrops(ctx,t){
+  for(let i=DROPS.length-1;i>=0;i--){
+    const d=DROPS[i];
+    d.t+=1/60; d.y+=d.vy*0.55;
+    const x=d.x+Math.sin(t*1.6+d.sway)*10;
+    // 낙하산
+    ctx.save();
+    ctx.strokeStyle=`rgba(238,244,252,${Math.max(0,1-(d.y-d.land)/800)})`;
+    ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x-7,d.y-12); ctx.lineTo(x,d.y-1); ctx.lineTo(x+7,d.y-12); ctx.stroke();
+    ctx.fillStyle='rgba(240,246,255,0.85)';
+    ctx.beginPath(); ctx.arc(x,d.y-14,8,Math.PI,0); ctx.fill();
+    ctx.fillStyle=`rgba(${d.rgb},0.95)`;
+    ctx.fillRect(x-3,d.y-2,6,7);
+    ctx.restore();
+    if(d.y>d.land){ DROPS.splice(i,1); }
+  }
+}
+
+// ── 날씨·밤낮 오버레이 ──────────────────────────────────────────
+let PREC=null;
+function buildPrecip(){
+  const N=230;
+  PREC=[];
+  for(let i=0;i<N;i++) PREC.push([Math.random(),Math.random(),0.6+Math.random()*0.8,Math.random()*6.28]);
+}
+function drawWeatherFx(ctx,t){
+  if(!game.started) return;
+  const W=MAP.w,H=MAP.h;
+  const ph=phaseInfo();
+  // 밤·노을 색조
+  if(ph.dark>0.01){
+    ctx.save();
+    if(ph.key==='dusk'){
+      const g=ctx.createLinearGradient(0,0,0,H);
+      g.addColorStop(0,'rgba(255,120,50,0.16)');
+      g.addColorStop(0.6,'rgba(180,70,90,0.12)');
+      g.addColorStop(1,'rgba(40,30,70,0.24)');
+      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    } else {
+      ctx.fillStyle=`rgba(6,12,34,${(0.46*ph.dark).toFixed(3)})`;
+      ctx.fillRect(0,0,W,H);
+      // 도시 불빛
+      ctx.globalCompositeOperation='lighter';
+      for(const r of regions){
+        const n=Math.max(1,Math.round(r.troops/1400));
+        for(let i=0;i<n;i++){
+          const a=(i*2.1+r.idx);
+          const x=r.sx+Math.cos(a)*5.5*(i%3+1), y=r.sy+Math.sin(a*1.7)*4*(i%3+1);
+          const fl=0.55+0.45*Math.sin(t*3+i*1.9);
+          ctx.fillStyle=`rgba(${xRgb(r.owner)},${(0.55*fl*ph.dark).toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(x,y,1.5,0,7); ctx.fill();
+        }
+        const gr=ctx.createRadialGradient(r.sx,r.sy,0,r.sx,r.sy,18);
+        gr.addColorStop(0,`rgba(${xRgb(r.owner)},${(0.16*ph.dark).toFixed(3)})`);
+        gr.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(r.sx,r.sy,18,0,7); ctx.fill();
+      }
+      ctx.globalCompositeOperation='source-over';
+    }
+    ctx.restore();
+  }
+  // 강수·안개
+  if(!PREC) buildPrecip();
+  if(WX.weather==='rain'){
+    ctx.save();
+    ctx.strokeStyle='rgba(175,210,238,0.46)'; ctx.lineWidth=1.15;
+    ctx.beginPath();
+    for(const p of PREC){
+      const yy=((p[1]+t*p[2]*0.62)%1);
+      const x=p[0]*W+Math.sin(t*0.6+p[3])*9, y=yy*H;
+      ctx.moveTo(x,y); ctx.lineTo(x-4.5,y+17);
+    }
+    ctx.stroke();
+    ctx.fillStyle='rgba(18,38,68,0.16)'; ctx.fillRect(0,0,W,H);
+    ctx.restore();
+  } else if(WX.weather==='snow'){
+    ctx.save();
+    for(const p of PREC){
+      const yy=((p[1]+t*p[2]*0.11)%1);
+      const x=p[0]*W+Math.sin(t*0.9+p[3])*14, y=yy*H;
+      const r=1.3+(p[2]-0.6)*2.4;
+      ctx.fillStyle='rgba(244,250,255,0.88)';
+      ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
+    }
+    ctx.fillStyle='rgba(205,224,248,0.10)'; ctx.fillRect(0,0,W,H);
+    ctx.restore();
+  } else if(WX.weather==='fog'){
+    ctx.save();
+    const g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'rgba(210,222,232,0.30)');
+    g.addColorStop(0.45,'rgba(200,214,226,0.10)');
+    g.addColorStop(1,'rgba(210,222,232,0.24)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    for(let i=0;i<4;i++){
+      const y=(H*0.2)+(i*H*0.2)+Math.sin(t*0.2+i)*14;
+      const rg=ctx.createRadialGradient(W*0.5+Math.sin(t*0.13+i)*W*0.2,y,0,W*0.5,y,H*0.5);
+      rg.addColorStop(0,'rgba(226,236,244,0.12)');
+      rg.addColorStop(1,'rgba(226,236,244,0)');
+      ctx.fillStyle=rg; ctx.fillRect(0,y-H*0.3,W,H*0.6);
+    }
+    ctx.restore();
+  }
+  // 비네트
+  const vg=ctx.createRadialGradient(W*0.5,H*0.5,Math.min(W,H)*0.34,W*0.5,H*0.5,Math.max(W,H)*0.7);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.16)');
+  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+  drawDrops(ctx,t);
+}
+
+// ── 공격 목표 클릭 처리 (공습/미사일) ───────────────────────────
+function strikeClick(id){
+  if(!strikeMode) return false;
+  const res=execStrike(strikeMode,id);
+  if(!res.ok&&res.msg&&typeof toast==='function') toast(res.msg,'warn');
+  return true;
+}
+
+// ── 커스텀 모드 ─────────────────────────────────────────────────
+const CUSTOM={coins:1000, daySec:10, ally:1.0, foe:1.0, owners:null, active:false};
+function customReset(){
+  CUSTOM.coins=1000; CUSTOM.daySec=10; CUSTOM.ally=1; CUSTOM.foe=1; CUSTOM.owners=null; CUSTOM.active=false;
+}
+function applyCustom(){
+  if(CUSTOM.owners){
+    for(const r of regions){
+      const o=CUSTOM.owners[r.id];
+      if(!o||o===r.owner) continue;
+      r.owner=o;
+      r.max=XW()?(SIDES[o]?SIDES[o].max:9000)
+                :(typeof maxOf==='function'?maxOf(o):(o===game.side?11000:8500));
+      r.troops=Math.round((typeof CITIES!=='undefined'&&CITIES&&CITIES[r.idx]?CITIES[r.idx].start:1500));
+      const idx=typeof facIdx==='function'?facIdx(o):(o==='ROK'?1:2);
+      for(const i of r.cells) disp[i]=idx;
+    }
+    frontDirty=true;
+    if(typeof computeFront==='function') computeFront();
+  }
+  const mine=regions.filter(r=>r.owner===game.side);
+  const foes=regions.filter(r=>r.owner!==game.side);
+  if(CUSTOM.ally!==1) mine.forEach(r=>{ r.troops=Math.round(r.troops*CUSTOM.ally); });
+  if(CUSTOM.foe!==1) foes.forEach(r=>{ r.troops=Math.round(r.troops*CUSTOM.foe); });
+}
+
+// ════════════ 스파이 · 해상 상륙 · 전력 그래프 ════════════
+const SPY={cost:450, ready:-999, cool:6};
+const NAVAL={cost:700, ready:-999, cool:8};
+const CHART={data:[], last:0};
+
+function coastalMap(){
+  if(COASTAL) return COASTAL;
+  COASTAL={};
+  for(const r of regions){
+    let c=false;
+    for(const i of r.cells){
+      const x=i%GW, y=Math.floor(i/GW);
+      if(x>0&&!landMask[i-1]){c=true;break;}
+      if(x<GW-1&&!landMask[i+1]){c=true;break;}
+      if(y>0&&!landMask[i-GW]){c=true;break;}
+      if(y<GH-1&&!landMask[i+GW]){c=true;break;}
+    }
+    COASTAL[r.id]=c;
+  }
+  return COASTAL;
+}
+let COASTAL=null;
+
+function spyReady(){ return Math.max(0,Math.ceil(SPY.cool-(game.day-SPY.ready))); }
+function navalReady(){ return Math.max(0,Math.ceil(NAVAL.cool-(game.day-NAVAL.ready))); }
+
+function execSpy(target){
+  const r=regions.find(x=>x.id===target);
+  if(!r||r.owner===game.side) return {ok:false,msg:'적 거점을 골라야 합니다'};
+  if(!game.started||game.ended) return {ok:false,msg:'전쟁 중에만 가능합니다'};
+  const wait=spyReady();
+  if(wait>0) return {ok:false,msg:`스파이 재정비까지 ${wait}일`};
+  if(game.coins<SPY.cost) return {ok:false,msg:`코인이 부족합니다 · ${SPY.cost}코인`};
+  game.coins-=SPY.cost;
+  SPY.ready=game.day;
+  const cut=Math.round(r.troops*0.18);
+  r.troops=Math.max(0,r.troops-cut);
+  const loot=250+Math.floor(Math.random()*151);
+  game.coins+=loot;
+  r.fortDown=Math.max(r.fortDown||0,game.day+8);
+  const to=xScreen(r);
+  const mine=regions.filter(x=>x.owner===game.side);
+  const src=mine.length?mine.slice().sort((a,b)=>((a.lon-r.lon)**2+(a.lat-r.lat)**2)-((b.lon-r.lon)**2+(b.lat-r.lat)**2))[0]:null;
+  STRIKES.push({kind:'spy',from:src?xScreen(src):[MAP.w*0.5,MAP.h*0.5],to,tx:r.idx,t:0,dur:2.4,hit:false,rgb:xRgb(game.side)});
+  addLog(`스파이 침투 — ${r.name} 병력 ${cut.toLocaleString()}명 감소·${loot}코인 탈취`, 'mine');
+  if(typeof toast==='function') toast(`스파이 성공 · −${cut.toLocaleString()}명 · +${loot}코인`,'ok');
+  if(typeof sfx==='function') sfx('spy');
+  if(typeof syncTacUI==='function') syncTacUI();
+  return {ok:true};
+}
+
+function seaSide(a,b){
+  // 두 점 사이 선분의 수직 방향 중 바다 쪽을 고른다
+  const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+  const dx=b[0]-a[0], dy=b[1]-a[1];
+  const L=Math.hypot(dx,dy)||1;
+  const px=-dy/L, py=dx/L;
+  const off=Math.max(30,L*0.22);
+  const cands=[[mx+px*off,my+py*off],[mx-px*off,my-py*off]];
+  for(const c of cands){
+    const gx2=Math.floor(c[0]/MAP.w*GW), gy2=Math.floor(c[1]/MAP.h*GH);
+    if(gx2>=0&&gy2>=0&&gx2<GW&&gy2<GH&&!landMask[gy2*GW+gx2]) return c;
+  }
+  return cands[0];
+}
+function execNaval(target){
+  const r=regions.find(x=>x.id===target);
+  if(!r||r.owner===game.side) return {ok:false,msg:'적 거점을 골라야 합니다'};
+  if(!game.started||game.ended) return {ok:false,msg:'전쟁 중에만 가능합니다'};
+  const cm=coastalMap();
+  if(!cm[r.id]) return {ok:false,msg:'바다와 맞닿은 거점만 상륙할 수 있습니다'};
+  const wait=navalReady();
+  if(wait>0) return {ok:false,msg:`상륙함대 재정비까지 ${wait}일`};
+  if(game.coins<NAVAL.cost) return {ok:false,msg:`코인이 부족합니다 · ${NAVAL.cost}코인`};
+  const srcs=regions.filter(x=>x.owner===game.side&&cm[x.id]&&x.troops>400);
+  if(!srcs.length) return {ok:false,msg:'출항할 아군 해안 거점이 없습니다'};
+  const src=srcs.sort((a,b)=>((a.lon-r.lon)**2+(a.lat-r.lat)**2)-((b.lon-r.lon)**2+(b.lat-r.lat)**2))[0];
+  game.coins-=NAVAL.cost;
+  NAVAL.ready=game.day;
+  const cut=Math.round(r.troops*0.25);
+  r.troops=Math.max(0,r.troops-cut);
+  const force=Math.max(600,Math.round(src.troops*0.35));
+  src.troops=Math.max(0,src.troops-force);
+  const a=xScreen(src), b=xScreen(r);
+  STRIKES.push({kind:'naval',from:a,to:b,mid:seaSide(a,b),tx:r.idx,t:0,dur:3.6,hit:false,rgb:xRgb(game.side)});
+  if(r.troops>0){
+    game.battles.push({id:'nv'+Math.random().toString(36).slice(2,7),from:src.id,to:r.id,troops:force,
+      pool:force,startAmt:force,defStart:r.troops,t:0,byPlayer:true,jit:1.02,amphib:true});
+  } else {
+    const keep=Math.max(150,Math.round(force*0.7));
+    captureRegion(r,game.side,keep,src.id,{troops:keep,fast:true});
+  }
+  addLog(`해상 상륙작전 — ${src.name}에서 ${r.name}으로 상륙함대 출격 (${force.toLocaleString()}명)`, 'mine');
+  if(typeof toast==='function') toast(`해상 상륙 · ${r.name} 강습 개시`,'ok');
+  if(typeof sfx==='function') sfx('naval');
+  if(typeof syncTacUI==='function') syncTacUI();
+  return {ok:true};
+}
+
+function chartSample(){
+  if(!game.started) return;
+  if(game.day-CHART.last<1.5) return;
+  CHART.last=game.day;
+  const mine=regions.filter(r=>r.owner===game.side);
+  const foe=regions.filter(r=>r.owner!==game.side);
+  CHART.data.push({d:game.day,
+    a:mine.reduce((s,r)=>s+r.troops,0), b:foe.reduce((s,r)=>s+r.troops,0),
+    al:mine.length, bl:foe.length});
+  if(CHART.data.length>120) CHART.data.shift();
+}
+function drawChart(){
+  const cv=document.getElementById('chart');
+  if(!cv) return;
+  if(!CHART.data.length){
+    const dpr0=Math.min(2,window.devicePixelRatio||1);
+    const w0=cv.clientWidth||240,h0=cv.clientHeight||72;
+    if(cv.width!==Math.round(w0*dpr0)){ cv.width=Math.round(w0*dpr0); cv.height=Math.round(h0*dpr0); }
+    const g0=cv.getContext('2d'); g0.setTransform(dpr0,0,0,dpr0,0,0);
+    g0.clearRect(0,0,w0,h0);
+    g0.fillStyle='rgba(122,166,210,0.35)'; g0.font='600 9.5px system-ui,sans-serif'; g0.textAlign='center';
+    g0.fillText('전투가 시작되면 표시됩니다',w0/2,h0/2+3);
+    return;
+  }
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const w=cv.clientWidth||240, h=cv.clientHeight||72;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){ cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); }
+  const g=cv.getContext('2d');
+  g.setTransform(dpr,0,0,dpr,0,0);
+  g.clearRect(0,0,w,h);
+  const D=CHART.data;
+  const maxT=Math.max(1,...D.map(p=>Math.max(p.a,p.b)));
+  const n=D.length;
+  const X=i=>n<=1?w*0.05:(i/(n-1))*(w-6)+3;
+  const Y=v=>h-6-(v/maxT)*(h-12);
+  // 격자
+  g.strokeStyle='rgba(122,166,210,0.14)'; g.lineWidth=1;
+  for(let i=1;i<3;i++){ g.beginPath(); g.moveTo(0,h*i/3); g.lineTo(w,h*i/3); g.stroke(); }
+  const line=(key,col,fill)=>{
+    g.beginPath();
+    D.forEach((p,i)=>{ const x=X(i), y=Y(p[key]); i?g.lineTo(x,y):g.moveTo(x,y); });
+    g.strokeStyle=col; g.lineWidth=1.6; g.lineJoin='round'; g.stroke();
+    if(fill){
+      g.lineTo(X(n-1),h-2); g.lineTo(X(0),h-2); g.closePath();
+      g.fillStyle=fill; g.fill();
+    }
+  };
+  line('b','rgba(255,120,110,0.95)','rgba(255,90,80,0.10)');
+  line('a','rgba(110,175,255,0.98)','rgba(79,157,255,0.14)');
+  // 영토 수 (얇은 점선)
+  const maxL=Math.max(1,...D.map(p=>Math.max(p.al,p.bl)));
+  const YL=v=>h-6-(v/maxL)*(h-12);
+  const lineL=(key,col)=>{
+    g.beginPath(); D.forEach((p,i)=>{ const x=X(i), y=YL(p[key]); i?g.lineTo(x,y):g.moveTo(x,y); });
+    g.strokeStyle=col; g.lineWidth=1; g.setLineDash([3,3]); g.stroke(); g.setLineDash([]);
+  };
+  lineL('bl','rgba(255,120,110,0.55)');
+  lineL('al','rgba(110,175,255,0.6)');
+  // 현재 값
+  g.font='700 9px system-ui,sans-serif'; g.textAlign='right';
+  g.fillStyle='rgba(110,175,255,0.95)';
+  g.fillText(Math.round(D[n-1].a/1000)+'k',w-2,Y(D[n-1].a)-3);
+}
+
+// ═══════ audio.js ═══════
+// ════════════════════════════════════════════════════════════════
+//  전쟁 사운드 — Web Audio API 로 직접 합성 (외부 음원 없음)
+// ════════════════════════════════════════════════════════════════
+let AC=null, MASTER=null, BGM=null, SOUND_ON=true, BGM_ON=false;
+
+function audioInit(){
+  if(AC) return AC;
+  try{
+    AC=new (window.AudioContext||window.webkitAudioContext)();
+    MASTER=AC.createGain();
+    MASTER.gain.value=SOUND_ON?0.55:0;
+    MASTER.connect(AC.destination);
+  }catch(_){ AC=null; }
+  return AC;
+}
+function audioResume(){
+  const a=audioInit();
+  if(a&&a.state==='suspended') a.resume();
+}
+function noiseBuf(dur){
+  const a=audioInit(); if(!a) return null;
+  const n=Math.max(1,Math.floor(a.sampleRate*dur));
+  const b=a.createBuffer(1,n,a.sampleRate);
+  const d=b.getChannelData(0);
+  for(let i=0;i<n;i++) d[i]=Math.random()*2-1;
+  return b;
+}
+function env(g,t,attack,decay,peak){
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002,peak),t+attack);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+attack+decay);
+}
+function tone(freq,dur,type,vol,slide){
+  const a=audioInit(); if(!a||!SOUND_ON) return;
+  const t=a.currentTime;
+  const o=a.createOscillator(), g=a.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(freq,t);
+  if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),t+dur);
+  env(g,t,0.008,dur,vol==null?0.22:vol);
+  o.connect(g); g.connect(MASTER);
+  o.start(t); o.stop(t+dur+0.05);
+}
+function noiseHit(dur,f0,f1,vol,q){
+  const a=audioInit(); if(!a||!SOUND_ON) return;
+  const src=a.createBufferSource(); src.buffer=noiseBuf(dur);
+  const bp=a.createBiquadFilter(); bp.type='lowpass';
+  bp.frequency.setValueAtTime(f0,a.currentTime);
+  bp.frequency.exponentialRampToValueAtTime(Math.max(60,f1),a.currentTime+dur);
+  bp.Q.value=q==null?1:q;
+  const g=a.createGain(); env(g,a.currentTime,0.005,dur,vol==null?0.4:vol);
+  src.connect(bp); bp.connect(g); g.connect(MASTER);
+  src.start(); src.stop(a.currentTime+dur+0.02);
+}
+function sfx(name){
+  if(!SOUND_ON) return;
+  const a=audioInit(); if(!a) return;
+  if(a.state==='suspended') a.resume();
+  switch(name){
+    case 'boom':
+      noiseHit(0.55,1600,90,0.55,0.8);
+      tone(90,0.35,'sine',0.25,40);
+      break;
+    case 'missileBoom':
+      noiseHit(1.2,2200,60,0.72,0.7);
+      tone(70,0.8,'sine',0.34,28);
+      tone(140,0.5,'triangle',0.16,50);
+      break;
+    case 'jet':
+      { const t0=a.currentTime;
+        const src=a.createBufferSource(); src.buffer=noiseBuf(1.1);
+        const bp=a.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=2.2;
+        bp.frequency.setValueAtTime(400,t0);
+        bp.frequency.exponentialRampToValueAtTime(2400,t0+0.55);
+        bp.frequency.exponentialRampToValueAtTime(600,t0+1.05);
+        const g=a.createGain(); env(g,t0,0.12,0.9,0.42);
+        src.connect(bp); bp.connect(g); g.connect(MASTER); src.start(); src.stop(t0+1.15); }
+      break;
+    case 'missile':
+      tone(180,1.1,'sawtooth',0.14,900);
+      noiseHit(1.0,900,300,0.18,3);
+      break;
+    case 'naval':
+      tone(120,0.9,'sine',0.14,70);
+      noiseHit(1.1,700,180,0.20,1.2);
+      break;
+    case 'spy':
+      tone(880,0.09,'square',0.07,1200);
+      setTimeout(()=>tone(1320,0.09,'square',0.06,900),90);
+      break;
+    case 'build':
+      tone(420,0.10,'triangle',0.13,620);
+      setTimeout(()=>tone(660,0.12,'triangle',0.10,880),80);
+      break;
+    case 'absorb':
+      tone(300,0.16,'sine',0.14,180);
+      setTimeout(()=>tone(520,0.14,'sine',0.10,260),90);
+      break;
+    case 'capture':
+      [523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,0.22,'triangle',0.14),i*95));
+      break;
+    case 'support':
+      [392,523,659].forEach((f,i)=>setTimeout(()=>tone(f,0.3,'sine',0.12),i*110));
+      break;
+    case 'click':
+      tone(1200,0.045,'square',0.05);
+      break;
+    case 'alarm':
+      tone(320,0.25,'sawtooth',0.10,180);
+      break;
+  }
+}
+
+// ── BGM: 긴장감 있는 행진 (베이스 드론 + 스네어 + 화음) ────────────
+const BGM_SEQ=[[0,0],[0,3],[0,5],[0,3],[0,0],[0,7],[0,5],[0,3]];
+let bgmStep=0, bgmNext=0, bgmTimer=null;
+function bgmStart(){
+  const a=audioInit(); if(!a) return;
+  if(BGM_ON) return;
+  BGM_ON=true;
+  bgmStep=0; bgmNext=a.currentTime+0.1;
+  const beat=0.46;
+  bgmTimer=setInterval(()=>{
+    if(!BGM_ON||!SOUND_ON||!AC) return;
+    const t=AC.currentTime;
+    while(bgmNext<t+0.4){
+      const st=BGM_SEQ[bgmStep%BGM_SEQ.length];
+      const root=55*Math.pow(2,(st[1]/12));
+      // 베이스
+      const o=AC.createOscillator(), g=AC.createGain();
+      o.type='triangle'; o.frequency.setValueAtTime(root,t);
+      env(g,bgmNext,0.02,beat*0.9,0.10);
+      o.connect(g); g.connect(MASTER); o.start(bgmNext); o.stop(bgmNext+beat);
+      // 드론 화음 (2스텝마다)
+      if(bgmStep%2===0){
+        const o2=AC.createOscillator(), g2=AC.createGain();
+        o2.type='sine'; o2.frequency.value=root*2*Math.pow(2,(st[0]?0:7)/12);
+        env(g2,bgmNext,0.25,beat*2.2,0.045);
+        o2.connect(g2); g2.connect(MASTER); o2.start(bgmNext); o2.stop(bgmNext+beat*2.4);
+      }
+      // 스네어(행진)
+      if(bgmStep%2===1){
+        const src=AC.createBufferSource(); src.buffer=noiseBuf(0.14);
+        const bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1900; bp.Q.value=1.2;
+        const g3=AC.createGain(); env(g3,bgmNext,0.004,0.13,0.075);
+        src.connect(bp); bp.connect(g3); g3.connect(MASTER);
+        src.start(bgmNext); src.stop(bgmNext+0.16);
+      }
+      bgmNext+=beat; bgmStep++;
+    }
+  },120);
+}
+function bgmStop(){ BGM_ON=false; if(bgmTimer){ clearInterval(bgmTimer); bgmTimer=null; } }
+function setSound(on){
+  SOUND_ON=!!on;
+  try{ localStorage.setItem('war_sound',SOUND_ON?'1':'0'); }catch(_){}
+  if(MASTER) MASTER.gain.value=SOUND_ON?0.55:0;
+  if(SOUND_ON){ audioResume(); if(game.started&&!game.ended) bgmStart(); }
+  else bgmStop();
+  if(typeof syncTacUI==='function') syncTacUI();
+}
+function bindAudio(){
+  try{ const sv=localStorage.getItem('war_sound'); if(sv==='0') SOUND_ON=false; }catch(_){}
+  const unlock=()=>{ audioResume(); document.removeEventListener('pointerdown',unlock); };
+  document.addEventListener('pointerdown',unlock);
+}
+
+// ═══════ extra_ui.js ═══════
+// ════════════════════════════════════════════════════════════════
+//  전장 UI 확장 — 작전 서랍 · 날씨 배지 · 사운드 · 커스텀 설정 · 전력 그래프
+// ════════════════════════════════════════════════════════════════
+const OPS=[
+  {id:'air',   icon:'✈️', name:'공습',        cost:()=>TAC.air,     cd:()=>0, ready:()=>true, desc:'전투기 편대 · 적 거점 병력 35% 타격'},
+  {id:'missile',icon:'🚀', name:'전략 미사일', cost:()=>TAC.missile, cd:()=>0, ready:()=>true, desc:'대형 폭발 · 병력 65% 타격 + 요새 무력화'},
+  {id:'support',icon:'🤝', name:'동맹 지원',   cost:()=>0,           cd:supportReadyIn, ready:()=>true, desc:'동맹국에 긴급 요청 · 병력 + 코인 수혈'},
+  {id:'spy',   icon:'🕵️', name:'스파이',       cost:()=>SPY.cost,    cd:spyReady,  ready:()=>true, desc:'적 거점 병력 18% 감소 · 코인 탈취'},
+  {id:'naval', icon:'🚢', name:'해상 상륙',    cost:()=>NAVAL.cost,  cd:navalReady,ready:()=>true, desc:'해안 적 거점에 함대 강습 · 병력 25% + 상륙전'}
+];
+let opsOpen=false;
+
+function mountExtraUI(){
+  // 날씨 배지
+  if(!document.getElementById('wxChip')){
+    const chip=document.createElement('div');
+    chip.id='wxChip'; chip.className='wx-chip';
+    chip.innerHTML='<span id="wxIcon">☀️</span><b id="wxName">맑음</b><i id="wxPhase">낮</i>';
+    (document.getElementById('mapWrap')||document.body).appendChild(chip);
+  }
+  // 하단 바의 '작전' 버튼
+  if(!document.getElementById('opsBtn')){
+    const b=document.createElement('button');
+    b.id='opsBtn'; b.className='build ops';
+    b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7l-9-5Z"/><path class="f" d="M12 8v5M12 16h.01"/></svg><span class="bn">작전</span><span class="bp">특수전</span>';
+    b.onclick=()=>toggleOps(true);
+    const builds=document.getElementById('builds');
+    if(builds) builds.appendChild(b);
+    else document.body.appendChild(b);
+  }
+  // 작전 서랍
+  if(!document.getElementById('opsSheet')){
+    const d=document.createElement('div');
+    d.id='opsSheet'; d.className='sheet hidden';
+    d.innerHTML=`
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <b>작전 · 특수전</b>
+          <span class="sheet-sub">목표를 고르면 지도에서 클릭합니다</span>
+          <button class="sheet-x" id="opsClose" aria-label="닫기">×</button>
+        </div>
+        <div class="ops-grid" id="opsGrid"></div>
+        <div class="sheet-foot">
+          <button class="sndbtn" id="btnSound"><span id="sndIcon">🔊</span><span id="sndTxt">소리 켜짐</span></button>
+          <span class="sheet-tip" id="opsTip">작전은 코인을 사용합니다 · 쿨타임은 게임 내 일수</span>
+        </div>
+      </div>`;
+    document.body.appendChild(d);
+    d.addEventListener('click',e=>{ if(e.target===d) toggleOps(false); });
+    document.getElementById('opsClose').onclick=()=>toggleOps(false);
+    const grid=document.getElementById('opsGrid');
+    grid.innerHTML=OPS.map(o=>`
+      <button class="op" data-op="${o.id}">
+        <span class="op-ico">${o.icon}</span>
+        <span class="op-body"><b>${o.name}</b><i>${o.desc}</i></span>
+        <span class="op-cost" data-cost="${o.id}">—</span>
+      </button>`).join('');
+    grid.querySelectorAll('.op').forEach(b=>b.onclick=()=>chooseOp(b.dataset.op));
+    const sb=document.getElementById('btnSound');
+    if(sb) sb.onclick=()=>{ setSound(!SOUND_ON); };
+  }
+  // 커스텀 설정 버튼 (인트로 카드 안)
+  if(!document.getElementById('btnCustom')){
+    const intro=document.querySelector('#intro .intro-card');
+    if(intro){
+      const b=document.createElement('button');
+      b.id='btnCustom'; b.className='customlink';
+      b.innerHTML='🛠️ 커스텀 설정 — 코인 · 속도 · 병력 배율 · 거점 소유';
+      b.onclick=()=>openCustom();
+      const side=intro.querySelector('.sidepick');
+      if(side) intro.insertBefore(b,side); else intro.appendChild(b);
+    }
+  }
+  // 모바일 '현황' 버튼 (전력 그래프가 있는 패널 열기)
+  if(!document.getElementById('btnStats')){
+    const sb=document.createElement('button');
+    sb.id='btnStats'; sb.className='statbtn'; sb.title='현황 · 전력 추이';
+    sb.innerHTML='📊';
+    sb.onclick=()=>toggleStats();
+    (document.getElementById('mapWrap')||document.body).appendChild(sb);
+  }
+  bindAudio();
+  syncTacUI(); syncWxBadge();
+}
+
+function toggleOps(on){
+  opsOpen=(on===undefined)?!opsOpen:!!on;
+  const sh=document.getElementById('opsSheet');
+  if(sh) sh.classList.toggle('hidden',!opsOpen);
+  if(opsOpen){ syncTacUI(); if(typeof sfx==='function') sfx('click'); }
+}
+function chooseOp(id){
+  if(id==='support'){
+    const r=requestSupport();
+    if(r.ok) toggleOps(false);
+    syncTacUI();
+    return;
+  }
+  const map={air:'air',missile:'missile',spy:'spy',naval:'naval'};
+  const kind=map[id];
+  if(!kind) return;
+  if(kind==='spy'){
+    if(spyReady()>0){ if(typeof toast==='function') toast(`스파이 재정비까지 ${spyReady()}일`,'warn'); return; }
+    if(game.coins<SPY.cost){ if(typeof toast==='function') toast(`코인이 부족합니다 · ${SPY.cost}코인`,'warn'); return; }
+  }
+  if(kind==='naval'){
+    if(navalReady()>0){ if(typeof toast==='function') toast(`상륙함대 재정비까지 ${navalReady()}일`,'warn'); return; }
+    if(game.coins<NAVAL.cost){ if(typeof toast==='function') toast(`코인이 부족합니다 · ${NAVAL.cost}코인`,'warn'); return; }
+  }
+  const c=canStrike(kind==='spy'?'air':kind==='naval'?'air':kind);
+  if(kind==='air'||kind==='missile'){
+    if(!c.ok){ if(typeof toast==='function') toast(c.msg,'warn'); return; }
+  }
+  strikeMode=kind;
+  toggleOps(false);
+  if(typeof toast==='function'){
+    const nm={air:'공습',missile:'미사일',spy:'스파이',naval:'해상 상륙'}[kind];
+    toast(nm+' 목표를 적 거점에서 고르세요','warn');
+  }
+  const hint=document.getElementById('mapHint');
+  if(hint){ hint.textContent='목표 거점을 누르세요 · 취소는 지도 바깥 클릭'; hint.classList.remove('hidden'); }
+  syncTacUI();
+}
+function opRun(id){
+  if(id==='support') return requestSupport();
+  if(id==='spy') return {ok:false};
+  if(id==='naval') return {ok:false};
+  return {ok:false};
+}
+function syncTacUI(){
+  const grid=document.getElementById('opsGrid');
+  if(grid){
+    grid.querySelectorAll('.op').forEach(b=>{
+      const id=b.dataset.op;
+      const o=OPS.find(x=>x.id===id);
+      const cost=o.cost();
+      const cd=o.cd?o.cd():0;
+      const el=b.querySelector('.op-cost');
+      if(id==='support'){
+        el.textContent=cd>0?`${cd}일 후`:'준비 완료';
+        b.classList.toggle('off',cd>0);
+      } else if(cd>0){
+        el.textContent=`${cd}일 후`;
+        b.classList.toggle('off',true);
+      } else {
+        el.textContent='−'+cost.toLocaleString()+'코인';
+        b.classList.toggle('off',game.coins<cost);
+      }
+      b.classList.toggle('sel',strikeMode===id);
+    });
+  }
+  const ob=document.getElementById('opsBtn');
+  if(ob) ob.classList.toggle('hot',!!strikeMode);
+  const snd=document.getElementById('sndIcon'), st=document.getElementById('sndTxt');
+  if(snd) snd.textContent=SOUND_ON?'🔊':'🔇';
+  if(st) st.textContent=SOUND_ON?'소리 켜짐':'소리 꺼짐';
+  const tip=document.getElementById('opsTip');
+  if(tip) tip.textContent=strikeMode?'지도에서 목표 거점을 클릭하세요 (취소: 빈 곳 클릭)':'작전은 코인을 사용합니다 · 쿨타임은 게임 내 일수';
+}
+function syncWxBadge(){
+  const icon=document.getElementById('wxIcon'), nm=document.getElementById('wxName'), ph=document.getElementById('wxPhase');
+  if(!icon) return;
+  const w=WEATHER_INFO[WX.weather]||WEATHER_INFO.clear;
+  const p=phaseInfo();
+  icon.textContent=w.icon;
+  nm.textContent=w.name;
+  ph.textContent=p.name;
+  const chip=document.getElementById('wxChip');
+  if(chip){
+    chip.className='wx-chip '+(WX.weather==='clear'?'':WX.weather)+' '+p.key;
+  }
+}
+
+// ── 전력 그래프 ─────────────────────────────────────────────────
+function mountChart(){
+  const idle=document.getElementById('sideEmpty');
+  if(!idle||document.getElementById('chart')) return;
+  const box=document.createElement('div');
+  box.className='chartbox';
+  box.innerHTML=`<div class="panel-h sub"><span class="dot" style="background:rgba(120,200,255,.9);box-shadow:0 0 8px rgba(120,200,255,.7)"></span>전력 추이 <span class="tag">병력 · 영토</span></div>
+    <canvas id="chart" height="76"></canvas>
+    <div class="chartkey"><span class="k mine">■ 아군</span><span class="k foe">■ 적군</span><span class="dim">— 병력 / ┈ 영토</span></div>`;
+  const grid=idle.querySelector('.ws-grid');
+  const hdr=grid?grid.previousElementSibling:null;
+  if(hdr&&hdr.classList.contains('panel-h')) idle.insertBefore(box,hdr);
+  else idle.appendChild(box);
+}
+
+// ── 커스텀 설정 ─────────────────────────────────────────────────
+let CUSTOM_OWNERS={};
+function openCustom(){
+  let modal=document.getElementById('custom');
+  if(!modal){
+    modal=document.createElement('div');
+    modal.id='custom'; modal.className='overlay custom-ov';
+    modal.innerHTML=`
+      <div class="custom-card">
+        <div class="sheet-head">
+          <b>커스텀 설정</b><span class="sheet-sub">내 맘대로 전쟁을 설계합니다</span>
+          <button class="sheet-x" id="customClose" aria-label="닫기">×</button>
+        </div>
+        <div class="crow">
+          <label>시작 코인</label>
+          <input type="range" id="cCoins" min="500" max="10000" step="500" value="1000">
+          <b id="cCoinsV">1,000</b>
+        </div>
+        <div class="crow">
+          <label>하루 속도</label>
+          <div class="seg" id="cDay">
+            <button data-v="2">2초</button><button data-v="5">5초</button>
+            <button data-v="10" class="on">10초</button><button data-v="20">20초</button>
+          </div>
+        </div>
+        <div class="crow">
+          <label>아군 병력</label>
+          <input type="range" id="cAlly" min="0.5" max="3" step="0.1" value="1">
+          <b id="cAllyV">×1.0</b>
+        </div>
+        <div class="crow">
+          <label>적군 병력</label>
+          <input type="range" id="cFoe" min="0.5" max="3" step="0.1" value="1">
+          <b id="cFoeV">×1.0</b>
+        </div>
+        <div class="crow ccol">
+          <label>거점 소유 지정</label>
+          <div class="own-grid" id="cOwners"></div>
+        </div>
+        <div class="custom-foot">
+          <button id="cReset" class="ghost">초기화</button>
+          <button id="cApply" class="start">적용</button>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    modal.addEventListener('click',e=>{ if(e.target===modal) modal.classList.add('hidden'); });
+    document.getElementById('customClose').onclick=()=>modal.classList.add('hidden');
+    document.getElementById('cCoins').oninput=e=>{
+      CUSTOM.coins=+e.target.value;
+      document.getElementById('cCoinsV').textContent=CUSTOM.coins.toLocaleString();
+    };
+    document.getElementById('cAlly').oninput=e=>{
+      CUSTOM.ally=+e.target.value;
+      document.getElementById('cAllyV').textContent='×'+CUSTOM.ally.toFixed(1);
+    };
+    document.getElementById('cFoe').oninput=e=>{
+      CUSTOM.foe=+e.target.value;
+      document.getElementById('cFoeV').textContent='×'+CUSTOM.foe.toFixed(1);
+    };
+    document.getElementById('cDay').querySelectorAll('button').forEach(b=>{
+      b.onclick=()=>{
+        CUSTOM.daySec=+b.dataset.v;
+        document.querySelectorAll('#cDay button').forEach(x=>x.classList.toggle('on',x===b));
+      };
+    });
+    document.getElementById('cReset').onclick=()=>{
+      customReset();
+      CUSTOM_OWNERS={};
+      freshCustomUI();
+    };
+    document.getElementById('cApply').onclick=()=>{
+      CUSTOM.active=true;
+      CUSTOM.owners=Object.keys(CUSTOM_OWNERS).length?{...CUSTOM_OWNERS}:null;
+      modal.classList.add('hidden');
+      if(typeof toast==='function') toast('커스텀 설정 적용 · 새 전쟁에 반영됩니다','ok');
+    };
+  }
+  buildOwnerGrid();
+  freshCustomUI();
+  modal.classList.remove('hidden');
+}
+function freshCustomUI(){
+  const c=document.getElementById('cCoins'), a=document.getElementById('cAlly'), f=document.getElementById('cFoe');
+  if(!c) return;
+  c.value=CUSTOM.coins; document.getElementById('cCoinsV').textContent=(+CUSTOM.coins).toLocaleString();
+  a.value=CUSTOM.ally; document.getElementById('cAllyV').textContent='×'+(+CUSTOM.ally).toFixed(1);
+  f.value=CUSTOM.foe; document.getElementById('cFoeV').textContent='×'+(+CUSTOM.foe).toFixed(1);
+  document.querySelectorAll('#cDay button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+CUSTOM.daySec));
+  buildOwnerGrid();
+}
+function buildOwnerGrid(){
+  const g=document.getElementById('cOwners');
+  if(!g) return;
+  const K=XW()?['A','B']:['ROK','NK'];
+  g.innerHTML=regions.map(r=>{
+    const o=CUSTOM_OWNERS[r.id]||r.owner;
+    const isA=(o===K[0]);
+    return `<button class="ow ${isA?'a':'b'}" data-r="${r.id}">
+      <span class="ow-n">${r.name}</span><span class="ow-t">${xShort(o)}</span></button>`;
+  }).join('');
+  g.querySelectorAll('.ow').forEach(b=>{
+    b.onclick=()=>{
+      const r=regions.find(x=>x.id===b.dataset.r);
+      const cur=CUSTOM_OWNERS[r.id]||r.owner;
+      CUSTOM_OWNERS[r.id]=(cur===K[0])?K[1]:K[0];
+      buildOwnerGrid();
+    };
+  });
+}
+
+// ── 프레임 틱 ───────────────────────────────────────────────────
+let extraT=0, chartT=0;
+function extraTick(dt){
+  wxTick(dt);
+  chartSample();
+  if((chartT+=dt)>0.5){ chartT=0; drawChart(); syncTacUI(); }
+  if((extraT+=dt)>0.2){ extraT=0; syncWxBadge(); }
+}
+function onStrikeClick(id){
+  if(!strikeMode) return false;
+  const mode=strikeMode;
+  let res;
+  if(mode==='spy') res=execSpy(id);
+  else if(mode==='naval') res=execNaval(id);
+  else res=execStrike(mode,id);
+  if(res&&res.ok){
+    strikeMode=null;
+    const hint=document.getElementById('mapHint');
+    if(hint) hint.classList.add('hidden');
+    syncTacUI();
+  } else if(res&&res.msg&&typeof toast==='function'){
+    toast(res.msg,'warn');
+    if(/바다와|해안/.test(res.msg)) return true;
+    strikeMode=null; syncTacUI();
+  }
+  return true;
+}
+
+function toggleStats(on){
+  const side=document.getElementById('side');
+  if(!side) return;
+  const open=(on===undefined)?!side.classList.contains('open'):!!on;
+  if(open){
+    if(typeof updateSide==='function') updateSide(null);
+    side.classList.add('open');
+    document.body.classList.add('panelOpen');
+  } else {
+    side.classList.remove('open');
+    document.body.classList.remove('panelOpen');
+  }
+}
 </script>
 </body>
 </html>
