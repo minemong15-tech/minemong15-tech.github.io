@@ -4631,7 +4631,8 @@ let extraT=0, chartT=0;
 function extraTick(dt){
   wxTick(dt);
   chartSample();
-  if((chartT+=dt)>0.5){ chartT=0; drawChart(); syncTacUI(); }
+  if(game.started) drawChart();
+  if((chartT+=dt)>0.5){ chartT=0; syncTacUI(); }
   if((extraT+=dt)>0.2){ extraT=0; syncWxBadge(); }
 }
 function onStrikeClick(id){
