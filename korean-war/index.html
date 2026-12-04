@@ -71,6 +71,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 #zoomCtl button:hover{background:rgba(255,255,255,.12)}
 #zoomCtl button:active{transform:scale(.94)}
 #zoomCtl #zoomVal{font-size:8.5px;font-weight:800;color:#93a8bf;letter-spacing:.02em;padding:1px 0;font-variant-numeric:tabular-nums}
+#zoomCtl #rotVal{font-size:8px;font-weight:800;color:#7f96ad;letter-spacing:.02em;padding:0;font-variant-numeric:tabular-nums;line-height:1.1}
+#zoomCtl .rot{display:flex;gap:3px;margin-top:2px;padding-top:4px;border-top:1px solid rgba(122,166,210,.16)}
+#zoomCtl .rot button{width:26px;height:24px;font-size:13px;color:#e9c46a;background:rgba(233,196,106,.10);border:1px solid rgba(233,196,106,.30)}
+#zoomCtl .rot button:hover{background:rgba(233,196,106,.22)}
 #zoomCtl .reset{font-size:11px;color:#c9d8ea}
 #zoomCtl .reset.off{opacity:.35}
 .map-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:11px;color:#cfe0f5;
@@ -241,6 +245,18 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   font-size:15px;font-weight:800;letter-spacing:.02em;color:#08131f;
   background:linear-gradient(180deg,#ffe3a3,#e9c46a 55%,#c99f42);box-shadow:0 10px 28px rgba(233,196,106,.28)}
 .start:hover{filter:brightness(1.06)}
+.sidepick{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.start.pick{display:flex;align-items:center;gap:10px;padding:12px 13px;text-align:left;color:#eaf2fb;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border:1px solid rgba(122,166,210,.32);box-shadow:0 8px 22px rgba(0,0,0,.32)}
+.start.pick.rok{border-color:rgba(79,157,255,.55);background:linear-gradient(180deg,rgba(79,157,255,.24),rgba(79,157,255,.07))}
+.start.pick.nk{border-color:rgba(232,80,74,.55);background:linear-gradient(180deg,rgba(232,80,74,.24),rgba(232,80,74,.07))}
+.start.pick:hover{filter:brightness(1.15)}
+.start.pick .pk-flag{width:34px;height:23px;border-radius:3px;flex:0 0 34px;background-size:cover;background-position:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.16)}
+.start.pick .pk-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.start.pick .pk-txt b{font-size:14px;font-weight:800;color:#f2f7ff}
+.start.pick .pk-txt i{font-style:normal;font-size:9.5px;color:#a9bbd0;font-weight:600}
 .intro-foot{font-size:10px;color:var(--dim2);margin-top:11px}
 .end-card h2{font-size:30px;margin:8px 0 4px;font-weight:900;letter-spacing:-.02em}
 .end-card p{margin:0 0 16px;color:#a9bbd0;font-size:12px;line-height:1.6}
@@ -392,12 +408,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 
     <div id="mapWrap">
       <canvas id="map"></canvas>
-      <div id="mapHint" class="map-hint hidden">적 지역을 누르면 흡수됩니다 · 두 손가락으로 확대</div>
+      <div id="mapHint" class="map-hint hidden">적 지역을 누르면 흡수됩니다 · 두 손가락으로 확대·회전</div>
       <div id="zoomCtl">
         <button data-z="in" aria-label="확대" title="확대">+</button>
         <span id="zoomVal">1×</span>
         <button data-z="out" aria-label="축소" title="축소">−</button>
-        <button id="zoomReset" data-z="reset" class="reset off" aria-label="초기화" title="확대 초기화">⤢</button>
+        <div class="rot">
+          <button id="rotL" aria-label="반시계 회전" title="반시계 45° 회전 (누르고 있으면 연속)">↺</button>
+          <button id="rotR" aria-label="시계 회전" title="시계 45° 회전 (누르고 있으면 연속)">↻</button>
+        </div>
+        <span id="rotVal">0°</span>
+        <button id="zoomReset" data-z="reset" class="reset off" aria-label="초기화" title="회전 0° · 확대 1× 초기화">⤢</button>
       </div>
     </div>
 
@@ -448,10 +469,20 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
       <div class="rule"><b>1,000 코인</b><span>시작 자금</span></div>
       <div class="rule"><b>10개 거점</b><span>서울·부산·인천·춘천·평택·대구<br>개성·원산·평양·함경북도</span></div>
       <div class="rule"><b>클릭 흡수</b><span>적 지역을 누르면 코인을 내고 즉시 흡수</span></div>
-      <div class="rule"><b>참전</b><span>아군이 밀리면 미국·유엔군,<br>북한이 밀리면 중공군이 참전</span></div>
+      <div class="rule"><b>진영 선택</b><span>대한민국 또는 북한을 골라<br>같은 지도에서 다르게 싸운다</span></div>
+      <div class="rule"><b>참전</b><span>북한이 밀리면 중공군,<br>남한이 밀리면 미국·유엔군이 참전</span></div>
     </div>
-    <button id="btnStart" class="start">전쟁 시작</button>
-    <div class="intro-foot">확대는 두 손가락·휠, 이동은 끌기 · 시설은 500코인</div>
+    <div class="sidepick">
+      <button id="btnStart" class="start pick rok">
+        <span class="pk-flag" data-f="ROK"></span>
+        <span class="pk-txt"><b>대한민국</b><i>남진을 저지하고 북진</i></span>
+      </button>
+      <button id="btnStartNk" class="start pick nk">
+        <span class="pk-flag" data-f="NK"></span>
+        <span class="pk-txt"><b>북한</b><i>남조선 공세를 지휘</i></span>
+      </button>
+    </div>
+    <div class="intro-foot">확대는 두 손가락·휠, 이동은 끌기, 회전은 두 손가락 돌리기·우클릭 드래그·↺↻</div>
   </div>
 </div>
 
@@ -1084,10 +1115,42 @@ function drawBuildingIcon(g,kind,x,y,s,alpha){
 // ═══════ game.js ═══════
 // ── 게임 상태 · 시뮬레이션 ────────────────────────────────────────
 const FACTION={
-  ROK:{id:'ROK',name:'대한민국',label:'아군',color:'#3f8dff',rgb:'63,141,255'},
-  NK:{id:'NK',name:'북한',label:'북한군',color:'#e8504a',rgb:'232,80,74'},
+  ROK:{id:'ROK',name:'대한민국',label:'한국군',color:'#3f8dff',rgb:'63,141,255'},
+  NK:{id:'NK',name:'북한',label:'인민군',color:'#e8504a',rgb:'232,80,74'},
   CN:{id:'CN',name:'중공군',label:'중공군',color:'#f0ab35',rgb:'240,171,53'}
 };
+function foeOfSide(s){ return s==='ROK'?'NK':'ROK'; }
+function isMine(f){ return f===game.side; }
+function maxOf(f){ return f===game.side?K.rokMax:K.nkMax; }
+function facLabel(f){
+  if(f===game.side) return '아군';
+  if(f==='CN'&&game.side==='NK') return '중공군';
+  return f==='ROK'?'한국군':'인민군';
+}
+function facName(f){ return FACTION[f]?FACTION[f].name:f; }
+function allyJoined(){ return game.side==='ROK'?game.un:game.china; }
+function foeAllyJoined(){ return game.side==='ROK'?game.china:game.un; }
+function foeGrowRate(){ return game.side==='ROK'?K.foeGrow:K.foeGrowNK; }
+// 공격·방어·손실 배율 — 플레이어 진영 상향 + 중공군(북한 편)·유엔군(남한 편) 참전 효과
+function atkMul(f){
+  if(f===game.side) return K.rokAtk*(game.side==='ROK'?(game.un?1.14:1):(game.china?1.17:1));
+  let m=1;
+  if(f==='NK'&&game.china) m*=K.cnAtk;      // 중공군이 합세한 북한군의 공세
+  if(f==='ROK'&&game.un) m*=K.unAtk;
+  return m;
+}
+function defMul(f){
+  if(f===game.side) return K.rokDef;
+  if(f==='NK'&&game.china) return 1.10;
+  if(f==='ROK'&&game.un) return 1.10;
+  return 1;
+}
+function lossMul(defender){
+  if(defender===game.side) return K.rokLossMul;
+  if(defender==='NK'&&game.china) return 0.88;
+  if(defender==='ROK'&&game.un) return 0.90;
+  return 1;
+}
 const BUILDINGS={
   city:{name:'도시',price:500,desc:'수입 +40 /일'},
   school:{name:'학교',price:500,desc:'효율 +10%'},
@@ -1095,9 +1158,15 @@ const BUILDINGS={
   hospital:{name:'병원',price:500,desc:'병력 회복 +55 /일'}
 };
 const K={
-  atkLoss:0.150, defLoss:0.160, prodBase:12, prodArmy:55, hosp:45, maxRegion:8000,
+  atkLoss:0.150, defLoss:0.160, prodBase:19, prodArmy:58, hosp:48, maxRegion:8000,
   incomeBase:80, incomeRegion:22, incomeCity:40, schoolEff:0.07, captureBonus:250,
-  maxPerType:1, unProd:16, unTroops:7800
+  maxPerType:1, unProd:20, unTroops:14000, unAtk:1.12,
+  // ── 밸런스: 플레이어 진영 상향 · 상대 진영 성장 조율
+  rokMax:11000, nkMax:8500, foeGrow:34, foeGrowNK:20, rokAtk:1.16, rokDef:1.20, rokLossMul:0.74,
+  // 중공군 참전(인해전술)
+  cnTroops:22000, cnAtk:1.35, cnRegen:8,
+  // 적 공세(파상공격) 설정
+  waveFrom:20, waveEvery:42, waveBoost:1600, waveBoostRate:3, waveBoostMax:1800, waveCap:1.06
 };
 // 클릭 즉시 흡수 비용 (핵심 거점은 비싸게)
 const ABSORB_COST={pyongyang:1500,hamgyong:1300,seoul:1000};
@@ -1109,7 +1178,7 @@ const SEC_PER_DAY=10;                      // 1일 = 10초 (기본)
 
 const GW=172, GH=Math.round(GW/MAP_ASPECT);
 const game={
-  day:0, started:false, ended:false, paused:true, speed:1,
+  day:0, started:false, ended:false, paused:true, speed:1, side:'ROK', foe:'NK',
   coins:1000, battles:[], log:[], effects:[], sel:null, hover:null,
   china:false, chinaPending:0, incheon:false, aiTimer:0, evIdx:0, wave:0,
   captured:0, lost:0, result:null, tickAcc:0, flash:0, un:false, unDay:0
@@ -1134,13 +1203,16 @@ function buildRegions(){
   landMask=new Uint8Array(GW*GH);
   for(let i=0;i<GW*GH;i++) landMask[i]=d[i*4+3]>110?1:0;
 
-  regions=CITIES.map((c,i)=>({
-    idx:i, id:c.id, name:c.name, lon:c.lon, lat:c.lat, tz:c.tz, dir:c.dir, def:c.def,
-    owner:(c.id==='pyongyang'||c.id==='hamgyong'||c.id==='kaesong'||c.id==='wonsan')?'NK':'ROK',
-    troops:0, b:{city:0,school:0,army:0,hospital:0}, cells:[], max:8000, flip:null
-  }));
-  const base={seoul:2600,incheon:900,pyeongtaek:1100,chuncheon:1200,daegu:1400,busan:1800,
-    kaesong:1600,wonsan:1900,pyongyang:4800,hamgyong:2600};
+  regions=CITIES.map((c,i)=>{
+    const owner=(c.id==='pyongyang'||c.id==='hamgyong'||c.id==='kaesong'||c.id==='wonsan')?'NK':'ROK';
+    return {
+      idx:i, id:c.id, name:c.name, lon:c.lon, lat:c.lat, tz:c.tz, dir:c.dir, def:c.def,
+      owner, troops:0, b:{city:0,school:0,army:0,hospital:0}, cells:[],
+      max:owner==='NK'?K.nkMax:K.rokMax, flip:null
+    };
+  });
+  const base={seoul:4300,incheon:1600,pyeongtaek:2100,chuncheon:2300,daegu:2500,busan:3300,
+    kaesong:1500,wonsan:1700,pyongyang:4200,hamgyong:2300};
   regions.forEach(r=>r.troops=base[r.id]||1000);
   // 수도·낙동강 방어선 초기 시설
   regions.find(r=>r.id==='seoul').b.hospital=1;
@@ -1237,6 +1309,7 @@ function captureRegion(to, fac, survivorPool, fromId, opts){
   opts=opts||{};
   const from=regions.find(r=>r.id===fromId);
   to.owner=fac;
+  to.max=maxOf(fac);
   to.troops=opts.troops!=null?Math.round(opts.troops):Math.max(220,Math.round(survivorPool*0.55));
   // 셀 점령 — 접촉 지점에서 부드럽게 번져 나가는 스윕
   const origin=cellNearestTo(to, from);
@@ -1247,16 +1320,16 @@ function captureRegion(to, fac, survivorPool, fromId, opts){
   });
   to.flip={cells,ptr:0,ms:performance.now(),dur:opts.fast?760:1050,to:facIdx(fac)};
   frontDirty=true;
-  if(fac==='ROK'){
-    if(!opts.noBonus){ game.coins+=K.captureBonus; addLog(`${to.name} 탈환! 점령 보상 +${K.captureBonus}코인`,'rok'); }
+  if(fac===game.side){
+    if(!opts.noBonus){ game.coins+=K.captureBonus; addLog(`${to.name} 점령! 보상 +${K.captureBonus}코인`,'rok'); }
     game.captured++;
     game.effects.push({kind:'capture',x:to.idx,t:0,dur:2.0});
-    if(regions.every(r=>r.owner==='ROK')){ endGame('unify'); }
+    if(regions.every(r=>r.owner===game.side)){ endGame('unify'); }
   } else {
     game.lost++;
-    addLog(`${to.name} 함락 — ${FACTION[fac].label} 점령`,'bad');
+    addLog(`${to.name} 함락 — ${facLabel(fac)} 점령`,'bad');
     game.effects.push({kind:'capture',x:to.idx,t:0,dur:2.0});
-    if(regions.every(r=>r.owner!=='ROK')) endGame(false);
+    if(regions.every(r=>r.owner!==game.side)) endGame(false);
   }
 }
 
@@ -1264,7 +1337,7 @@ function captureRegion(to, fac, survivorPool, fromId, opts){
 function nearestOwnRegion(to){
   let best=null,bd=1e9;
   for(const r of regions){
-    if(r.owner!=='ROK') continue;
+    if(r.owner!==game.side) continue;
     const d=(r.lon-to.lon)**2*Math.cos(to.lat*Math.PI/180)**2+(r.lat-to.lat)**2;
     if(d<bd){bd=d;best=r;}
   }
@@ -1273,7 +1346,7 @@ function nearestOwnRegion(to){
 function absorbRegion(id){
   const r=regions.find(x=>x.id===id);
   if(!r||!game.started||game.ended) return {ok:false,msg:''};
-  if(r.owner==='ROK') return {ok:false,msg:''};
+  if(r.owner===game.side) return {ok:false,msg:''};
   const cost=absorbCost(r);
   const coins=Math.floor(game.coins);
   if(coins<cost){
@@ -1283,7 +1356,7 @@ function absorbRegion(id){
   game.coins-=cost;
   const from=nearestOwnRegion(r);
   const keep=Math.max(260,Math.round(r.troops*0.7));
-  captureRegion(r,'ROK',keep,from?from.id:null,{troops:keep,noBonus:true,fast:true});
+  captureRegion(r,game.side,keep,from?from.id:null,{troops:keep,noBonus:true,fast:true});
   if(game.ended) return {ok:true,cost};
   addLog(`${r.name} 흡수 — ${cost.toLocaleString()}코인 지불`,'rok');
   game.effects.push({kind:'coins',x:r.idx,t:0,dur:1.5,text:'−'+cost.toLocaleString()});
@@ -1308,23 +1381,23 @@ function update(dt){
   game.day+=dt;
 
   // 경제
-  const rok=regions.filter(r=>r.owner==='ROK');
-  const cities=rok.reduce((a,r)=>a+r.b.city,0);
-  const schools=rok.reduce((a,r)=>a+r.b.school,0);
-  const income=(K.incomeBase+K.incomeRegion*rok.length+K.incomeCity*cities)*(1+K.schoolEff*schools);
+  const mine=regions.filter(r=>r.owner===game.side);
+  const cities=mine.reduce((a,r)=>a+r.b.city,0);
+  const schools=mine.reduce((a,r)=>a+r.b.school,0);
+  const income=(K.incomeBase+K.incomeRegion*mine.length+K.incomeCity*cities)*(1+K.schoolEff*schools);
   game.coins+=income*dt;
   game.incomeNow=income;
 
   // 생산
   for(const r of regions){
-    if(r.owner==='ROK'){
+    if(r.owner===game.side){
       const eff=1+K.schoolEff*schools;
       r.troops+=(K.prodBase+K.prodArmy*r.b.army)*eff*dt;
       r.troops+=K.hosp*r.b.hospital*dt;
-      if(game.un) r.troops+=K.unProd*dt;
+      if(allyJoined()) r.troops+=K.unProd*dt;
       if(r.troops>r.max) r.troops=r.max;
     } else {
-      r.troops+=(game.china?30:34)*dt;
+      r.troops+=(foeGrowRate()+(game.side==='ROK'?(game.china?5:0):(game.un?8:0)))*dt;
       if(r.troops>r.max) r.troops=r.max;
     }
   }
@@ -1336,11 +1409,11 @@ function update(dt){
     if(!from||!to){ game.battles.splice(i,1); continue; }
     if(to.owner===b.fac){ game.battles.splice(i,1); continue; }
     b.t+=dt;
-    const schoolAtk=(b.fac==='ROK'?schools*K.schoolEff*0.8:(game.china&&b.fac==='CN'?0.10:0));
-    const schoolDef=(to.owner==='ROK'?schools*K.schoolEff*0.8:0);
-    const atkPow=b.pool*(1+schoolAtk)*(1+0.05*(from.b.army));
-    const defPow=to.troops*to.def*(1+schoolDef);
-    const dDef=atkPow*K.defLoss*b.jit*dt;
+    const schoolAtk=(b.fac===game.side?schools*K.schoolEff*0.8:0);
+    const schoolDef=(to.owner===game.side?schools*K.schoolEff*0.8:0);
+    const atkPow=b.pool*(1+schoolAtk)*(1+0.05*(from.b.army))*atkMul(b.fac);
+    const defPow=to.troops*to.def*(1+schoolDef)*defMul(to.owner);
+    const dDef=atkPow*K.defLoss*b.jit*dt*lossMul(to.owner);
     const dAtk=defPow*K.atkLoss/b.jit*dt;
     to.troops-=dDef; b.pool-=dAtk;
     if(to.troops<=0){
@@ -1351,7 +1424,7 @@ function update(dt){
     if(b.pool<=0){
       game.battles.splice(i,1);
       game.effects.push({kind:'fail',x:to.idx,t:0,dur:1.4});
-      if(b.fac!=='ROK') addLog(`${from.name}의 공격이 ${to.name}에서 격퇴됐다`,'ok');
+      if(b.fac!==game.side) addLog(`${from.name}의 공격이 ${to.name}에서 격퇴됐다`,'ok');
       else addLog(`${to.name} 공격 실패 — 병력이 소진됐다`,'bad');
     }
   }
@@ -1375,60 +1448,89 @@ function update(dt){
 }
 
 function aiStep(){
-  const attackers=regions.filter(r=>(r.owner==='NK'||r.owner==='CN')&&r.troops>700);
+  const attackers=regions.filter(r=>r.owner!==game.side&&r.troops>700);
   for(const r of attackers){
     if(game.battles.some(b=>b.from===r.id)) continue;
-    let best=null,bs=0;
+    const full=r.troops>=r.max*0.9;      // 병력이 거의 찾다 → 밑어붙이는 공세
+    let best=null,bs=-1e9;
     for(const id of adj[r.id]){
       const t=regions.find(x=>x.id===id);
-      if(!t||t.owner===r.owner) continue;
-      if(t.owner!=='ROK') continue;
+      if(!t||t.owner!==game.side) continue;
       if(game.battles.some(b=>b.to===t.id)) continue;
-      const pool=r.troops*0.62;
-      const need=(t.troops*t.def+120)*1.10;
-      if(pool>need&&pool>900){ const score=pool-need; if(score>bs){bs=score;best=t;} }
+      const pool=r.troops*0.6;
+      if(pool<900) continue;
+      const need=t.troops*t.def*defMul(t.owner)+120;
+      const edge=pool*atkMul(r.owner)/need;   // 1 이상이면 밑어붙여 이긴다
+      if(edge<1.0&&!full) continue;            // 약한데 공세를 감행하지는 않는다
+      const score=edge*1000-pool*0.04;
+      if(score>bs){bs=score;best=t;}
     }
-    if(best) launchAttack(r.id,best.id,0.62,false);
+    if(best) launchAttack(r.id,best.id,0.6,false);
   }
 }
 
 // ── 역사 이벤트 ──────────────────────────────────────────────────
+// 개전 초기 북한군의 파상 공세 (모두 아군이 격퇴하는 전투 연출·보병력 소모)
+const OPEN_OFFENSIVE=[
+  {d:1,from:'pyongyang',k:0.72},{d:1,from:'hamgyong',k:0.62},
+  {d:5,from:'kaesong',k:0.90},{d:10,from:'wonsan',k:0.90},
+  {d:16,from:'pyongyang',k:0.90},{d:24,from:'hamgyong',k:0.90}
+];
+// 북한 진영 플레이: 남조선군의 38선 반격
+const OPEN_COUNTER=[
+  {d:1,from:'seoul',k:0.55},{d:1,from:'chuncheon',k:0.50},
+  {d:6,from:'seoul',k:0.80},{d:12,from:'chuncheon',k:0.80},
+  {d:18,from:'pyeongtaek',k:0.80}
+];
 function events(){
   if(game.evIdx===0&&game.day>=1){
     game.evIdx=1;
-    addLog('1950년 6월 25일 새벽 — 북한군이 38선 전역에서 공격을 시작했다','bad');
-    launchAttack('pyongyang','seoul',0.72,false);
-    launchAttack('hamgyong','chuncheon',0.62,false);
+    addLog(game.side==='ROK'
+      ?'1950년 6월 25일 새벽 — 북한군이 38선 전역에서 공격을 시작했다'
+      :'1950년 6월 25일 — 인민군의 남침. 당신이 북한군을 지휘한다','bad');
     game.flash=1;
+  }
+  if(game.openIdx==null) game.openIdx=0;
+  const open=game.side==='ROK'?OPEN_OFFENSIVE:OPEN_COUNTER;
+  while(game.openIdx<open.length&&game.day>=open[game.openIdx].d){
+    const o=open[game.openIdx++];
+    const f=regions.find(r=>r.id===o.from);
+    if(!f||f.owner!==game.foe||f.troops<400) continue;
+    const tg=[...adj[f.id]].map(id=>regions.find(r=>r.id===id)).filter(r=>r&&r.owner===game.side);
+    if(!tg.length) continue;
+    const t=tg.sort((a,b)=>a.troops*a.def-b.troops*b.def)[0];
+    launchAttack(f.id,t.id,o.k,false);
   }
   if(game.evIdx===1&&game.day>=83){
     game.evIdx=2;
     incheonLanding();
   }
-  // 북한·중공군 주기적 공세 (90일 간격)
-  if(game.day>=150){
-    const wave=Math.floor((game.day-150)/60);
+  // 적 진영 주기적 공세
+  if(game.day>=K.waveFrom){
+    const wave=Math.floor((game.day-K.waveFrom)/K.waveEvery);
     if(wave>game.wave){
       game.wave=wave;
-      const north=regions.filter(r=>(r.owner==='NK'||r.owner==='CN'));
-      if(north.length){
-        for(const r of north) r.troops=Math.min(r.max,r.troops+4000);
-        addLog('적 공세 — 북부 전선에서 대규모 공격이 시작됐다','bad');
+      const foe=regions.filter(r=>r.owner===game.foe||r.owner==='CN');
+      if(foe.length){
+        const boost=K.waveBoost+Math.min(K.waveBoostMax,(game.day-K.waveFrom)*K.waveBoostRate);
+        for(const r of foe) r.troops=Math.min(r.max*K.waveCap,r.troops+boost);
+        addLog('적 공세 — 전선에서 대규모 공격이 시작됐다','bad');
         game.flash=1;
-        const cand=north.filter(r=>[...adj[r.id]].some(id=>{const x=regions.find(y=>y.id===id);return x&&x.owner==='ROK';}));
+        const cand=foe.filter(r=>[...adj[r.id]].some(id=>{const x=regions.find(y=>y.id===id);return x&&x.owner===game.side;}));
         const src=cand.sort((a,b)=>b.troops-a.troops)[0];
         if(src){
-          const targets=[...adj[src.id]].map(id=>regions.find(r=>r.id===id)).filter(r=>r&&r.owner==='ROK');
+          const targets=[...adj[src.id]].map(id=>regions.find(r=>r.id===id)).filter(r=>r&&r.owner===game.side);
           const t=targets.sort((a,b)=>a.troops*b.def-b.troops*a.def)[0];
-          if(t) launchAttack(src.id,t.id,0.90,false);
+          if(t) launchAttack(src.id,t.id,0.85,false);
         }
       }
     }
   }
+  // 중공군 참전 — 북한(플레이어 또는 상대)이 밀릴 때
   if(!game.china){
-    const nkRegions=regions.filter(r=>r.owner==='NK'||r.owner==='CN');
+    const nkRegions=regions.filter(r=>r.owner==='NK');
     const pyongyang=regions.find(r=>r.id==='pyongyang');
-    if((nkRegions.length<=1||pyongyang.owner==='ROK'||game.day>=123)&&game.day>20){
+    if((nkRegions.length<=1||pyongyang.owner!=='NK'||game.day>=123)&&game.day>20){
       chinaJoin();
     }
   }
@@ -1438,22 +1540,26 @@ function incheonLanding(){
   const busan=regions.find(r=>r.id==='busan');
   if(busan.owner!=='ROK') return;
   game.incheon=true;
+  const mine=game.side==='ROK';
   if(incheon.owner!=='ROK'){
     const from=regions.find(r=>r.id==='busan');
     captureRegion(incheon,'ROK',6500,from.id);
     incheon.troops=3600;
-    addLog('인천상륙작전 성공 — 유엔군이 인천에 상륙해 서울 방면으로 북진한다','rok');
+    addLog(mine?'인천상륙작전 성공 — 유엔군이 인천에 상륙해 서울 방면으로 북진한다'
+              :'인천상륙작전 — 유엔군이 인천에 상륙해 북부 전선을 위협한다', mine?'rok':'bad');
   } else {
     incheon.troops+=1800;
-    addLog('인천상륙작전 — 유엔군 증원 1,800명이 인천에 도착했다','rok');
+    addLog(mine?'인천상륙작전 — 유엔군 증원 1,800명이 인천에 도착했다'
+              :'유엔군 증원 1,800명이 인천에 도착했다', mine?'rok':'bad');
   }
   regions.forEach(r=>{ if(r.owner==='ROK') r.troops+=600; });
-  game.coins+=500;
+  if(mine) game.coins+=500;
   game.flash=1;
 }
 function chinaJoin(){
   game.china=true; game.chinaPending=3; frontDirty=true;
-  addLog('중공군 참전 — 압록강을 넘어 북한군을 돕기 시작했다','bad');
+  const mine=game.side==='NK';
+  addLog('중공군 참전 — 압록강을 넘어 대규모 병력이 전선으로 향한다', mine?'ok':'bad');
   game.effects.push({kind:'yalu',t:0,dur:6});
   game.flash=1;
 }
@@ -1469,7 +1575,8 @@ function unCheck(){
   const seoul=regions.find(r=>r.id==='seoul');
   const pyeongtaek=regions.find(r=>r.id==='pyeongtaek');
   const keyLost=(seoul&&seoul.owner!=='ROK')||(pyeongtaek&&pyeongtaek.owner!=='ROK');
-  if(rok.length<=4||keyLost||rokTroops<enemy*0.45) unJoin();
+  const early=game.side==='ROK'?30:110;   // 남한 플레이 = 유엔다국군이 아군
+  if(rok.length<=4||keyLost||rokTroops<enemy*0.45||game.day>=early) unJoin();
 }
 function unJoin(){
   if(game.un) return;
@@ -1490,32 +1597,37 @@ function unJoin(){
   game.unLanding=[main.id].concat(rest.slice(0,2).map(r=>r.id));
   game.effects.push({kind:'unlanding',x:main.idx,t:0,dur:4.6});
   if(rest[0]) game.effects.push({kind:'unlanding',x:rest[0].idx,t:0.5,dur:4.6});
-  addLog('미국·유엔(UN)군 참전 — 부산·인천 방면으로 대규모 증원군이 상륙했다','rok');
-  addLog(`유엔군 ${total.toLocaleString()}명 투입 · 아군 지역 병력 +${K.unProd}/일 증원`,'ok');
+  const mine=game.side==='ROK';
+  addLog('미국·유엔(UN)군 참전 — 부산·인천 방면으로 대규모 증원군이 상륙했다', mine?'rok':'bad');
+  addLog(`유엔군 ${total.toLocaleString()}명 투입 · 한국군 병력 +${K.unProd}/일 증원`, mine?'ok':'bad');
   game.flash=1;
   frontDirty=true;
-  if(typeof toast==='function') toast('미국·유엔(UN)군 참전 · '+total.toLocaleString()+'명 상륙','ok');
+  if(typeof toast==='function') toast('미국·유엔(UN)군 참전 · '+total.toLocaleString()+'명 상륙', mine?'ok':'warn');
 }
 function applyChina(){
   const north=regions.filter(r=>r.owner==='NK');
   if(!north.length) return;
-  const per=Math.round(9000/north.length);
-  north.forEach((r,i)=>{ r.troops=Math.min(r.max,r.troops+per); });
-  addLog(`중공군 9,000명이 북부 전선에 투입됐다`,'bad');
+  const per=Math.round(K.cnTroops/north.length);
+  north.forEach(r=>{ r.troops=Math.min(r.max*1.35,r.troops+per); });
+  const mine=game.side==='NK';
+  addLog(`중공군 ${K.cnTroops.toLocaleString()}명이 인해전술로 전선에 투입됐다`, mine?'ok':'bad');
+  game.flash=1;
+  if(typeof toast==='function') toast('중공군 '+K.cnTroops.toLocaleString()+'명 참전 · 공세 '+Math.round((K.cnAtk-1)*100)+'% 상승', mine?'ok':'warn');
 }
 
 function endGame(armistice){
   game.ended=true; game.paused=true;
-  const held=regions.filter(r=>r.owner==='ROK').length;
+  const held=regions.filter(r=>r.owner===game.side).length;
+  const need=game.side==='ROK'?5:4;
   game.result={armistice,held,day:game.day,captured:game.captured,lost:game.lost,
-    win:armistice==='unify'||(armistice===true&&held>=5)};
-  addLog(armistice==='unify'?'모든 거점을 수복했다 — 압록강까지':'1953년 7월 27일 — 정전협정이 조인됐다','info');
+    win:armistice==='unify'||(armistice===true&&held>=need)};
+  addLog(armistice==='unify'?'모든 거점을 장악했다 — 한반도 전역':'1953년 7월 27일 — 정전협정이 조인됐다','info');
   if(typeof showEnd==='function') showEnd();
 }
 
 function reinforce(regionId){
   const r=regions.find(x=>x.id===regionId);
-  if(!r||r.owner!=='ROK') return {ok:false,msg:'아군 지역만 충원할 수 있어'};
+  if(!r||r.owner!==game.side) return {ok:false,msg:'아군 지역만 충원할 수 있어'};
   if(game.coins<500) return {ok:false,msg:'코인이 부족해 (500)'};
   if(r.troops>=r.max-10) return {ok:false,msg:'이미 최대 병력이야'};
   game.coins-=500;
@@ -1528,7 +1640,7 @@ function reinforce(regionId){
 // ── 코인/병력 ────────────────────────────────────────────────────
 function tryBuild(regionId,kind){
   const r=regions.find(x=>x.id===regionId);
-  if(!r||r.owner!=='ROK') return {ok:false,msg:'아군 지역에만 지을 수 있어'};
+  if(!r||r.owner!==game.side) return {ok:false,msg:'아군 지역에만 지을 수 있어'};
   if(r.b[kind]>=K.maxPerType) return {ok:false,msg:'이 지역에 더 지을 수 없어'};
   if(game.coins<BUILDINGS[kind].price) return {ok:false,msg:'코인이 부족해'};
   game.coins-=BUILDINGS[kind].price;
@@ -1548,16 +1660,35 @@ let frontChains=[],frontFlags=[],flagDirty=true;
 let wavePts=[];
 let T0=performance.now();
 
-// 카메라: x·y = 화면 왼쪽 위에 놓이는 지도 좌표(월드 px), z = 배율
-const CAM={z:1,x:0,y:0};
+// 카메라: x·y = 화면 한가운데 놓이는 지도 좌표(월드 px), z = 배율, ang = 회전(라디안, 360°)
+const CAM={z:1,x:0,y:0,ang:0};
 const CAM_MIN=1, CAM_MAX=3.5;
 let camAnim=null;
+// 화면 변환 캐시: _ez = 실제 배율(회전 시 지도가 잘리지 않게 축소한 값 포함), _cs/_sn = cos/sin(ang)
+let _ez=1,_cs=1,_sn=0;
 
-const SX=wx=>(wx-CAM.x)*CAM.z;
-const SY=wy=>(wy-CAM.y)*CAM.z;
 const gx=x=>x/GW*MAP.w;
 const gy=y=>y/GH*MAP.h;
 const gxw=v=>v/GW*MAP.w;
+
+// 회전해도 지도가 화면 안에 다 들어오도록 하는 기본 배율
+function fitScale(){
+  if(!(MAP.w>0)||!(MAP.h>0)) return 1;
+  const c=Math.abs(Math.cos(CAM.ang)), s=Math.abs(Math.sin(CAM.ang));
+  return Math.min(MAP.w/(MAP.w*c+MAP.h*s), MAP.h/(MAP.w*s+MAP.h*c));
+}
+function camUpdate(){ _ez=CAM.z*fitScale(); _cs=Math.cos(CAM.ang); _sn=Math.sin(CAM.ang); }
+function normAng(a){ a=a%(Math.PI*2); return a<0?a+Math.PI*2:a; }
+// 월드 → 캔버스 화면 좌표
+function toScreen(wx,wy){
+  const dx=(wx-CAM.x)*_ez, dy=(wy-CAM.y)*_ez;
+  return [MAP.w/2+dx*_cs-dy*_sn, MAP.h/2+dx*_sn+dy*_cs];
+}
+// 캔버스 화면 좌표 → 월드
+function toWorld(sx,sy){
+  const dx=(sx-MAP.w/2)/_ez, dy=(sy-MAP.h/2)/_ez;
+  return [CAM.x+dx*_cs+dy*_sn, CAM.y-dx*_sn+dy*_cs];
+}
 
 function initMap(canvas){
   _origBuild=buildTerrain;
@@ -1600,28 +1731,41 @@ function layout(){
 // ── 카메라 조작 ─────────────────────────────────────────────────
 function camClamp(){
   CAM.z=Math.max(CAM_MIN,Math.min(CAM_MAX,CAM.z));
-  if(MAP.w<=0||MAP.h<=0) return;
-  const vw=MAP.w/CAM.z, vh=MAP.h/CAM.z;
-  CAM.x=Math.max(0,Math.min(MAP.w-vw,CAM.x));
-  CAM.y=Math.max(0,Math.min(MAP.h-vh,CAM.y));
-  if(CAM.z<=CAM_MIN+0.001){ CAM.x=0; CAM.y=0; }
+  CAM.ang=normAng(CAM.ang);
+  camUpdate();
+  if(!(MAP.w>0)||!(MAP.h>0)) return;
+  // 회전한 화면이 차지하는 월드 반폭·반높이
+  const hw=(MAP.w/2*Math.abs(_cs)+MAP.h/2*Math.abs(_sn))/_ez;
+  const hh=(MAP.w/2*Math.abs(_sn)+MAP.h/2*Math.abs(_cs))/_ez;
+  CAM.x=(hw*2>=MAP.w-0.5)?MAP.w/2:Math.max(hw,Math.min(MAP.w-hw,CAM.x));
+  CAM.y=(hh*2>=MAP.h-0.5)?MAP.h/2:Math.max(hh,Math.min(MAP.h-hh,CAM.y));
 }
-// (px,py) = 지도 캔버스 안의 화면 좌표
+// (px,py) = 지도 캔버스 안의 화면 좌표 — 그 점 아래의 지도를 붙잡고 확대/축소
 function zoomAt(z,px,py){
-  z=Math.max(CAM_MIN,Math.min(CAM_MAX,z));
-  const wx=CAM.x+px/CAM.z, wy=CAM.y+py/CAM.z;
-  CAM.z=z;
-  CAM.x=wx-px/z; CAM.y=wy-py/z;
+  camUpdate();
+  const w=toWorld(px,py);
+  CAM.z=Math.max(CAM_MIN,Math.min(CAM_MAX,z));
+  camUpdate();
+  const dx=(px-MAP.w/2)/_ez, dy=(py-MAP.h/2)/_ez;
+  CAM.x=w[0]-(dx*_cs+dy*_sn);
+  CAM.y=w[1]-(-dx*_sn+dy*_cs);
   camClamp();
   camChanged();
 }
 function panBy(dxPx,dyPx){
-  CAM.x-=dxPx/CAM.z; CAM.y-=dyPx/CAM.z;
+  camUpdate();
+  const dx=dxPx/_ez, dy=dyPx/_ez;
+  CAM.x-=(dx*_cs+dy*_sn);
+  CAM.y-=(-dx*_sn+dy*_cs);
   camClamp();
   camChanged();
 }
+// 회전 (라디안). 화면 한가운데 지점은 그대로 두고 돈다
+function rotateBy(d){ CAM.ang=normAng(CAM.ang+d); camClamp(); camChanged(); }
+function setAngle(a){ CAM.ang=normAng(a); camClamp(); camChanged(); }
 function camReset(){
-  CAM.z=1; CAM.x=0; CAM.y=0;
+  CAM.z=1; CAM.ang=0; CAM.x=MAP.w/2; CAM.y=MAP.h/2;
+  camClamp();
   camChanged();
 }
 let camFlagT=0;
@@ -1635,8 +1779,10 @@ function camChanged(){
 function zoomLabel(){
   const el=document.getElementById('zoomVal');
   if(el) el.textContent=CAM.z<=1.02?'1×':CAM.z.toFixed(1)+'×';
+  const rv=document.getElementById('rotVal');
+  if(rv) rv.textContent=(Math.round(CAM.ang*180/Math.PI)%360)+'°';
   const r=document.getElementById('zoomReset');
-  if(r) r.classList.toggle('off',CAM.z<=1.02);
+  if(r) r.classList.toggle('off',CAM.z<=1.02&&CAM.ang<1e-4);
 }
 
 // ── 지형 ────────────────────────────────────────────────────────
@@ -1723,35 +1869,45 @@ function computeFront(){
   frontDirty=false;
 }
 
-// ── 전선 깃발 배치 (한 줄 · 같은 간격) ──
+// ── 전선 깃발 배치 (겸ҽ도 되니 춤춤하게 · 40~70개) ──
+function flagSize(){ return Math.max(6.5,Math.min(16,MAP.w*0.038)*Math.min(1.12,Math.pow(Math.max(0.3,_ez||1),0.55))); }
 function computeFlags(){
-  const fw=Math.max(10,Math.min(19,MAP.w*0.045));
-  const spacing=Math.max(9,fw*1.55)/Math.max(1,CAM.z);
-  const flags=[];
-  const far=(x,y,r)=>{ for(const f of flags){ const dx=f.x-x,dy=f.y-y; if(dx*dx+dy*dy<r*r) return true; } return false; };
+  const fw=flagSize();
+  const ez=Math.max(0.30,_ez||1);
+  const MAXF=74, MINF=46;
   const order=frontChains.slice().sort((a,b)=>b.len-a.len);
+  let total=0; for(const ch of order) total+=ch.len;
+  if(!total){ frontFlags=[]; flagDirty=false; return; }
+  let spacing=Math.max(2.4,fw*0.30/ez);      // 화면에서 서로 엇갈리며 춤춤하게
+  spacing=Math.min(spacing,total/MINF);      // 최소 46개 보장
+  spacing=Math.max(spacing,total/MAXF);      // 개수 상한
+  const flags=[];
+  const DIR={x:0,y:1};
   for(let ci=0;ci<order.length;ci++){
+    if(flags.length>=MAXF) break;
     const ch=order[ci];
-    if(ch.len<spacing*0.55) continue;
     const n=Math.max(1,Math.round(ch.len/spacing));
     const step=ch.len/n;
     for(let i=0;i<n;i++){
-      const p=samplePath(ch.pts,(i+0.5)*step);
+      const p=samplePath(ch.pts,(i+0.5)*step,DIR);
       if(!p) continue;
-      if(far(p[0],p[1],spacing*0.95)) continue;
       let fac=(((ci+i)%2)===0)?ch.fac:(ch.fac2||ch.fac);
       if(game.china&&fac===2){
         const lat=BBOX.lat1-(p[1]/MAP.h)*(BBOX.lat1-BBOX.lat0);
         if(lat>37.4&&((ci*7+i)%10)<5) fac=3;
       }
-      // 미국·유엔군 참전 후에는 아군 전선기에 성조기·유엔기가 섮인다 (아래에서 후처리)
-
-      flags.push({x:p[0],y:p[1],f:fac,ph:(ci*1.7+i*2.3)%6.28});
-      if(flags.length>=48) break;
+      flags.push({x:p[0],y:p[1],f:fac,nx:-DIR.y,ny:DIR.x,ph:((ci*1.7+i*2.3)%6.28)});
+      if(flags.length>=MAXF) break;
     }
-    if(flags.length>=48) break;
   }
-  frontFlags=flags;
+  // 전선이 짧으면 안쪽에 한 줄 더 세워 풍성하게 (40개 이상)
+  if(flags.length<40){
+    const off=fw*0.52/ez;
+    const extra=flags.map(fl=>({x:fl.x+fl.nx*off,y:fl.y+fl.ny*off,f:fl.f,nx:fl.nx,ny:fl.ny,ph:fl.ph+1.9}));
+    frontFlags=flags.concat(extra);
+  } else {
+    frontFlags=flags;
+  }
   // 참전 후 아군 기에 성조기(4)·유엔기(5)를 섮는다
   if(game.un){
     const pat=[1,4,1,5,1,1,4,5,1];
@@ -1766,13 +1922,14 @@ function polyLen(P){
   for(let i=1;i<P.length;i++) s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
   return s;
 }
-function samplePath(P,d){
+function samplePath(P,d,out){
   let acc=0;
   for(let i=1;i<P.length;i++){
     const dx=P[i][0]-P[i-1][0], dy=P[i][1]-P[i-1][1];
-    const l=Math.hypot(dx,dy);
+    const l=Math.hypot(dx,dy)||1e-6;
     if(acc+l>=d){
       const k=l?(d-acc)/l:0;
+      if(out){ out.x=dx/l; out.y=dy/l; }
       return [P[i-1][0]+dx*k,P[i-1][1]+dy*k];
     }
     acc+=l;
@@ -1812,8 +1969,10 @@ function rebuildTerrSmooth(){
 // ── 그리기 ───────────────────────────────────────────────────────
 function screenT(ctx){ ctx.setTransform(MAP.dpr,0,0,MAP.dpr,0,0); }
 function worldT(ctx){
-  const s=MAP.dpr*CAM.z;
-  ctx.setTransform(s,0,0,s,-CAM.x*CAM.z*MAP.dpr,-CAM.y*CAM.z*MAP.dpr);
+  const s=MAP.dpr*_ez;
+  const e=MAP.dpr*(MAP.w/2-_ez*(CAM.x*_cs-CAM.y*_sn));
+  const f=MAP.dpr*(MAP.h/2-_ez*(CAM.x*_sn+CAM.y*_cs));
+  ctx.setTransform(s*_cs,s*_sn,-s*_sn,s*_cs,e,f);
 }
 
 function render(dt){
@@ -1821,7 +1980,8 @@ function render(dt){
   if(!MAP.terrain||!MAP.terrain.width) return;
   const now=performance.now();
   const t=(now-T0)/1000;
-  const z=CAM.z;
+  camUpdate();
+  const z=_ez;
   screenT(ctx);
   ctx.clearRect(0,0,W,H);
 
@@ -1832,8 +1992,8 @@ function render(dt){
   ctx.drawImage(MAP.terrain,0,0,W,H);
 
   // 확대 시 해안선·국경선을 벡터로 다시 그려 선명하게
-  if(coastPath&&CAM.z>1.15){
-    const k=Math.min(1,(CAM.z-1.15)/1.6);
+  if(coastPath&&z>1.15){
+    const k=Math.min(1,(z-1.15)/1.6);
     ctx.save();
     ctx.lineCap='round'; ctx.lineJoin='round';
     ctx.strokeStyle=`rgba(120,206,224,${(0.24*k).toFixed(3)})`;
@@ -1900,10 +2060,10 @@ function render(dt){
 // ── 전선 깃발 ──────────────────────────────────────────────────
 const FLAG_KIND={1:'ROK',2:'NK',3:'CN',4:'USA',5:'UN'};
 function drawFrontFlags(ctx,t){
-  const fw=Math.max(10,Math.min(19,MAP.w*0.045));
+  const fw=flagSize();
   const fh=fw*0.62;
   for(const fl of frontFlags){
-    const x=SX(fl.x), y=SY(fl.y);
+    const p=toScreen(fl.x,fl.y), x=p[0], y=p[1];
     if(x<-30||x>MAP.w+30||y<-40||y>MAP.h+40) continue;
     drawFlagPole(ctx,x,y-fh*0.2,FLAG_KIND[fl.f]||'ROK',fw,fh,t+fl.ph);
   }
@@ -1911,14 +2071,19 @@ function drawFrontFlags(ctx,t){
 
 function drawFrame(ctx,t){
   const W=MAP.w,H=MAP.h;
+  // 지도 테두리·모서리 — 회전해도 지도 면을 따라간다
   ctx.save();
-  ctx.strokeStyle='rgba(150,196,235,0.16)'; ctx.lineWidth=1;
-  ctx.strokeRect(0.5,0.5,W-1,H-1);
-  const L=Math.min(26,W*0.09), o=6;
-  ctx.strokeStyle='rgba(233,196,106,0.55)'; ctx.lineWidth=1.6;
+  worldT(ctx);
+  const k=1/_ez;
+  ctx.strokeStyle='rgba(150,196,235,0.16)'; ctx.lineWidth=k;
+  ctx.strokeRect(0.5*k,0.5*k,W-k,H-k);
+  const L=Math.min(26,W*0.09), o=6*k;
+  ctx.strokeStyle='rgba(233,196,106,0.55)'; ctx.lineWidth=1.6*k;
   [[o,o,1,1],[W-o,o,-1,1],[o,H-o,1,-1],[W-o,H-o,-1,-1]].forEach(([x,y,sx,sy])=>{
     ctx.beginPath(); ctx.moveTo(x+sx*L,y); ctx.lineTo(x,y); ctx.lineTo(x,y+sy*L); ctx.stroke();
   });
+  ctx.restore();
+  screenT(ctx);
   const mobile=window.innerWidth<=980;
   const fs=Math.max(8.5,Math.min(11,W*0.028));
   if(!mobile){
@@ -1939,16 +2104,27 @@ function drawFrame(ctx,t){
   ctx.beginPath(); ctx.moveTo(bx,by-4); ctx.lineTo(bx,by); ctx.lineTo(bx+wpx,by); ctx.lineTo(bx+wpx,by-4); ctx.stroke();
   ctx.fillStyle='rgba(200,225,245,0.5)'; ctx.font=`600 ${fs*0.75}px system-ui,sans-serif`; ctx.textAlign='center';
   ctx.fillText('100 km',bx+wpx/2,by-7);
-  // 나침반 (오른쪽 위)
-  const cx=W-26, cy=34;
+  // 나침반 (오른쪽 위) — 지도를 돌리면 N도 같이 돈다
+  const cx=W-26, cy=36, cr=11;
   ctx.save(); ctx.translate(cx,cy);
   ctx.strokeStyle='rgba(200,225,245,0.30)'; ctx.lineWidth=1;
-  ctx.beginPath(); ctx.arc(0,0,11,0,7); ctx.stroke();
-  ctx.fillStyle='rgba(233,196,106,0.75)';
-  ctx.beginPath(); ctx.moveTo(0,-9); ctx.lineTo(3.6,0); ctx.lineTo(0,9); ctx.lineTo(-3.6,0); ctx.closePath(); ctx.fill();
-  ctx.fillStyle='rgba(200,225,245,0.55)'; ctx.font=`700 ${fs*0.72}px system-ui,sans-serif`; ctx.textAlign='center';
-  ctx.fillText('N',0,-14);
+  ctx.beginPath(); ctx.arc(0,0,cr,0,7); ctx.stroke();
+  ctx.strokeStyle='rgba(200,225,245,0.20)'; ctx.lineWidth=0.8;
+  for(let i=0;i<4;i++){
+    const a=i*Math.PI/2;
+    ctx.beginPath(); ctx.moveTo(Math.cos(a)*(cr-2.2),Math.sin(a)*(cr-2.2)); ctx.lineTo(Math.cos(a)*cr,Math.sin(a)*cr); ctx.stroke();
+  }
+  ctx.save(); ctx.rotate(CAM.ang);
+  ctx.fillStyle='rgba(233,196,106,0.82)';
+  ctx.beginPath(); ctx.moveTo(0,-7.8); ctx.lineTo(3.2,1.4); ctx.lineTo(0,3.6); ctx.lineTo(-3.2,1.4); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='rgba(200,225,245,0.30)';
+  ctx.beginPath(); ctx.moveTo(0,7.4); ctx.lineTo(2.4,1.6); ctx.lineTo(-2.4,1.6); ctx.closePath(); ctx.fill();
   ctx.restore();
+  // N 글자는 똑바로 — 회전한 북쪽 끝에 붙는다
+  const nx=Math.sin(CAM.ang)*(cr+7.5), ny=-Math.cos(CAM.ang)*(cr+7.5);
+  ctx.fillStyle='rgba(233,196,106,0.92)';
+  ctx.font=`800 ${fs*0.74}px system-ui,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('N',nx,ny);
   ctx.restore();
 }
 
@@ -1973,11 +2149,12 @@ function drawFlagPole(ctx,x,y,fac,fw,fh,t){
 
 // ── 도시·라벨 ───────────────────────────────────────────────────
 function drawCities(ctx,t){
-  const zf=Math.min(1.45,Math.pow(CAM.z,0.33));
-  const s=Math.max(9,Math.min(15,MAP.w*0.030))*zf;
+  const zf=Math.min(1.45,Math.pow(Math.max(0.30,_ez),0.42));
+  const s=Math.max(7,Math.min(15,MAP.w*0.030))*zf;
+  window.__labelBoxes=[];
   for(const r of regions){
-    const x=SX((r.lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0)*MAP.w);
-    const y=SY((BBOX.lat1-r.lat)/(BBOX.lat1-BBOX.lat0)*MAP.h);
+    const p=toScreen((r.lon-BBOX.lon0)/(BBOX.lon1-BBOX.lon0)*MAP.w,(BBOX.lat1-r.lat)/(BBOX.lat1-BBOX.lat0)*MAP.h);
+    const x=p[0], y=p[1];
     r.sx=x; r.sy=y;
     if(x<-60||x>MAP.w+60||y<-70||y>MAP.h+70){ r.labelRect=null; continue; }
     const f=FACTION[r.owner];
@@ -2040,8 +2217,8 @@ function roundRect(ctx,x,y,w,h,r){
 }
 
 function drawRegionLabel(ctx,r,x,y,f,dot,battle,t){
-  const zf=Math.min(1.45,Math.pow(CAM.z,0.33));
-  const nameSize=Math.max(9,Math.min(12.5,MAP.w*0.031))*zf;
+  const zf=Math.min(1.45,Math.pow(Math.max(0.30,_ez),0.50));
+  const nameSize=Math.max(7,Math.min(12.5,MAP.w*0.031))*zf;
   const numSize=nameSize*0.84;
   const cost=r.owner!=='ROK'?absorbCost(r):0;
   const costTxt=cost?cost.toLocaleString():'';
@@ -2069,6 +2246,17 @@ function drawRegionLabel(ctx,r,x,y,f,dot,battle,t){
   else { bx=x-w/2; by=y+gapPx; }
   bx=Math.max(3,Math.min(MAP.w-w-3,bx));
   by=Math.max(3,Math.min(MAP.h-h-3,by));
+  // 라벨이 서로 너무 많이 겹치면 이번 프레임은 숨김 (회전·축소 시 깔끔하게)
+  const boxes=(window.__labelBoxes=window.__labelBoxes||[]);
+  const sel=(game.sel===r.id);
+  if(!sel){
+    for(const b of boxes){
+      const ox=Math.min(bx+w,b.x+b.w)-Math.max(bx,b.x);
+      const oy=Math.min(by+h,b.y+b.h)-Math.max(by,b.y);
+      if(ox>w*0.34&&oy>h*0.45){ r.labelRect=null; return; }
+    }
+  }
+  boxes.push({x:bx,y:by,w,h});
   ctx.strokeStyle=`rgba(${f.rgb},0.45)`; ctx.lineWidth=0.9; ctx.setLineDash([2,2.5]);
   ctx.beginPath();
   const ex=Math.max(bx,Math.min(bx+w,x)), ey=Math.max(by,Math.min(by+h,y));
@@ -2287,29 +2475,47 @@ function flagURL(fac){
 }
 
 // ── 시작/재시작 ─────────────────────────────────────────────────
-function startWar(){
+function startWar(side){
+  game.side=(side==='NK')?'NK':'ROK';
+  game.foe=foeOfSide(game.side);
+  regions.forEach(r=>{ r.max=maxOf(r.owner); });
+  if(game.side==='NK'){
+    const py=regions.find(r=>r.id==='pyongyang'), hg=regions.find(r=>r.id==='hamgyong');
+    if(py&&py.owner==='NK') py.b.hospital=1;
+    if(hg&&hg.owner==='NK') hg.b.army=1;
+    // 북한 진영으로 출전할 때는 초기 병력을 좀 더 쥐여 준다
+    regions.forEach(r=>{ if(r.owner==='NK') r.troops=Math.round(r.troops*1.28); });
+  }
   $('intro').classList.add('hidden');
+  document.body.dataset.side=game.side;
   game.started=true; game.paused=false; game.speed=1;
   document.querySelectorAll('#speeds button').forEach(b=>b.classList.toggle('on',b.dataset.s==='1'));
-  addLog('전쟁 전야 — 38선에 긴장이 흐른다. 서울과 춘천 방면을 지켜야 한다.','info');
-  setTimeout(()=>toast('서울이 곧 공격받습니다 — 군대·병원을 건설하세요'),1250);
+  const brandP=document.querySelector('.brandtxt p');
+  if(brandP) brandP.textContent=`KOREAN WAR · 1950—1953 · ${FACTION[game.side].name} 진영`;
+  addLog(game.side==='ROK'
+    ?'전쟁 전야 — 38선에 긴장이 흐른다. 서울과 춘천 방면을 지켜야 한다.'
+    :'전쟁 전야 — 인민군을 지휘해 남으로 진격하라. 평양·개성에 병력을 모아라.','info');
+  setTimeout(()=>toast(game.side==='ROK'
+    ?'서울이 곧 공격받습니다 — 군대·병원을 건설하세요'
+    :'남조선군이 38선에서 반격해 옵니다 — 방어를 준비하세요'),1250);
   setTimeout(()=>{ $('mapHint').classList.remove('hidden'); },600);
   setTimeout(()=>{ $('mapHint').classList.add('hidden'); },6500);
 }
 function showEnd(){
   const r=game.result;
   const unify=r.armistice==='unify';
-  $('endTop').textContent=unify?'압록강 · 전 지역 수복':(r.armistice?'1953년 7월 27일 · 정전협정':'전선 붕괴');
-  $('endTitle').textContent=unify?'통일':(r.armistice?(r.held>=5?'휴전선 사수':'정전협정'):'패배');
+  $('endTop').textContent=unify?(game.side==='ROK'?'압록강 · 전 지역 수복':'한반도 전역 장악')
+    :(r.armistice?'1953년 7월 27일 · 정전협정':'전선 붕괴');
+  $('endTitle').textContent=unify?(game.side==='ROK'?'통일':'통일'):(r.armistice?(r.win?'휴전선 사수':'정전협정'):'패배');
   $('endDesc').textContent=unify
-    ? '북한 전역을 수복하고 압록강 국경에 도달했습니다.'
+    ? (game.side==='ROK'?'적 전역을 수복하고 압록강 국경에 도달했습니다.':'남한 전역을 장악하고 한반도를 통일했습니다.')
     : (r.armistice
       ? `정전협정이 조인되었습니다. 최종 휴전선은 ${r.held}개 지역을 지키는 선에서 확정됐습니다.`
-      : '모든 거점을 상실했습니다. 대한민국 정부는 부산으로 후퇴했습니다.');
+      : '모든 거점을 상실했습니다. 지휘부는 후방으로 후퇴했습니다.');
   $('endStats').innerHTML=`
     <div><b>${Math.floor(r.day).toLocaleString()}</b><span>전쟁 일수</span></div>
     <div><b>${r.held}/${regions.length}</b><span>최종 사수 지역</span></div>
-    <div><b>${r.captured}</b><span>탈환한 지역</span></div>`;
+    <div><b>${r.captured}</b><span>점령한 지역</span></div>`;
   $('end').classList.remove('hidden');
 }
 
@@ -2333,7 +2539,7 @@ function stepFlips(){
 
 // ── HUD ─────────────────────────────────────────────────────────
 function updateHUD(){
-  const rok=regions.filter(r=>r.owner==='ROK');
+  const rok=regions.filter(r=>r.owner===game.side);
   const coins=Math.floor(game.coins);
   $('coins').textContent=coins.toLocaleString();
   const cities=rok.reduce((a,r)=>a+r.b.city,0), schools=rok.reduce((a,r)=>a+r.b.school,0);
@@ -2357,7 +2563,7 @@ function updateHUD(){
   document.querySelectorAll('#builds .build').forEach(b=>{
     const poor=coins<500;
     b.classList.toggle('poor',poor);
-    b.classList.toggle('dim',!sel||sel.owner!=='ROK'||poor);
+    b.classList.toggle('dim',!sel||sel.owner!==game.side||poor);
   });
   $('dockName').textContent=sel?sel.name:'없음';
   updateSide(sel);
@@ -2368,31 +2574,35 @@ function renderIdleSide(){
   const el=$('sideEmpty');
   const tot=f=>regions.filter(r=>r.owner===f).reduce((a,r)=>a+r.troops,0);
   const cnt=f=>regions.filter(r=>r.owner===f).length;
-  const rows=[['ROK','대한민국 · 유엔군'],['NK','조선인민군'],['CN','중국인민지원군']]
-    .filter(([f])=>f!=='CN'||game.china||cnt('CN')>0);
+  const rows=[game.side,game.foe,'CN']
+    .filter(f=>f!=='CN'||game.china||cnt('CN')>0)
+    .map(f=>[f,(f===game.side?'아군 · ':'')+FACTION[f].name+(f==='ROK'?' · 유엔군':'')]);
   let html=`<div class="panel-h"><span class="dot"></span>참전 현황<span class="tag">${dateLabel(game.day)}</span></div><div class="ws-wrap">`;
   for(const [f,label] of rows){
+    const num=f==='CN'
+      ? `<div class="ws-num" style="color:${FACTION.CN.color}">공세 <i>+${Math.round((K.cnAtk-1)*100)}%</i></div>`
+      : `<div class="ws-num" style="color:${FACTION[f].color}">${Math.round(tot(f)).toLocaleString()}<i>명</i></div>`;
     html+=`<div class="ws-row"><div class="ws-flag" data-f="${f}"></div>
       <div class="ws-meta"><b>${label}</b><span>${cnt(f)}개 지역</span></div>
-      <div class="ws-num" style="color:${FACTION[f].color}">${Math.round(tot(f)).toLocaleString()}<i>명</i></div></div>`;
+      ${num}</div>`;
   }
   if(game.un){
     const bonus=Math.round(regions.filter(r=>r.owner==='ROK').length*K.unProd);
     html+=`<div class="ws-row un"><div class="ws-flag" data-f="UN"></div>
-      <div class="ws-meta"><b>미국 · 유엔군</b><span>참전 · 증원 지원</span></div>
+      <div class="ws-meta"><b>미국 · 유엔군${game.side==='ROK'?'':' (적 지원)'}</b><span>참전 · 증원 지원</span></div>
       <div class="ws-num" style="color:#93c3ff">+${bonus}<i>/일</i></div></div>`;
   }
   html+=`</div><div class="panel-h sub"><span class="dot" style="background:rgba(233,196,106,.9);box-shadow:0 0 8px rgba(233,196,106,.7)"></span>거점 현황</div>
     <div class="ws-grid">`;
   for(const r of regions){
     const f=FACTION[r.owner];
-    const cc=r.owner!=='ROK'?`<em class="cc">${absorbCost(r).toLocaleString()}</em>`:'';
+    const cc=r.owner!==game.side?`<em class="cc">${absorbCost(r).toLocaleString()}</em>`:'';
     html+=`<button class="chip" data-r="${r.id}"><span class="cflag" data-f="${r.owner}"></span>${r.name}
       <i style="color:${f.color}">${Math.round(r.troops).toLocaleString()}</i>${cc}</button>`;
   }
   html+=`</div>
     <div class="ws-tip"><p>적 지역을 <b class="inl2">누르면 코인을 내고 바로 흡수</b>합니다 · 길게 누르면 공격 경로</p>
-      <p>두 손가락·휠로 <b class="inl2">확대</b>, 끌어서 이동 · 점령 지역 1곳당 <b class="inl">+${K.incomeRegion}코인/일</b></p></div>
+      <p>두 손가락·휠로 <b class="inl2">확대·회전</b>, 끌어서 이동 · 점령 지역 1곳당 <b class="inl">+${K.incomeRegion}코인/일</b></p></div>
     <div class="panel-h sub"><span class="dot" style="background:rgba(79,157,255,.9);box-shadow:0 0 8px rgba(79,157,255,.7)"></span>건설 효과 <span class="tag">각 500코인</span></div>
     <div class="ws-eff">
       <div><i class="e c"></i>도시<b>+${K.incomeCity}/일</b></div>
@@ -2414,14 +2624,14 @@ function updateSide(sel){
   if(!sel){ body.classList.add('hidden'); empty.classList.remove('hidden'); renderIdleSide(); return; }
   body.classList.remove('hidden'); empty.classList.add('hidden');
   const f=FACTION[sel.owner];
-  const isMine=sel.owner==='ROK';
-  const myAtt=game.battles.filter(b=>b.to===sel.id&&b.fac!=='ROK');
-  const attacking=game.battles.filter(b=>b.from===sel.id&&b.fac==='ROK');
+  const isMine=sel.owner===game.side;
+  const myAtt=game.battles.filter(b=>b.to===sel.id&&b.fac!==game.side);
+  const attacking=game.battles.filter(b=>b.from===sel.id&&b.fac===game.side);
   let html='';
   html+=`<div class="sb-head">
     <div class="sb-flag" id="sbFlag"></div>
     <div>
-      <div class="sb-name">${sel.name} <i style="background:rgba(${f.rgb},.18);color:${f.color}">${f.label}</i></div>
+      <div class="sb-name">${sel.name} <i style="background:rgba(${f.rgb},.18);color:${f.color}">${facLabel(sel.owner)}</i></div>
       <div class="sb-sub">${isMine?'아군 점령지':'적성 지역'} · 방어력 ×${sel.def.toFixed(2)}</div>
     </div>
     <div class="sb-troop"><b style="color:${f.color}">${Math.round(sel.troops).toLocaleString()}</b><span>주둔 병력</span></div>
@@ -2432,7 +2642,7 @@ function updateSide(sel){
     const b=myAtt[0];
     const pr=Math.max(0,Math.min(1,1-sel.troops/Math.max(1,b.defStart)));
     html+=`<div class="sb-sec"><h4>방어전</h4><div class="battlebox">
-      ${FACTION[b.fac].label} ${Math.round(b.pool).toLocaleString()}명이 공격 중<br>
+      ${facLabel(b.fac)} ${Math.round(b.pool).toLocaleString()}명이 공격 중<br>
       <span style="color:#ffd9a0">${b.byPlayer?'내 공격':'적 공격'} · 남은 병력 ${Math.round(sel.troops).toLocaleString()}</span>
       <div class="bbar"><i style="width:${(pr*100).toFixed(0)}%"></i></div></div></div>`;
   }
@@ -2444,7 +2654,7 @@ function updateSide(sel){
       ${bcell('army','군대',sel.b.army)}
       ${bcell('hospital','병원',sel.b.hospital)}
     </div></div>`;
-    const targets=[...adj[sel.id]].map(id=>regions.find(r=>r.id===id)).filter(r=>r&&r.owner!=='ROK');
+    const targets=[...adj[sel.id]].map(id=>regions.find(r=>r.id===id)).filter(r=>r&&r.owner!==game.side);
     html+=`<div class="sb-sec"><h4>진격 가능</h4>`;
     if(!targets.length) html+=`<div class="sb-empty-note">인접한 적 지역이 없습니다.</div>`;
     else{
@@ -2453,7 +2663,7 @@ function updateSide(sel){
         const commit=Math.floor(sel.troops*0.7);
         const dis=commit<250?'disabled':'';
         html+=`<button class="attackbtn" data-from="${sel.id}" data-to="${t.id}" ${dis}>
-          ${t.name} 공격 <span>${FACTION[t.owner].label} ${Math.round(t.troops).toLocaleString()} · 투입 ${commit.toLocaleString()}</span></button>`;
+          ${t.name} 공격 <span>${facLabel(t.owner)} ${Math.round(t.troops).toLocaleString()} · 투입 ${commit.toLocaleString()}</span></button>`;
       }
       html+='</div>';
     }
@@ -2468,7 +2678,7 @@ function updateSide(sel){
       <button class="absorbbtn ${poor?'poor':''}" data-r="${sel.id}">
         ${sel.name} 흡수 <span>${poor?`${cost.toLocaleString()}코인 필요`:`−${cost.toLocaleString()}코인`}</span></button>
       <div class="sb-note">${poor?`코인이 부족합니다 · ${(cost-coins).toLocaleString()}코인 모자람`:'코인을 지불하면 즉시 아군 영토가 됩니다'}</div></div>`;
-    const srcs=[...adj[sel.id]].map(id=>regions.find(r=>r.id===id)).filter(r=>r&&r.owner==='ROK');
+    const srcs=[...adj[sel.id]].map(id=>regions.find(r=>r.id===id)).filter(r=>r&&r.owner===game.side);
     html+=`<div class="sb-sec"><h4>공격 경로</h4>`;
     if(!srcs.length) html+=`<div class="sb-empty-note">인접한 아군 지역이 없습니다. 다른 전선을 노리세요.</div>`;
     else{
@@ -2544,15 +2754,15 @@ function renderLog(){
   }).join('');
   // 세력 현황
   const tot=f=>regions.filter(r=>r.owner===f).reduce((a,r)=>a+r.troops,0);
-  const rok=tot('ROK'), nk=tot('NK')+tot('CN'), cn=tot('CN');
-  const max=Math.max(1,rok,nk);
+  const me=tot(game.side), foe=tot(game.foe), cn=tot('CN');
+  const max=Math.max(1,me,foe+cn);
   renderTimeline();
   $('forces').innerHTML=`
-    <div class="frow"><span style="color:#4f9dff">■</span> 아군 <b>${Math.round(rok).toLocaleString()}</b></div>
-    <div class="fbar"><i style="width:${rok/max*100}%;background:linear-gradient(90deg,#3f8dff,#7fc0ff)"></i></div>
-    <div class="frow"><span style="color:#e8504a">■</span> 북한 <b>${Math.round(tot('NK')).toLocaleString()}</b></div>
-    <div class="fbar"><i style="width:${tot('NK')/max*100}%;background:linear-gradient(90deg,#e8504a,#ff8b84)"></i></div>
-    ${game.un?`<div class="frow"><span style="color:#8fc0ff">■</span> 미국·유엔군 <b>참전</b></div>`:''}
+    <div class="frow"><span style="color:${FACTION[game.side].color}">■</span> 아군 <b>${Math.round(me).toLocaleString()}</b></div>
+    <div class="fbar"><i style="width:${me/max*100}%;background:linear-gradient(90deg,${FACTION[game.side].color},#7fc0ff)"></i></div>
+    <div class="frow"><span style="color:${FACTION[game.foe].color}">■</span> ${FACTION[game.foe].name} <b>${Math.round(foe).toLocaleString()}</b></div>
+    <div class="fbar"><i style="width:${foe/max*100}%;background:linear-gradient(90deg,${FACTION[game.foe].color},#ff8b84)"></i></div>
+    ${game.un?`<div class="frow"><span style="color:#8fc0ff">■</span> 미국·유엔군 <b>${game.side==='ROK'?'참전':'참전(적)'}</b></div>`:''}
     ${game.china?`<div class="frow"><span style="color:#f0ab35">■</span> 중공군 <b>${Math.round(cn).toLocaleString()}</b></div>
     <div class="fbar"><i style="width:${cn/max*100}%;background:linear-gradient(90deg,#f0ab35,#ffd38a)"></i></div>`:''}`;
 }
@@ -2564,7 +2774,7 @@ function autoStep(dt){
   autoT+=dt;
   if(autoT<3) return;
   autoT=0;
-  const rok=regions.filter(r=>r.owner==='ROK');
+  const rok=regions.filter(r=>r.owner===game.side);
   if(!rok.length) return;
   // 건설
   if(game.coins>=500){
@@ -2580,7 +2790,7 @@ function autoStep(dt){
     if(game.battles.some(b=>b.from===r.id)) continue;
     for(const id of adj[r.id]){
       const t=regions.find(x=>x.id===id);
-      if(!t||t.owner==='ROK') continue;
+      if(!t||t.owner===game.side) continue;
       if(r.troops>t.troops*t.def*1.9&&r.troops>900){ launchAttack(r.id,t.id,0.75,true); break; }
     }
   }
@@ -2591,23 +2801,26 @@ function pickRegion(cx,cy){
   const cv=MAP.canvas, rect=cv.getBoundingClientRect();
   const x=cx-rect.left, y=cy-rect.top;
   if(x<0||y<0||x>rect.width||y>rect.height) return null;
-  // 라벨 우선 (화면 좌표)
-  for(const r of regions){
-    const lr=r.labelRect;
-    if(lr&&x>lr.x-4&&x<lr.x+lr.w+4&&y>lr.y-4&&y<lr.y+lr.h+4) return r.id;
-  }
-  // 화면 → 지도 좌표 (확대·이동 반영)
-  const gxi=Math.floor((CAM.x+x/CAM.z)/MAP.w*GW), gyi=Math.floor((CAM.y+y/CAM.z)/MAP.h*GH);
-  if(gxi>=0&&gyi>=0&&gxi<GW&&gyi<GH){
-    const idx=regionAt[gyi*GW+gxi];
-    if(idx>=0) return regions[idx].id;
-  }
-  // 가까운 도시 (화면 거리)
+  // 가까운 도시 점 (회전·축소해도 점을 바로 눌러도 정확히 잡힌다)
   let best=null,bd=1e9;
   for(const r of regions){
     const d=(r.sx-x)**2+(r.sy-y)**2;
     if(d<bd){bd=d;best=r;}
   }
+  if(best&&Math.sqrt(bd)<11) return best.id;
+  // 라벨 우선 (화면 좌표)
+  for(const r of regions){
+    const lr=r.labelRect;
+    if(lr&&x>lr.x-4&&x<lr.x+lr.w+4&&y>lr.y-4&&y<lr.y+lr.h+4) return r.id;
+  }
+  // 화면 → 지도 좌표 (확대·이동·회전 반영)
+  const w=toWorld(x,y);
+  const gxi=Math.floor(w[0]/MAP.w*GW), gyi=Math.floor(w[1]/MAP.h*GH);
+  if(gxi>=0&&gyi>=0&&gxi<GW&&gyi<GH){
+    const idx=regionAt[gyi*GW+gxi];
+    if(idx>=0) return regions[idx].id;
+  }
+  // 가까운 도시 (화면 거리)
   if(best&&Math.sqrt(bd)<42) return best.id;
   return null;
 }
@@ -2631,7 +2844,7 @@ function initUI(){
 
   const cv=$('map');
   const ptrs=new Map();
-  let drag=null, longT=null, longFired=false, pinch=null;
+  let drag=null, longT=null, longFired=false, pinch=null, rotDrag=null;
   const localPt=e=>{ const r=cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; };
 
   function handleTap(e){
@@ -2639,7 +2852,7 @@ function initUI(){
     if(!id){ selectRegion(null); return; }
     const r=regions.find(x=>x.id===id);
     if(!r) return;
-    if(r.owner!=='ROK'){
+    if(r.owner!==game.side){
       const res=absorbRegion(id);
       if(res.ok){ if(window.innerWidth>980) selectRegion(id); }
       else if(res.msg){ toast(res.msg,'warn'); }
@@ -2652,6 +2865,13 @@ function initUI(){
     if(!game.started) return;
     ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+    // 우클릭 드래그 · Shift+드래그 → 지도 360° 회전 (데스크톱)
+    if(e.button===2||e.shiftKey){
+      rotDrag={id:e.pointerId,px:e.clientX};
+      drag=null; longFired=true; clearTimeout(longT);
+      e.preventDefault();
+      return;
+    }
     if(ptrs.size===1){
       drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,px:e.clientX,py:e.clientY,moved:false};
       longFired=false;
@@ -2664,25 +2884,39 @@ function initUI(){
         }
       },470);
     } else if(ptrs.size===2){
-      drag=null; clearTimeout(longT);
+      drag=null; rotDrag=null; clearTimeout(longT);
       const v=[...ptrs.values()];
+      const mid={x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2};
+      const rect=cv.getBoundingClientRect();
+      const w=toWorld(mid.x-rect.left,mid.y-rect.top);
       pinch={d:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)||1,
-             mid:{x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2},z:CAM.z,x:CAM.x,y:CAM.y};
+             ang0:Math.atan2(v[1].y-v[0].y,v[1].x-v[0].x),
+             ang:CAM.ang, z:CAM.z, mid, wx:w[0], wy:w[1]};
     }
   });
 
   cv.addEventListener('pointermove',e=>{
     if(!ptrs.has(e.pointerId)) return;
     ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(rotDrag&&rotDrag.id===e.pointerId){
+      const dx=e.clientX-rotDrag.px;
+      rotDrag.px=e.clientX;
+      if(Math.abs(dx)>0.3) rotateBy(dx*0.009);
+      e.preventDefault();
+      return;
+    }
     if(pinch&&ptrs.size>=2){
       const v=[...ptrs.values()];
       const mid={x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2};
       const d=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)||1;
+      const a=Math.atan2(v[1].y-v[0].y,v[1].x-v[0].x);
       const rect=cv.getBoundingClientRect();
-      const z=Math.max(CAM_MIN,Math.min(CAM_MAX,pinch.z*d/pinch.d));
-      const wx=pinch.x+(pinch.mid.x-rect.left)/pinch.z;
-      const wy=pinch.y+(pinch.mid.y-rect.top)/pinch.z;
-      CAM.z=z; CAM.x=wx-(mid.x-rect.left)/z; CAM.y=wy-(mid.y-rect.top)/z;
+      CAM.z=Math.max(CAM_MIN,Math.min(CAM_MAX,pinch.z*d/pinch.d));
+      CAM.ang=normAng(pinch.ang+(a-pinch.ang0));
+      camUpdate();
+      const dx=(mid.x-rect.left-MAP.w/2)/_ez, dy=(mid.y-rect.top-MAP.h/2)/_ez;
+      CAM.x=pinch.wx-(dx*_cs+dy*_sn);
+      CAM.y=pinch.wy-(-dx*_sn+dy*_cs);
       camClamp(); camChanged();
       e.preventDefault();
       return;
@@ -2700,11 +2934,15 @@ function initUI(){
     ptrs.delete(e.pointerId);
     clearTimeout(longT);
     if(ptrs.size<2) pinch=null;
+    if(rotDrag&&rotDrag.id===e.pointerId){
+      rotDrag=null;
+      if(ptrs.size===0){ drag=null; return; }
+    }
     if(drag&&drag.id===e.pointerId){
       if(!drag.moved&&!longFired) handleTap(e);
       drag=null;
     }
-    if(ptrs.size===1){
+    if(ptrs.size===1&&!rotDrag){
       const [id,p]=[...ptrs.entries()][0];
       drag={id,sx:p.x,sy:p.y,px:p.x,py:p.y,moved:true};
     }
@@ -2728,14 +2966,38 @@ function initUI(){
 
   // 줌 버튼
   document.querySelectorAll('#zoomCtl button').forEach(b=>{
+    if(!b.dataset.z) return;
     b.onclick=()=>{
       const k=b.dataset.z;
-      if(k==='reset'){ camReset(); return; }
+      if(k==='reset'){ camReset(); toast('확대·회전 초기화'); return; }
       zoomAt(CAM.z*(k==='in'?1.4:1/1.4),MAP.w/2,MAP.h/2);
     };
   });
+  // 회전 버튼: 누르면 45°, 꾸욱 누르면 연속 회전
+  function bindRot(btn,dir){
+    if(!btn) return;
+    let rep=null, delay=null;
+    const stop=()=>{ clearTimeout(delay); clearInterval(rep); rep=null; delay=null; };
+    btn.addEventListener('pointerdown',e=>{
+      if(!game.started) return;
+      e.preventDefault(); e.stopPropagation();
+      try{ btn.setPointerCapture(e.pointerId); }catch(_){}
+      rotateBy(dir*Math.PI/4);
+      delay=setTimeout(()=>{ rep=setInterval(()=>rotateBy(dir*Math.PI/24),60); },360);
+    });
+    ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,stop));
+    btn.addEventListener('contextmenu',e=>e.preventDefault());
+  }
+  bindRot($('rotL'),-1);
+  bindRot($('rotR'),1);
+  cv.addEventListener('contextmenu',e=>e.preventDefault());
 
-  $('btnStart').onclick=()=>{ startWar(); };
+  $('btnStart').onclick=()=>{ startWar('ROK'); };
+  const nkBtn=$('btnStartNk');
+  if(nkBtn) nkBtn.onclick=()=>{ startWar('NK'); };
+  document.querySelectorAll('.pk-flag').forEach(n=>{
+    const f=n.dataset.f; if(FLAGS[f]) n.style.backgroundImage=`url(${flagURL(f)})`;
+  });
   $('btnRestart').onclick=()=>location.reload();
   $('btnPause').onclick=()=>{
     game.paused=!game.paused;
@@ -2760,8 +3022,8 @@ function initUI(){
     b.onclick=()=>{
       const kind=b.dataset.b;
       let target=game.sel?regions.find(r=>r.id===game.sel):null;
-      if(!target||target.owner!=='ROK'){
-        const mine=regions.filter(r=>r.owner==='ROK');
+      if(!target||target.owner!==game.side){
+        const mine=regions.filter(r=>r.owner===game.side);
         if(!mine.length) return;
         target=mine.sort((a,b2)=>b2.b[kind]-a.b[kind])[mine.length-1]||mine[0];
         target=mine.find(r=>r.b[kind]<K.maxPerType)||mine[0];
@@ -2774,7 +3036,7 @@ function initUI(){
   });
   // 지도 밖 클릭 시 선택 해제
   document.addEventListener('pointerdown',e=>{
-    if(e.target.closest('#builds')||e.target.closest('#side')||e.target.closest('#hud')||e.target.closest('#dock')) return;
+    if(e.target.closest('#builds')||e.target.closest('#side')||e.target.closest('#hud')||e.target.closest('#dock')||e.target.closest('#zoomCtl')) return;
     if(e.target.id==='map') return;
     selectRegion(null);
   });
