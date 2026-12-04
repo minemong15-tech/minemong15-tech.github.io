@@ -1957,6 +1957,7 @@ function launchAttack(fromId,toId,commit,byPlayer){
 function captureRegion(to, fac, survivorPool, fromId, opts){
   opts=opts||{};
   const from=regions.find(r=>r.id===fromId);
+  const oldOwner=to.owner;
   to.owner=fac;
   to.max=SIDES[fac].max;
   to.troops=opts.troops!=null?Math.round(opts.troops):Math.max(220,Math.round(survivorPool*0.55));
@@ -1966,7 +1967,8 @@ function captureRegion(to, fac, survivorPool, fromId, opts){
     const bx=b%GW-origin.x, by=Math.floor(b/GW)-origin.y;
     return (ax*ax+ay*ay*1.6)-(bx*bx+by*by*1.6);
   });
-  to.flip={cells,ptr:0,ms:performance.now(),dur:opts.fast?760:1050,to:facIdx(fac)};
+  const oldFac=oldOwner;
+  beginCaptureSpread(to,cells,origin,fac,oldFac,opts.fast?950:1600);
   frontDirty=true;
   if(fac===game.side){
     if(!opts.noBonus){ game.coins+=K.captureBonus; addLog(`${to.name} 점령! 보상 +${K.captureBonus}코인`,'mine'); }
@@ -2638,11 +2640,16 @@ function render(dt){
   // 영토 색면
   if(MAP.terrBlur){
     ctx.save();
-    ctx.globalAlpha=0.185;
+    ctx.globalAlpha=0.26;
+    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
     ctx.drawImage(MAP.terrBlur,0,0,MAP.terrBlur.width,MAP.terrBlur.height,0,0,W,H);
     ctx.globalCompositeOperation='lighter';
     ctx.globalAlpha=0.075;
     ctx.drawImage(MAP.terrBlur,0,0,MAP.terrBlur.width,MAP.terrBlur.height,0,0,W,H);
+    // 경계를 한 번 더 선명하게 (부드러운 안티앨리어싱)
+    ctx.globalCompositeOperation='source-over';
+    ctx.globalAlpha=0.10;
+    ctx.drawImage(terrCv,0,0,GW,GH,0,0,W,H);
     ctx.restore();
   }
 
@@ -2650,6 +2657,14 @@ function render(dt){
   ctx.save();
   ctx.lineCap='round'; ctx.lineJoin='round';
   const pulse=0.86+0.06*Math.sin(t*1.1);
+  ctx.globalCompositeOperation='lighter';
+  for(const ch of frontChains){
+    ctx.strokeStyle=`rgba(90,150,230,${(0.10*pulse).toFixed(3)})`;
+    ctx.lineWidth=11/z; ctx.stroke(ch.path);
+    ctx.strokeStyle=`rgba(150,200,255,${(0.14*pulse).toFixed(3)})`;
+    ctx.lineWidth=6.5/z; ctx.stroke(ch.path);
+  }
+  ctx.globalCompositeOperation='source-over';
   for(const ch of frontChains){
     ctx.strokeStyle='rgba(3,7,13,0.50)';
     ctx.lineWidth=5.2/z; ctx.stroke(ch.path);
@@ -2789,10 +2804,20 @@ function drawCities(ctx,t){
       ctx.restore();
     }
     ctx.save();
-    ctx.shadowColor=`rgba(${f.rgb},0.9)`; ctx.shadowBlur=10;
-    ctx.fillStyle=`rgba(${f.rgb},0.92)`;
+    const glow=ctx.createRadialGradient(x,y,0,x,y,s*1.5);
+    glow.addColorStop(0,`rgba(${f.rgb},0.30)`);
+    glow.addColorStop(0.5,`rgba(${f.rgb},0.13)`);
+    glow.addColorStop(1,`rgba(${f.rgb},0)`);
+    ctx.fillStyle=glow;
+    ctx.beginPath(); ctx.arc(x,y,s*1.5,0,7); ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.shadowColor=`rgba(${f.rgb},0.95)`; ctx.shadowBlur=12;
+    ctx.fillStyle=`rgba(${f.rgb},0.95)`;
     ctx.beginPath(); ctx.arc(x,y,s*0.42,0,7); ctx.fill();
     ctx.restore();
+    ctx.fillStyle='rgba(255,255,255,0.9)';
+    ctx.beginPath(); ctx.arc(x,y,s*0.15,0,7); ctx.fill();
     ctx.strokeStyle='rgba(255,255,255,0.85)'; ctx.lineWidth=1.1;
     ctx.beginPath(); ctx.arc(x,y,s*0.42,0,7); ctx.stroke();
     ctx.save();
@@ -3240,20 +3265,11 @@ function showEnd(){
 
 // ── 전선/점령 애니메이션 ────────────────────────────────────────
 function stepFlips(){
-  let dirty=false;
   const now=performance.now();
   for(const r of regions){
     if(!r.flip) continue;
-    const p=Math.min(1,(now-r.flip.ms)/r.flip.dur);
-    const ease=1-Math.pow(1-p,2.4);
-    const n=Math.ceil(ease*r.flip.cells.length);
-    while(r.flip.ptr<n){
-      const i=r.flip.cells[r.flip.ptr++];
-      disp[i]=r.flip.to; paintCell(i); dirty=true;
-    }
-    if(r.flip.ptr>=r.flip.cells.length) r.flip=null;
+    captureSpread(r,now);
   }
-  if(dirty) frontDirty=true;
 }
 
 // ── HUD ─────────────────────────────────────────────────────────
@@ -4616,6 +4632,67 @@ function drawChart(){
   g.font='700 9px system-ui,sans-serif'; g.textAlign='right';
   g.fillStyle='rgba(110,175,255,0.95)';
   g.fillText(Math.round(D[n-1].a/1000)+'k',w-2,Y(D[n-1].a)-3);
+}
+
+// ════════════════════════════════════════════════════════════════
+//  영토 점령 — 점령 지점에서 부드럽게 퍼지는 알파 페이드
+// ════════════════════════════════════════════════════════════════
+function beginCaptureSpread(to, cells, origin, newFac, oldFac, dur){
+  let maxD=1;
+  const dist=new Array(cells.length);
+  for(let n=0;n<cells.length;n++){
+    const i=cells[n];
+    const dx=(i%GW)-origin.x, dy=Math.floor(i/GW)-origin.y;
+    const d=Math.hypot(dx,dy*1.35);
+    dist[n]=d;
+    if(d>maxD) maxD=d;
+  }
+  const idxNew=(typeof facIdx==='function')?facIdx(newFac):1;
+  to.flip={cells,dist,maxD,ms:performance.now(),dur:dur||1450,
+           to:idxNew, from:oldFac, key:newFac, oldKey:oldFac, done:false};
+}
+function captureSpread(r,now){
+  const f=r.flip;
+  if(!f) return false;
+  const p=Math.min(1,(now-f.ms)/f.dur);
+  const ez=1-Math.pow(1-p,2.6);
+  const R=ez*(f.maxD*1.18+0.6);
+  const feather=Math.max(1.2,f.maxD*0.26);
+  // ① 이전 색으로 되돌려 놓고
+  terrCtx.save();
+  terrCtx.fillStyle=xColor(f.oldKey);
+  for(const i of f.cells) terrCtx.fillRect(i%GW,Math.floor(i/GW),1,1);
+  terrCtx.restore();
+  // ② 새 색을 거리별 알파로 덧입힌다 (퍼져 나가는 그라데이션)
+  const col=xColor(f.key);
+  const buckets=[[],[],[],[]];
+  for(let n=0;n<f.cells.length;n++){
+    const i=f.cells[n], d=f.dist[n];
+    const a=(R-d)/feather;
+    if(a<=0) continue;
+    const q=a>=1?1:a;
+    buckets[Math.min(3,Math.floor(q*4))].push(i);
+    if(q>=0.5) disp[i]=f.to;
+  }
+  for(let b=0;b<4;b++){
+    if(!buckets[b].length) continue;
+    terrCtx.save();
+    terrCtx.globalAlpha=(b+1)*0.25;
+    terrCtx.fillStyle=col;
+    for(const i of buckets[b]) terrCtx.fillRect(i%GW,Math.floor(i/GW),1,1);
+    terrCtx.restore();
+  }
+  frontDirty=true;
+  if(p>=1){
+    terrCtx.save();
+    terrCtx.fillStyle=col;
+    for(const i of f.cells){ terrCtx.fillRect(i%GW,Math.floor(i/GW),1,1); disp[i]=f.to; }
+    terrCtx.restore();
+    if(typeof rebuildTerrSmooth==='function') rebuildTerrSmooth();
+    r.flip=null;
+    return false;
+  }
+  return true;
 }
 
 // ═══════ audio.js ═══════
