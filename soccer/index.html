@@ -417,7 +417,7 @@
     content:""; position:absolute; left:4%; right:4%; top:3.5%; height:16%; border:1.5px solid rgba(255,255,255,.32); border-top:0;
   }
   .slot{
-    position:absolute; width:19%; aspect-ratio:.78; transform:translate(-50%,-50%); z-index:2;
+    position:absolute; width:18.2%; aspect-ratio:.78; transform:translate(-50%,-50%); z-index:2;
   }
   .slot .pcard{width:100%; font-size:8.4px; border-radius:9px}
   .slot .pc-stats{display:none}
@@ -438,7 +438,7 @@
   .slot-hint.ok{background:rgba(20,140,100,.85); border-color:rgba(140,255,210,.6); color:#eafff6}
   .bench{margin-top:10px}
   .bench h4{font-size:12px; color:#b9c9de; margin:12px 2px 7px; display:flex; justify-content:space-between}
-  .bench-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:5px}
+  .bench-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:5px}
   .bench-grid .pcard{font-size:6.4px; border-radius:7px}
   .bench-grid .pc-stats{display:none}
   .bench-grid .pc-content{padding:.5em}
@@ -502,6 +502,13 @@
   .cm.gol .tx{color:#ffe08a; font-weight:800}
   .cm.big .tx{color:#fff}
   @keyframes cmIn{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+  .mstats{margin-top:8px; padding:9px 12px; border-radius:12px}
+  .ms-row{display:flex; align-items:center; gap:8px; font-size:11.5px; padding:3px 0; font-variant-numeric:tabular-nums}
+  .ms-row b{font-size:12px; font-weight:900; color:#eaf3ff; min-width:24px}
+  .ms-row b.r{text-align:right}
+  .ms-row span.lbl{flex:1; text-align:center; font-size:10px; letter-spacing:.12em; color:#7f92ac; font-weight:800}
+  .ms-row .bar{flex:0 0 44%; height:5px; border-radius:3px; background:rgba(255,255,255,.08); overflow:hidden; display:flex}
+  .ms-row .bar i{display:block; height:100%}
   .cup-board{margin-top:14px}
   .cup-round{display:flex; flex-direction:column; gap:6px; margin-top:8px}
   .cup-match{display:flex; align-items:center; gap:8px; padding:7px 9px; border-radius:9px; background:rgba(255,255,255,.04); border:1px solid var(--line); font-size:11.5px}
@@ -513,7 +520,7 @@
   .cup-match.lose{border-color:rgba(255,90,120,.3)}
 
   /* ---------- DEX ---------- */
-  .dex-filters{display:flex; gap:6px; overflow-x:auto; padding-bottom:3px; margin-top:10px; scrollbar-width:none}
+  .dex-filters{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
   .dex-filters::-webkit-scrollbar{display:none}
   .fbtn{flex:0 0 auto; padding:6px 11px; border-radius:999px; font-size:11px; font-weight:800; color:#9fb0c8;
     background:rgba(255,255,255,.045); border:1px solid var(--line)}
@@ -534,7 +541,9 @@
   .dex-grid .pc-num{display:none}
   .dex-grid .pc-top-r .pc-nat{display:none}
   .dex-grid .pcard.locked{filter:grayscale(1) brightness(.55); opacity:.75}
-  .dex-grid .pcard.locked::after{content:"🔒"; position:absolute; top:.3em; right:.3em; font-size:1.2em; z-index:8; line-height:1}
+  .dex-grid .pcard.locked::after{content:"🔒"; position:absolute; top:.3em; right:.3em; font-size:1.15em; z-index:9; line-height:1}
+  .dex-grid .pcard.locked .pc-top-r{opacity:.25}
+  .dex-grid .pcard.locked .pc-flag-img{visibility:hidden}
   .empty{padding:30px 10px; text-align:center; color:var(--dim2); font-size:12px}
 
   /* ---------- MODAL ---------- */
@@ -866,6 +875,11 @@
         <button class="btn ghost sm" id="quitMatch">나가기</button>
       </div>
       <div class="commentary" id="commentary"></div>
+      <div class="mstats panel">
+        <div class="ms-row"><b id="msShH">0</b><span class="lbl">슈팅</span><b class="r" id="msShA">0</b></div>
+        <div class="ms-row"><b id="msOnH">0</b><span class="lbl">유효 슈팅</span><b class="r" id="msOnA">0</b></div>
+        <div class="ms-row"><b id="msPossH">50%</b><span class="lbl">점유율</span><b class="r" id="msPossA">50%</b></div>
+      </div>
       <div style="display:flex;gap:8px;margin-top:8px">
         <button class="btn ghost sm" id="pauseBtn" style="flex:1">⏸ 일시정지</button>
         <button class="btn ghost sm" id="finishNow" style="flex:1">경기 종료</button>
@@ -1551,9 +1565,8 @@ document.addEventListener("error", function(e){
 }, true);
 
 /* ---------------- avatar svg ---------------- */
-const AV_CACHE = {};
+let AV_SEQ = 0;
 function avatar(p){
-  if(AV_CACHE[p.id]) return AV_CACHE[p.id];
   const kit = KITS[p.nation] || ["#7b8794","#e8eef6","#222b38"];
   const h = hashStr(p.name + p.nation);
   const skins = ["#f7d6b8","#eec3a0","#dca87b","#bf8455","#98603a","#704529"];
@@ -1565,7 +1578,7 @@ function avatar(p){
   const isGK = p.pos === "GK";
   const p1 = isGK ? shade(kit[0],-18) : kit[0];
   const p2 = kit[1], p3 = kit[2];
-  const uid = "av"+p.id.replace(/[^a-z0-9]/gi,"");
+  const uid = "av"+(++AV_SEQ);
   let hairEl = "";
   if(style===0){
     hairEl = '<path d="M38 60 C35 39 46 30 60 30 C74 30 85 39 82 60 C79 47 71 42 60 42 C49 42 41 47 38 60 Z" fill="'+hair+'"/>';
@@ -1586,13 +1599,13 @@ function avatar(p){
       '<linearGradient id="'+uid+'s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+skinL+'"/><stop offset=".7" stop-color="'+skin+'"/><stop offset="1" stop-color="'+skinD+'"/></linearGradient>'+
     '</defs>'+
     '<ellipse cx="60" cy="150" rx="33" ry="4.5" fill="rgba(0,0,0,.3)"/>'+
-    '<path d="M23 154 C23 124 35 98 60 98 C85 98 97 124 97 154 Z" fill="url(#'+uid+'j)"/>'+
-    '<path d="M23 154 C21 132 28 112 42 104 L50 114 C41 123 37 138 37 154 Z" fill="'+p2+'" opacity=".95"/>'+
-    '<path d="M97 154 C99 132 92 112 78 104 L70 114 C79 123 83 138 83 154 Z" fill="'+p2+'" opacity=".95"/>'+
-    '<path d="M23 154 C23 124 35 98 60 98 C85 98 97 124 97 154" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.8"/>'+
-    '<path d="M51 99 Q60 111 69 99" fill="none" stroke="'+p3+'" stroke-width="3.2" stroke-linecap="round"/>'+
+    '<path d="M22 154 C22 122 34 94 60 94 C86 94 98 122 98 154 Z" fill="url(#'+uid+'j)"/>'+
+    '<path d="M22 154 C20 130 27 108 41 100 L50 111 C40 121 36 137 36 154 Z" fill="'+p2+'" opacity=".95"/>'+
+    '<path d="M98 154 C100 130 93 108 79 100 L70 111 C80 121 84 137 84 154 Z" fill="'+p2+'" opacity=".95"/>'+
+    '<path d="M22 154 C22 122 34 94 60 94 C86 94 98 122 98 154" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.8"/>'+
+    '<path d="M51 95 Q60 107 69 95" fill="none" stroke="'+p3+'" stroke-width="3.2" stroke-linecap="round"/>'+
     '<text x="60" y="145" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="20" font-weight="900" fill="rgba(255,255,255,.82)" stroke="rgba(0,0,0,.18)" stroke-width=".6">'+p.num+'</text>'+
-    '<rect x="52.5" y="80" width="15" height="28" rx="7" fill="'+skinD+'"/>'+
+    '<rect x="52" y="78" width="16" height="24" rx="7" fill="'+skinD+'"/>'+
     '<ellipse cx="39" cy="64" rx="3.6" ry="5" fill="'+skinD+'"/><ellipse cx="81" cy="64" rx="3.6" ry="5" fill="'+skinD+'"/>'+
     '<ellipse cx="60" cy="61" rx="21" ry="23" fill="url(#'+uid+'s)"/>'+
     hairEl + beardEl +
@@ -1603,7 +1616,6 @@ function avatar(p){
     '<path d="M60 64 L58.6 71.5 Q60 72.8 61.4 71.5" stroke="'+shade(skin,-30)+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>'+
     '<path d="M54.5 78 Q60 81.5 65.5 78" stroke="'+shade(skin,-38)+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
   '</svg>';
-  AV_CACHE[p.id] = svg;
   return svg;
 }
 
@@ -1888,7 +1900,7 @@ function oddsRowsHTML(){
     const bar = keys.map(function(k){
       return '<i style="width:'+(pk.odds[k]/total*100).toFixed(2)+'%;background:'+cols[k]+'"></i>';
     }).join("");
-    const txt = keys.slice().sort(function(a,b){ return GRADE_ORDER.indexOf(b)-GRADE_ORDER.indexOf(a); })
+    const txt = keys.slice().sort(function(a,b){ return GRADE_ORDER.indexOf(a)-GRADE_ORDER.indexOf(b); })
       .map(function(k){ return names[k]+" "+pk.odds[k]+"%"; }).join(" · ");
     return '<div class="odd-row"><span class="nm">'+r[1]+'</span><span class="bar">'+bar+'</span></div>'+
       '<div class="odd-txt">'+txt+'</div>';
@@ -2121,7 +2133,7 @@ function renderSquad(){
   $("#pitch").innerHTML = slots.map(function(s,i){
     const p = S.squad[i] ? BY_ID[S.squad[i]] : null;
     const left = (6 + s.x*88).toFixed(2);
-    const top = (92 - s.y*82).toFixed(2);
+    const top = (88 - s.y*76).toFixed(2);
     const hint = p
       ? '<span class="slot-hint '+(p.pos===s.r?"ok":"")+'">'+(p.pos===s.r?s.r:p.pos+"→"+s.r)+'</span>'
       : "";
@@ -2332,7 +2344,7 @@ const M = {
   on:false, paused:false, finished:false, raf:0, last:0, t:0, min:0, speed:1, tactic:"bal",
   home:null, away:null, ball:null, score:[0,0], shots:[0,0], poss:[0,0], celebrate:0,
   mode:"friendly", opp:null, reward:0, dec:0, passTo:null, ht:false, msgCount:0, nextFlavor:0,
-  kickTeam:0
+  kickTeam:0, onTarget:[0,0], uiT:0
 };
 const cv = $("#cv");
 const ctx = cv.getContext("2d");
@@ -2395,7 +2407,7 @@ function startMatch(opp, mode){
   const awayP = aiLineup(opp.ovr, "433");
   M.home = mkTeam(S.club, "#49b6ff", "#eaf6ff", homeP, S.formation, true);
   M.away = mkTeam(opp.name, opp.color||"#ff5470", opp.color2||"#ffffff", awayP, "433", false);
-  M.score = [0,0]; M.shots=[0,0]; M.poss=[0,0];
+  M.score = [0,0]; M.shots=[0,0]; M.poss=[0,0]; M.onTarget=[0,0]; M.uiT=0;
   M.min = 0; M.t = 0; M.finished = false; M.paused = false; M.celebrate = 0; M.ht = false;
   M.speed = 1; M.tactic = "bal"; M.mode = mode; M.opp = opp;
   M.reward = mode==="cup" ? 900 : (opp.diff ? opp.diff.reward : 800);
@@ -2410,6 +2422,7 @@ function startMatch(opp, mode){
   $("#clock").textContent = "0'";
   $("#commentary").innerHTML = "";
   $("#goalFlash").classList.remove("show");
+  updateMStats();
   $$("#tacticSeg button").forEach(function(b){ b.classList.toggle("on", b.dataset.tac==="bal"); });
   $$("#speedSeg button").forEach(function(b){ b.classList.toggle("on", b.dataset.sp==="1"); });
   $$(".diff").forEach(function(b){ b.classList.remove("on"); });
@@ -2492,6 +2505,7 @@ function shootBall(owner){
   b.vx = (team===0?1:-1)*74;
   b.vy = vy;
   M.shots[team]++;
+  if(onTarget) M.onTarget[team]++;
   M.passTo = null;
 }
 function resolveShot(){
@@ -2548,6 +2562,7 @@ function tackleCheck(dt){
 }
 function tick(dt){
   const b = M.ball;
+  M.uiT += dt;
   const sp = M.speed;
   M.t += dt;
   M.min += dt * sp * 0.75;
@@ -2660,6 +2675,8 @@ function tick(dt){
   });
   tackleCheck(dt*sp);
 
+  if(M.uiT > 0.4){ M.uiT = 0; updateMStats(); }
+
   // flavor commentary
   if(M.min > M.nextFlavor){
     M.nextFlavor = M.min + rnd(9,16);
@@ -2672,6 +2689,14 @@ function tick(dt){
     ];
     log(Math.floor(M.min), pick(lines), "");
   }
+}
+function updateMStats(){
+  const tot = M.poss[0]+M.poss[1];
+  const ph = tot>0 ? Math.round(M.poss[0]/tot*100) : 50;
+  $("#msPossH").textContent = ph+"%";
+  $("#msPossA").textContent = (100-ph)+"%";
+  $("#msShH").textContent = M.shots[0]; $("#msShA").textContent = M.shots[1];
+  $("#msOnH").textContent = M.onTarget[0]; $("#msOnA").textContent = M.onTarget[1];
 }
 function draw(){
   if(!M.on) return;
