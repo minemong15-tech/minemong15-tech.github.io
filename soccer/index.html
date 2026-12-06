@@ -260,6 +260,15 @@
   .pc-nat{font-size:.58em; font-weight:800; letter-spacing:.06em; opacity:.9; max-width:7em; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .pc-art{flex:1; position:relative; min-height:0; margin:.1em -.2em 0; display:grid; place-items:center}
   .pc-art svg{width:100%; height:100%; display:block; object-fit:contain; filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+  .pc-art .pc-svg{position:absolute; inset:0; display:grid; place-items:center}
+  .pc-photo{position:absolute; inset:0; z-index:2; width:100%; height:100%; object-fit:cover; object-position:50% 12%;
+    filter:saturate(1.08) contrast(1.05) brightness(.99);
+    -webkit-mask-image:radial-gradient(118% 92% at 50% 24%, #000 58%, rgba(0,0,0,.62) 80%, transparent 99%);
+    mask-image:radial-gradient(118% 92% at 50% 24%, #000 58%, rgba(0,0,0,.62) 80%, transparent 99%);
+    animation:pcPhotoIn .5s ease both}
+  @keyframes pcPhotoIn{from{opacity:0; transform:scale(1.06)} to{opacity:1; transform:none}}
+  .pcard.lite .pc-photo{animation:none}
+  .pcard.g-normal .pc-photo{filter:saturate(1.02) contrast(1.02)}
   .pc-aura{position:absolute; z-index:2; left:50%; top:52%; width:150%; aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none; opacity:0}
   .pc-foot{position:relative; z-index:4; margin:0 -.68em -.58em; padding:.36em .62em .5em;
     background:linear-gradient(180deg,rgba(3,7,14,0),rgba(3,7,14,.72) 32%,rgba(3,7,14,.94))}
@@ -526,6 +535,61 @@
   .cup-match.done{opacity:.62}
   .cup-match.lose{border-color:rgba(255,90,120,.3)}
 
+  /* ---------- WORLD CUP ---------- */
+  .wc-panel{border:1px solid rgba(255,214,120,.28); background:linear-gradient(150deg,rgba(60,40,10,.5),rgba(12,18,30,.7)); box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 0 40px rgba(255,200,90,.07)}
+  .wc-head{display:flex; align-items:center; gap:9px}
+  .wc-title{font-size:13px; font-weight:900; letter-spacing:-.02em}
+  .wc-sub{font-size:10.5px; color:#c9b184}
+  .wc-badge{display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:999px; font-size:10px; font-weight:900; color:#ffe4a6; background:rgba(255,200,90,.12); border:1px solid rgba(255,214,120,.35)}
+  .wc-board{margin-top:12px}
+  .wc-stagebar{display:flex; align-items:center; gap:5px; margin-bottom:9px; flex-wrap:wrap}
+  .wc-st{font-size:9.5px; font-weight:900; letter-spacing:.08em; padding:3px 7px; border-radius:6px; color:#8fa0ba; background:rgba(255,255,255,.05); border:1px solid var(--line)}
+  .wc-st.on{color:#1a1206; background:linear-gradient(180deg,#ffe9a8,#e0b34e); border-color:rgba(255,220,140,.85); box-shadow:0 0 12px rgba(255,205,100,.45)}
+  .wc-st.done{color:#9de8c8; border-color:rgba(80,220,170,.4); background:rgba(30,150,110,.14)}
+  .wc-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:6px}
+  .wc-fixture{display:flex; flex-direction:column; gap:3px; padding:7px 9px; border-radius:9px; background:rgba(255,255,255,.04); border:1px solid var(--line); font-size:11.5px}
+  .wc-fixture .ln{display:flex; align-items:center; gap:6px}
+  .wc-fixture .nm{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .wc-fixture .ov{font-size:9.5px; font-weight:900; color:#ffe08a; font-variant-numeric:tabular-nums}
+  .wc-fixture .fl{width:16px; height:11px; object-fit:cover; border-radius:2px; flex:0 0 auto}
+  .wc-fixture .fl-em{font-size:11px; line-height:1}
+  .wc-fl{width:16px; height:11px; object-fit:cover; border-radius:2px; flex:0 0 auto; display:inline-block; vertical-align:middle}
+  .wc-opp .wc-fl{width:26px; height:18px; border-radius:3px}
+  .wc-fixture.me{border-color:rgba(255,214,120,.55); background:rgba(255,190,70,.1); box-shadow:0 0 14px rgba(255,190,70,.14)}
+  .wc-fixture.win{opacity:.95}
+  .wc-fixture.win .nm{color:#ffe9a8}
+  .wc-fixture.lose{opacity:.55}
+  .wc-vs{font-size:9px; font-weight:900; color:#7f8ea6; letter-spacing:.12em; align-self:center}
+  .wc-line{display:flex; align-items:center; gap:6px; font-size:11px; color:#c9d6e8; margin-top:9px}
+  .wc-opp{display:flex; align-items:center; gap:10px; margin-top:10px; padding:10px 11px; border-radius:11px; background:rgba(255,255,255,.05); border:1px solid rgba(255,214,120,.3)}
+  .wc-opp .big{font-size:20px; line-height:1}
+  .wc-opp .nm{font-size:13px; font-weight:900}
+  .wc-opp .mt{font-size:10.5px; color:#a9bad0}
+  .wc-trophy-row{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+
+  /* champion overlay */
+  .wc-champ{position:fixed; inset:0; z-index:120; display:none; place-items:center; overflow:hidden;
+    background:radial-gradient(60% 55% at 50% 42%, rgba(255,196,70,.28), rgba(3,6,12,.94) 62%), rgba(3,6,12,.92); backdrop-filter:blur(6px)}
+  .wc-champ.on{display:grid; animation:wcFade .35s ease both}
+  @keyframes wcFade{from{opacity:0}to{opacity:1}}
+  .wc-champ .rays{position:absolute; left:50%; top:44%; width:180vmax; height:180vmax; transform:translate(-50%,-50%);
+    background:repeating-conic-gradient(from 0deg, rgba(255,214,110,.17) 0 1.4deg, transparent 1.4deg 9deg);
+    animation:holoSpin 26s linear infinite; opacity:.85; pointer-events:none}
+  .wc-champ .rays::after{content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 50%, rgba(255,206,110,.35), transparent 26%)}
+  .wc-cup{position:relative; z-index:2; text-align:center; transform:scale(.5); opacity:0}
+  .wc-cup::before{content:""; position:absolute; left:50%; top:46%; width:min(78vw,520px); height:min(78vw,520px); transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(255,206,110,.34), rgba(255,150,40,.1) 45%, transparent 70%); filter:blur(8px); z-index:-1}
+  .wc-champ.on .wc-cup{animation:wcPop .95s cubic-bezier(.2,1.5,.4,1) .1s both}
+  @keyframes wcPop{0%{transform:scale(.35) rotate(-12deg); opacity:0} 55%{transform:scale(1.12) rotate(4deg); opacity:1} 78%{transform:scale(.98) rotate(-1.5deg)} 100%{transform:scale(1) rotate(0); opacity:1}}
+  .wc-cup .cup-em{font-size:clamp(84px,26vw,180px); line-height:1; filter:drop-shadow(0 18px 40px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(255,205,90,.85))}
+  .wc-cup .cup-t{font-size:clamp(20px,6vw,34px); font-weight:900; letter-spacing:.14em; margin-top:6px;
+    background:linear-gradient(92deg,#fff6d8,#ffd166 40%,#fff 70%,#e0a537); -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+  .wc-cup .cup-s{font-size:12.5px; color:#ffe9b8; margin-top:4px; letter-spacing:.16em; font-weight:900; opacity:.92}
+  .wc-conf{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+  .wc-conf i{position:absolute; top:-8vh; width:7px; height:13px; border-radius:2px; animation:wcFall linear infinite}
+  @keyframes wcFall{0%{transform:translateY(-12vh) rotate(0)} 100%{transform:translateY(112vh) rotate(720deg)}}
+
   /* ---------- DEX ---------- */
   .dex-filters{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
   .dex-filters::-webkit-scrollbar{display:none}
@@ -729,7 +793,7 @@
         <div class="quick">
           <button class="qbtn" data-go="pack"><span class="qi">🎁</span>카드팩</button>
           <button class="qbtn" id="qFree"><span class="qi">📅</span>무료팩</button>
-          <button class="qbtn" data-go="match" data-cup="1"><span class="qi">🏆</span>컵 대회</button>
+          <button class="qbtn" data-go="match" data-wc="1"><span class="qi">🌍</span>월드컵</button>
           <button class="qbtn" data-go="dex"><span class="qi">📖</span>도감</button>
         </div>
 
@@ -827,7 +891,7 @@
   <!-- ============ MATCH ============ -->
   <section class="screen" id="sc-match">
     <div id="matchSetup">
-      <div class="sect" style="margin-top:4px"><h3>경기</h3><p>친선전 · 8강 컵 대회</p></div>
+      <div class="sect" style="margin-top:4px"><h3>경기</h3><p>친선전 · 컵 대회 · 월드컵</p></div>
       <div class="panel" style="padding:13px 14px">
         <div style="display:flex;align-items:center;gap:10px">
           <div style="flex:1">
@@ -847,6 +911,17 @@
           <button class="btn gold sm" id="cupStartBtn">참가</button>
         </div>
         <div class="cup-board" id="cupBoard"></div>
+      </div>
+      <div class="panel wc-panel" style="padding:13px 14px;margin-top:10px">
+        <div class="wc-head">
+          <div style="flex:1">
+            <div class="wc-title">🌍 월드컵 모드 — 16개국 토너먼트</div>
+            <div class="wc-sub" id="wcStatus">16강 → 8강 → 4강 → 결승 · 각국 대표팀 스쿼드</div>
+          </div>
+          <button class="btn gold sm" id="wcBtn">참가</button>
+        </div>
+        <div class="wc-trophy-row" id="wcTrophyRow"></div>
+        <div class="wc-board" id="wcBoard"></div>
       </div>
     </div>
 
@@ -950,6 +1025,16 @@
   <button class="wo-skip" id="woSkip">건너뛰기 ›</button>
   <div class="wo-stage" id="woStage"></div>
   <div class="wo-foot" id="woFoot"></div>
+</div>
+
+<div class="wc-champ" id="wcChamp">
+  <div class="rays"></div>
+  <div class="wc-cup">
+    <div class="cup-em">🏆</div>
+    <div class="cup-t">WORLD CHAMPION</div>
+    <div class="cup-s" id="wcChampSub">월드컵 우승!</div>
+  </div>
+  <div class="wc-conf" id="wcConf"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1410,6 +1495,414 @@ PLAYERS.forEach(function(p){ BY_ID[p.id] = p; });
 const BY_GRADE = { NORMAL:[], RARE:[], EPIC:[], LEGEND:[], ICON:[], ULT:[] };
 PLAYERS.forEach(function(p){ BY_GRADE[p.grade].push(p); });
 const STARTER_NAMES = ["조현우","김문환","정태욱","이한범","이기제","원두재","백승호","고영준","김인성","허율","이승우"];
+
+/* 월드컵 모드 — 실제 국가대표팀 16개국 (선수 풀에서 자동 편성) */
+const WC_TEAMS = ["브라질","프랑스","아르헨티나","잉글랜드","독일","스페인","포르투갈","네덜란드","이탈리아","우루과이","벨기에","크로아티아","모로코","일본","미국"];
+const WC_MY_NATION = "대한민국";
+const WC_STAGES = { r16:"16강", qf:"8강", sf:"4강", third:"3·4위전", final:"결승" };
+
+/* 선수 실사 사진 (위키미디어 공용 · 로컬 저장) */
+const PHOTOS = {
+"p0":"img/p0.jpg",
+"p1":"img/p1.jpg",
+"p2":"img/p2.jpg",
+"p3":"img/p3.jpg",
+"p4":"img/p4.jpg",
+"p5":"img/p5.jpg",
+"p6":"img/p6.jpg",
+"p7":"img/p7.jpg",
+"p8":"img/p8.jpg",
+"p9":"img/p9.jpg",
+"p10":"img/p10.jpg",
+"p11":"img/p11.jpg",
+"p12":"img/p12.jpg",
+"p13":"img/p13.jpg",
+"p14":"img/p14.jpg",
+"p15":"img/p15.jpg",
+"p16":"img/p16.jpg",
+"p17":"img/p17.jpg",
+"p18":"img/p18.jpg",
+"p19":"img/p19.jpg",
+"p20":"img/p20.jpg",
+"p21":"img/p21.jpg",
+"p22":"img/p22.jpg",
+"p23":"img/p23.jpg",
+"p24":"img/p24.jpg",
+"p25":"img/p25.jpg",
+"p26":"img/p26.jpg",
+"p27":"img/p27.jpg",
+"p28":"img/p28.jpg",
+"p29":"img/p29.jpg",
+"p30":"img/p30.jpg",
+"p31":"img/p31.jpg",
+"p32":"img/p32.jpg",
+"p33":"img/p33.jpg",
+"p34":"img/p34.jpg",
+"p35":"img/p35.jpg",
+"p36":"img/p36.jpg",
+"p37":"img/p37.jpg",
+"p38":"img/p38.jpg",
+"p39":"img/p39.jpg",
+"p40":"img/p40.jpg",
+"p41":"img/p41.jpg",
+"p42":"img/p42.jpg",
+"p43":"img/p43.jpg",
+"p44":"img/p44.jpg",
+"p45":"img/p45.jpg",
+"p46":"img/p46.jpg",
+"p47":"img/p47.jpg",
+"p48":"img/p48.jpg",
+"p49":"img/p49.jpg",
+"p50":"img/p50.jpg",
+"p51":"img/p51.jpg",
+"p52":"img/p52.jpg",
+"p53":"img/p53.jpg",
+"p54":"img/p54.jpg",
+"p55":"img/p55.jpg",
+"p56":"img/p56.jpg",
+"p57":"img/p57.jpg",
+"p58":"img/p58.jpg",
+"p59":"img/p59.jpg",
+"p60":"img/p60.jpg",
+"p61":"img/p61.jpg",
+"p62":"img/p62.jpg",
+"p63":"img/p63.jpg",
+"p64":"img/p64.jpg",
+"p65":"img/p65.jpg",
+"p66":"img/p66.jpg",
+"p67":"img/p67.jpg",
+"p68":"img/p68.jpg",
+"p69":"img/p69.jpg",
+"p70":"img/p70.jpg",
+"p71":"img/p71.jpg",
+"p72":"img/p72.jpg",
+"p73":"img/p73.jpg",
+"p74":"img/p74.jpg",
+"p75":"img/p75.jpg",
+"p76":"img/p76.jpg",
+"p77":"img/p77.jpg",
+"p78":"img/p78.jpg",
+"p79":"img/p79.jpg",
+"p80":"img/p80.jpg",
+"p81":"img/p81.jpg",
+"p82":"img/p82.jpg",
+"p83":"img/p83.jpg",
+"p84":"img/p84.jpg",
+"p85":"img/p85.jpg",
+"p86":"img/p86.jpg",
+"p87":"img/p87.jpg",
+"p88":"img/p88.jpg",
+"p89":"img/p89.jpg",
+"p90":"img/p90.jpg",
+"p91":"img/p91.jpg",
+"p92":"img/p92.jpg",
+"p93":"img/p93.jpg",
+"p94":"img/p94.jpg",
+"p95":"img/p95.jpg",
+"p96":"img/p96.jpg",
+"p97":"img/p97.jpg",
+"p98":"img/p98.jpg",
+"p99":"img/p99.jpg",
+"p100":"img/p100.jpg",
+"p101":"img/p101.jpg",
+"p102":"img/p102.jpg",
+"p103":"img/p103.jpg",
+"p104":"img/p104.jpg",
+"p105":"img/p105.jpg",
+"p106":"img/p106.jpg",
+"p107":"img/p107.jpg",
+"p108":"img/p108.jpg",
+"p109":"img/p109.jpg",
+"p110":"img/p110.jpg",
+"p111":"img/p111.jpg",
+"p112":"img/p112.jpg",
+"p113":"img/p113.jpg",
+"p114":"img/p114.jpg",
+"p115":"img/p115.jpg",
+"p116":"img/p116.jpg",
+"p117":"img/p117.jpg",
+"p118":"img/p118.jpg",
+"p119":"img/p119.jpg",
+"p120":"img/p120.jpg",
+"p121":"img/p121.jpg",
+"p122":"img/p122.jpg",
+"p123":"img/p123.jpg",
+"p124":"img/p124.jpg",
+"p125":"img/p125.jpg",
+"p126":"img/p126.jpg",
+"p127":"img/p127.jpg",
+"p128":"img/p128.jpg",
+"p129":"img/p129.jpg",
+"p130":"img/p130.jpg",
+"p131":"img/p131.jpg",
+"p132":"img/p132.jpg",
+"p133":"img/p133.jpg",
+"p134":"img/p134.jpg",
+"p135":"img/p135.jpg",
+"p136":"img/p136.jpg",
+"p137":"img/p137.jpg",
+"p138":"img/p138.jpg",
+"p139":"img/p139.jpg",
+"p140":"img/p140.jpg",
+"p141":"img/p141.jpg",
+"p142":"img/p142.jpg",
+"p143":"img/p143.jpg",
+"p144":"img/p144.jpg",
+"p145":"img/p145.jpg",
+"p146":"img/p146.jpg",
+"p147":"img/p147.jpg",
+"p148":"img/p148.jpg",
+"p149":"img/p149.jpg",
+"p150":"img/p150.jpg",
+"p151":"img/p151.jpg",
+"p152":"img/p152.jpg",
+"p153":"img/p153.jpg",
+"p154":"img/p154.jpg",
+"p155":"img/p155.jpg",
+"p156":"img/p156.jpg",
+"p157":"img/p157.jpg",
+"p158":"img/p158.jpg",
+"p159":"img/p159.jpg",
+"p160":"img/p160.jpg",
+"p161":"img/p161.jpg",
+"p162":"img/p162.jpg",
+"p163":"img/p163.jpg",
+"p164":"img/p164.jpg",
+"p165":"img/p165.jpg",
+"p166":"img/p166.jpg",
+"p167":"img/p167.jpg",
+"p168":"img/p168.jpg",
+"p169":"img/p169.jpg",
+"p170":"img/p170.jpg",
+"p171":"img/p171.jpg",
+"p172":"img/p172.jpg",
+"p173":"img/p173.jpg",
+"p174":"img/p174.jpg",
+"p175":"img/p175.jpg",
+"p176":"img/p176.jpg",
+"p177":"img/p177.jpg",
+"p178":"img/p178.jpg",
+"p179":"img/p179.jpg",
+"p180":"img/p180.jpg",
+"p181":"img/p181.jpg",
+"p182":"img/p182.jpg",
+"p183":"img/p183.jpg",
+"p184":"img/p184.jpg",
+"p185":"img/p185.jpg",
+"p186":"img/p186.jpg",
+"p187":"img/p187.jpg",
+"p188":"img/p188.jpg",
+"p189":"img/p189.jpg",
+"p190":"img/p190.jpg",
+"p191":"img/p191.jpg",
+"p192":"img/p192.jpg",
+"p193":"img/p193.jpg",
+"p194":"img/p194.jpg",
+"p195":"img/p195.jpg",
+"p196":"img/p196.jpg",
+"p197":"img/p197.jpg",
+"p198":"img/p198.jpg",
+"p199":"img/p199.jpg",
+"p200":"img/p200.jpg",
+"p201":"img/p201.jpg",
+"p202":"img/p202.jpg",
+"p203":"img/p203.jpg",
+"p204":"img/p204.jpg",
+"p205":"img/p205.jpg",
+"p206":"img/p206.jpg",
+"p207":"img/p207.jpg",
+"p208":"img/p208.jpg",
+"p209":"img/p209.jpg",
+"p210":"img/p210.jpg",
+"p211":"img/p211.jpg",
+"p212":"img/p212.jpg",
+"p213":"img/p213.jpg",
+"p214":"img/p214.jpg",
+"p215":"img/p215.jpg",
+"p216":"img/p216.jpg",
+"p217":"img/p217.jpg",
+"p218":"img/p218.jpg",
+"p219":"img/p219.jpg",
+"p220":"img/p220.jpg",
+"p221":"img/p221.jpg",
+"p222":"img/p222.jpg",
+"p223":"img/p223.jpg",
+"p224":"img/p224.jpg",
+"p225":"img/p225.jpg",
+"p226":"img/p226.jpg",
+"p227":"img/p227.jpg",
+"p228":"img/p228.jpg",
+"p229":"img/p229.jpg",
+"p230":"img/p230.jpg",
+"p231":"img/p231.jpg",
+"p232":"img/p232.jpg",
+"p233":"img/p233.jpg",
+"p234":"img/p234.jpg",
+"p235":"img/p235.jpg",
+"p236":"img/p236.jpg",
+"p237":"img/p237.jpg",
+"p238":"img/p238.jpg",
+"p239":"img/p239.jpg",
+"p240":"img/p240.jpg",
+"p241":"img/p241.jpg",
+"p242":"img/p242.jpg",
+"p243":"img/p243.jpg",
+"p244":"img/p244.jpg",
+"p245":"img/p245.jpg",
+"p246":"img/p246.jpg",
+"p247":"img/p247.jpg",
+"p248":"img/p248.jpg",
+"p249":"img/p249.jpg",
+"p250":"img/p250.jpg",
+"p251":"img/p251.jpg",
+"p252":"img/p252.jpg",
+"p253":"img/p253.jpg",
+"p254":"img/p254.jpg",
+"p255":"img/p255.jpg",
+"p256":"img/p256.jpg",
+"p257":"img/p257.jpg",
+"p258":"img/p258.jpg",
+"p259":"img/p259.jpg",
+"p260":"img/p260.jpg",
+"p261":"img/p261.jpg",
+"p263":"img/p263.jpg",
+"p264":"img/p264.jpg",
+"p265":"img/p265.jpg",
+"p266":"img/p266.jpg",
+"p267":"img/p267.jpg",
+"p268":"img/p268.jpg",
+"p269":"img/p269.jpg",
+"p270":"img/p270.jpg",
+"p271":"img/p271.jpg",
+"p272":"img/p272.jpg",
+"p273":"img/p273.jpg",
+"p274":"img/p274.jpg",
+"p275":"img/p275.jpg",
+"p276":"img/p276.jpg",
+"p277":"img/p277.jpg",
+"p278":"img/p278.jpg",
+"p279":"img/p279.jpg",
+"p280":"img/p280.jpg",
+"p281":"img/p281.jpg",
+"p282":"img/p282.jpg",
+"p283":"img/p283.jpg",
+"p284":"img/p284.jpg",
+"p285":"img/p285.jpg",
+"p286":"img/p286.jpg",
+"p287":"img/p287.jpg",
+"p288":"img/p288.jpg",
+"p289":"img/p289.jpg",
+"p290":"img/p290.jpg",
+"p291":"img/p291.jpg",
+"p292":"img/p292.jpg",
+"p293":"img/p293.jpg",
+"p294":"img/p294.jpg",
+"p295":"img/p295.jpg",
+"p296":"img/p296.jpg",
+"p297":"img/p297.jpg",
+"p298":"img/p298.jpg",
+"p299":"img/p299.jpg",
+"p300":"img/p300.jpg",
+"p301":"img/p301.jpg",
+"p302":"img/p302.jpg",
+"p303":"img/p303.jpg",
+"p304":"img/p304.jpg",
+"p305":"img/p305.jpg",
+"p306":"img/p306.jpg",
+"p307":"img/p307.jpg",
+"p308":"img/p308.jpg",
+"p309":"img/p309.jpg",
+"p310":"img/p310.jpg",
+"p311":"img/p311.jpg",
+"p312":"img/p312.jpg",
+"p313":"img/p313.jpg",
+"p314":"img/p314.jpg",
+"p315":"img/p315.jpg",
+"p317":"img/p317.jpg",
+"p318":"img/p318.jpg",
+"p319":"img/p319.jpg",
+"p320":"img/p320.jpg",
+"p321":"img/p321.jpg",
+"p322":"img/p322.jpg",
+"p323":"img/p323.jpg",
+"p324":"img/p324.jpg",
+"p325":"img/p325.jpg",
+"p326":"img/p326.jpg",
+"p327":"img/p327.jpg",
+"p328":"img/p328.jpg",
+"p329":"img/p329.jpg",
+"p330":"img/p330.jpg",
+"p331":"img/p331.jpg",
+"p332":"img/p332.jpg",
+"p333":"img/p333.jpg",
+"p334":"img/p334.jpg",
+"p335":"img/p335.jpg",
+"p336":"img/p336.jpg",
+"p337":"img/p337.jpg",
+"p338":"img/p338.jpg",
+"p339":"img/p339.jpg",
+"p340":"img/p340.jpg",
+"p341":"img/p341.jpg",
+"p342":"img/p342.jpg",
+"p343":"img/p343.jpg",
+"p344":"img/p344.jpg",
+"p345":"img/p345.jpg",
+"p346":"img/p346.jpg",
+"p347":"img/p347.jpg",
+"p348":"img/p348.jpg",
+"p349":"img/p349.jpg",
+"p350":"img/p350.jpg",
+"p351":"img/p351.jpg",
+"p353":"img/p353.jpg",
+"p354":"img/p354.jpg",
+"p355":"img/p355.jpg",
+"p357":"img/p357.jpg",
+"p358":"img/p358.jpg",
+"p359":"img/p359.jpg",
+"p360":"img/p360.jpg",
+"p361":"img/p361.jpg",
+"p362":"img/p362.jpg",
+"p363":"img/p363.jpg",
+"p364":"img/p364.jpg",
+"p365":"img/p365.jpg",
+"p366":"img/p366.jpg",
+"p367":"img/p367.jpg",
+"p368":"img/p368.jpg",
+"p369":"img/p369.jpg",
+"p370":"img/p370.jpg",
+"p371":"img/p371.jpg",
+"p372":"img/p372.jpg",
+"p373":"img/p373.jpg",
+"p374":"img/p374.jpg",
+"p375":"img/p375.jpg",
+"p376":"img/p376.jpg",
+"p377":"img/p377.jpg",
+"p378":"img/p378.jpg",
+"p379":"img/p379.jpg",
+"p380":"img/p380.jpg",
+"p381":"img/p381.jpg",
+"p382":"img/p382.jpg",
+"p383":"img/p383.jpg",
+"p384":"img/p384.jpg",
+"p385":"img/p385.jpg",
+"p386":"img/p386.jpg",
+"p387":"img/p387.jpg",
+"p388":"img/p388.jpg",
+"p389":"img/p389.jpg",
+"p390":"img/p390.jpg",
+"p391":"img/p391.jpg",
+"p392":"img/p392.jpg",
+"p393":"img/p393.jpg",
+"p394":"img/p394.jpg",
+"p395":"img/p395.jpg",
+"p396":"img/p396.jpg",
+"p397":"img/p397.jpg",
+"p398":"img/p398.jpg",
+"p399":"img/p399.jpg",
+"p400":"img/p400.jpg",
+"p402":"img/p402.jpg"
+};
+
 </script>
 <script>
 /* ============================================================
@@ -1501,7 +1994,8 @@ function freshState(){
   const st = {
     v:1, coins:50000, owned:{}, squad:[], formation:"433",
     record:{w:0,d:0,l:0,gf:0,ga:0}, packs:0, lastFree:"", recent:[],
-    cup:null, club:"FC 현성", intro:true, lineupName:""
+    cup:null, club:"FC 현성", intro:true, lineupName:"",
+    wc:null, wcWins:0, wcThird:0, wcBonus:{ legend:0, ult:0 }
   };
   const starters = STARTER_NAMES.map(function(n){ return PLAYERS.filter(function(p){ return p.name===n; })[0]; }).filter(Boolean);
   starters.forEach(function(p){ st.owned[p.id] = (st.owned[p.id]||0)+1; });
@@ -1529,6 +2023,10 @@ function loadState(){
     s.coins = typeof s.coins==="number" ? s.coins : 50000;
     s.formation = FORMS[s.formation] ? s.formation : "433";
     s.club = s.club || "FC 현성";
+    s.wc = s.wc || null;
+    s.wcWins = typeof s.wcWins==="number" ? s.wcWins : 0;
+    s.wcThird = typeof s.wcThird==="number" ? s.wcThird : 0;
+    s.wcBonus = s.wcBonus || { legend:0, ult:0 };
     // drop ids that no longer exist
     Object.keys(s.owned).forEach(function(id){ if(!BY_ID[id]) delete s.owned[id]; });
     s.squad = s.squad.map(function(id){ return id && BY_ID[id] ? id : null; });
@@ -1572,9 +2070,15 @@ document.addEventListener("error", function(e){
   if(img.parentNode) img.parentNode.replaceChild(sp, img);
 }, true);
 
-/* ---------------- avatar svg ---------------- */
+/* ---------------- avatar svg (fallback) ---------------- */
 let AV_SEQ = 0;
 function avatar(p){
+  const photo = (typeof PHOTOS !== "undefined" && PHOTOS[p.id]) ? PHOTOS[p.id] : "";
+  if(!photo) return avatarSVG(p);
+  return '<span class="pc-svg">'+avatarSVG(p)+'</span>'+
+    '<img class="pc-photo" src="'+photo+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';
+}
+function avatarSVG(p){
   const kit = KITS[p.nation] || ["#7b8794","#e8eef6","#222b38"];
   const h = hashStr(p.name + p.nation);
   const skins = ["#f7d6b8","#eec3a0","#dca87b","#bf8455","#98603a","#704529"];
@@ -1696,6 +2200,7 @@ document.addEventListener("click", function(e){
   if(goEl){
     SFX.init(); SFX.click();
     if(goEl.dataset.cup) { renderCup(); }
+    if(goEl.dataset.wc) { if(typeof renderWC==="function") renderWC(); }
     go(goEl.dataset.go);
     return;
   }
@@ -1953,13 +2458,14 @@ function weightedGrade(odds){
   for(let i=0;i<keys.length;i++){ r -= odds[keys[i]]; if(r<=0) return keys[i]; }
   return keys[keys.length-1];
 }
-function openPack(id){
+function openPack(id, opts){
   SFX.init();
+  opts = opts || {};
   const pk = PACKS.filter(function(p){ return p.id===id; })[0];
   if(!pk) return;
   const today = todayStr();
   if(pk.free && S.lastFree===today){ toast("무료 팩은 내일 다시 열 수 있어", true); return; }
-  if(S.coins < pk.price){ toast("코인이 부족해 — 경기나 무료 팩으로 모아봐", true); return; }
+  if(!opts.free && S.coins < pk.price){ toast("코인이 부족해 — 경기나 무료 팩으로 모아봐", true); return; }
   if(!confirmPack(pk)) return;
 
   const cards = [];
@@ -1985,7 +2491,7 @@ function openPack(id){
   }
   // pay
   if(pk.free){ S.lastFree = today; }
-  else { setCoins(S.coins - pk.price); }
+  else if(!opts.free){ setCoins(S.coins - pk.price); }
   S.packs++;
   // collect
   let refund = 0;
@@ -2284,6 +2790,7 @@ function renderMatchSetup(){
     b.addEventListener("click", function(){ startFriendly(b.dataset.diff); });
   });
   renderCup();
+  renderWC();
 }
 function renderCup(){
   const box = $("#cupBoard");
@@ -2323,6 +2830,16 @@ $("#cupStartBtn").addEventListener("click", function(){
   else if(!S.cup.active){ newCup(); renderCup(); }
   startCupMatch();
 });
+$("#wcBtn").addEventListener("click", function(){
+  SFX.init(); SFX.click();
+  const wc = S.wc;
+  if(!wc || wc.stage==="done"){
+    newWC(); renderWC();
+    toast("16개국 편성 — "+(S.wc && S.wc.opp ? S.wc.opp.name : "상대")+"와 16강");
+    return;
+  }
+  startWCMatch();
+});
 function newCup(){
   const base = [
     { name:"FC 현성", me:true, ovr:teamOvr(), color:"#49b6ff", color2:"#dff1ff" },
@@ -2352,6 +2869,231 @@ function startFriendly(id){
   const c = AI_COLORS[n];
   startMatch({ name:AI_NAMES[n], ovr:d.ovr, color:c[0], color2:c[1], diff:d }, "friendly");
 }
+
+/* ---------------- world cup ---------------- */
+const NATION_EM = {};
+PLAYERS.forEach(function(p){ if(!NATION_EM[p.nation]) NATION_EM[p.nation] = p.flag; });
+
+function wcShuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function wcPool(nation){
+  return PLAYERS.filter(function(p){ return p.nation===nation; }).sort(function(a,b){ return b.ovr-a.ovr; });
+}
+function wcOvrOf(nation){
+  const top = wcPool(nation).slice(0,11);
+  if(!top.length) return 76;
+  return Math.round(top.reduce(function(a,p){ return a+p.ovr; },0)/top.length);
+}
+function wcTeamObj(nation){
+  const kit = KITS[nation] || ["#7b8794","#e8eef6","#222b38"];
+  return { name:nation, nation:nation, ovr:wcOvrOf(nation), color:kit[0], color2:kit[1] };
+}
+function nationLineup(nation, formation, exclude){
+  const slots = FORMS[formation].slots;
+  const used = {};
+  exclude = exclude || {};
+  const pool = wcPool(nation).filter(function(p){ return !exclude[p.id]; });
+  const target = wcOvrOf(nation) - 4;
+  return slots.map(function(s){
+    let cand = pool.filter(function(p){ return p.pos===s.r && !used[p.id]; });
+    if(!cand.length) cand = pool.filter(function(p){ return !used[p.id]; });
+    if(!cand.length){
+      cand = PLAYERS.filter(function(p){ return p.pos===s.r && !used[p.id] && !exclude[p.id] && Math.abs(p.ovr-target)<8; });
+      if(!cand.length) cand = PLAYERS.filter(function(p){ return p.pos===s.r && !used[p.id] && !exclude[p.id]; });
+    }
+    cand.sort(function(a,b){ return b.ovr-a.ovr; });
+    const p = cand[0] || null;
+    if(p) used[p.id] = 1;
+    return p;
+  });
+}
+function wcFlagHTML(t, cls){
+  const em = NATION_EM[t.nation] || NATION_EM[t.name] || "";
+  return flagImg(t.nation||t.name, em, cls||"wc-fl", 40);
+}
+function newWC(){
+  const me = { name:S.club || "FC 현성", nation:WC_MY_NATION, me:true, ovr:teamOvr(), color:"#e8354a", color2:"#ffffff" };
+  const others = wcShuffle(WC_TEAMS.map(wcTeamObj));
+  S.wc = {
+    stage:"r16", teams:[me].concat(others.slice(0,15)), opp:null,
+    alive:true, champ:false, out:false, thirdWon:false, log:[]
+  };
+  S.wc.opp = S.wc.teams[1];
+  save();
+}
+function wcStageLabel(st){ return WC_STAGES[st] || ""; }
+function renderWC(){
+  const box = $("#wcBoard"), btn = $("#wcBtn"), stEl = $("#wcStatus"), row = $("#wcTrophyRow");
+  if(!box || !btn) return;
+  if(row){
+    let html = '<span class="wc-badge">🏆 우승 <b>'+(S.wcWins||0)+'</b>회</span>';
+    if(S.wcThird) html += '<span class="wc-badge">🥉 3위 <b>'+S.wcThird+'</b>회</span>';
+    S.wcBonus = S.wcBonus || { legend:0, ult:0 };
+    if(S.wcBonus.legend>0) html += '<button class="btn ghost sm" id="wcBonusLegend">👑 레전드 팩 ×'+S.wcBonus.legend+'</button>';
+    if(S.wcBonus.ult>0) html += '<button class="btn ghost sm" id="wcBonusUlt">🌈 얼티밋 팩 ×'+S.wcBonus.ult+'</button>';
+    row.innerHTML = html;
+    const bl = $("#wcBonusLegend");
+    if(bl) bl.addEventListener("click", function(){ SFX.init(); S.wcBonus.legend--; save(); openPack("legend", {free:true}); renderWC(); });
+    const bu = $("#wcBonusUlt");
+    if(bu) bu.addEventListener("click", function(){ SFX.init(); S.wcBonus.ult--; save(); openPack("ult", {free:true}); renderWC(); });
+  }
+  const wc = S.wc;
+  if(!wc){
+    stEl.textContent = "16강 → 8강 → 4강 → 결승 · 각국 대표팀 스쿼드";
+    btn.textContent = "참가";
+    box.innerHTML = '';
+    return;
+  }
+  const done = wc.stage==="done";
+  if(wc.champ){ stEl.textContent = "🏆 월드컵 우승! 새 대회에 도전해봐"; btn.textContent = "새 대회"; }
+  else if(done){ stEl.textContent = "대회 종료 — 다시 도전"; btn.textContent = "새 대회"; }
+  else { stEl.textContent = wcStageLabel(wc.stage)+" · 우승까지 "+({r16:4,qf:3,sf:2,final:1,third:1}[wc.stage]||1)+"경기"; btn.textContent = wcStageLabel(wc.stage)+" 시작"; }
+
+  const order = ["r16","qf","sf","final"];
+  const cur = wc.stage==="third" ? "third" : (done ? "done" : wc.stage);
+  const passed = { r16:1, qf:1, sf:1, final:1, third:1 };
+  let reached = order.indexOf(wc.stage);
+  if(wc.stage==="third") reached = 2;
+  if(done) reached = 4;
+  let bar = '<div class="wc-stagebar">';
+  ["r16","qf","sf","final"].forEach(function(s,i){
+    const cls = (done ? "done" : (reached>i ? "done" : (reached===i ? "on" : "")));
+    bar += '<span class="wc-st '+cls+'">'+WC_STAGES[s]+'</span>';
+  });
+  if(wc.stage==="third" || (wc.log||[]).some(function(l){ return l.stage==="third"; })){
+    bar += '<span class="wc-st '+(wc.stage==="third"?"on":"done")+'">3·4위전</span>';
+  }
+  bar += '</div>';
+
+  let body = '';
+  const teams = wc.teams || [];
+  if(!done && teams.length>1){
+    body += '<div class="wc-grid">';
+    for(let i=0;i<teams.length;i+=2){
+      const a = teams[i], b = teams[i+1];
+      if(!b){ continue; }
+      const isMe = a.me || b.me;
+      body += '<div class="wc-fixture '+(isMe?"me":"")+'">'+
+        '<div class="ln">'+wcFlagHTML(a)+
+          '<span class="nm">'+esc(a.name)+(a.me?" (나)":"")+'</span><span class="ov">'+a.ovr+'</span></div>'+
+        '<div class="wc-vs" style="padding-left:1px">VS</div>'+
+        '<div class="ln">'+wcFlagHTML(b)+
+          '<span class="nm">'+esc(b.name)+(b.me?" (나)":"")+'</span><span class="ov">'+b.ovr+'</span></div>'+
+      '</div>';
+    }
+    body += '</div>';
+  }
+  if(wc.stage==="third" && wc.opp){
+    body += '<div class="wc-line">🥉 3·4위전 상대</div>'+
+      '<div class="wc-opp"><span class="big">🥉</span>'+wcFlagHTML(wc.opp)+
+      '<div style="flex:1"><div class="nm">'+esc(wc.opp.name)+'</div><div class="mt">팀 OVR '+wc.opp.ovr+' · 승리 시 3위 기록</div></div></div>';
+  }
+  if(!done && wc.opp && wc.stage!=="third"){
+    const label = { r16:"16강 상대", qf:"8강 상대", sf:"4강 상대", final:"결승 상대" }[wc.stage] || "상대";
+    body += '<div class="wc-opp"><span class="big">'+(wc.stage==="final"?"🏆":"⚔️")+'</span>'+wcFlagHTML(wc.opp)+
+      '<div style="flex:1"><div class="nm">'+esc(wc.opp.name)+'</div><div class="mt">'+label+' · 팀 OVR '+wc.opp.ovr+'</div></div></div>';
+  }
+  if(done && wc.champ && teams.length===1){
+    body += '<div class="wc-opp"><span class="big">🏆</span><div style="flex:1"><div class="nm">월드컵 우승</div><div class="mt">우승 '+S.wcWins+'회 · 보상 40,000코인 + 무료 팩</div></div></div>';
+  }
+  const log = wc.log || [];
+  if(log.length){
+    body += '<div class="wc-line" style="margin-top:10px">내 경기 기록</div>';
+    log.slice(0,5).forEach(function(l){
+      body += '<div class="cup-match '+(l.win?"me":"lose")+' done" style="margin-top:5px">'+
+        '<div class="t"><span>'+wcStageLabel(l.stage)+' · '+esc(l.name)+'</span>'+
+        '<span class="sc">'+esc(l.score||"")+(l.pens?" ("+esc(l.pens)+")":"")+' '+ (l.win?"승":"패")+'</span></div></div>';
+    });
+  }
+  box.innerHTML = bar + body;
+}
+function startWCMatch(){
+  const wc = S.wc;
+  if(!wc || wc.stage==="done" || !wc.alive) return;
+  const opp = wc.opp;
+  if(!opp) return;
+  const exclude = {};
+  S.squad.forEach(function(id){ if(id) exclude[id]=1; });
+  const lineup = opp.me ? null : nationLineup(opp.nation || opp.name, "433", exclude);
+  startMatch({ name:opp.name, nation:opp.nation||opp.name, ovr:opp.ovr, color:opp.color, color2:opp.color2, lineup:lineup, wc:true }, "wc");
+}
+function wcAdvance(userWon, res){
+  const wc = S.wc; if(!wc) return;
+  res = res || {};
+  const stage = wc.stage;
+  const opp = wc.opp;
+  wc.log = wc.log || [];
+  wc.log.unshift({ stage:stage, name:opp?opp.name:"?", score:(res.h!==undefined ? res.h+"-"+res.a : ""), pens:res.pens||"", win:!!userWon });
+  if(stage==="third"){
+    wc.alive = false; wc.stage = "done"; wc.thirdWon = !!userWon;
+    if(userWon) S.wcThird = (S.wcThird||0) + 1;
+    save(); return;
+  }
+  if(stage==="final"){
+    wc.alive = false; wc.stage = "done"; wc.champ = !!userWon;
+    if(userWon){
+      S.wcWins = (S.wcWins||0) + 1;
+      S.wcBonus = S.wcBonus || { legend:0, ult:0 };
+      S.wcBonus.legend++; S.wcBonus.ult++;
+      wc.teams = [{ name:S.club, nation:WC_MY_NATION, me:true, ovr:teamOvr(), color:"#e8354a", color2:"#ffffff" }];
+    }
+    save(); return;
+  }
+  const teams = wc.teams || [];
+  const winners = [], losers = [];
+  for(let i=0;i<teams.length;i+=2){
+    const a = teams[i], b = teams[i+1];
+    if(!b){ winners.push(a); continue; }
+    if(a.me || b.me){
+      const mine = a.me ? a : b, other = a.me ? b : a;
+      if(userWon){ winners.push(mine); losers.push(other); }
+      else { winners.push(other); losers.push(mine); }
+    }else{
+      const pa = 1/(1+Math.pow(10,(b.ovr-a.ovr)/12));
+      if(Math.random()<pa){ winners.push(a); losers.push(b); }
+      else { winners.push(b); losers.push(a); }
+    }
+  }
+  if(!userWon && stage!=="sf"){
+    wc.alive = false; wc.stage = "done"; wc.out = true; wc.champ = false;
+    save(); return;
+  }
+  if(stage==="r16"){ wc.teams = winners; wc.stage = "qf"; wc.opp = winners[1]; }
+  else if(stage==="qf"){ wc.teams = winners; wc.stage = "sf"; wc.opp = winners[1]; }
+  else if(stage==="sf"){
+    wc.teams = winners.slice(0,2);
+    if(userWon){ wc.stage = "final"; wc.opp = winners[1]; }
+    else{
+      const otherLoser = losers.filter(function(t){ return !t.me; })[0];
+      wc.stage = "third";
+      wc.opp = otherLoser || { name:"탈락 팀", ovr:82, color:"#7b8794", color2:"#e8eef6" };
+    }
+  }
+  save();
+}
+function playWCChamp(){
+  const el = $("#wcChamp");
+  if(!el) return;
+  const sub = $("#wcChampSub");
+  if(sub) sub.textContent = "월드컵 우승 · +40,000 코인 · 통산 "+(S.wcWins||1)+"회";
+  const conf = $("#wcConf");
+  if(conf){
+    const cols = ["#ffd166","#ffe9a8","#49b6ff","#ff6ec7","#37e0b0","#ffffff"];
+    let html = "";
+    for(let i=0;i<46;i++){
+      html += '<i style="left:'+rnd(0,100).toFixed(1)+'%;background:'+pick(cols)+
+        ';animation-duration:'+rnd(2.6,5.4).toFixed(2)+'s;animation-delay:'+rnd(0,1.6).toFixed(2)+'s"></i>';
+    }
+    conf.innerHTML = html;
+  }
+  el.classList.add("on");
+  SFX.init(); SFX.goal();
+  setTimeout(function(){ el.classList.remove("on"); }, 3400);
+}
+
 
 /* ---------------- match engine ---------------- */
 const M = {
@@ -2421,13 +3163,13 @@ function startMatch(opp, mode){
   const homeP = userLineup();
   const exclude = {};
   S.squad.forEach(function(id){ if(id) exclude[id]=1; });
-  const awayP = aiLineup(opp.ovr, "433", exclude);
+  const awayP = (opp.lineup && opp.lineup.length) ? opp.lineup.filter(Boolean) : aiLineup(opp.ovr, "433", exclude);
   M.home = mkTeam(S.club, "#49b6ff", "#eaf6ff", homeP, S.formation, true);
   M.away = mkTeam(opp.name, opp.color||"#ff5470", opp.color2||"#ffffff", awayP, "433", false);
   M.score = [0,0]; M.shots=[0,0]; M.poss=[0,0]; M.onTarget=[0,0]; M.uiT=0;
   M.min = 0; M.t = 0; M.finished = false; M.paused = false; M.celebrate = 0; M.ht = false;
   M.speed = 1; M.tactic = "bal"; M.mode = mode; M.opp = opp;
-  M.reward = mode==="cup" ? 900 : (opp.diff ? opp.diff.reward : 800);
+  M.reward = mode==="cup" ? 900 : (mode==="wc" ? 900 : (opp.diff ? opp.diff.reward : 800));
   M.dec = 0.4; M.passTo = null; M.msgCount = 0; M.nextFlavor = 8; M.kickTeam = 0;
   $("#matchSetup").hidden = true;
   $("#matchLive").hidden = false;
@@ -2813,6 +3555,12 @@ function finishMatch(){
       coins += bonus;
     }
   }
+  const wasWC = M.mode==="wc" && !!S.wc;
+  const wcStageBefore = wasWC ? S.wc.stage : "";
+  if(wasWC){
+    const stagePay = { r16:1400, qf:2200, sf:3200, third:2600, final:7000 }[wcStageBefore] || 1400;
+    coins += win ? stagePay : Math.round(stagePay*0.3);
+  }
   addCoins(coins, true);
   let cupLine = "";
   if(M.mode==="cup" && S.cup){
@@ -2825,11 +3573,32 @@ function finishMatch(){
       cupLine = '<div class="muted">컵 대회에서 탈락했어. 다시 도전해봐.</div>';
     }
   }
+  let wcLine = "", wcChampNow = false;
+  if(wasWC){
+    const advanced = win ? true : (draw ? Math.random()<0.5 : false);
+    const pens = draw ? (advanced ? "승부차기 승" : "승부차기 패") : "";
+    wcAdvance(advanced, { h:h, a:a, pens:pens });
+    const wc = S.wc || {};
+    if(wc.champ){
+      wcChampNow = true;
+      addCoins(40000, true);
+      wcLine = '<div class="wc-badge" style="margin-top:8px">🏆 월드컵 우승! +40,000 코인</div>'+
+        '<div class="muted" style="margin-top:6px;font-size:11px">보너스로 레전드 팩·얼티밋 팩을 받았어. 경기 탭 월드컵에서 열 수 있어.</div>';
+    }else if(wc.stage==="third"){
+      wcLine = '<div class="muted" style="margin-top:6px">4강에서 아깝게 졌어 — 🥉 3·4위전이 기다려.</div>';
+    }else if(wc.stage==="final"){
+      wcLine = '<div class="muted" style="margin-top:6px">결승 진출! 🏆 트로피까지 한 경기 남았어.</div>';
+    }else if(wc.stage==="done" && !wc.champ){
+      wcLine = '<div class="muted" style="margin-top:6px">월드컵에서 탈락했어. 새 대회에 다시 도전해봐.</div>';
+    }else if(!wc.out){
+      wcLine = '<div class="muted" style="margin-top:6px">다음 라운드 진출 — '+wcStageLabel(wc.stage)+'</div>';
+    }
+  }
   save();
   SFX.whistle();
   renderHome(); renderSquad(); renderMatchSetup();
-  const title = win ? "승리!" : draw ? "무승부" : "패배";
-  const emo = win ? "🏆" : draw ? "🤝" : "😢";
+  const title = wcChampNow ? "월드컵 우승!" : (win ? "승리!" : draw ? "무승부" : "패배");
+  const emo = wcChampNow ? "🏆" : (win ? "🏆" : draw ? "🤝" : "😢");
   openModal(
     '<div style="text-align:center">'+
       '<div style="font-size:40px;line-height:1">'+emo+'</div>'+
@@ -2842,13 +3611,18 @@ function finishMatch(){
     '<div style="display:flex;justify-content:space-between;font-size:12px;color:#b9c9de"><span>경기 보상</span><b style="color:#ffe4a6">+'+fmt(coins)+' 코인</b></div>'+
     '<div style="display:flex;justify-content:space-between;font-size:12px;color:#b9c9de;margin-top:4px"><span>슈팅</span><span>'+M.shots[0]+' : '+M.shots[1]+'</span></div>'+
     cupLine+
+    wcLine+
     '<div class="cv-actions" style="margin-top:14px">'+
-      '<button class="btn gold" id="mAgain">다시 경기</button>'+
+      '<button class="btn gold" id="mAgain">'+(wasWC ? "월드컵 계속" : "다시 경기")+'</button>'+
       '<button class="btn ghost" id="mOut">나가기</button>'+
     '</div>'
   );
   $("#mOut").addEventListener("click", function(){ closeModal(); quitMatch(); });
-  $("#mAgain").addEventListener("click", function(){ closeModal(); quitMatch(); startFriendly("pro"); });
+  $("#mAgain").addEventListener("click", function(){
+    closeModal(); quitMatch();
+    if(wasWC){ go("match"); renderWC(); SFX.click(); } else startFriendly("pro");
+  });
+  if(wcChampNow) setTimeout(playWCChamp, 260);
   M.mode = "friendly";
 }
 function cupAdvance(userWon){
