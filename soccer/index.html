@@ -2151,7 +2151,7 @@ function renderSquad(){
     const hint = (p && p.pos!==s.r)
       ? '<span class="slot-hint">'+p.pos+"→"+s.r+'</span>'
       : "";
-    return '<div class="slot" data-slot="'+i+'" style="left:'+left+'%;top:'+top+'%">'+
+    return '<div class="slot" data-slot="'+i+'" style="left:'+left+'%;top:'+top+'%;z-index:'+(21-Math.round(s.y*10))+'">'+
       (p ? cardHTML(p,{lite:true}) : '<div class="slot-empty"><span class="plus">＋</span><span class="role">'+s.r+'</span></div>')+hint+'</div>';
   }).join("");
   const c = chem();
