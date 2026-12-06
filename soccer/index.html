@@ -2524,6 +2524,7 @@ function shootBall(owner){
   M.shots[team]++;
   if(onTarget) M.onTarget[team]++;
   M.passTo = null;
+  updateMStats();
 }
 function resolveShot(){
   const b = M.ball, o = b.outcome;
@@ -2556,6 +2557,7 @@ function resolveShot(){
     M.kickTeam = team===0?0:1;
   }
   M.passTo = null;
+  updateMStats();
 }
 function tackleCheck(dt){
   const b = M.ball;
