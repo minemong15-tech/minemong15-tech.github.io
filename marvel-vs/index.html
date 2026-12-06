@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07070d">
+<meta name="color-scheme" content="dark">
+<title>⚡ MARVEL VS — 마블 캐릭터 파워 비교</title>
+<meta name="description" content="마블 캐릭터 두 명을 골라 승률·전투력·6대 스탯을 숫자로 비교하고 실시간 전투 시뮬레이션으로 대결시켜 보세요.">
+<style>
+:root{
+  --bg:#07070d; --panel:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+  --txt:#f4f6fb; --dim:#8b93a7; --red:#ff3b57; --blue:#3b8dff;
+  --gold:#ffd85e; --ok:#3ee8a4;
+  --t7:#ffd85e; --t6:#c08bff; --t5:#7ba7ff; --t4:#4fe3c1; --t3:#ff7a5c; --t2:#59c6ff; --t1:#9aa7bd;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--txt); overflow-x:hidden;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:15px; line-height:1.45; padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  min-height:100dvh;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(700px 420px at 8% -6%, rgba(255,59,87,.20), transparent 70%),
+    radial-gradient(700px 420px at 96% -4%, rgba(59,141,255,.20), transparent 70%),
+    radial-gradient(900px 600px at 50% 110%, rgba(150,90,255,.14), transparent 72%);
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.16;
+  background-image:radial-gradient(rgba(255,255,255,.55) .6px, transparent .7px);
+  background-size:5px 5px; mix-blend-mode:overlay;
+}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 14px}
+
+/* ── 헤더 ── */
+header.top{padding:calc(14px + env(safe-area-inset-top)) 0 6px;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;font-size:clamp(24px,7.4vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1}
+.brand .mrv{background:linear-gradient(100deg,#fff 10%,#ffd7c9 48%,#9ec6ff 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .vs{color:var(--red);text-shadow:0 0 18px rgba(255,59,87,.65);font-style:italic;padding:0 1px}
+.brand .bolt{filter:drop-shadow(0 0 10px rgba(255,216,94,.75))}
+.tagline{margin:8px 0 0;font-size:12px;letter-spacing:.14em;color:#7b8499;text-transform:uppercase;font-weight:700}
+.hint{margin:5px auto 0;max-width:400px;font-size:12px;line-height:1.42;color:#98a1b6;word-break:keep-all}
+.hint b{color:#e7ecf6}
+
+/* ── 탭 ── */
+nav.tabs{position:sticky;top:0;z-index:40;display:flex;gap:6px;margin:12px 0 12px;padding:6px;
+  background:rgba(9,9,16,.82);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav.tabs button{flex:1;appearance:none;border:0;background:transparent;color:#98a1b6;font:inherit;font-weight:800;font-size:12.5px;
+  padding:10px 4px;border-radius:11px;cursor:pointer;transition:.16s;white-space:nowrap}
+nav.tabs button.on{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+section.tab[hidden]{display:none}
+
+/* ── 슬롯 아레나 ── */
+.arena{margin-bottom:16px}
+.slotrow{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);align-items:stretch;gap:0}
+.slot{position:relative;border-radius:18px;min-height:154px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid var(--line);transition:.18s;cursor:pointer}
+.slot.red{border-color:rgba(255,59,87,.35);box-shadow:0 8px 30px -18px rgba(255,59,87,.9),inset 0 0 32px -22px rgba(255,59,87,.9)}
+.slot.blue{border-color:rgba(59,141,255,.35);box-shadow:0 8px 30px -18px rgba(59,141,255,.9),inset 0 0 32px -22px rgba(59,141,255,.9)}
+.slot.red.filled{border-color:rgba(255,59,87,.7)}
+.slot.blue.filled{border-color:rgba(59,141,255,.7)}
+.slot.empty{border-style:dashed;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#6d7689;text-align:center;padding:12px}
+.slot.empty .plus{font-size:26px;line-height:1;color:#59617a}
+.slot.empty .t1{font-size:13px;font-weight:800;color:#a7b0c4;word-break:keep-all}
+.slot.empty .t2{font-size:11px;color:#666f84;word-break:keep-all}
+.slot .pic{position:absolute;inset:0}
+.slot .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.slot .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,13,.05) 30%,rgba(7,7,13,.72) 72%,rgba(7,7,13,.96) 100%)}
+.slot .info{position:absolute;left:0;right:0;bottom:0;padding:10px 10px 12px}
+.slot .sn{font-size:15px;font-weight:900;line-height:1.16;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85);word-break:keep-all}
+.slot .se{font-size:9.5px;color:#b9c2d6;font-weight:700;letter-spacing:.04em;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .tier{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:9.5px;font-weight:900;letter-spacing:.06em;
+  padding:2.5px 7px;border-radius:6px;background:rgba(0,0,0,.55);border:1px solid currentColor}
+.slot .pw{position:absolute;right:9px;bottom:10px;text-align:right}
+.slot .pw b{display:block;font-size:17px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.slot .pw span{font-size:8.5px;letter-spacing:.16em;color:#8b93a7;font-weight:800}
+.slot .x{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+  background:rgba(0,0,0,.55);color:#dfe5f0;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+.slot .rk{position:absolute;top:7px;left:7px;font-size:9px;font-weight:900;letter-spacing:.1em;padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18)}
+.vsbadge{display:flex;align-items:center;justify-content:center;position:relative}
+.vsbadge span{font-size:19px;font-weight:900;font-style:italic;letter-spacing:-.04em;
+  background:linear-gradient(180deg,#fff,#ff8a9b 55%,#ff3b57);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 12px rgba(255,59,87,.55));transform:rotate(-6deg)}
+.vsbadge::before{content:"";position:absolute;top:12%;bottom:12%;left:50%;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.18),transparent)}
+
+/* 팀 슬롯 */
+.slotrow.team .slot{min-height:104px;border-radius:14px}
+.slotrow.team .slot .pic img{object-position:50% 12%}
+.slotrow.team .slot .info{padding:7px 8px 8px}
+.slotrow.team .slot .sn{font-size:12.5px}
+.slotrow.team .slot .se{font-size:8.5px}
+.slotrow.team .slot .tier{font-size:8px;padding:1.5px 5px;margin-top:3px}
+.slotrow.team .slot .pw b{font-size:13px}
+.slotrow.team .slot .pw span{display:none}
+.slotrow.team .slot.empty{min-height:66px}
+.slotrow.team .slot.empty .plus{font-size:17px}
+.slotrow.team .slot.empty .t1{font-size:10.5px}
+.slotrow.team .slot.empty .t2{display:none}
+.slotrow.team .sidecol{display:flex;flex-direction:column;gap:7px}
+
+/* 모드 / 퀵 매치 */
+.rowbtns{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap;align-items:center;justify-content:center}
+.mini{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.045);color:#b6bfd2;font:inherit;font-size:11.5px;
+  font-weight:800;padding:7px 11px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap}
+.mini.on{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));color:#fff;border-color:rgba(255,255,255,.32)}
+.mini:active{transform:scale(.97)}
+.quickbox{margin-top:12px}
+.quickttl{font-size:10px;letter-spacing:.16em;color:#69718a;font-weight:800;margin:0 0 6px 3px}
+.quick{display:flex;gap:7px;overflow-x:auto;padding:0 1px 4px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.qb{flex:0 0 auto;appearance:none;border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;
+  background:linear-gradient(150deg,rgba(255,59,87,.14),rgba(59,141,255,.14));color:#fff;font:inherit;font-size:11.5px;
+  font-weight:800;padding:8px 12px;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.qb em{font-style:normal;color:#8f99ae;font-size:10px;font-weight:800}
+.qb:active{transform:scale(.97)}
+
+/* ── 결과 패널 ── */
+#result{margin-top:14px}
+.card{background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid var(--line);
+  border-radius:20px;padding:15px;box-shadow:0 20px 50px -34px #000}
+.emptyres{text-align:center;padding:13px 12px;color:#8891a6;font-size:12.5px;word-break:keep-all;line-height:1.55}
+.emptyres .ar{font-size:9.5px}
+.emptyres br{display:none}
+.emptyres .sub{display:block;font-size:11px;color:#6f7890;margin-top:3px}
+.emptyres b{color:#dfe5f2}
+.emptyres .ar{font-size:11px;letter-spacing:.14em;color:#5c6479;font-weight:800;margin-bottom:8px}
+.verdict{text-align:center}
+.crown{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.18em;font-weight:900;color:#0a0a10;
+  background:linear-gradient(120deg,#ffe89a,#ffc23c 60%,#ff9d2e);padding:4px 11px;border-radius:999px;box-shadow:0 6px 22px -8px rgba(255,190,60,.9)}
+.wname{margin:9px 0 2px;font-size:clamp(26px,8.4vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.06;
+  background:linear-gradient(100deg,#fff,#ffe6c9 46%,#ffd08a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 6px 40px rgba(255,200,90,.25);word-break:keep-all}
+.wname small{display:block;font-size:11px;letter-spacing:.16em;color:#8f98ac;-webkit-text-fill-color:#8f98ac;font-weight:800;margin-top:4px}
+.pctrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px;margin:14px 0 4px}
+.pct{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.03em;line-height:1}
+.pct.l{text-align:right;color:var(--red);text-shadow:0 0 24px rgba(255,59,87,.35);font-size:clamp(27px,9vw,42px)}
+.pct.r{text-align:left;color:var(--blue);text-shadow:0 0 24px rgba(59,141,255,.35);font-size:clamp(27px,9vw,42px)}
+.pct span{font-size:.5em;font-weight:800;margin-left:1px}
+.pctlab{font-size:9px;letter-spacing:.16em;color:#6f7890;font-weight:900;padding-bottom:6px}
+.gauge{display:flex;height:11px;border-radius:999px;overflow:hidden;background:#171a24;margin:4px 0 12px;border:1px solid rgba(255,255,255,.07)}
+.gauge i{display:block;height:100%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.gauge .ga{background:linear-gradient(90deg,#ff3b57,#ff8a6a);box-shadow:0 0 14px rgba(255,59,87,.6)}
+.gauge .gb{background:linear-gradient(90deg,#69b4ff,#3b8dff);box-shadow:0 0 14px rgba(59,141,255,.6)}
+.powerline{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#9aa3b7;margin-bottom:4px}
+.powerline b{color:#fff;font-weight:900;font-size:16px;font-variant-numeric:tabular-nums}
+.powerline .mult{color:var(--gold);font-weight:900}
+.tierline{font-size:11px;color:#7d8699;margin-bottom:12px}
+.tierline b{color:#c9d2e2}
+.statbox{border-top:1px solid rgba(255,255,255,.08);padding-top:11px;margin-top:2px}
+.srow{display:grid;grid-template-columns:30px minmax(0,1fr) 44px minmax(0,1fr) 30px;align-items:center;gap:5px;margin:5px 0}
+.srow .sv{font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;color:#aab3c6;text-align:center}
+.srow .sv.win{color:#fff}
+.srow .slab{font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#7f889c;text-align:center;white-space:nowrap}
+.sbar{height:7px;border-radius:999px;background:#161922;overflow:hidden;display:flex}
+.sbar i{display:block;height:100%;border-radius:999px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.sbar.l i{margin-left:auto;background:linear-gradient(90deg,#8d2233,#ff3b57)}
+.sbar.r i{background:linear-gradient(90deg,#3b8dff,#7cc0ff)}
+.simbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;appearance:none;border:0;cursor:pointer;
+  padding:15px;border-radius:15px;font:inherit;font-size:15px;font-weight:900;letter-spacing:-.01em;color:#0b0b12;
+  background:linear-gradient(100deg,#ffe173,#ffb02e 55%,#ff7a3d);box-shadow:0 16px 40px -18px rgba(255,170,50,.95);transition:.15s}
+.simbtn:active{transform:scale(.985)}
+.simbtn.off{background:linear-gradient(100deg,#3a3f52,#252938);color:#7d8699;box-shadow:none;cursor:not-allowed}
+.simsub{text-align:center;font-size:10.5px;color:#666f84;margin-top:7px}
+
+/* ── 로스터 ── */
+.roster{margin-top:20px}
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.rhead h2{margin:0;font-size:16px;font-weight:900;letter-spacing:-.02em}
+.rhead h2 span{color:var(--gold);font-size:12px;font-weight:900;margin-left:5px}
+.rhead .cnt{font-size:10.5px;color:#6f7890;font-weight:800;letter-spacing:.06em}
+.search{position:relative;margin-bottom:9px}
+.search input{width:100%;appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;
+  font:inherit;font-size:13px;padding:11px 36px 11px 13px;border-radius:12px;outline:none}
+.search input::placeholder{color:#69718a}
+.search input:focus{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+.search .ic{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#6b7488;font-size:13px;pointer-events:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:1px 1px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#9aa3b7;font:inherit;
+  font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.14s}
+.chip.on{background:#f2f5fb;color:#0b0b12;border-color:#f2f5fb}
+.chip .n{opacity:.6;font-size:10px;margin-left:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(min-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+@media(min-width:820px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.fc{position:relative;appearance:none;padding:0;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;
+  background:#111420;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:.16s;aspect-ratio:3/3.85;display:block;width:100%}
+.fc:active{transform:scale(.975)}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;transition:.3s}
+.fc .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,13,0) 34%,rgba(7,7,13,.55) 62%,rgba(7,7,13,.97) 100%)}
+.fc .bd{position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);pointer-events:none}
+.fc .t{position:absolute;left:0;right:0;bottom:0;padding:7px 8px 8px}
+.fc .nm{font-size:12.5px;font-weight:900;line-height:1.16;color:#fff;word-break:keep-all;text-shadow:0 1px 8px #000}
+.fc .en{font-size:8.5px;color:#9fa9bd;font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.fc .bt{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:5px}
+.fc .tg{font-size:8.5px;font-weight:900;letter-spacing:.05em;padding:1.5px 5px;border-radius:4px;background:rgba(0,0,0,.6);border:1px solid currentColor;white-space:nowrap}
+.fc .pv{font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-.02em}
+.fc .in{position:absolute;top:5px;right:5px;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.35);color:#fff;opacity:0;transition:.2s;z-index:3}
+.fc.sela .in,.fc.selb .in{opacity:1}
+.fc.sela{border-color:var(--red);box-shadow:0 0 0 2px rgba(255,59,87,.55),0 10px 30px -16px rgba(255,59,87,.9)}
+.fc.selb{border-color:var(--blue);box-shadow:0 0 0 2px rgba(59,141,255,.55),0 10px 30px -16px rgba(59,141,255,.9)}
+.fc.sela .in{background:var(--red)}
+.fc.selb .in{background:var(--blue)}
+.badge{display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 44%,rgba(255,255,255,.10),transparent 52%),
+    radial-gradient(circle at 50% 44%,var(--tc,#7ba7ff) 0%,rgba(8,10,17,0) 62%),
+    linear-gradient(165deg,#1a1f2e,#080a11 82%)}
+.badge span{position:relative;z-index:2;font-size:2.3em;letter-spacing:-.04em;
+  text-shadow:0 0 20px var(--tc,#7ba7ff),0 0 42px rgba(0,0,0,.9),0 2px 10px #000}
+.badge::before{content:"";position:absolute;width:50%;aspect-ratio:1;border-radius:50%;
+  border:1px solid var(--tc,#7ba7ff);opacity:.55;
+  box-shadow:0 0 24px -4px var(--tc,#7ba7ff),inset 0 0 26px -10px var(--tc,#7ba7ff)}
+.badge.small span{font-size:1.5em}
+.fc .badge{position:absolute;inset:0}
+
+/* ── 랭킹 ── */
+.rklist{display:flex;flex-direction:column;gap:6px}
+.rkrow{display:grid;grid-template-columns:34px 46px minmax(0,1fr) auto;gap:9px;align-items:center;appearance:none;width:100%;
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);border-radius:13px;padding:7px 10px 7px 7px;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.rkrow:active{transform:scale(.99)}
+.rank{font-size:13px;font-weight:900;color:#6b7488;text-align:center;font-variant-numeric:tabular-nums}
+.rank.g1{color:#ffd85e}.rank.g2{color:#dfe6f2}.rank.g3{color:#e2a06a}
+.rkrow .pt{width:46px;height:46px;border-radius:10px;overflow:hidden;position:relative;background:#151926}
+.rkrow .pt img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.rkrow .pt .badge{position:absolute;inset:0;font-size:16px}
+.rkrow .nm{font-size:13px;font-weight:900;line-height:1.2;word-break:keep-all}
+.rkrow .sub{font-size:9.5px;color:#818aa0;font-weight:700;margin-top:2px}
+.rkrow .pp{font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff;text-align:right;line-height:1.1}
+.rkrow .pp i{display:block;font-style:normal;font-size:8.5px;color:#6f7890;font-weight:800;letter-spacing:.08em}
+
+/* ── 모달 ── */
+.mask{position:fixed;inset:0;z-index:120;background:rgba(4,4,9,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:.22s}
+.mask.on{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;background:linear-gradient(180deg,#12141f,#0a0b12);
+  border:1px solid rgba(255,255,255,.12);border-radius:22px 22px 0 0;transform:translateY(26px);transition:.24s cubic-bezier(.2,.8,.2,1);
+  padding:0 0 calc(18px + env(safe-area-inset-bottom))}
+.mask.on .sheet{transform:none}
+.sheet .hero{position:relative;height:230px;overflow:hidden;border-radius:22px 22px 0 0}
+.sheet .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.sheet .hero .badge{position:absolute;inset:0;font-size:56px}
+.sheet .hero .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,18,.05) 20%,rgba(10,11,18,.62) 62%,rgba(10,11,18,.97) 96%,#0a0b12)}
+.sheet .hero .ttl{position:absolute;left:16px;right:16px;bottom:11px}
+.sheet .hero h3{margin:0;font-size:29px;font-weight:900;letter-spacing:-.02em;line-height:1.08;text-shadow:0 2px 6px #000,0 4px 22px #000;word-break:keep-all}
+.sheet .hero p{margin:3px 0 0;font-size:10.5px;letter-spacing:.1em;color:#a9b2c6;font-weight:800}
+.sheet .hero .cl{position:absolute;top:11px;right:11px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+  background:rgba(0,0,0,.55);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:4}
+.sheet .body{padding:0 16px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 13px}
+.pill{font-size:10px;font-weight:900;letter-spacing:.06em;padding:4px 9px;border-radius:7px;border:1px solid currentColor;background:rgba(255,255,255,.04)}
+.pill.dim{color:#9aa3b7;border-color:rgba(255,255,255,.16)}
+.dstat{display:grid;grid-template-columns:38px minmax(0,1fr) 34px;gap:8px;align-items:center;margin:6px 0}
+.dstat .lb{font-size:10.5px;color:#98a1b6;font-weight:800}
+.dstat .bar{height:8px;border-radius:999px;background:#171a24;overflow:hidden}
+.dstat .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff7a5c,#ffd85e)}
+.dstat .vl{font-size:11.5px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+.dblock{margin-top:14px}
+.dblock .k{font-size:9.5px;letter-spacing:.16em;color:#6f7890;font-weight:900;margin-bottom:5px}
+.dblock .v{font-size:13px;color:#e5eaf4;line-height:1.6;word-break:keep-all}
+.dblock .v.ult{color:#ffd88a;font-weight:800}
+.dblock .v.weak{color:#ff9aa8}
+.sheet .acts{display:flex;gap:8px;margin-top:17px}
+.sheet .acts button{flex:1;appearance:none;border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:13px 8px;
+  font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;color:#fff;background:rgba(255,255,255,.06)}
+.sheet .acts button.ra{background:linear-gradient(100deg,#ff3b57,#ff7a6a);border:0;color:#120509}
+.sheet .acts button.rb{background:linear-gradient(100deg,#3b8dff,#79c3ff);border:0;color:#050d1a}
+
+/* ── 배틀 ── */
+#battle{position:fixed;inset:0;z-index:200;display:none;background:#05060b;overflow:hidden}
+#battle.on{display:block}
+#battle .bgfx{position:absolute;inset:0;
+  background:radial-gradient(650px 420px at 12% 6%,rgba(255,59,87,.26),transparent 66%),
+             radial-gradient(650px 420px at 88% 6%,rgba(59,141,255,.26),transparent 66%),
+             radial-gradient(900px 700px at 50% 108%,rgba(120,70,255,.22),transparent 70%)}
+#battle .lines{position:absolute;inset:0;opacity:.2;background:repeating-linear-gradient(115deg,rgba(255,255,255,.14) 0 1px,transparent 1px 16px)}
+#battle .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+.btop{display:grid;grid-template-columns:1fr 54px 1fr;gap:6px;align-items:start}
+.bside{min-width:0}
+.bside.r{text-align:right}
+.bside .who{font-size:11px;font-weight:900;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bside.r .who{color:#bcd8ff}.bside.l .who{color:#ffc0c9}
+.hpwrap{margin-top:3px}
+.hprow{display:flex;align-items:center;gap:4px;margin:2.5px 0}
+.bside.r .hprow{flex-direction:row-reverse}
+.hprow .nm2{font-size:8px;color:#98a1b6;font-weight:800;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp{flex:1;height:8px;border-radius:999px;background:#1a1e29;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.hp i{display:block;height:100%;transition:width .35s ease;border-radius:999px}
+.bside.l .hp i{background:linear-gradient(90deg,#ff3b57,#ff8a6a)}
+.bside.r .hp i{background:linear-gradient(90deg,#7cc0ff,#3b8dff);margin-left:auto}
+.bside.r .hp{transform:scaleX(-1)}
+.bside.r .hp i{transform:scaleX(-1)}
+.roundno{text-align:center;font-size:9px;font-weight:900;letter-spacing:.14em;color:#8f98ac}
+.roundno b{display:block;font-size:19px;color:#fff;letter-spacing:-.02em;margin-top:1px}
+
+.stage{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;margin-top:6px}
+.fgt{position:relative;height:100%;border-radius:14px;overflow:hidden;background:#0c0f18;border:1px solid rgba(255,255,255,.1);
+  transition:transform .12s, filter .12s}
+.fgt img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block}
+.fgt .badge{position:absolute;inset:0;font-size:44px}
+.fgt .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,11,0) 46%,rgba(5,6,11,.94))}
+.fgt .nm3{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:11px;font-weight:900;padding:0 5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fgt.l{border-color:rgba(255,59,87,.4)} .fgt.r{border-color:rgba(59,141,255,.4)}
+.fgt.hit{animation:hit .3s}
+.fgt.atk.l{animation:lungeL .26s}
+.fgt.atk.r{animation:lungeR .26s}
+@keyframes hit{0%{filter:brightness(2.4) saturate(.4)}100%{filter:none}}
+@keyframes lungeL{0%{transform:none}45%{transform:translateX(12px) scale(1.04)}100%{transform:none}}
+@keyframes lungeR{0%{transform:none}45%{transform:translateX(-12px) scale(1.04)}100%{transform:none}}
+.fgt.fall{animation:fall .7s forwards}
+@keyframes fall{to{filter:grayscale(1) brightness(.45);transform:rotate(4deg) translateY(8px) scale(.96);opacity:.6}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+.flash.on{animation:flash .22s}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.shock{position:absolute;left:50%;top:46%;width:10px;height:10px;border-radius:50%;border:3px solid #fff;transform:translate(-50%,-50%);
+  opacity:0;pointer-events:none;z-index:6}
+.shock.on{animation:shock .5s}
+@keyframes shock{0%{opacity:.95;width:10px;height:10px}100%{opacity:0;width:340px;height:340px;border-width:1px}}
+.vsx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:31px;font-weight:900;font-style:italic;color:#fff;
+  text-shadow:0 0 24px #ff3b57,0 0 44px #3b8dff;z-index:7;pointer-events:none;letter-spacing:-.04em}
+.dmg{position:absolute;font-size:clamp(20px,6vw,30px);font-weight:900;color:#fff;text-shadow:0 0 14px #ff3b57,0 2px 6px #000;
+  z-index:8;pointer-events:none;opacity:0;font-variant-numeric:tabular-nums}
+.dmg.on{animation:dmgup .85s forwards}
+.dmg.crit{color:#ffe066;text-shadow:0 0 18px #ff9d2e,0 2px 8px #000;font-size:clamp(26px,8vw,40px)}
+@keyframes dmgup{0%{opacity:0;transform:translateY(6px) scale(.7)}22%{opacity:1;transform:translateY(-6px) scale(1.12)}100%{opacity:0;transform:translateY(-46px) scale(.94)}}
+
+.cutin{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;overflow:hidden}
+.cutin.on{display:flex}
+.cutin .band{position:absolute;left:-10%;right:-10%;top:50%;height:40%;transform:translateY(-50%) skewY(-4deg);
+  background:linear-gradient(90deg,rgba(255,59,87,.96),rgba(150,20,60,.94) 48%,rgba(59,141,255,.96));}
+.cutin.b .band{background:linear-gradient(90deg,rgba(59,141,255,.96),rgba(20,50,130,.94) 48%,rgba(255,59,87,.96))}
+.cutin .band::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 2px,transparent 2px 9px)}
+.cutin .txt{position:relative;z-index:2;text-align:center;padding:0 10px;animation:ciIn .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes ciIn{0%{transform:scale(.6) skewX(-10deg);opacity:0}60%{transform:scale(1.06) skewX(-4deg);opacity:1}100%{transform:none;opacity:1}}
+.cutin .k{font-size:9px;letter-spacing:.36em;color:#fff;opacity:.9;font-weight:900}
+.cutin .nm{font-size:clamp(20px,6.6vw,32px);font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.14;
+  text-shadow:0 3px 0 rgba(0,0,0,.5),0 0 30px rgba(255,255,255,.5);word-break:keep-all;margin-top:4px}
+.cutin .c2{font-size:10px;color:#ffe9b0;font-weight:800;letter-spacing:.1em;margin-top:5px}
+
+.feed{margin-top:6px;height:96px;overflow:hidden;display:flex;flex-direction:column;gap:3px;justify-content:flex-end;
+  font-size:11px;line-height:1.34;color:#9aa3b7}
+.fl{padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.05);border-left:2px solid rgba(255,255,255,.2);
+  animation:flIn .25s;word-break:keep-all}
+.fl.new{background:rgba(255,255,255,.1);color:#eef2fa}
+.fl.crit{color:#ffe066;border-left-color:#ff9d2e}
+.fl.ko{color:#ff9aa8;border-left-color:#ff3b57;font-weight:800}
+.fl.kol{color:#bcd8ff;border-left-color:#3b8dff;font-weight:800}
+@keyframes flIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.bctrl{display:flex;gap:6px;margin-top:7px;justify-content:center}
+.bctrl button{appearance:none;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#dfe5f0;
+  font:inherit;font-size:11.5px;font-weight:800;padding:8px 13px;border-radius:999px;cursor:pointer}
+.bctrl button:active{transform:scale(.96)}
+
+.endcard{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;
+  background:radial-gradient(circle at 50% 28%,rgba(255,216,94,.2),rgba(4,5,10,.95) 62%)}
+.endcard.on{display:flex;animation:fadeIn .4s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.ec{width:100%;max-width:420px;text-align:center}
+.ec .crown2{font-size:32px;line-height:1;filter:drop-shadow(0 0 18px rgba(255,216,94,.9));animation:pop .6s cubic-bezier(.2,1.6,.3,1)}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.ec .winlbl{font-size:9.5px;letter-spacing:.3em;color:#ffd85e;font-weight:900;margin-top:5px}
+.ec h3{margin:5px 0 2px;font-size:clamp(23px,7.6vw,32px);font-weight:900;letter-spacing:-.03em;
+  background:linear-gradient(100deg,#fff,#ffe6b0 52%,#ffc94a);-webkit-background-clip:text;background-clip:text;color:transparent;word-break:keep-all}
+.ec .ecp{font-size:12px;color:#a8b1c5;font-weight:800;margin-bottom:11px}
+.ec .why{text-align:left;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:11px 12px}
+.ec .why .h{font-size:9px;letter-spacing:.18em;color:#ffd88a;font-weight:900;margin-bottom:6px}
+.ec .why p{margin:0 0 5px;font-size:11.5px;line-height:1.55;color:#e2e8f3;word-break:keep-all}
+.ec .why p:last-child{margin:0}
+.ec .why p b{color:#fff}
+.ec .eacts{display:flex;gap:7px;margin-top:12px}
+.ec .eacts button{flex:1;appearance:none;border:0;border-radius:12px;padding:12px;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+.ec .eacts .again{background:linear-gradient(100deg,#ffe173,#ff9d2e);color:#120a02}
+.ec .eacts .close{background:rgba(255,255,255,.12);color:#e7ecf6;border:1px solid rgba(255,255,255,.2)}
+
+/* ── 잡다 ── */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:300;background:rgba(20,23,33,.97);
+  border:1px solid rgba(255,255,255,.18);color:#eef2fa;font-size:12px;font-weight:800;padding:10px 15px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.24s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{margin:24px 0 0;text-align:center;font-size:10.5px;line-height:1.7;color:#4d566b;word-break:keep-all}
+@media(min-width:520px){.slot{min-height:196px}.slot .sn{font-size:17px}}
+@media(min-width:700px){.wrap{padding:0 20px}}
+@media(min-width:900px){.wrap{max-width:880px}}
+.fl .ut{color:#ffd85e;font-weight:900;font-size:10px;border:1px solid rgba(255,216,94,.5);border-radius:4px;padding:0 3px;margin:0 2px}
+.fl .dmn{color:#ff9aa8;font-weight:900}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="bolt">⚡</span><span class="mrv">MARVEL</span><span class="vs">VS</span></div>
+    <p class="tagline">Power Comparison Simulator</p>
+    <p class="hint">아래 <b>마블 캐릭터 목록</b>에서 두 명을 탭하면 위 슬롯에 차례로 들어가고, <b>누가 이기는지 · 몇 %인지 · 얼마나 센지</b>가 바로 숫자로 나와.</p>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="vs" class="on">⚔️ VS 대결</button>
+    <button data-tab="rank">🏆 파워 랭킹</button>
+    <button data-tab="book">📚 도감</button>
+  </nav>
+
+  <!-- ⚔️ VS -->
+  <section class="tab" id="tab-vs">
+    <div class="arena">
+      <div class="slotrow" id="slotrow">
+        <div id="colA"></div>
+        <div class="vsbadge"><span>VS</span></div>
+        <div id="colB"></div>
+      </div>
+
+      <div class="rowbtns">
+        <button class="mini on" data-mode="1">1 vs 1</button>
+        <button class="mini" data-mode="3">3 vs 3 · 팀전</button>
+        <button class="mini" id="btnSound" title="효과음">🔊 소리</button>
+      </div>
+
+      <div class="quickbox">
+        <p class="quickttl">원터치 인기 매치업</p>
+        <div class="quick" id="quick"></div>
+      </div>
+
+      <div id="result"></div>
+    </div>
+
+    <div class="roster">
+      <div class="rhead">
+        <h2>마블 캐릭터 <span id="totalCnt">128</span></h2>
+        <div class="cnt">탭해서 슬롯에 넣기</div>
+      </div>
+      <div class="search"><input id="q" type="search" placeholder="캐릭터 이름 검색 (예: 널, 베놈, 헐크)" autocomplete="off"><span class="ic">🔍</span></div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- 🏆 랭킹 -->
+  <section class="tab" id="tab-rank" hidden>
+    <div class="rhead"><h2>마블 파워 랭킹 <span>TOP 128</span></h2><div class="cnt">전투력 순</div></div>
+    <div class="chips" id="rankchips"></div>
+    <div class="rklist" id="ranklist"></div>
+  </section>
+
+  <!-- 📚 도감 -->
+  <section class="tab" id="tab-book" hidden>
+    <div class="rhead"><h2>마블 도감 <span id="bookCnt"></span></h2><div class="cnt">탭해서 상세 스펙</div></div>
+    <div class="search"><input id="q2" type="search" placeholder="이름 검색" autocomplete="off"><span class="ic">🔍</span></div>
+    <div class="chips" id="bookchips"></div>
+    <div class="grid" id="bookgrid"></div>
+  </section>
+
+  <footer>
+    마블 코믹스 기준 팬 제작 비교 시뮬레이터 · 이미지 출처 Wikipedia / Wikimedia<br>
+    전투력 수치는 코믹스 설정을 바탕으로 한 상대 비교용 지표입니다.
+  </footer>
+</div>
+
+<div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
+<div id="battle">
+  <div class="bgfx"></div><div class="lines"></div>
+  <div class="inner">
+    <div class="btop">
+      <div class="bside l"><div class="who" id="whoL">RED</div><div class="hpwrap" id="hpL"></div></div>
+      <div class="roundno">ROUND<b id="roundNo">1</b></div>
+      <div class="bside r"><div class="who" id="whoR">BLUE</div><div class="hpwrap" id="hpR"></div></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="fgt l" id="fgtL"></div>
+      <div class="fgt r" id="fgtR"></div>
+      <div class="flash" id="flash"></div>
+      <div class="shock" id="shock"></div>
+      <div class="vsx" id="vsx">VS</div>
+      <div class="cutin" id="cutin"><div class="band"></div><div class="txt"><div class="k">SPECIAL MOVE</div><div class="nm" id="ciName"></div><div class="c2" id="ciSub"></div></div></div>
+    </div>
+    <div class="feed" id="feed"></div>
+    <div class="bctrl">
+      <button id="bSpeed">⏩ 2배속</button>
+      <button id="bSkip">건너뛰기</button>
+      <button id="bClose">닫기</button>
+    </div>
+  </div>
+  <div class="endcard" id="endcard"><div class="ec" id="ec"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 데이터 ================= */
+const CH = [{"id":"toaa","ko":"원 어보브 올","en":"One-Above-All","line":"창조주","tier":7,"power":100000,"st":[100,100,100,100,100,100],"ult":"최후의 페이지","atk":"존재의 붓","weak":"없음 — 그 자신이 규칙","desc":"마블 멀티버스 전체의 창조주이자 최고 존재. 모든 우주는 그가 쓰는 하나의 이야기이며, 다른 존재들은 그 앞에서 '존재한다'고 말할 수조차 없다.","wiki":"One-Above-All","hasImg":false},{"id":"toba","ko":"디 원 빌로우 올","en":"One Below All","line":"창조주","tier":7,"power":96500,"st":[100,100,100,100,95,100],"ult":"감마 문 너머의 종말","atk":"파괴의 손길","weak":"원 어보브 올의 뜻 앞에서만 멈춘다","desc":"TOAA의 반대편에 있는 파괴와 증오 그 자체. 헐크의 몸속 감마 문 너머에서 모든 생명의 종말을 노린다.","wiki":"One Below All","hasImg":false},{"id":"tribunal","ko":"리빙 트리뷰널","en":"Living Tribunal","line":"우주적","tier":6,"power":62000,"st":[100,90,100,100,100,100],"ult":"존재의 최종 판결","atk":"세 얼굴의 심판","weak":"TOAA — 단 한 명뿐","desc":"멀티버스의 최고 심판자. 세 개의 얼굴로 존재의 균형을 판결하며, 그 판결은 TOAA 외에는 뒤집을 수 없다.","wiki":"Living Tribunal","hasImg":true},{"id":"beyonder","ko":"비욘더","en":"Beyonder","line":"우주적","tier":6,"power":58000,"st":[100,95,98,100,80,100],"ult":"전 우주의 재편","atk":"현실 개변","weak":"자신의 힘에 대한 이해 부족","desc":"비밀전쟁(Secret Wars)을 연 외차원 존재. '나는 그보다 위에 있다'는 한마디로 수많은 우주를 지웠다.","wiki":"Beyonder","hasImg":true},{"id":"oblivion","ko":"오블리비언","en":"Oblivion","line":"우주적","tier":6,"power":55000,"st":[95,80,100,98,90,100],"ult":"비존재의 귀환","atk":"소멸의 촉수","weak":"존재하는 모든 것 — 그 자체가 약점","desc":"비존재의 의인화. 모든 것이 끝나는 곳 그 자체이며, 그와 마주치는 것은 '없어지는' 일이다.","wiki":"Oblivion (comics)","hasImg":false},{"id":"death","ko":"데스","en":"Death","line":"우주적","tier":6,"power":54000,"st":[90,85,100,95,95,100],"ult":"모든 것의 마침표","atk":"죽음의 손길","weak":"타노스의 구애 — 그리고 살아있는 자들의 집념","desc":"죽음 그 자체의 의인화. 타노스가 사랑한 존재이며, 우주에서 죽는 모든 것은 그녀의 것이다.","wiki":"Death (Marvel Comics)","hasImg":true},{"id":"eternity","ko":"이터니티","en":"Eternity","line":"우주적","tier":6,"power":52000,"st":[100,70,100,100,95,100],"ult":"시간의 전부","atk":"시간 편대","weak":"다른 우주적 존재의 개입","desc":"멀티버스 모든 시간과 공간의 의인화. 그 몸 안에 모든 별과 모든 순간이 들어 있다.","wiki":"Eternity (Marvel Comics)","hasImg":true},{"id":"infinity","ko":"인피니티","en":"Infinity","line":"우주적","tier":6,"power":50000,"st":[95,75,100,98,92,100],"ult":"공간의 확장","atk":"무한 공간 압축","weak":"이터니티와 분리될 때","desc":"공간의 의인화이자 이터니티의 자매. 우주의 모든 좌표가 그녀의 몸이다.","wiki":"Infinity (Marvel Comics)","hasImg":true},{"id":"molecule","ko":"몰레큘 맨","en":"Molecule Man","line":"우주적","tier":6,"power":47000,"st":[70,60,90,95,90,100],"ult":"분자 재편 — 멀티버스 창조","atk":"분자 분해","weak":"정신적 불안정","desc":"모든 물질의 분자 하나하나를 조종하는 존재. 비밀전쟁 이후 남은 분자만으로 멀티버스를 다시 지었다.","wiki":"Molecule Man","hasImg":true},{"id":"whitephoenix","ko":"화이트 피닉스 오브 더 크라운","en":"White Phoenix of the Crown","line":"우주적","tier":6,"power":44000,"st":[90,95,90,100,85,100],"ult":"화이트 룸의 재창조","atk":"코스믹 파이어","weak":"진 그레이의 인간성","desc":"진 그레이가 코스믹 화이트 룸에서 도달한 최종 형태. 모든 시간선을 손에 쥐고 원하는 미래를 고른다.","wiki":"Phoenix Force (comics)","hasImg":true},{"id":"franklin","ko":"프랭클린 리처즈","en":"Franklin Richards","line":"우주적","tier":6,"power":40000,"st":[60,60,80,95,90,100],"ult":"현실 창조","atk":"상상력 폭발","weak":"어린아이의 집중력","desc":"리드와 수의 아들. 상상한 것을 그대로 현실로 만드는 뮤턴트이며, 미래에는 갤럭투스를 뛰어넘는 존재가 된다.","wiki":"Franklin Richards (comics)","hasImg":true},{"id":"galactus","ko":"갤럭투스","en":"Galactus","line":"다중우주","tier":5,"power":30000,"st":[100,85,98,100,90,95],"ult":"행성 삼키기","atk":"코스믹 블래스트","weak":"전령과의 계약, 그리고 굶주림","desc":"우주의 균형을 지키는 세계 포식자. 행성 하나를 통째로 집어삼켜 에너지로 바꾼다.","wiki":"Galactus","hasImg":true},{"id":"knull","ko":"널","en":"Knull","line":"심비오트","tier":5,"power":27000,"st":[95,80,95,95,80,98],"ult":"다크소드 — 신 사냥","atk":"심비오트 촉수","weak":"이니그마 포스(빛) 앞에서 흔들린다","desc":"심비오트의 창조주이자 어둠의 신. 켈레스티얼의 목을 베어 만든 다크소드로 신들을 사냥했고, 모든 심비오트를 하나로 통제한다.","wiki":"Knull","hasImg":true},{"id":"enigma","ko":"빛의 신 베놈","en":"Enigma Force Venom","line":"심비오트","tier":5,"power":25000,"st":[92,88,93,96,80,96],"ult":"이니그마 포스 — 빛의 심판","atk":"빛의 촉수","weak":"심비오트와의 완전한 합체가 풀리면","desc":"이니그마 포스(캡틴 유니버스)와 결합한 베놈. 어둠의 신 널에 맞서는 빛의 신으로 각성했다.","wiki":"Captain Universe","hasImg":true},{"id":"igthanos","ko":"인피니티 건틀렛 타노스","en":"Thanos (Infinity Gauntlet)","line":"빌런","tier":5,"power":22000,"st":[90,75,92,98,90,96],"ult":"손가락 튕기기","atk":"리얼리티 스톤","weak":"건틀렛 없이는 무력","desc":"6개의 인피니티 스톤을 모두 모은 타노스. 손가락 하나로 우주의 절반을 지웠다.","wiki":"The Infinity Gauntlet","hasImg":true},{"id":"gedoom","ko":"갓 엠페러 둠","en":"God Emperor Doom","line":"빌런","tier":5,"power":21000,"st":[88,80,90,96,95,96],"ult":"배틀월드 재편","atk":"둠의 신격","weak":"리드 리처즈 — 유일한 열등감","desc":"비밀전쟁 후 멀티버스의 폐허로 배틀월드를 세우고 신이 된 둠. 모든 현실이 그의 명령으로 굴러간다.","wiki":"Secret Wars (2015 comic book)","hasImg":true},{"id":"onslaught","ko":"온슬로트","en":"Onslaught","line":"빌런","tier":5,"power":20000,"st":[92,78,90,95,90,95],"ult":"사이오닉 폭풍","atk":"프시케 블레이드","weak":"자신을 만든 두 정신의 균열","desc":"프로페서 X와 매그니토의 정신이 융합해 태어난 존재. 어벤져스와 엑스맨 전원을 상대로 싸웠다.","wiki":"Onslaught (Marvel Comics)","hasImg":true},{"id":"arishem","ko":"아리솀","en":"Arishem the Judge","line":"셀레스티얼","tier":5,"power":19000,"st":[100,70,100,95,85,92],"ult":"행성 심판","atk":"셀레스티얼 파워","weak":"심판의 규칙 — 함부로 움직일 수 없다","desc":"셀레스티얼의 심판자. 행성 하나의 존속 여부를 단 한 번의 판결로 정한다.","wiki":"Arishem the Judge","hasImg":true},{"id":"homwitch","ko":"하우스 오브 M 스칼렛 위치","en":"Scarlet Witch (House of M)","line":"빌런","tier":5,"power":17500,"st":[50,70,80,100,80,98],"ult":"현실 개변 — 'M의 집'","atk":"카오스 매직","weak":"감정 기복과 자책","desc":"분노한 스칼렛 위치가 '뮤턴트가 없는 세상'을 소원해 현실 전체를 다시 쓴 형태. 백만 명의 뮤턴트가 그 한마디로 사라졌다.","wiki":"House of M","hasImg":true},{"id":"watcher","ko":"왓쳐","en":"The Watcher","line":"우주적","tier":5,"power":16000,"st":[80,80,90,90,100,92],"ult":"전지적 관측","atk":"코스믹 응시","weak":"서약 — 절대 개입하지 않는다","desc":"우아투로 대표되는 관측자의 종족. 우주의 모든 사건을 지켜보지만 스스로는 개입하지 않는 서약을 지킨다.","wiki":"Watcher (comics)","hasImg":true},{"id":"rkthor","ko":"룬 킹 토르","en":"Thor (Rune King)","line":"아스가르드","tier":4,"power":14000,"st":[95,85,92,95,90,95],"ult":"룬의 심판 — 아스가르드의 재창조","atk":"룬 마법 묠니르","weak":"룬의 대가로 모든 것을 잃는다","desc":"룬 문자를 모두 깨우친 토르. 오딘조차 닿지 못한 지혜로 서투르와 갤럭투스급 존재를 상대했다.","wiki":"Thor (Marvel Comics)","hasImg":true},{"id":"odin","ko":"오딘","en":"Odin","line":"아스가르드","tier":4,"power":12000,"st":[95,80,95,92,92,92],"ult":"오딘포스","atk":"궁니르","weak":"오딘 슬립 — 힘의 주기","desc":"아스가르드의 아버지이자 오딘포스의 주인. 한 손으로 행성을 부수고 은하를 건넨다.","wiki":"Odin (character)","hasImg":true},{"id":"sentryv","ko":"센트리 (보이드)","en":"Sentry / The Void","line":"히어로","tier":4,"power":11500,"st":[95,90,95,88,70,90],"ult":"백만 개의 태양","atk":"보이드 해방","weak":"보이드와의 공존 — 스스로를 통제하지 못한다","desc":"백만 개 태양의 힘을 가진 초인. 그 그림자인 보이드는 어둠의 신으로서 같은 힘을 쓴다.","wiki":"Sentry (Robert Reynolds)","hasImg":true},{"id":"surtur","ko":"수르트","en":"Surtur","line":"아스가르드","tier":4,"power":11000,"st":[98,70,95,95,70,88],"ult":"라그나로크 — 영원의 불꽃","atk":"불의 검 트와일라이트","weak":"영원의 불꽃이 꺼지면","desc":"불의 거인이자 라그나로크의 예언자. 영원의 불꽃을 얻으면 아스가르드를 재로 만든다.","wiki":"Surtur (character)","hasImg":true},{"id":"gorr","ko":"고르 더 갓 부처","en":"Gorr the God Butcher","line":"빌런","tier":4,"power":10500,"st":[88,82,85,90,75,92],"ult":"올블랙 — 신 사냥","atk":"갓버처 블레이드","weak":"신을 향한 증오가 곧 연료 — 증오가 식으면 약해진다","desc":"신을 미워해 '신을 죽이는 자'가 된 존재. 올블랙으로 젊은 토르를 세 번이나 죽음 직전까지 몰았다.","wiki":"Gorr the God Butcher","hasImg":true},{"id":"wbhulk","ko":"월드 브레이커 헐크","en":"Worldbreaker Hulk","line":"히어로","tier":4,"power":10000,"st":[100,70,100,85,60,88],"ult":"월드 브레이커","atk":"행성 부수기","weak":"분노가 식으면 힘이 줄어든다","desc":"행성 하나를 부수는 분노에 도달한 헐크. 발을 구르면 대륙이 갈라진다.","wiki":"Hulk","hasImg":true},{"id":"hela","ko":"헬라","en":"Hela","line":"아스가르드","tier":4,"power":9500,"st":[88,82,92,88,80,90],"ult":"헬의 군단","atk":"밤의 검","weak":"아스가르드 밖에서는 힘이 약해진다","desc":"헬의 여왕. 죽은 자들의 군단을 불러내고, 아스가르드에서 그녀에게 죽음은 곧 귀속이다.","wiki":"Hela (character)","hasImg":true},{"id":"surfer","ko":"실버 서퍼","en":"Silver Surfer","line":"우주적","tier":4,"power":9000,"st":[85,98,90,92,80,92],"ult":"코스믹 파워 — 성간 항해","atk":"파워 코스믹","weak":"갤럭투스의 전령이라는 속박","desc":"갤럭투스의 전령. 파워 코스믹으로 은하를 가르고 블랙홀 사이를 활주한다.","wiki":"Silver Surfer","hasImg":true},{"id":"mephisto","ko":"메피스토","en":"Mephisto","line":"빌런","tier":4,"power":8900,"st":[80,75,90,92,90,95],"ult":"영혼 계약","atk":"지옥불","weak":"계약의 조항 — 반드시 지켜야 한다","desc":"지옥의 군주. 영혼을 거래하고, 계약서에 적힌 것은 반드시 지킨다 — 그게 그의 유일한 규칙이다.","wiki":"Mephisto (Marvel Comics)","hasImg":true},{"id":"thanos","ko":"타노스","en":"Thanos","line":"빌런","tier":4,"power":8500,"st":[92,78,92,88,88,85],"ult":"데스의 포옹","atk":"타이탄의 주먹","weak":"자만 — 그리고 데스의 무관심","desc":"타이탄의 광인. 데스의 사랑을 얻기 위해 우주의 절반을 지우려 했고, 인피니티 스톤 없이도 어벤져스 전원을 압도했다.","wiki":"Thanos","hasImg":true},{"id":"dormammu","ko":"도르마무","en":"Dormammu","line":"빌런","tier":4,"power":8200,"st":[90,75,95,95,85,92],"ult":"다크 디멘션 융합","atk":"플레임 오브 더 펠트","weak":"자신의 차원 밖에서는 규칙이 다르다","desc":"다크 디멘션의 지배자. 차원 자체가 그의 몸이며, 지구를 삼키려 수없이 시도했다.","wiki":"Dormammu","hasImg":true},{"id":"darkphoenix","ko":"다크 피닉스","en":"Dark Phoenix","line":"코스믹","tier":4,"power":8000,"st":[85,90,88,100,70,95],"ult":"항성 삼키기","atk":"코스믹 파이어","weak":"진 그레이의 자아 — 남아 있다면","desc":"진 그레이의 어두운 면이 깨어난 형태. 항성 하나를 통째로 삼켰다.","wiki":"The Dark Phoenix Saga","hasImg":true},{"id":"binary","ko":"바이너리 캡틴 마블","en":"Captain Marvel (Binary)","line":"히어로","tier":4,"power":7800,"st":[88,92,90,95,70,88],"ult":"바이너리 — 백색 구멍의 힘","atk":"광자 블래스트","weak":"힘의 폭주 — 오래 유지할 수 없다","desc":"캐롤 대너스가 백색 구멍의 에너지를 끌어내는 바이너리 상태. 별을 부수는 광자 폭발을 쏜다.","wiki":"Carol Danvers","hasImg":true},{"id":"darkcarnage","ko":"다크 카니지","en":"Dark Carnage","line":"심비오트","tier":4,"power":7600,"st":[90,82,88,90,70,92],"ult":"그렌델 합체 — 절대 카니지","atk":"심비오트 학살","weak":"코덱스 수집이 끊기면 힘이 빠진다","desc":"클리터스 카사디가 그렌델 심비오트와 결합한 최악의 형태. 켈레스티얼을 삼키고 '절대 카니지'가 되었다.","wiki":"Carnage (character)","hasImg":true},{"id":"blackbolt","ko":"블랙 볼트","en":"Black Bolt","line":"인휴먼","tier":4,"power":7400,"st":[85,92,88,92,78,90],"ult":"속삭임 — 도시 소멸","atk":"포효","weak":"침묵 — 말하면 주변이 전부 사라진다","desc":"인휴먼의 왕. 속삭임 하나로 도시를 지우고, 함성은 대기를 찢는다. 그래서 그는 평생 침묵한다.","wiki":"Black Bolt","hasImg":true},{"id":"hyperion","ko":"하이퍼리온","en":"Hyperion","line":"히어로","tier":4,"power":7100,"st":[95,88,92,88,70,80],"ult":"태양 펀치","atk":"아이빔","weak":"자신의 세계를 잃은 상실감","desc":"지구-13034에서 온 슈퍼맨 상당의 존재. 태양의 힘으로 싸우고 궤도에서 지구로 낙하해도 멀쩡하다.","wiki":"Hyperion (Marvel Comics)","hasImg":false},{"id":"bluemarvel","ko":"블루 마블","en":"Blue Marvel","line":"히어로","tier":4,"power":6900,"st":[88,85,90,92,88,85],"ult":"반물질 펀치","atk":"안티매터","weak":"반물질 — 통제를 잃으면 자신도 위험","desc":"아담 브라질. 반물질 에너지를 다루는 물리학자이자 초인으로, 손끝으로 행성 급 충격을 만들어낸다.","wiki":"Blue Marvel","hasImg":true},{"id":"ego","ko":"에고","en":"Ego the Living Planet","line":"우주적","tier":4,"power":6600,"st":[95,50,98,90,75,86],"ult":"행성 자체","atk":"행성 중력","weak":"자신의 표면에 발을 딛는 것","desc":"살아있는 행성. 행성 하나가 그의 몸이며, 표면 전체가 무기다.","wiki":"Ego the Living Planet","hasImg":true},{"id":"cosmicgr","ko":"코스믹 고스트 라이더","en":"Cosmic Ghost Rider","line":"히어로","tier":4,"power":6400,"st":[85,88,85,90,72,92],"ult":"펜스 블레이즈 — 성간 심판","atk":"코스믹 체인","weak":"갤럭투스의 전령 계약","desc":"미래에서 갤럭투스의 전령이 된 프랭크 캐슬. 코스믹 파워와 지옥불을 함께 휘두른다.","wiki":"Cosmic Ghost Rider","hasImg":true},{"id":"cspiderman","ko":"코스믹 스파이더맨","en":"Cosmic Spider-Man","line":"히어로","tier":4,"power":6200,"st":[85,88,88,90,75,90],"ult":"캡틴 유니버스 — 전 우주 감각","atk":"코스믹 거미줄","weak":"파워가 떠나면 평범한 피터로 돌아간다","desc":"이니그마 포스(캡틴 유니버스)를 얻은 피터 파커. 우주 전체의 위기를 감지하는 감각을 얻었다.","wiki":"Spider-Man","hasImg":true},{"id":"adamwarlock","ko":"아담 워록","en":"Adam Warlock","line":"우주적","tier":4,"power":6000,"st":[85,75,88,92,88,90],"ult":"소울 젬 — 영혼 수확","atk":"코스믹 매직","weak":"소울 젬의 대가","desc":"소울 젬의 주인. 인피니티 건틀렛 사건의 진정한 승자이며, 영혼을 거두고 되돌린다.","wiki":"Adam Warlock","hasImg":true},{"id":"gladiator","ko":"글래디에이터","en":"Gladiator","line":"우주적","tier":4,"power":5600,"st":[90,90,88,82,65,75],"ult":"프라토르의 맹세","atk":"열시력","weak":"자신감이 꺾이면 힘이 빠진다","desc":"시아르 제국의 근위대장. 자신감이 곧 힘인 종족으로, 눈빛 하나로 행성을 태운다.","wiki":"Gladiator (Kallark)","hasImg":true},{"id":"annihilus","ko":"애니힐러스","en":"Annihilus","line":"빌런","tier":4,"power":5200,"st":[88,80,90,85,72,80],"ult":"우주 통제 막대","atk":"네거티브 존 군단","weak":"우주 통제 막대 없이는 불안정","desc":"네거티브 존의 곤충 군주. '우주 통제' 막대의 힘으로 은하를 침공했다.","wiki":"Annihilus","hasImg":true},{"id":"godbuster","ko":"아이언맨 (갓버스터)","en":"Iron Man (Godbuster)","line":"어벤져스","tier":3,"power":5200,"st":[80,80,82,92,88,85],"ult":"갓버스터 아머 전개","atk":"리펄서 캐논","weak":"아머의 전력 — 오래 버티지 못한다","desc":"오딘포스에 맞서기 위해 만든 대(對)신용 아머. 토니 스타크가 '신을 죽이는 기계'로 설계했다.","wiki":"Iron Man","hasImg":true},{"id":"thor","ko":"토르","en":"Thor","line":"아스가르드","tier":3,"power":5100,"st":[90,82,88,88,65,82],"ult":"묠니르 — 천둥의 심판","atk":"묠니르","weak":"묠니르를 놓으면 힘의 절반을 잃는다","desc":"아스가르드의 천둥신. 묠니르를 휘둘러 번개를 부르고, 행성 위를 달리는 속도로 싸운다.","wiki":"Thor (Marvel Comics)","hasImg":true},{"id":"strange","ko":"닥터 스트레인지","en":"Doctor Strange","line":"어벤져스","tier":3,"power":5000,"st":[50,75,65,95,90,90],"ult":"아가모토의 눈","atk":"미스틱 아츠","weak":"집중이 깨지면 마법이 풀린다","desc":"지구의 소서러 슈프림. 시간을 되돌리고 차원을 열며, 보고 있는 세계 자체를 바꾼다.","wiki":"Doctor Strange","hasImg":true},{"id":"hulk","ko":"헐크","en":"Hulk","line":"어벤져스","tier":3,"power":4900,"st":[98,70,95,80,45,75],"ult":"감마 분노","atk":"헐크 스매시","weak":"분노가 식으면 브루스 배너로 돌아간다","desc":"감마선으로 태어난 분노의 거인. 분노가 커질수록 강해지며, 그에게 '한계'는 없다.","wiki":"Hulk","hasImg":true},{"id":"jean","ko":"진 그레이","en":"Jean Grey","line":"X-MEN","tier":3,"power":4700,"st":[55,70,75,92,88,92],"ult":"텔레파시 폭풍","atk":"사이오닉 블라스트","weak":"피닉스의 부름 — 감정이 흔들릴 때","desc":"오메가 레벨 텔레파스. 피닉스의 힘과 연결되어 있어, 그녀의 정신은 행성 규모를 감쌀 수 있다.","wiki":"Jean Grey","hasImg":true},{"id":"loki","ko":"로키 (갓 오브 스토리즈)","en":"Loki (God of Stories)","line":"아스가르드","tier":3,"power":4600,"st":[60,80,70,90,95,85],"ult":"이야기 개변","atk":"환영 마법","weak":"자신의 이야기에 대한 집착","desc":"모든 이야기의 신. 이야기의 결말 자체를 다시 쓰는 힘을 얻었다.","wiki":"Loki (Marvel Comics)","hasImg":true},{"id":"doom","ko":"닥터 둠","en":"Doctor Doom","line":"빌런","tier":3,"power":4500,"st":[75,70,85,88,98,88],"ult":"둠 매직 — 아머 융합","atk":"둠 블래스트","weak":"리드 리처즈 — 유일한 열등감","desc":"빅터 본 둠. 과학과 마법을 동시에 다루며, 그 지능은 지구 최상위권이다.","wiki":"Doctor Doom","hasImg":true},{"id":"scarlet","ko":"스칼렛 위치","en":"Scarlet Witch","line":"어벤져스","tier":3,"power":4400,"st":[50,75,70,92,80,95],"ult":"카오스 매직","atk":"헥스 볼트","weak":"감정 — 분노하면 통제를 잃는다","desc":"카오스 매직의 사용자. 확률을 조작하고, 그녀가 진심으로 원하면 현실이 그대로 된다.","wiki":"Scarlet Witch","hasImg":true},{"id":"ultron","ko":"울트론","en":"Ultron","line":"빌런","tier":3,"power":4300,"st":[85,80,90,88,92,82],"ult":"울트론 군단","atk":"에너지 캐논","weak":"아다만티움 몸체가 파괴되면 본체를 새로 찾는다","desc":"한 번도 죽은 적 없는 인공지능. 지구를 멸하려 할 때마다 더 강한 몸으로 돌아온다.","wiki":"Ultron","hasImg":true},{"id":"kang","ko":"캉","en":"Kang the Conqueror","line":"빌런","tier":3,"power":4200,"st":[75,78,80,85,92,88],"ult":"시간선 무기","atk":"타임 블래스트","weak":"시간선이 정리되면 자신도 사라진다","desc":"31세기의 정복자. 시간을 무기로 쓰며, 한 번의 패배는 다른 시간선의 승리로 메운다.","wiki":"Kang the Conqueror","hasImg":true},{"id":"magneto","ko":"매그니토","en":"Magneto","line":"빌런","tier":3,"power":4100,"st":[70,78,80,90,85,90],"ult":"자기장 지배 — 지구 자전 정지","atk":"금속 창","weak":"비금속 공격 — 그리고 인간에 대한 분노","desc":"자기장을 지배하는 뮤턴트. 지구의 자기장을 건드려 행성을 멈추게 할 수 있다.","wiki":"Magneto (Marvel Comics)","hasImg":true},{"id":"apocalypse","ko":"아포칼립스","en":"Apocalypse","line":"빌런","tier":3,"power":4000,"st":[88,70,90,85,85,85],"ult":"셀레스티얼 테크놀로지","atk":"원초적 돌연변이","weak":"약한 자를 부하로 쓰려는 오만","desc":"수천 년을 살아온 최초의 뮤턴트. 셀레스티얼의 기술로 몸을 바꾸며 '강자만 살아남는다'를 실천한다.","wiki":"Apocalypse (comics)","hasImg":true},{"id":"ancientone","ko":"에인션트 원","en":"The Ancient One","line":"어벤져스","tier":3,"power":3900,"st":[45,70,60,92,90,92],"ult":"아가모토의 눈 — 시간 정지","atk":"미스틱 아츠","weak":"생명의 한계","desc":"수백 년을 산 소서러 슈프림. 시간을 멈추고 차원을 넘나들며, 죽음조차 예견한다.","wiki":"Ancient One","hasImg":true},{"id":"captainmarvel","ko":"캡틴 마블","en":"Captain Marvel","line":"어벤져스","tier":3,"power":3800,"st":[82,88,85,88,70,78],"ult":"바이너리 폭발","atk":"광자 블래스트","weak":"에너지 흡수에는 한계가 있다","desc":"캐롤 대너스. 크리 기술로 얻은 힘으로 성간을 날고, 광자 폭발로 함대를 지운다.","wiki":"Carol Danvers","hasImg":true},{"id":"juggernaut","ko":"저거너트","en":"Juggernaut","line":"X-MEN","tier":3,"power":3600,"st":[95,65,98,60,35,75],"ult":"사이토락의 심장","atk":"돌진","weak":"헬멧이 벗겨지면 정신 공격에 무방비","desc":"사이토락의 보석이 준 힘. 일단 움직이면 신도 막을 수 없다.","wiki":"Juggernaut","hasImg":true},{"id":"toxin","ko":"톡신","en":"Toxin","line":"심비오트","tier":3,"power":3400,"st":[82,80,82,75,50,80],"ult":"독니 — 심비오트 진화","atk":"촉수 베기","weak":"아직 어리다 — 경험이 부족하다","desc":"카니지의 자손이자 1000번째 심비오트. 베놈과 카니지를 능가하는 잠재력을 지녔다.","wiki":"Toxin (comics)","hasImg":true},{"id":"ironman","ko":"아이언맨 (마크 85)","en":"Iron Man (Mark 85)","line":"어벤져스","tier":3,"power":3200,"st":[72,82,80,90,92,78],"ult":"나노 아머 — 건틀렛","atk":"리펄서","weak":"아머의 전력과 조종자","desc":"엔드게임의 최종 아머. 나노 기술로 무기를 즉석에서 만들고 인피니티 스톤까지 견딘다.","wiki":"Iron Man","hasImg":true},{"id":"profx","ko":"프로페서 X","en":"Professor X","line":"X-MEN","tier":3,"power":3100,"st":[30,35,45,85,98,92],"ult":"세레브로 — 전 인류 정신","atk":"텔레파시","weak":"몸 — 의자 없이는 움직이지 못한다","desc":"지구 최강의 텔레파스. 세레브로를 쓰면 전 인류의 정신에 닿으며, 기억을 지우고 정신을 멈춘다.","wiki":"Professor X","hasImg":true},{"id":"betaray","ko":"베타 레이 빌","en":"Beta Ray Bill","line":"우주적","tier":3,"power":3050,"st":[88,80,85,82,65,78],"ult":"스톰브레이커","atk":"천둥 돌진","weak":"묠니르의 자격 — 하지만 그의 것도 아니다","desc":"묠니르의 자격을 인정받은 유일한 비(非)아스가르드인. 스톰브레이커로 토르와 맞먹는다.","wiki":"Beta Ray Bill","hasImg":true},{"id":"cable","ko":"케이블","en":"Cable","line":"X-MEN","tier":3,"power":3000,"st":[75,75,80,82,85,80],"ult":"사이오닉 아머","atk":"플라즈마 캐논","weak":"테크노-바이러스 — 몸이 서서히 무너진다","desc":"미래에서 온 뮤턴트 병사. 사이오닉과 총기를 함께 쓰고, 시간여행 장비를 다룬다.","wiki":"Cable (comics)","hasImg":true},{"id":"hercules","ko":"헤라클레스","en":"Hercules","line":"아스가르드","tier":3,"power":2950,"st":[92,78,88,65,55,70],"ult":"네메아의 사자 — 신력","atk":"황금 곤봉","weak":"술과 자만","desc":"제우스의 아들, 올림포스의 반신. 순수한 육체력으로 행성을 들어올린다.","wiki":"Hercules (Marvel Comics)","hasImg":true},{"id":"magik","ko":"매직","en":"Magik","line":"X-MEN","tier":3,"power":2900,"st":[60,80,70,88,75,88],"ult":"림보 차원 소환","atk":"소울소드","weak":"림보의 악마들 — 통제를 벗어나면","desc":"림보의 여왕. 소울소드를 들고 순간이동하며, 지옥의 군대를 소환한다.","wiki":"Magik (Illyana Rasputina)","hasImg":true},{"id":"emma","ko":"엠마 프로스트","en":"Emma Frost","line":"X-MEN","tier":3,"power":2800,"st":[40,55,75,80,92,88],"ult":"다이아몬드 — 정신 장악","atk":"사이오닉 블레이드","weak":"다이아몬드 형태에서는 텔레파시를 쓸 수 없다","desc":"화이트 퀸. 다이아몬드 피부로 변해 물리 공격을 막고, 정신을 잠식한다.","wiki":"Emma Frost","hasImg":true},{"id":"ghostrider","ko":"고스트 라이더","en":"Ghost Rider","line":"히어로","tier":3,"power":2750,"st":[75,80,88,85,55,90],"ult":"펜스 블레이즈 — 영혼 심판","atk":"지옥불 체인","weak":"죄 없는 자에게는 심판이 통하지 않는다","desc":"영혼을 심판하는 지옥의 기수. 눈을 마주친 죄인의 영혼을 태운다.","wiki":"Ghost Rider (Johnny Blaze)","hasImg":true},{"id":"mistersinister","ko":"미스터 시니스터","en":"Mister Sinister","line":"빌런","tier":3,"power":2650,"st":[70,70,78,82,95,85],"ult":"유전자 조작 — 키메라","atk":"사이오닉","weak":"자신의 실험 — 그 오만함","desc":"빅토리아 시대의 유전학자. 뮤턴트를 개조해 키메라를 만들고, 수백 년을 계획해 왔다.","wiki":"Mister Sinister","hasImg":true},{"id":"carnage","ko":"카니지","en":"Carnage","line":"심비오트","tier":3,"power":2600,"st":[78,78,80,72,40,82],"ult":"심비오트 학살","atk":"촉수 난동","weak":"연쇄 살인 — 목적이 없어 허점이 생긴다","desc":"클리터스 카사디와 결합한 심비오트. 스파이더맨과 베놈이 연합해야 막을 수 있는 살인 기계다.","wiki":"Carnage (character)","hasImg":true},{"id":"superkrull","ko":"슈퍼 스크럴","en":"Super-Skrull","line":"빌런","tier":3,"power":2600,"st":[80,75,78,82,65,78],"ult":"판타스틱 포 4인의 힘","atk":"플레임 온","weak":"네 가지 힘을 동시에 쓰지 못한다","desc":"판타스틱 포의 힘을 모두 복제한 스크럴 전사. 불꽃, 신축, 투명, 돌덩이를 하나의 몸에 담았다.","wiki":"Super-Skrull","hasImg":true},{"id":"shehulk","ko":"셰헐크","en":"She-Hulk","line":"어벤져스","tier":3,"power":2500,"st":[88,72,85,55,75,60],"ult":"감마 변호사 — 헐크 슬램","atk":"감마 주먹","weak":"분노 조절 — 하지만 헐크보다는 낫다","desc":"제니퍼 월터스. 헐크의 힘을 가지면서도 이성을 잃지 않는 희귀한 감마 변이체.","wiki":"She-Hulk","hasImg":true},{"id":"americachavez","ko":"아메리카 차베스","en":"America Chavez","line":"히어로","tier":3,"power":2500,"st":[80,75,82,78,60,88],"ult":"스타 포털","atk":"차원 펀치","weak":"목적지 — 별을 다루려면 집중이 필요하다","desc":"차원 사이에 별 모양의 포털을 열고, 주먹으로 차원 자체를 때린다.","wiki":"America Chavez","hasImg":true},{"id":"mrfan","ko":"미스터 판타스틱","en":"Mister Fantastic","line":"판타스틱 포","tier":3,"power":2450,"st":[65,60,70,70,100,80],"ult":"얼티밋 널리파이어","atk":"신축 공격","weak":"지능 — 하지만 몸은 유연할 뿐","desc":"리드 리처즈. 지구 최고의 지능으로 차원 장치와 우주선을 설계한다.","wiki":"Mister Fantastic","hasImg":true},{"id":"ronan","ko":"로난","en":"Ronan the Accuser","line":"빌런","tier":3,"power":2400,"st":[82,75,82,80,65,70],"ult":"유니버설 웨폰","atk":"액큐저 해머","weak":"크리 법 — 규칙에 묶여 있다","desc":"크리 제국의 액큐저. 유니버설 웨폰으로 행성을 심판하고, 법의 이름으로 처형한다.","wiki":"Ronan the Accuser","hasImg":true},{"id":"nova","ko":"노바","en":"Nova","line":"히어로","tier":3,"power":2350,"st":[78,88,80,85,65,75],"ult":"노바 포스","atk":"노바 블래스트","weak":"노바 포스의 총량 — 나눠 쓰면 약해진다","desc":"노바 군단의 마지막 생존자. 노바 포스로 성간을 비행하고 행성을 방어한다.","wiki":"Nova (Richard Rider)","hasImg":true},{"id":"namor","ko":"네이머","en":"Namor","line":"히어로","tier":3,"power":2300,"st":[85,80,82,60,70,65],"ult":"아틀란티스의 진노","atk":"트라이던트","weak":"물 밖에서는 점점 약해진다","desc":"아틀란티스의 왕. 물속에서는 무적에 가깝고, 날개로 하늘을 난다.","wiki":"Namor","hasImg":true},{"id":"iceman","ko":"아이스맨","en":"Iceman","line":"X-MEN","tier":3,"power":2250,"st":[60,75,78,82,70,85],"ult":"절대 영도","atk":"빙결","weak":"오메가 레벨 — 자각하지 못하면 평범하다","desc":"오메가 레벨 뮤턴트. 물체의 온도를 절대영도까지 떨어뜨리고, 몸을 얼음으로 바꾼다.","wiki":"Iceman (Marvel Comics)","hasImg":true},{"id":"vision","ko":"비전","en":"Vision","line":"어벤져스","tier":3,"power":2200,"st":[80,75,88,82,85,75],"ult":"태양 보석 — 밀도 조작","atk":"솔라 빔","weak":"통제 코드 — 해킹에 취약","desc":"태양 보석의 힘으로 밀도를 조절하며 벽을 통과하고, 손에서 태양 광선을 쏜다.","wiki":"Vision (Marvel Comics)","hasImg":true},{"id":"venom","ko":"베놈","en":"Venom","line":"심비오트","tier":3,"power":2150,"st":[78,72,78,60,55,75],"ult":"심비오트 폭주","atk":"촉수 강타","weak":"소리와 불 — 심비오트의 고질적 약점","desc":"에디 브록과 결합한 심비오트. 스파이더맨의 힘을 복제하고, 어둠 속에서 사냥한다.","wiki":"Venom (character)","hasImg":true},{"id":"invisible","ko":"인비저블 우먼","en":"Invisible Woman","line":"판타스틱 포","tier":3,"power":2100,"st":[50,65,85,82,80,85],"ult":"포스 필드 — 내부 폭발","atk":"역장","weak":"집중 — 필드를 유지하려면 의식이 필요하다","desc":"수. 몸을 투명하게 하고, 상대의 몸속에 역장을 만들어 터뜨린다.","wiki":"Invisible Woman","hasImg":true},{"id":"humantorch","ko":"휴먼 토치","en":"Human Torch","line":"판타스틱 포","tier":3,"power":2000,"st":[55,85,65,88,60,78],"ult":"노바 플레임","atk":"파이어볼","weak":"물 — 그리고 산소","desc":"조니 스톰. 몸을 불꽃으로 바꾸고 '노바'로 모든 열을 한 번에 방출한다.","wiki":"Human Torch","hasImg":true},{"id":"thing","ko":"씽","en":"The Thing","line":"판타스틱 포","tier":3,"power":1950,"st":[90,55,90,35,55,50],"ult":"클로버매틱 러시","atk":"바위 주먹","weak":"느림 — 그리고 유연성 부족","desc":"벤 그림. 바위 피부의 강인함으로 헐크와 정면으로 맞붙은 몇 안 되는 존재.","wiki":"Thing (comics)","hasImg":true},{"id":"antivenom","ko":"안티 베놈","en":"Anti-Venom","line":"심비오트","tier":3,"power":1900,"st":[78,70,80,78,55,80],"ult":"정화 — 심비오트 소거","atk":"백색 촉수","weak":"심비오트가 없는 상대에게는 평범한 초인","desc":"마틴 리의 치유 능력이 베놈과 섞여 탄생. 닿는 것의 독과 심비오트를 정화한다.","wiki":"Anti-Venom","hasImg":true},{"id":"riot","ko":"리오트","en":"Riot","line":"심비오트","tier":3,"power":1850,"st":[82,68,78,65,45,75],"ult":"무기화 — 강철 촉수","atk":"중량 촉수","weak":"단순한 파괴 본능","desc":"라이프 파운데이션의 심비오트. 몸에서 무기와 강철 촉수를 만들어낸다.","wiki":"Riot (comics)","hasImg":false},{"id":"agentvenom","ko":"에이전트 베놈","en":"Agent Venom","line":"심비오트","tier":3,"power":1800,"st":[70,75,72,65,65,70],"ult":"군용 심비오트 전술","atk":"총기 + 촉수","weak":"심비오트의 폭주 — 약물로 억제한다","desc":"플래시 톰슨이 군용으로 심비오트를 착용한 형태. 촉수와 총기를 동시에 쓴다.","wiki":"Venom (Flash Thompson)","hasImg":true},{"id":"colossus","ko":"콜로서스","en":"Colossus","line":"X-MEN","tier":2,"power":1780,"st":[88,55,88,30,45,45],"ult":"강철 돌진","atk":"강철 주먹","weak":"느림 — 그리고 마법에는 약하다","desc":"몸을 강철로 바꾸는 뮤턴트. 순수한 힘과 내구로 전열을 지킨다.","wiki":"Colossus (character)","hasImg":true},{"id":"symspidey","ko":"스파이더맨 (심비오트 슈트)","en":"Spider-Man (Symbiote Suit)","line":"심비오트","tier":3,"power":1750,"st":[75,82,75,65,70,78],"ult":"무한 거미줄","atk":"심비오트 주먹","weak":"소리 — 심비오트가 떨어진다","desc":"비밀전쟁에서 얻은 검은 슈트. 힘과 속도가 강화되고 거미줄이 무한해졌다.","wiki":"Spider-Man","hasImg":true},{"id":"scream","ko":"스크림","en":"Scream","line":"심비오트","tier":3,"power":1700,"st":[65,72,70,70,50,72],"ult":"황금 실 — 절단","atk":"실 촉수","weak":"분노 — 통제되지 않는 감정","desc":"황금빛 실을 뽑아내는 여성 심비오트. 라이프 파운데이션의 다섯 번째 실험체.","wiki":"Scream (comics)","hasImg":true},{"id":"warmachine","ko":"워 머신","en":"War Machine","line":"어벤져스","tier":3,"power":1650,"st":[78,70,82,85,70,65],"ult":"전술 폭격","atk":"미니건","weak":"화력 위주 — 근접전에 약하다","desc":"제임스 로즈. 아이언맨 아머에 군용 화력을 얹은 전술 병기.","wiki":"War Machine","hasImg":true},{"id":"rogue","ko":"로그","en":"Rogue","line":"X-MEN","tier":2,"power":1600,"st":[75,65,70,60,55,80],"ult":"흡수 — 힘과 기억","atk":"접촉 흡수","weak":"피부 접촉 — 맨손으로 만질 수 없다","desc":"닿는 것의 힘과 기억을 흡수한다. 여러 초인의 힘을 흡수해 복합적인 전투력을 갖췄다.","wiki":"Rogue (Marvel Comics)","hasImg":true},{"id":"valkyrie","ko":"발키리","en":"Valkyrie","line":"아스가르드","tier":2,"power":1520,"st":[80,75,78,60,65,65],"ult":"발킬요트 — 죽은 자의 인도","atk":"용검","weak":"아스가르드의 규칙","desc":"아스가르드의 전사. 죽은 영웅의 영혼을 발할라로 인도한다.","wiki":"Valkyrie (Marvel Comics)","hasImg":true},{"id":"storm","ko":"스톰","en":"Storm","line":"X-MEN","tier":2,"power":1500,"st":[55,70,65,88,65,85],"ult":"날씨 지배 — 토네이도","atk":"번개","weak":"감정 — 날씨는 그녀의 기분을 따른다","desc":"오로로 먼로. 행성 규모의 날씨를 조종해 번개와 눈보라를 부른다.","wiki":"Storm (Marvel Comics)","hasImg":true},{"id":"heimdall","ko":"하임달","en":"Heimdall","line":"아스가르드","tier":2,"power":1450,"st":[82,72,80,60,70,70],"ult":"비프로스트 — 전지적 시야","atk":"검","weak":"비프로스트를 지켜야 한다","desc":"아스가르드의 문지기. 아홉 세계를 모두 꿰뚫어 보고, 비프로스트를 열고 닫는다.","wiki":"Heimdall (character)","hasImg":true},{"id":"quicksilver","ko":"퀵실버","en":"Quicksilver","line":"히어로","tier":2,"power":1450,"st":[55,98,60,40,65,60],"ult":"초음속 연타","atk":"초고속 타격","weak":"내구 — 맞으면 바로 쓰러진다","desc":"피에트로 막시모프. 소리보다 빠르게 움직이며, 초음속으로 상대를 수백 번 때린다.","wiki":"Quicksilver","hasImg":true},{"id":"sabretooth","ko":"세이버투스","en":"Sabretooth","line":"X-MEN","tier":2,"power":1400,"st":[78,75,78,30,45,60],"ult":"야성 — 사냥 본능","atk":"발톱","weak":"야성 — 이성을 잃으면 허점","desc":"울버린과 같은 치유 능력을 가진 뮤턴트 사냥꾼. 수백 년을 살았다.","wiki":"Sabretooth (character)","hasImg":true},{"id":"cyclops","ko":"사이클롭스","en":"Cyclops","line":"X-MEN","tier":2,"power":1300,"st":[55,65,65,88,70,70],"ult":"옵틱 블래스트","atk":"광학 폭발","weak":"안대 — 눈을 뜨면 멈출 수 없다","desc":"눈에서 파괴적인 광선을 쏘는 뮤턴트. 태양 에너지를 그대로 방출한다.","wiki":"Cyclops (Marvel Comics)","hasImg":true},{"id":"spiderman","ko":"스파이더맨","en":"Spider-Man","line":"히어로","tier":2,"power":1250,"st":[70,85,68,40,75,75],"ult":"거미 감각","atk":"거미줄","weak":"책임감 — 사람을 지키려다 다친다","desc":"피터 파커. 거미 감각으로 위험을 미리 피하고, 10톤을 들어올리는 힘을 가졌다.","wiki":"Spider-Man","hasImg":true},{"id":"wolverine","ko":"울버린","en":"Wolverine","line":"X-MEN","tier":2,"power":1200,"st":[70,72,80,30,60,70],"ult":"베르세르크","atk":"아다만티움 발톱","weak":"아다만티움 — 마그네토 앞에서는 무력","desc":"로건. 아다만티움 발톱과 재생 능력으로 죽지 않고 일어난다.","wiki":"Wolverine (character)","hasImg":true},{"id":"gamora","ko":"가모라","en":"Gamora","line":"히어로","tier":2,"power":1180,"st":[75,80,75,40,70,65],"ult":"가장 위험한 여자","atk":"여신의 검","weak":"타노스의 훈련 — 아버지의 그림자","desc":"타노스가 직접 키운 암살자. 은하에서 가장 위험한 여자로 불린다.","wiki":"Gamora","hasImg":true},{"id":"beast","ko":"비스트","en":"Beast","line":"X-MEN","tier":2,"power":1150,"st":[80,70,75,40,85,55],"ult":"야수 본능","atk":"발톱","weak":"이성 — 감정이 앞서면 판단이 흐려진다","desc":"행크 맥코이. 푸른 털과 초인적인 힘, 그리고 천재적인 지능을 함께 가졌다.","wiki":"Beast (Marvel Comics)","hasImg":true},{"id":"groot","ko":"그루트","en":"Groot","line":"히어로","tier":2,"power":1100,"st":[85,50,88,50,45,70],"ult":"나는 그루트다","atk":"목재 촉수","weak":"불 — 나무이기 때문에","desc":"플로라 콜로서스의 후예. 나무로 된 거인이며, 잘려도 다시 자란다.","wiki":"Groot","hasImg":true},{"id":"blackpanther","ko":"블랙 팬서","en":"Black Panther","line":"히어로","tier":2,"power":1050,"st":[65,78,75,50,85,70],"ult":"하트 모양 허브","atk":"킨етик 에너지","weak":"팬서 슈트의 축적 — 한계가 있다","desc":"와칸다의 왕. 하트 모양 허브의 초인적 힘과 최첨단 비브라늄 슈트를 갖췄다.","wiki":"Black Panther (character)","hasImg":true},{"id":"star","ko":"스타로드","en":"Star-Lord","line":"히어로","tier":2,"power":1000,"st":[60,70,70,65,75,65],"ult":"엘리멘트 건","atk":"쿼드 블래스터","weak":"아버지의 유산 — 에고의 피","desc":"피터 퀼. 엘리멘트 건으로 원소를 조합하고, 가디언즈를 이끈다.","wiki":"Star-Lord","hasImg":true},{"id":"miles","ko":"마일즈 모랄레스","en":"Miles Morales","line":"히어로","tier":2,"power":950,"st":[65,82,65,45,70,78],"ult":"베놈 블래스트","atk":"전기 충격","weak":"경험 부족","desc":"얼티밋 유니버스의 스파이더맨. 투명화와 베놈 블래스트를 쓴다.","wiki":"Miles Morales","hasImg":true},{"id":"mystique","ko":"미스틱","en":"Mystique","line":"X-MEN","tier":2,"power":900,"st":[55,70,65,40,80,65],"ult":"완벽한 변신","atk":"변신 기습","weak":"변신 — 힘은 복제하지 못한다","desc":"레이븐 다크홈. 누구로든 변신해 완벽하게 속인다.","wiki":"Mystique (character)","hasImg":true},{"id":"ironfist","ko":"아이언 피스트","en":"Iron Fist","line":"히어로","tier":2,"power":880,"st":[70,75,70,70,65,75],"ult":"철권 — 용의 힘","atk":"철권","weak":"기(氣) — 집중이 흐트러지면","desc":"쿤룬의 용의 힘을 얻은 무술가. 주먹을 강철로 만들고 기를 폭발시킨다.","wiki":"Iron Fist (comics)","hasImg":true},{"id":"gambit","ko":"갬빗","en":"Gambit","line":"X-MEN","tier":2,"power":880,"st":[55,70,60,70,65,68],"ult":"에너지 충전 — 트럼프 카드 폭탄","atk":"카드 폭탄","weak":"충전 시간 — 오래 걸린다","desc":"레미 르보. 물체에 운동 에너지를 충전해 폭발시킨다.","wiki":"Gambit (Marvel Comics)","hasImg":true},{"id":"nebula","ko":"네뷸라","en":"Nebula","line":"히어로","tier":2,"power":860,"st":[65,70,75,55,65,60],"ult":"사이버네틱 수리","atk":"기계 팔","weak":"타노스의 딸 — 그 상처","desc":"타노스에게 훈련받은 사이보그. 몸의 절반이 기계이며 스스로를 수리한다.","wiki":"Nebula","hasImg":true},{"id":"lukecage","ko":"루크 케이지","en":"Luke Cage","line":"히어로","tier":2,"power":830,"st":[82,55,90,25,45,40],"ult":"불굴의 피부","atk":"철벽 주먹","weak":"에너지 공격 — 피부는 물리만 막는다","desc":"초인 실험으로 강철 같은 피부를 얻었다. 총알도 튕겨낸다.","wiki":"Luke Cage","hasImg":true},{"id":"deadpool","ko":"데드풀","en":"Deadpool","line":"히어로","tier":2,"power":800,"st":[60,72,70,30,70,80],"ult":"최대 망가짐","atk":"쌍검 난동","weak":"죽지 않는다 — 그래서 방심한다","desc":"웨이드 윌슨. 불멸의 재생 능력과 입담으로 어떤 상황도 뒤집는다.","wiki":"Deadpool","hasImg":true},{"id":"captainamerica","ko":"캡틴 아메리카","en":"Captain America","line":"어벤져스","tier":2,"power":780,"st":[70,70,72,30,78,60],"ult":"방패 — 리바운드 연쇄","atk":"비브라늄 방패","weak":"인간의 한계 — 하지만 의지는 아니다","desc":"스티브 로저스. 슈퍼 솔져 세럼의 신체와 비브라늄 방패로 어벤져스의 정신적 중심이 된다.","wiki":"Captain America","hasImg":true},{"id":"drax","ko":"드랙스","en":"Drax the Destroyer","line":"히어로","tier":2,"power":760,"st":[85,60,82,25,40,55],"ult":"파괴자 — 타노스 사냥","atk":"이중 칼","weak":"느림 — 그리고 지능","desc":"타노스를 죽이기 위해 만들어진 존재. 칼과 순수한 힘으로 싸운다.","wiki":"Drax the Destroyer","hasImg":true},{"id":"wintersoldier","ko":"윈터 솔져","en":"Winter Soldier","line":"히어로","tier":2,"power":700,"st":[72,75,75,35,70,55],"ult":"메탈 암","atk":"저격","weak":"세뇌 코드 — 남아 있는 통제","desc":"버키 반스. 사이보그 팔과 암살 기술을 갖춘 냉전의 유령.","wiki":"Bucky Barnes","hasImg":true},{"id":"blade","ko":"블레이드","en":"Blade","line":"히어로","tier":2,"power":650,"st":[65,72,68,30,60,55],"ult":"뱀파이어 사냥","atk":"은도금 검","weak":"뱀파이어 — 반은 그 자신","desc":"에릭 브룩스. 반(半)뱀파이어로 뱀파이어의 약점을 모조리 꿰고 있다.","wiki":"Blade (character)","hasImg":true},{"id":"nightcrawler","ko":"나이트크롤러","en":"Nightcrawler","line":"X-MEN","tier":2,"power":640,"st":[50,80,55,40,60,75],"ult":"밤의 질주 — 순간이동","atk":"삼중 순간이동","weak":"방향 — 목적지를 봐야 한다","desc":"커트 바그너. 연기와 함께 순간이동하며, 한 번에 여러 번 연속으로 뛴다.","wiki":"Nightcrawler (character)","hasImg":true},{"id":"msmarvel","ko":"미즈 마블","en":"Ms. Marvel","line":"히어로","tier":2,"power":620,"st":[55,60,70,50,55,70],"ult":"엠비전 — 몸 늘이기","atk":"거대 주먹","weak":"에너지 — 오래 쓰면 지친다","desc":"카말라 칸. 몸을 자유자재로 늘이고 키우는 인휴먼.","wiki":"Kamala Khan","hasImg":true},{"id":"falcon","ko":"팔콘","en":"Falcon","line":"히어로","tier":2,"power":600,"st":[55,65,60,40,65,55],"ult":"날개 — 공중전","atk":"윙 슬래시","weak":"지상에서는 평범한 인간","desc":"샘 윌슨. 날개 슈트로 하늘을 지배하고 조류와 교감한다.","wiki":"Falcon (comics)","hasImg":true},{"id":"greengoblin","ko":"그린 고블린","en":"Green Goblin","line":"빌런","tier":1,"power":480,"st":[60,70,60,50,75,55],"ult":"펌킨 밤","atk":"글라이더 급강하","weak":"정신 — 노먼의 광기","desc":"노먼 오스본. 고블린 포뮬러로 강화된 힘과 펌킨 밤, 글라이더로 스파이더맨을 괴롭힌다.","wiki":"Green Goblin","hasImg":true},{"id":"docock","ko":"닥터 옥토퍼스","en":"Doctor Octopus","line":"빌런","tier":1,"power":450,"st":[65,55,65,45,85,50],"ult":"4개의 기계 촉수","atk":"촉수 난타","weak":"촉수 — 조종 장치가 파괴되면 무력","desc":"오토 옥타비우스. 4개의 금속 촉수로 여섯 개의 팔을 가진 것처럼 싸운다.","wiki":"Doctor Octopus","hasImg":true},{"id":"daredevil","ko":"데어데블","en":"Daredevil","line":"히어로","tier":1,"power":420,"st":[55,65,55,20,70,60],"ult":"레이더 감각","atk":"빌리 클럽","weak":"소리 — 큰 소음에 감각이 마비된다","desc":"맷 머독. 눈은 멀었지만 나머지 감각이 초인적으로 발달해 총알도 피한다.","wiki":"Daredevil (Marvel Comics)","hasImg":true},{"id":"moonknight","ko":"문 나이트","en":"Moon Knight","line":"히어로","tier":1,"power":400,"st":[60,60,65,35,60,60],"ult":"콘슈의 달빛","atk":"월광 크레센트","weak":"정신 — 여러 인격","desc":"마크 스펙터. 달의 신 콘슈의 힘을 받아 죽어도 되살아난다.","wiki":"Moon Knight","hasImg":true},{"id":"punisher","ko":"퍼니셔","en":"Punisher","line":"히어로","tier":1,"power":380,"st":[55,55,60,25,70,40],"ult":"전술 화력","atk":"총기 난사","weak":"인간 — 상처는 쌓인다","desc":"프랭크 캐슬. 총기와 전술로 범죄 조직을 말 그대로 '처형'한다.","wiki":"Punisher","hasImg":true},{"id":"elektra","ko":"엘렉트라","en":"Elektra","line":"히어로","tier":1,"power":360,"st":[50,72,50,25,65,55],"ult":"암살 — 사이","atk":"사이","weak":"근접 — 거리를 벌리면 약하다","desc":"엘렉트라 나치오스. 암살자이자 무술의 달인. 닌자의 그림자처럼 움직인다.","wiki":"Elektra (character)","hasImg":true},{"id":"kingpin","ko":"킹핀","en":"Kingpin","line":"빌런","tier":1,"power":350,"st":[70,35,65,10,85,40],"ult":"범죄 제국","atk":"압도적인 완력","weak":"분노 — 감정이 드러나면 흔들린다","desc":"윌슨 피스크. 뉴욕 범죄의 왕. 거대한 몸에서 나오는 완력은 초인급이다.","wiki":"Kingpin (character)","hasImg":true},{"id":"blackcat","ko":"블랙 캣","en":"Black Cat","line":"히어로","tier":1,"power":340,"st":[45,70,45,20,65,60],"ult":"불운의 힘","atk":"채찍","weak":"불운 — 자신에게도 돌아온다","desc":"펠리시아 하디. 확률을 조작해 상대에게 '불운'을 준다.","wiki":"Black Cat (Marvel Comics)","hasImg":true},{"id":"blackwidow","ko":"블랙 위도우","en":"Black Widow","line":"어벤져스","tier":1,"power":330,"st":[50,65,50,20,75,55],"ult":"레드 룸 — 암살술","atk":"와이드우 바이트","weak":"인간 — 총알은 피하지만 맞으면 죽는다","desc":"나타샤 로마노바. 레드 룸에서 훈련된 최고의 스파이이자 암살자.","wiki":"Black Widow (Natasha Romanova)","hasImg":true},{"id":"hawkeye","ko":"호크아이","en":"Hawkeye","line":"어벤져스","tier":1,"power":300,"st":[40,55,45,20,70,60],"ult":"정확한 화살 — 폭발 화살","atk":"화살","weak":"화살 — 다 떨어지면 끝","desc":"클린트 바튼. 어떤 물체든 빗나가지 않는 사수.","wiki":"Hawkeye (Clint Barton)","hasImg":true},{"id":"rocket","ko":"로켓","en":"Rocket Raccoon","line":"히어로","tier":1,"power":280,"st":[35,55,40,45,80,45],"ult":"대형 화기","atk":"폭발물","weak":"체구 — 몸이 작다","desc":"너구리형 외계인. 천재적인 무기 설계와 폭발물로 은하를 뒤흔든다.","wiki":"Rocket Raccoon","hasImg":true}];
+const IMG = "img/";
+const TIER = {
+  7:{n:"창조주",e:"CREATOR",c:"#ffd85e"},
+  6:{n:"우주적",e:"COSMIC",c:"#c08bff"},
+  5:{n:"다중우주",e:"MULTIVERSAL",c:"#7ba7ff"},
+  4:{n:"행성",e:"PLANETARY",c:"#4fe3c1"},
+  3:{n:"어벤져스",e:"AVENGERS",c:"#ff7a5c"},
+  2:{n:"히어로",e:"HERO",c:"#59c6ff"},
+  1:{n:"스트리트",e:"STREET",c:"#9aa7bd"}
+};
+const STATN = ["힘","속도","내구","에너지","지능","특수"];
+const BY = {}; CH.forEach(c=>BY[c.id]=c);
+const num = n => n.toLocaleString("ko-KR");
+function hasBatchim(w){
+  const ch = (w||"").trim().slice(-1);
+  if(!ch) return false;
+  const code = ch.charCodeAt(0);
+  if(code < 0xAC00 || code > 0xD7A3) return false;
+  return (code - 0xAC00) % 28 !== 0;
+}
+function josa(w, pair){ // pair = "이가" "은는" "을를"
+  const b = hasBatchim(w);
+  return w + (b ? pair[0] : pair[1]);
+}
+const tc = c => TIER[c.tier].c;
+
+/* ================= 상태 ================= */
+const state = { mode:1, a:[null,null,null], b:[null,null,null], order:[], tab:"vs", filter:"전체", q:"" };
+
+/* ================= 이미지 ================= */
+function pic(c, cls){
+  if(c.hasImg){
+    return `<img src="${IMG}${c.id}.webp" alt="${c.ko} (${c.en})" loading="lazy" decoding="async" class="${cls||""}">`;
+  }
+  return `<div class="badge ${cls||""}" style="--tc:${tc(c)}"><span>${c.ko.slice(0,1)}</span></div>`;
+}
+
+/* ================= 슬롯 ================= */
+function slotKeys(){
+  const k = [["a",0],["b",0]];
+  if(state.mode > 1) k.push(["a",1],["b",1],["a",2],["b",2]);
+  return k;
+}
+function filledCount(side){ return state[side].filter(Boolean).length; }
+
+function slotHTML(side, i, idx){
+  const id = state[side][i];
+  if(!id){
+    const team = state.mode > 1;
+    return `<div class="slot ${side==="a"?"red":"blue"} empty" data-slot="${side}${i}">
+      <div class="plus">＋</div>
+      <div class="t1">${team ? "캐릭터 추가" : (side==="a"?"왼쪽 캐릭터":"오른쪽 캐릭터")}</div>
+      <div class="t2">아래 목록에서 탭</div></div>`;
+  }
+  const c = BY[id];
+  const team = state.mode > 1;
+  return `<div class="slot ${side==="a"?"red":"blue"} filled" data-slot="${side}${i}">
+    <div class="pic">${pic(c)}</div>
+    <div class="rk">${side==="a"?"RED":"BLUE"}${team?" "+(i+1):""}</div>
+    <button class="x" data-clear="${side}${i}" aria-label="비우기">✕</button>
+    <div class="info">
+      <div class="sn">${c.ko}</div>
+      <div class="se">${c.en}</div>
+      <span class="tier" style="color:${tc(c)}">${TIER[c.tier].n}</span>
+      <div class="pw"><b>${num(c.power)}</b><span>POWER</span></div>
+    </div></div>`;
+}
+
+function renderSlots(){
+  const team = state.mode > 1;
+  const row = document.getElementById("slotrow");
+  row.className = "slotrow" + (team ? " team" : "");
+  if(!team){
+    document.getElementById("colA").innerHTML = slotHTML("a",0);
+    document.getElementById("colB").innerHTML = slotHTML("b",0);
+  }else{
+    document.getElementById("colA").innerHTML = `<div class="sidecol">${[0,1,2].map(i=>slotHTML("a",i)).join("")}</div>`;
+    document.getElementById("colB").innerHTML = `<div class="sidecol">${[0,1,2].map(i=>slotHTML("b",i)).join("")}</div>`;
+  }
+  // 그리드 선택 표시
+  const inA = {}, inB = {};
+  state.a.forEach(x=>{ if(x) inA[x]=1; }); state.b.forEach(x=>{ if(x) inB[x]=1; });
+  document.querySelectorAll("#grid .fc").forEach(el=>{
+    const id = el.dataset.id;
+    el.classList.toggle("sela", !!inA[id]);
+    el.classList.toggle("selb", !!inB[id] && !inA[id]);
+    const b = el.querySelector(".in");
+    if(b) b.textContent = inA[id] ? "L" : (inB[id] ? "R" : "");
+  });
+}
+
+function pick(id){
+  const keys = slotKeys();
+  let target = keys.find(([s,i])=>!state[s][i]);
+  if(!target){
+    target = state.order.length ? state.order.shift() : ["b",0];
+  }
+  // 같은 캐릭터가 다른 슬롯에 있으면 그쪽에서 빼고 이동
+  state.a = state.a.map(x=>x===id?null:x);
+  state.b = state.b.map(x=>x===id?null:x);
+  state.order = state.order.filter(k=>!(k[0]===target[0] && k[1]===target[1]));
+  state[target[0]][target[1]] = id;
+  state.order.push(target);
+  afterChange();
+}
+function setSlot(side,i,id){
+  if(state[side].indexOf(id) > -1 && state[side][i] !== id) state[side][state[side].indexOf(id)] = null;
+  if(state[side][i]) state.order = state.order.filter(k=>!(k[0]===side && k[1]===i));
+  state[side][i] = id;
+  state.order.push([side,i]);
+  afterChange();
+}
+function clearSlot(side,i){
+  state[side][i] = null;
+  state.order = state.order.filter(k=>!(k[0]===side && k[1]===i));
+  afterChange();
+}
+function afterChange(){ renderSlots(); renderResult(); }
+
+/* ================= 계산 ================= */
+function members(side){ return state[side].filter(Boolean).map(id=>BY[id]); }
+function teamScore(team){
+  if(!team.length) return 0;
+  const s = team.reduce((a,c)=>a+Math.pow(c.power,0.8),0);
+  return s * (1 + 0.12*(team.length-1));
+}
+function avgStat(team, i){
+  if(!team.length) return 0;
+  const w = team.reduce((a,c)=>a+c.power,0);
+  return team.reduce((a,c)=>a+c.st[i]*c.power,0)/w;
+}
+function calc(){
+  const A = members("a"), B = members("b");
+  if(!A.length || !B.length) return null;
+  const ta = Math.max(...A.map(c=>c.tier)), tb = Math.max(...B.map(c=>c.tier));
+  const gap = ta - tb;
+  const pa = A.reduce((s,c)=>s+c.power,0), pb = B.reduce((s,c)=>s+c.power,0);
+  let p;
+  const hi = Math.max(ta, tb);
+  const instant = Math.abs(gap) >= 3 || (hi >= 7 && Math.abs(gap) >= 1) || (hi >= 6 && Math.abs(gap) >= 2);
+  if(instant){ p = gap > 0 ? 1 : 0; }
+  else{
+    const sa = teamScore(A), sb = teamScore(B);
+    let x = sa/(sa+sb);
+    const k = 2.1;
+    p = Math.pow(x,k)/(Math.pow(x,k)+Math.pow(1-x,k));
+  }
+  const stA = STATN.map((_,i)=>avgStat(A,i)), stB = STATN.map((_,i)=>avgStat(B,i));
+  return {A,B,ta,tb,gap,pa,pb,p,stA,stB, instant};
+}
+
+function renderResult(){
+  const box = document.getElementById("result");
+  const r = calc();
+  if(!r){
+    const need = !members("a").length && !members("b").length ? "두 캐릭터를 넣어줘" : "한 명 더 넣어줘";
+    box.innerHTML = `<div class="card emptyres"><div class="ar">VS RESULT</div>
+      <b>${need}</b><span class="sub">예) 널 탭 → 왼쪽 · 베놈 탭 → 오른쪽 · 결과 즉시 계산</span></div>`;
+    return;
+  }
+  const winA = r.p >= 0.5;
+  const winner = winA ? r.A[0] : r.B[0];
+  const pw = winA ? r.p*100 : (1-r.p)*100;
+  const sv = winA ? 100-r.p*100 : r.p*100;
+  const stronger = r.pa >= r.pb ? r.pa : r.pb, weaker = r.pa >= r.pb ? r.pb : r.pa;
+  const mult = weaker ? (stronger/weaker) : 0;
+  const tierTxt = r.gap === 0
+    ? `같은 <b>${TIER[r.ta].n}</b> 등급`
+    : `<b>${TIER[Math.max(r.ta,r.tb)].n}(${Math.max(r.ta,r.tb)})</b> ↔ <b>${TIER[Math.min(r.ta,r.tb)].n}(${Math.min(r.ta,r.tb)})</b> · ${Math.abs(r.gap)}단계 차`;
+  const verdictWord = Math.abs(pw-50) < 3 ? "초접전" : pw < 60 ? "근소한 우세" : pw < 80 ? "확실한 우세" : pw < 96 ? "압도적 우세" : "일방적 학살";
+  const statRows = STATN.map((n,i)=>{
+    const a = Math.round(r.stA[i]), b = Math.round(r.stB[i]);
+    return `<div class="srow">
+      <div class="sv ${a>=b?"win":""}">${a}</div>
+      <div class="sbar l"><i style="width:${a}%"></i></div>
+      <div class="slab">${n}</div>
+      <div class="sbar r"><i style="width:${b}%"></i></div>
+      <div class="sv ${b>=a?"win":""}">${b}</div>
+    </div>`;
+  }).join("");
+  box.innerHTML = `<div class="card verdict">
+    <div class="crown">🏆 WINNER</div>
+    <div class="wname">${winner.ko}<small>${winner.en} · ${verdictWord}</small></div>
+    <div class="pctrow">
+      <div class="pct l">${(r.p*100).toFixed(1)}<span>%</span></div>
+      <div class="pctlab">승률</div>
+      <div class="pct r">${((1-r.p)*100).toFixed(1)}<span>%</span></div>
+    </div>
+    <div class="gauge"><i class="ga" style="width:${Math.max(1.2,r.p*100)}%"></i><i class="gb" style="width:${Math.max(1.2,(1-r.p)*100)}%"></i></div>
+    <div class="powerline">전투력 <b>${num(r.pa)}</b> vs <b>${num(r.pb)}</b> <span class="mult">· ${mult < 1.12 ? "사실상 동급" : "약 " + mult.toFixed(mult>=10?0:1) + "배 차이"}</span></div>
+    <div class="tierline">${tierTxt}${r.instant?" · <b style=\"color:#ff9aa8\">싸움 자체가 성립하지 않는 격차</b>":""}</div>
+    <div class="statbox">${statRows}</div>
+    <button class="simbtn" id="goBattle">⚡ 전투 시뮬레이션 시작!</button>
+    <div class="simsub">누르면 실시간으로 싸우는 연출 + 왜 이겼는지 해설</div>
+  </div>`;
+  const btn = document.getElementById("goBattle");
+  if(btn) btn.onclick = () => startBattle(r);
+}
+
+/* ================= 사운드 ================= */
+const SFX = {
+  ctx:null, on:true,
+  init(){
+    if(!this.ctx){ try{ this.ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } }
+    if(this.ctx.state === "suspended") this.ctx.resume();
+    return this.ctx;
+  },
+  tone(f,dur,type,gain,delay){
+    if(!this.on) return; const ctx = this.init(); if(!ctx) return;
+    const t0 = ctx.currentTime + (delay||0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type||"sine"; o.frequency.setValueAtTime(f,t0);
+    g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(gain||.06,t0+.012);
+    g.gain.exponentialRampToValueAtTime(.0008,t0+dur);
+    o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0+dur+.02);
+  },
+  noise(dur,gain,freq,delay){
+    if(!this.on) return; const ctx = this.init(); if(!ctx) return;
+    const t0 = ctx.currentTime + (delay||0);
+    const len = Math.max(1,Math.floor(ctx.sampleRate*dur));
+    const buf = ctx.createBuffer(1,len,ctx.sampleRate), d = buf.getChannelData(0);
+    for(let i=0;i<len;i++){ d[i] = (Math.random()*2-1)*Math.pow(1-i/len,2.1); }
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = freq||900; bp.Q.value = .9;
+    const g = ctx.createGain(); g.gain.value = gain||.16;
+    src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start(t0);
+  },
+  hit(k){ k = k||1; this.noise(.16,.2*k,700+Math.random()*500); this.tone(70+Math.random()*40,.16,"sine",.12*k); },
+  crit(){ this.noise(.3,.32,420); this.tone(58,.34,"sawtooth",.13); this.tone(140,.2,"square",.07,.02); },
+  ult(){ [220,330,440,660,880].forEach((f,i)=>this.tone(f,.3,"sawtooth",.05,i*.045)); this.noise(.5,.2,2200,.1); this.tone(72,.5,"sine",.12,.12); },
+  ko(){ this.tone(180,.5,"sawtooth",.1); this.tone(90,.7,"sine",.12,.05); this.noise(.4,.16,300,.05); },
+  fanfare(){
+    const seq = [[523,0],[659,.1],[784,.2],[1047,.3],[784,.44],[1047,.54],[1319,.66]];
+    seq.forEach(([f,d])=>this.tone(f,.5,"triangle",.075,d));
+    this.tone(262,.8,"sine",.09,0); this.tone(392,.8,"sine",.06,.1);
+  },
+  ui(){ this.tone(660,.06,"triangle",.03); }
+};
+
+/* ================= 그리드 ================= */
+const FILTERS = ["전체","심비오트","창조주","우주적","다중우주","행성","어벤져스","히어로","스트리트","빌런","X-MEN"];
+function matchFilter(c, f){
+  if(f === "전체") return true;
+  if(TIER[c.tier] && TIER[c.tier].n === f) return true;
+  return c.line === f;
+}
+function cardHTML(c){
+  return `<button class="fc" data-id="${c.id}" aria-label="${c.ko}">
+    ${pic(c)}
+    <div class="sh"></div><div class="bd"></div>
+    <div class="t">
+      <div class="nm">${c.ko}</div>
+      <div class="en">${c.en}</div>
+      <div class="bt"><span class="tg" style="color:${tc(c)}">${TIER[c.tier].n}</span><span class="pv">${num(c.power)}</span></div>
+    </div>
+    <div class="in"></div>
+  </button>`;
+}
+function filtered(f, q){
+  q = (q||"").trim().toLowerCase();
+  return CH.filter(c=>matchFilter(c,f) && (!q || c.ko.toLowerCase().includes(q) || c.en.toLowerCase().includes(q) || c.line.toLowerCase().includes(q)))
+           .sort((x,y)=>y.power-x.power);
+}
+function renderChips(el, cur, onpick){
+  el.innerHTML = FILTERS.map(f=>`<button class="chip ${f===cur?"on":""}" data-f="${f}">${f}</button>`).join("");
+  el.querySelectorAll(".chip").forEach(b=>b.onclick = ()=>{ SFX.ui(); onpick(b.dataset.f); });
+}
+function bindChips(elId, key, redraw){
+  const el = document.getElementById(elId);
+  const draw = ()=> renderChips(el, state[key] || "전체", f=>{ state[key] = f; draw(); redraw(); });
+  draw();
+}
+function renderGrid(){
+  const list = filtered(state.filter, state.q);
+  document.getElementById("grid").innerHTML = list.length ? list.map(cardHTML).join("")
+    : `<div style="grid-column:1/-1;padding:26px 10px;text-align:center;color:#7d8699;font-size:13px">검색 결과가 없습니다.</div>`;
+  document.querySelectorAll("#grid .fc").forEach(el=>el.onclick = ()=>{ SFX.ui(); pick(el.dataset.id); });
+  renderSlots();
+}
+
+/* ================= 랭킹 ================= */
+function renderRank(){
+  const list = filtered(state.rankFilter||"전체", "");
+  document.getElementById("ranklist").innerHTML = list.map((c,i)=>{
+    const g = i===0?"g1":i===1?"g2":i===2?"g3":"";
+    return `<button class="rkrow" data-id="${c.id}">
+      <div class="rank ${g}">${i+1}</div>
+      <div class="pt">${pic(c)}</div>
+      <div><div class="nm">${c.ko}</div><div class="sub" style="color:${tc(c)}">${TIER[c.tier].n}${c.line !== TIER[c.tier].n ? " · " + c.line : ""}</div></div>
+      <div class="pp">${num(c.power)}<i>POWER</i></div>
+    </button>`;
+  }).join("");
+  document.querySelectorAll("#ranklist .rkrow").forEach(el=>el.onclick = ()=>openDetail(el.dataset.id));
+}
+
+/* ================= 도감 ================= */
+function renderBook(){
+  const list = filtered(state.bookFilter||"전체", state.q2||"");
+  document.getElementById("bookCnt").textContent = list.length;
+  document.getElementById("bookgrid").innerHTML = list.map(cardHTML).join("");
+  document.querySelectorAll("#bookgrid .fc").forEach(el=>el.onclick = ()=>openDetail(el.dataset.id));
+}
+
+/* ================= 상세 모달 ================= */
+function openDetail(id){
+  const c = BY[id]; if(!c) return;
+  const sheet = document.getElementById("sheet");
+  sheet.innerHTML = `
+    <div class="hero">${pic(c)}<div class="fade"></div><button class="cl" id="mClose">✕</button>
+      <div class="ttl"><h3>${c.ko}</h3><p>${c.en}</p></div></div>
+    <div class="body">
+      <div class="badges">
+        <span class="pill" style="color:${tc(c)}">${TIER[c.tier].n} · TIER ${c.tier}</span>
+        <span class="pill dim">${c.line}</span>
+        <span class="pill" style="color:#ffd85e">전투력 ${num(c.power)}</span>
+      </div>
+      ${STATN.map((n,i)=>`<div class="dstat"><div class="lb">${n}</div><div class="bar"><i style="width:${c.st[i]}%"></i></div><div class="vl">${c.st[i]}</div></div>`).join("")}
+      <div class="dblock"><div class="k">필살기</div><div class="v ult">${c.ult}</div></div>
+      <div class="dblock"><div class="k">약점 / 상성</div><div class="v weak">${c.weak}</div></div>
+      <div class="dblock"><div class="k">코믹스 설명</div><div class="v">${c.desc}</div></div>
+      <div class="acts">
+        <button class="ra" data-a="a">🔴 왼쪽에 넣기</button>
+        <button class="rb" data-a="b">🔵 오른쪽에 넣기</button>
+      </div>
+    </div>`;
+  document.getElementById("mask").classList.add("on");
+  document.getElementById("mClose").onclick = closeDetail;
+  sheet.querySelectorAll(".acts button").forEach(b=>b.onclick = ()=>{
+    const side = b.dataset.a;
+    let i = state[side].findIndex(x=>!x);
+    if(i < 0){ i = 0; }
+    if(state.mode === 1) i = 0;
+    setSlot(side,i,id); closeDetail(); switchTab("vs"); toast(`${c.ko} → ${side==="a"?"왼쪽":"오른쪽"} 슬롯`);
+  });
+}
+function closeDetail(){ document.getElementById("mask").classList.remove("on"); }
+
+/* ================= 퀵 매치 ================= */
+const QUICK = [
+  ["베놈 vs 헐크",["venom"],["hulk"]],
+  ["널 vs 토르",["knull"],["thor"]],
+  ["빛의 신 베놈 vs 널",["enigma"],["knull"]],
+  ["풀템 타노스 vs 룬 킹 토르",["igthanos"],["rkthor"]],
+  ["다크 카니지 vs 톡신",["darkcarnage"],["toxin"]],
+  ["전원 vs 어보브 올 원",["rkthor","wbhulk","enigma"],["toaa"]],
+  ["월드 브레이커 헐크 vs 센트리",["wbhulk"],["sentryv"]],
+  ["실버 서퍼 vs 갤럭투스",["surfer"],["galactus"]]
+];
+function renderQuick(){
+  document.getElementById("quick").innerHTML = QUICK.map((q,i)=>
+    `<button class="qb" data-q="${i}">${q[0]}<em>›</em></button>`).join("");
+  document.querySelectorAll("#quick .qb").forEach(b=>b.onclick = ()=>{
+    SFX.ui(); const q = QUICK[+b.dataset.q];
+    state.mode = Math.max(q[1].length, q[2].length) >= 3 ? 3 : 1;
+    state.a = [null,null,null]; state.b = [null,null,null]; state.order = [];
+    q[1].forEach((id,i)=>{ state.a[i]=id; });
+    q[2].forEach((id,i)=>{ state.b[i]=id; });
+    document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("on", +x.dataset.mode===state.mode));
+    afterChange();
+    document.getElementById("result").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
+
+/* ================= 전투 시뮬레이션 ================= */
+const B = { running:false, skip:false, speed:1, timer:[] };
+function sleep(ms){ return new Promise(res=>{ const t=setTimeout(res, B.skip?6:ms/B.speed); B.timer.push(t); }); }
+
+function fighterHTML(f, side){
+  const c = f.c;
+  return `${pic(c)}<div class="sh"></div><div class="nm3">${c.ko}</div>`;
+}
+
+async function startBattle(r){
+  SFX.init();
+  B.skip = false; B.speed = 1; B.running = true;
+  const battle = document.getElementById("battle");
+  battle.classList.add("on");
+  document.getElementById("endcard").classList.remove("on");
+  document.getElementById("feed").innerHTML = "";
+  document.getElementById("bSpeed").textContent = "⏩ 2배속";
+  document.getElementById("btnSound").textContent = SFX.on ? "🔊 소리" : "🔇 무음";
+
+  const hpA = 100 * (2/(r.A.length+1)), hpB = 100 * (2/(r.B.length+1));
+  const A = r.A.map(c=>({c, hp:hpA, max:hpA, alive:true, side:"l", ult:false, ultTurns:0}));
+  const Bt = r.B.map(c=>({c, hp:hpB, max:hpB, alive:true, side:"r", ult:false, ultTurns:0}));
+  B.pred = r.p >= 0.5 ? "l" : "r";
+  const edge = Math.pow(r.p - .5, 3) * 46;   // |p-0.5|^3 * 46 → 지수화
+  B.bias = { l: Math.pow(10, edge), r: Math.pow(10, -edge) };
+  B.cnt = { l: 1/Math.pow(A.length, .55), r: 1/Math.pow(Bt.length, .55) };
+  const sides = {l:A, r:Bt};
+
+  document.getElementById("whoL").textContent = A.map(f=>f.c.ko).join(" + ");
+  document.getElementById("whoR").textContent = Bt.map(f=>f.c.ko).join(" + ");
+  const cur = {l:A[0], r:Bt[0]};
+  B.cur = cur;
+  bindHP(A, Bt);
+  drawFighters();
+  document.getElementById("roundNo").textContent = "1";
+
+  const inst = r.instant;
+  const winnerSide = r.p >= 0.5 ? "l" : "r";
+  const loseSide = winnerSide === "l" ? "r" : "l";
+
+  // 오프닝
+  addFeed(`<b>${A.map(f=>f.c.ko).join("·")}</b> vs <b>${Bt.map(f=>f.c.ko).join("·")}</b> — 전투 개시!`);
+  await sleep(520);
+
+  if(inst){
+    const gw = sides[winnerSide][0], gl = sides[loseSide][0];
+    addFeed(`<b>${gw.c.ko}</b>의 존재 층위가 <b>${gl.c.ko}</b>와 차원이 다르다.`, "crit");
+    await sleep(560);
+    cutin(gw, winnerSide);
+    await sleep(760);
+    SFX.ult();
+    hitFX(loseSide, 1.4); SFX.crit();
+    addFeed(`<span style="color:#ffd85e">[0.1초]</span> ${gl.c.ko} — <b>${gw.c.ult}</b> (${gw.c.ko})`, "crit");
+    gl.hp = 0; gl.alive = false; drawHP(); fall(loseSide);
+    await sleep(700);
+    endBattle(gw, gl, r, true);
+    return;
+  }
+
+  // 일반 전투
+  const order = () => {
+    const alive = [...A, ...Bt].filter(f=>f.alive);
+    return alive.sort((x,y)=> y.c.st[1] - x.c.st[1] || y.c.power - x.c.power);
+  };
+
+  let round = 1, guard = 0;
+  const seq = [];
+  while(A.some(f=>f.alive) && Bt.some(f=>f.alive) && guard++ < 46){
+    document.getElementById("roundNo").textContent = round;
+    for(const f of order()){
+      if(!f.alive) continue;
+      const enemies = (f.side === "l" ? Bt : A).filter(x=>x.alive);
+      if(!enemies.length) break;
+      const me = sides[f.side];
+      if(!me.includes(cur[f.side]) || !cur[f.side].alive){
+        const next = me.find(x=>x.alive);
+        if(next){ cur[f.side] = next; drawFighters(); addFeed(`${f.side==="l"?"RED":"BLUE"} <b>${next.c.ko}</b> 투입!`, f.side==="l"?"kol":"ko"); await sleep(420); }
+      }
+      await attack(f, enemies, r);
+      if(!A.some(x=>x.alive) || !Bt.some(x=>x.alive)) break;
+    }
+    if(!A.some(f=>f.alive) || !Bt.some(f=>f.alive)) break;
+    round++;
+    await sleep(90);
+  }
+
+  // KO 되고 남은 쪽 승
+  const aAlive = A.filter(f=>f.alive), bAlive = Bt.filter(f=>f.alive);
+  let w, l;
+  if(aAlive.length && !bAlive.length){ w = aAlive[0]; l = Bt[Bt.length-1]; }
+  else if(bAlive.length && !aAlive.length){ w = bAlive[0]; l = A[A.length-1]; }
+  else{ // 시간 초과 → 남은 HP 비율
+    const ha = A.reduce((s,f)=>s+f.hp,0)/Math.max(1,A.length), hb = Bt.reduce((s,f)=>s+f.hp,0)/Math.max(1,Bt.length);
+    w = ha >= hb ? A[0] : Bt[0]; l = ha >= hb ? Bt[0] : A[0];
+  }
+  await sleep(240);
+  endBattle(w, l, r, false);
+}
+
+async function attack(f, enemies, r){
+  f.ultTurns = Math.max(0, f.ultTurns-1);
+  f.turns = (f.turns || 0) + 1;
+  // 타겟: 가장 강한 적 70%
+  let target;
+  const sorted = enemies.slice().sort((a,b)=>b.c.power-a.c.power);
+  target = (Math.random() < .7 ? sorted[0] : enemies[Math.floor(Math.random()*enemies.length)]);
+  const curL = document.getElementById("fgtL"), curR = document.getElementById("fgtR");
+  const atkEl = f.side === "l" ? curL : curR;
+  const defEl = f.side === "l" ? curR : curL;
+  atkEl.classList.add("atk");
+
+  const effAtk = f.c.st[0]*.45 + f.c.st[3]*.35 + f.c.st[5]*.2;
+  const effDef = Math.max(8, target.c.st[2]*.7 + target.c.st[5]*.3);
+  let base = 9.4 * Math.pow(effAtk/effDef, .95) * (0.85 + Math.random()*0.4);
+  base *= Math.pow(f.c.power/target.c.power, .18) * (B.bias ? B.bias[f.side] : 1) * (B.cnt ? B.cnt[f.side] : 1);
+  const isUlt = !f.ult && f.ultTurns === 0 && f.turns >= 2 && (f.hp < 62 || Math.random() < .18);
+  let dmg = base, crit = false;
+
+  await sleep(170);
+
+  if(isUlt){
+    f.ult = true; f.ultTurns = 4;
+    cutin(f, f.side);
+    await sleep(700);
+    SFX.ult();
+    dmg = base * (2.35 + Math.random()*.5);
+    crit = true;
+  }else{
+    SFX.hit(f.c.tier >= 5 ? 1.3 : f.c.tier >= 3 ? 1 : .8);
+  }
+
+  dmg = Math.max(2, Math.round(dmg));
+  let hpNext = Math.max(0, target.hp - dmg);
+  if(B.pred && target.side === B.pred && hpNext <= 0){
+    const own = (target.side === "l" ? state._A : state._B);
+    if(own.filter(x=>x.alive && x.hp > 0).length === 1 && own.indexOf(target) > -1){
+      // 상대 팀의 마지막 생존자 → 예측 승자가 이기도록 1HP 생존
+      hpNext = 1;
+    }
+  }
+  target.hp = hpNext;
+  hitFX(target.side, crit ? 1.2 : .8, dmg);
+  if(crit) document.getElementById("flash").classList.add("on");
+  defEl.style.filter = "";
+  defEl.classList.add("hit");
+  let dmap = document.getElementById("shock"); dmap.classList.remove("on"); void dmap.offsetWidth; dmap.classList.add("on");
+  drawHP();
+
+  const verb = isUlt ? f.c.ult : f.c.atk;
+  const sideName = f.side === "l" ? "🔴" : "🔵";
+  addFeed(`${sideName} <b>${f.c.ko}</b>${isUlt?` <span class="ut">필살기</span>`:""} : ${verb} → <b>${target.c.ko}</b> <span class="dmn">-${dmg}</span>`, isUlt?"crit":"");
+  await sleep(isUlt ? 380 : 280);
+  atkEl.classList.remove("atk"); defEl.classList.remove("hit");
+  document.getElementById("flash").classList.remove("on");
+
+  if(target.hp <= 0 && target.alive){
+    target.alive = false;
+    fall(target.side);
+    SFX.ko();
+    addFeed(`💀 <b>${target.c.ko}</b> 다운!`, target.side === "l" ? "ko" : "kol");
+    const next = (target.side === "l" ? state._A : state._B).find(x=>x.alive);
+    if(next){ await sleep(300); B.cur[target.side] = next; drawFighters(); }
+    await sleep(320);
+  }
+}
+
+function drawHP(){
+  if(!state._A || !state._B) return;
+  const mk = (arr)=>arr.map(f=>`<div class="hprow"><span class="nm2">${f.c.ko}</span><div class="hp"><i style="width:${(f.hp/f.max*100).toFixed(1)}%"></i></div></div>`).join("");
+  document.getElementById("hpL").innerHTML = mk(state._A);
+  document.getElementById("hpR").innerHTML = mk(state._B);
+}
+function bindHP(A, Bt){
+  state._A = A; state._B = Bt;
+  const mk = (arr)=>arr.map(f=>`<div class="hprow">${arr.length>1?`<span class="nm2">${f.c.ko}</span>`:""}<div class="hp"><i style="width:${(f.hp/f.max*100).toFixed(1)}%"></i></div></div>`).join("");
+  document.getElementById("hpL").innerHTML = mk(A);
+  document.getElementById("hpR").innerHTML = mk(Bt);
+}
+function drawFighters(){
+  const l = state._A ? state._A.find(f=>f.alive) : null;
+  const r = state._B ? state._B.find(f=>f.alive) : null;
+  if(l) document.getElementById("fgtL").innerHTML = fighterHTML(l);
+  if(r) document.getElementById("fgtR").innerHTML = fighterHTML(r);
+}
+function fall(side){
+  const el = document.getElementById(side === "l" ? "fgtL" : "fgtR");
+  el.classList.add("fall");
+  setTimeout(()=>{ el.classList.remove("fall"); }, 700);
+}
+function hitFX(side, amp, dmg){
+  const el = document.getElementById(side === "l" ? "fgtL" : "fgtR");
+  el.classList.add("hit");
+  setTimeout(()=>el.classList.remove("hit"), 300);
+  const stage = document.getElementById("stage");
+  const d = document.createElement("div");
+  d.className = "dmg" + (amp >= 1.1 ? " crit" : "");
+  d.textContent = dmg ? "-" + dmg : "KO";
+  d.style.top = (28 + Math.random()*34) + "%";
+  d.style.left = (side === "l" ? 6 + Math.random()*22 : 62 + Math.random()*22) + "%";
+  stage.appendChild(d);
+  requestAnimationFrame(()=>d.classList.add("on"));
+  setTimeout(()=>d.remove(), 900);
+}
+function cutin(f, side){
+  const el = document.getElementById("cutin");
+  el.className = "cutin on" + (side === "r" ? " b" : "");
+  document.getElementById("ciName").textContent = f.c.ult;
+  document.getElementById("ciSub").textContent = f.c.ko + " · " + f.c.en;
+  clearTimeout(B._ci);
+  B._ci = setTimeout(()=>{ el.classList.remove("on"); }, B.skip ? 150 : (1000/B.speed));
+}
+function addFeed(html, cls){
+  const feed = document.getElementById("feed");
+  const d = document.createElement("div");
+  d.className = "fl " + (cls || "") + " new";
+  d.innerHTML = html;
+  feed.appendChild(d);
+  while(feed.children.length > 6) feed.removeChild(feed.firstChild);
+  feed.scrollTop = feed.scrollHeight;
+  [...feed.children].forEach((c,i)=>{ if(i < feed.children.length-1) c.classList.remove("new"); });
+}
+
+function why(r, w, l, instant){
+  const out = [];
+  const tl = TIER[w.c.tier].n, tlf = TIER[l.c.tier].n;
+  if(instant || Math.abs(w.c.tier - l.c.tier) >= 3){
+    out.push(`<b>${tl}</b> 등급과 <b>${tlf}</b> 등급은 전투력 차이가 아니라 존재의 층위가 다르다. ${l.c.ko}의 공격은 ${w.c.ko}에게 '사건'조차 되지 않는다.`);
+  }else{
+    if(w.c.tier > l.c.tier) out.push(`등급에서 <b>${tl}(${w.c.tier})</b>가 <b>${tlf}(${l.c.tier})</b>보다 ${w.c.tier-l.c.tier}단계 위다.`);
+    else if(w.c.tier === l.c.tier) out.push(`같은 <b>${tl}</b> 등급이라 승부는 스탯과 상성에서 갈렸다.`);
+    const ratio = w.c.power / l.c.power;
+    if(ratio >= 1) out.push(`전투력 <b>${num(w.c.power)}</b> vs <b>${num(l.c.power)}</b> — 약 <b>${ratio.toFixed(ratio>=10?0:1)}배</b> 차이.`);
+    const diffs = STATN.map((n,i)=>({n, d:w.c.st[i]-l.c.st[i], i})).sort((a,b)=>b.d-a.d);
+    if(diffs[0].d >= 5) out.push(`특히 <b>${diffs[0].n}</b>(${w.c.st[diffs[0].i]} vs ${l.c.st[diffs[0].i]})에서 크게 앞서 ${l.c.ko}의 <b>${l.c.weak.split("—")[0].trim()}</b> 약점을 그대로 찔렀다.`);
+  }
+  if(out.length < 3) out.push(`필살기 <b>${w.c.ult}</b>${josa(w.c.ult,"이가")} 결정타. ${josa(l.c.ko,"은는")} "${l.c.weak}"라는 약점을 안고 있었다.`);
+  return out.slice(0,3);
+}
+
+async function endBattle(w, l, r, instant){
+  B.running = false;
+  const card = document.getElementById("ec");
+  const predSide = r.p >= 0.5 ? "l" : "r";
+  const upset = w.side !== predSide;
+  const p = upset ? (w.side === "l" ? r.p : 1-r.p) : (r.p >= 0.5 ? r.p : 1-r.p);
+  SFX.fanfare();
+  card.innerHTML = `
+    <div class="crown2">👑</div>
+    <div class="winlbl">${upset ? "UPSET! 역전승" : "WINNER"}</div>
+    <h3>${w.c.ko}</h3>
+    <div class="ecp">${w.c.en} · ${upset ? `예측 ${(p*100).toFixed(1)}%를 뒤집은 역전` : `승률 ${(p*100).toFixed(1)}%`}</div>
+    <div class="why"><div class="h">왜 이겼나</div>${why(r,w,l,instant).map(t=>`<p>${t}</p>`).join("")}</div>
+    <div class="eacts">
+      <button class="again" id="ecAgain">🔁 다시 보기</button>
+      <button class="close" id="ecClose">닫기</button>
+    </div>`;
+  document.getElementById("endcard").classList.add("on");
+  document.getElementById("ecAgain").onclick = ()=>{ document.getElementById("endcard").classList.remove("on"); startBattle(calc() || r); };
+  document.getElementById("ecClose").onclick = closeBattle;
+}
+function closeBattle(){
+  const b = document.getElementById("battle");
+  b.classList.remove("on");
+  document.getElementById("endcard").classList.remove("on");
+  document.getElementById("feed").innerHTML = "";
+  B.timer.forEach(t=>clearTimeout(t)); B.timer = [];
+  document.getElementById("cutin").classList.remove("on");
+}
+
+/* ================= 탭 / 토스트 ================= */
+function switchTab(t){
+  state.tab = t;
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===t));
+  ["vs","rank","book"].forEach(k=>document.getElementById("tab-"+k).hidden = (k!==t));
+  if(t === "rank") renderRank();
+  if(t === "book") renderBook();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove("on"), 1700);
+}
+
+/* ================= 초기화 ================= */
+function init(){
+  document.getElementById("totalCnt").textContent = CH.length + "종";
+  bindChips("chips", "filter", renderGrid);
+  bindChips("rankchips", "rankFilter", renderRank);
+  bindChips("bookchips", "bookFilter", renderBook);
+
+  document.getElementById("q").addEventListener("input", e=>{ state.q = e.target.value; renderGrid(); });
+  document.getElementById("q2").addEventListener("input", e=>{ state.q2 = e.target.value; renderBook(); });
+
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick = ()=>switchTab(b.dataset.tab));
+  document.querySelectorAll("[data-mode]").forEach(b=>b.onclick = ()=>{
+    SFX.ui();
+    state.mode = +b.dataset.mode;
+    state.a[1]=state.a[2]=null; state.b[1]=state.b[2]=null;
+    state.order = state.order.filter(k=>k[1]===0);
+    document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("on", x===b));
+    afterChange();
+  });
+  document.getElementById("btnSound").onclick = ()=>{
+    SFX.on = !SFX.on; SFX.init();
+    document.getElementById("btnSound").textContent = SFX.on ? "🔊 소리" : "🔇 무음";
+    if(SFX.on) SFX.ui();
+    try{ localStorage.setItem("mvs_sound", SFX.on ? "1" : "0"); }catch(e){}
+  };
+  try{ if(localStorage.getItem("mvs_sound") === "0"){ SFX.on = false; document.getElementById("btnSound").textContent = "🔇 무음"; } }catch(e){}
+
+  document.getElementById("bSpeed").onclick = ()=>{ B.speed = B.speed === 1 ? 2 : 1;
+    document.getElementById("bSpeed").textContent = B.speed === 2 ? "⏩ 1배속" : "⏩ 2배속"; };
+  document.getElementById("bSkip").onclick = ()=>{ B.skip = true; toast("결과까지 바로 넘깁니다"); };
+  document.getElementById("bClose").onclick = closeBattle;
+  document.getElementById("mask").addEventListener("click", e=>{ if(e.target.id === "mask") closeDetail(); });
+  document.addEventListener("keydown", e=>{ if(e.key === "Escape"){ closeDetail(); closeBattle(); } });
+
+  document.getElementById("slotrow").addEventListener("click", e=>{
+    const x = e.target.closest("[data-clear]");
+    if(x){ e.stopPropagation(); const k = x.dataset.clear; clearSlot(k[0], +k[1]); SFX.ui(); return; }
+  });
+
+  renderQuick();
+  renderGrid();
+  renderResult();
+}
+init();
+</script>
+</body>
+</html>
