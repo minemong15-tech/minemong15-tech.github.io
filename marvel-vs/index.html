@@ -879,7 +879,8 @@ async function startBattle(r){
   const A = r.A.map(c=>({c, hp:hpA, max:hpA, alive:true, side:"l", ult:false, ultTurns:0}));
   const Bt = r.B.map(c=>({c, hp:hpB, max:hpB, alive:true, side:"r", ult:false, ultTurns:0}));
   B.pred = r.p >= 0.5 ? "l" : "r";
-  const edge = Math.pow(r.p - .5, 3) * 46;   // |p-0.5|^3 * 46 → 지수화
+  const gapP = Math.abs(r.p - .5);
+  const edge = Math.sign(r.p - .5) * Math.min(.78, Math.pow(gapP, 1.6) * 3.4);
   B.bias = { l: Math.pow(10, edge), r: Math.pow(10, -edge) };
   B.cnt = { l: 1/Math.pow(A.length, .55), r: 1/Math.pow(Bt.length, .55) };
   const sides = {l:A, r:Bt};
