@@ -337,8 +337,13 @@
       radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,238,180,.65) 35%,transparent 68%);
     filter:blur(14px); animation:pulseAura 4s ease-in-out infinite}
   @keyframes pulseAura{0%,100%{transform:translate(-50%,-50%) scale(.94); opacity:.6} 50%{transform:translate(-50%,-50%) scale(1.08); opacity:1}}
-  .pc-wings{position:absolute; inset:0; z-index:3; pointer-events:none; display:none; opacity:.9}
+  .pc-wings{position:absolute; inset:0; z-index:3; pointer-events:none; display:none; opacity:.95; filter:drop-shadow(0 0 7px rgba(255,232,170,.85))}
   .pcard.g-icon .pc-wings{display:block}
+  .pc-star{position:absolute; z-index:3; font-size:.95em; line-height:1; color:#fff8da; opacity:0; display:none;
+    text-shadow:0 0 8px rgba(255,232,170,.95), 0 0 16px rgba(255,210,110,.7); animation:starTw 3.2s ease-in-out infinite}
+  .pcard.g-icon .pc-star{display:block}
+  @keyframes starTw{0%,100%{opacity:0; transform:scale(.6) rotate(0)} 40%{opacity:1; transform:scale(1.15) rotate(18deg)} 60%{opacity:.55; transform:scale(.9)}}
+  .pcard.lite .pc-star{display:none !important}
   /* grade: ultimate */
   .pcard.g-ult{
     border-color:rgba(255,255,255,.9);
@@ -357,13 +362,15 @@
       conic-gradient(from 0deg,rgba(255,60,140,.7),rgba(255,190,60,.6),rgba(80,255,170,.6),rgba(60,200,255,.7),rgba(170,80,255,.7),rgba(255,60,140,.7));
     filter:blur(18px); animation:holoSpin 5s linear infinite; mix-blend-mode:screen}
   .pcard.g-ult .pc-tex{opacity:.22; background:repeating-linear-gradient(118deg,transparent 0 5px,rgba(255,255,255,.28) 5px 6px)}
-  .pc-bolt{position:absolute; z-index:3; font-size:1.3em; display:none; filter:drop-shadow(0 0 8px rgba(160,230,255,.9))}
+  .pc-bolt{position:absolute; z-index:3; font-size:1.35em; display:none; filter:drop-shadow(0 0 9px rgba(190,240,255,.95))}
   .pcard.g-ult .pc-bolt{display:block}
-  .pc-bolt.b1{top:8%; left:4%; animation:boltFlash 2.6s ease-in-out infinite}
-  .pc-bolt.b2{top:26%; right:5%; animation:boltFlash 3.4s ease-in-out .6s infinite}
-  .pc-bolt.b3{bottom:26%; left:7%; animation:boltFlash 4s ease-in-out 1.2s infinite}
+  .pc-bolt.b1{top:33%; left:1.5%; animation:boltFlash 2.6s ease-in-out infinite}
+  .pc-bolt.b2{top:16%; right:2.5%; animation:boltFlash 3.4s ease-in-out .6s infinite}
+  .pc-bolt.b3{bottom:40%; right:8%; animation:boltFlash 4s ease-in-out 1.2s infinite}
+
+  .pcard.lite .pc-bolt{display:none !important}
   @keyframes boltFlash{0%,86%,100%{opacity:0} 90%{opacity:1} 94%{opacity:.3} 97%{opacity:.9}}
-  .pc-flame{position:absolute; left:0; right:0; bottom:0; height:38%; z-index:2; display:none;
+  .pc-flame{position:absolute; left:0; right:0; bottom:16%; height:32%; z-index:2; display:none;
     background:linear-gradient(0deg,rgba(255,80,40,.55),rgba(255,180,40,.22) 40%,transparent 78%);
     filter:blur(6px); animation:flamePulse 2.2s ease-in-out infinite}
   .pcard.g-ult .pc-flame{display:block}
@@ -1621,12 +1628,13 @@ function avatar(p){
 
 /* ---------------- card ---------------- */
 const WING_SVG =
-  '<svg class="pc-wings" viewBox="0 0 200 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'+
-  '<defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8db"/><stop offset=".5" stop-color="#f2d189"/><stop offset="1" stop-color="#c5983a"/></linearGradient></defs>'+
-  '<path d="M100 96 C74 70 34 60 6 74 C30 86 44 104 50 128 C62 112 82 108 100 118 Z" fill="url(#wg)" opacity=".55"/>'+
-  '<path d="M100 96 C126 70 166 60 194 74 C170 86 156 104 150 128 C138 112 118 108 100 118 Z" fill="url(#wg)" opacity=".55"/>'+
-  '<path d="M100 118 C82 116 64 124 56 144 C70 138 84 140 94 148 Z" fill="url(#wg)" opacity=".4"/>'+
-  '<path d="M100 118 C118 116 136 124 144 144 C130 138 116 140 106 148 Z" fill="url(#wg)" opacity=".4"/>'+
+  '<svg class="pc-wings" viewBox="0 0 200 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'+
+  '<path d="M100 152 C72 122 34 108 2 118 C26 132 40 154 44 182 C62 160 83 154 100 164 Z" fill="#f7e2ab" opacity=".9" stroke="rgba(255,255,255,.65)" stroke-width="1.2"/>'+
+  '<path d="M100 152 C128 122 166 108 198 118 C174 132 160 154 156 182 C138 160 117 154 100 164 Z" fill="#f7e2ab" opacity=".9" stroke="rgba(255,255,255,.65)" stroke-width="1.2"/>'+
+  '<path d="M100 166 C78 160 54 172 46 198 C64 186 82 188 96 199 Z" fill="#e9c778" opacity=".8"/>'+
+  '<path d="M100 166 C122 160 146 172 154 198 C136 186 118 188 104 199 Z" fill="#e9c778" opacity=".8"/>'+
+  '<path d="M100 176 C86 174 72 182 66 198 C79 190 90 192 99 200 Z" fill="#fff6da" opacity=".65"/>'+
+  '<path d="M100 176 C114 174 128 182 134 198 C121 190 110 192 101 200 Z" fill="#fff6da" opacity=".65"/>'+
   '</svg>';
 
 function gradeClass(g){ return g==="ULT" ? "g-ult" : "g-"+g.toLowerCase(); }
@@ -1638,7 +1646,12 @@ function cardHTML(p, opts){
   const g = p.grade;
   let extra = "";
   if(g==="LEGEND") extra += '<div class="pc-crown">👑</div>';
-  if(g==="ICON") extra += WING_SVG;
+  if(g==="ICON"){
+    extra += WING_SVG;
+    [[10,20],[86,16],[74,9],[8,64],[90,52],[58,6]].forEach(function(pos,i){
+      extra += '<i class="pc-star" style="left:'+pos[0]+'%;top:'+pos[1]+'%;animation-delay:'+(i*0.45).toFixed(2)+'s">✦</i>';
+    });
+  }
   if(g==="ULT") extra += '<span class="pc-bolt b1">⚡</span><span class="pc-bolt b2">⚡</span><span class="pc-bolt b3">⚡</span><div class="pc-flame"></div>';
   return '<div class="'+cls+'" data-pid="'+p.id+'" role="button" tabindex="0" aria-label="'+esc(p.name)+' '+p.ovr+'">'+
     extra+
