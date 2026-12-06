@@ -439,9 +439,9 @@
   }
   .slot-empty .plus{font-size:15px; line-height:1; opacity:.8}
   .slot-empty .role{font-size:8px; opacity:.6; letter-spacing:.1em}
-  .slot-hint{position:absolute; z-index:3; top:-6px; left:50%; transform:translateX(-50%);
-    font-size:7.5px; font-weight:900; letter-spacing:.08em; padding:1px 4px; border-radius:4px;
-    background:rgba(0,0,0,.6); border:1px solid rgba(255,255,255,.25); color:#cfe6ff; white-space:nowrap}
+  .slot-hint{position:absolute; z-index:5; top:-5px; right:-3px; transform:none;
+    font-size:6.5px; font-weight:900; letter-spacing:.04em; padding:1px 3px; border-radius:4px;
+    background:rgba(255,80,110,.92); border:1px solid rgba(255,190,200,.6); color:#fff; white-space:nowrap}
   .slot-hint.ok{background:rgba(20,140,100,.85); border-color:rgba(140,255,210,.6); color:#eafff6}
   .bench{margin-top:10px}
   .bench h4{font-size:12px; color:#b9c9de; margin:12px 2px 7px; display:flex; justify-content:space-between}
@@ -2147,8 +2147,8 @@ function renderSquad(){
     const p = S.squad[i] ? BY_ID[S.squad[i]] : null;
     const left = (6 + s.x*88).toFixed(2);
     const top = (88 - s.y*76).toFixed(2);
-    const hint = p
-      ? '<span class="slot-hint '+(p.pos===s.r?"ok":"")+'">'+(p.pos===s.r?s.r:p.pos+"→"+s.r)+'</span>'
+    const hint = (p && p.pos!==s.r)
+      ? '<span class="slot-hint">'+p.pos+"→"+s.r+'</span>'
       : "";
     return '<div class="slot" data-slot="'+i+'" style="left:'+left+'%;top:'+top+'%">'+
       (p ? cardHTML(p,{lite:true}) : '<div class="slot-empty"><span class="plus">＋</span><span class="role">'+s.r+'</span></div>')+hint+'</div>';
