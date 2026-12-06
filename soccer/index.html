@@ -323,19 +323,19 @@
     border-color:rgba(255,247,214,.95);
     box-shadow:0 12px 34px rgba(0,0,0,.55), 0 0 34px rgba(255,232,160,.55), inset 0 0 26px rgba(255,255,255,.5);
   }
-  .pcard.g-icon .pc-bg{background:linear-gradient(158deg,#fffdf4 0%,#fdf3d0 30%,#e6c987 60%,#a9822f 100%)}
+  .pcard.g-icon .pc-bg{background:linear-gradient(158deg,#fffaea 0%,#ffedc4 22%,#eccb83 52%,#c19442 76%,#6b4a0d 100%)}
   .pcard.g-icon .pc-bg2{background:
       radial-gradient(72% 48% at 50% 2%,rgba(255,255,255,.95),transparent 65%),
-      conic-gradient(from 120deg at 50% 40%,rgba(255,225,140,.4),rgba(255,255,255,.5),rgba(210,240,255,.45),rgba(255,225,140,.4));
-    opacity:.62; filter:blur(3px)}
+      conic-gradient(from 120deg at 50% 40%,rgba(255,214,120,.45),rgba(255,255,255,.55),rgba(255,236,170,.5),rgba(255,214,120,.45));
+    opacity:.42; filter:blur(4px)}
   .pcard.g-icon .pc-top{color:#2a1c02}
   .pcard.g-icon .pc-top-r{color:#33230a}
   .pcard.g-icon .pc-ovr{text-shadow:0 1px 0 rgba(255,255,255,.8)}
   .pcard.g-icon .pc-num{color:rgba(70,50,10,.2)}
-  .pcard.g-icon .pc-shine{background:linear-gradient(100deg,transparent 6%,rgba(255,255,255,1) 42%,rgba(255,246,200,.8) 56%,transparent 92%); animation-duration:3.8s; opacity:.95}
-  .pcard.g-icon .pc-aura{display:block; opacity:.85; background:
-      radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,238,180,.65) 35%,transparent 68%);
-    filter:blur(14px); animation:pulseAura 4s ease-in-out infinite}
+  .pcard.g-icon .pc-shine{background:linear-gradient(100deg,transparent 10%,rgba(255,255,255,.9) 44%,rgba(255,246,200,.6) 56%,transparent 90%); animation-duration:4.2s; opacity:.55}
+  .pcard.g-icon .pc-aura{display:block; opacity:.5; background:
+      radial-gradient(circle,rgba(255,244,205,.95) 0%,rgba(255,224,140,.55) 38%,transparent 70%);
+    filter:blur(16px); animation:pulseAura 4s ease-in-out infinite}
   @keyframes pulseAura{0%,100%{transform:translate(-50%,-50%) scale(.94); opacity:.6} 50%{transform:translate(-50%,-50%) scale(1.08); opacity:1}}
   .pc-wings{position:absolute; inset:0; z-index:3; pointer-events:none; display:none; opacity:.95; filter:drop-shadow(0 0 7px rgba(255,232,170,.85))}
   .pcard.g-icon .pc-wings{display:block}
@@ -637,12 +637,13 @@
 
   /* desktop */
   @media (min-width:920px){
-    body{font-size:14.5px}
-    .topbar{max-width:1160px; margin:0 auto; border-radius:0 0 16px 16px; border-left:1px solid var(--line); border-right:1px solid var(--line); padding-top:12px}
-    #app{max-width:1160px; padding-bottom:24px}
+    body{font-size:14.5px; display:flex; flex-direction:column; align-items:center}
+    .topbar{order:1; width:100%; max-width:1160px; margin:0 auto; border-radius:0 0 16px 16px; border-left:1px solid var(--line); border-right:1px solid var(--line); padding-top:12px}
+    .tabbar{order:2}
+    #app{order:3; max-width:1160px; padding-bottom:24px}
     .screen{padding:18px 20px 30px}
     .tabbar{
-      position:sticky; top:82px; left:auto; right:auto; bottom:auto; max-width:1160px; margin:10px auto 0;
+      position:sticky; top:74px; left:auto; right:auto; bottom:auto; z-index:55; width:calc(100% - 40px); max-width:1120px; margin:10px auto 0;
       justify-content:center; gap:6px; border:1px solid var(--line); border-radius:16px; padding:7px;
       background:rgba(10,17,29,.82); box-shadow:0 10px 30px rgba(0,0,0,.35);
     }
@@ -1629,12 +1630,12 @@ function avatar(p){
 /* ---------------- card ---------------- */
 const WING_SVG =
   '<svg class="pc-wings" viewBox="0 0 200 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'+
-  '<path d="M100 152 C72 122 34 108 2 118 C26 132 40 154 44 182 C62 160 83 154 100 164 Z" fill="#f7e2ab" opacity=".9" stroke="rgba(255,255,255,.65)" stroke-width="1.2"/>'+
-  '<path d="M100 152 C128 122 166 108 198 118 C174 132 160 154 156 182 C138 160 117 154 100 164 Z" fill="#f7e2ab" opacity=".9" stroke="rgba(255,255,255,.65)" stroke-width="1.2"/>'+
-  '<path d="M100 166 C78 160 54 172 46 198 C64 186 82 188 96 199 Z" fill="#e9c778" opacity=".8"/>'+
-  '<path d="M100 166 C122 160 146 172 154 198 C136 186 118 188 104 199 Z" fill="#e9c778" opacity=".8"/>'+
-  '<path d="M100 176 C86 174 72 182 66 198 C79 190 90 192 99 200 Z" fill="#fff6da" opacity=".65"/>'+
-  '<path d="M100 176 C114 174 128 182 134 198 C121 190 110 192 101 200 Z" fill="#fff6da" opacity=".65"/>'+
+  '<path d="M100 152 C72 122 34 108 2 118 C26 132 40 154 44 182 C62 160 83 154 100 164 Z" fill="#d9ad55" opacity=".92" stroke="rgba(92,60,10,.45)" stroke-width="1.4"/>'+
+  '<path d="M100 152 C128 122 166 108 198 118 C174 132 160 154 156 182 C138 160 117 154 100 164 Z" fill="#d9ad55" opacity=".92" stroke="rgba(92,60,10,.45)" stroke-width="1.4"/>'+
+  '<path d="M100 166 C78 160 54 172 46 198 C64 186 82 188 96 199 Z" fill="#c69a43" opacity=".85"/>'+
+  '<path d="M100 166 C122 160 146 172 154 198 C136 186 118 188 104 199 Z" fill="#c69a43" opacity=".85"/>'+
+  '<path d="M100 176 C86 174 72 182 66 198 C79 190 90 192 99 200 Z" fill="#fff4d2" opacity=".8"/>'+
+  '<path d="M100 176 C114 174 128 182 134 198 C121 190 110 192 101 200 Z" fill="#fff4d2" opacity=".8"/>'+
   '</svg>';
 
 function gradeClass(g){ return g==="ULT" ? "g-ult" : "g-"+g.toLowerCase(); }
