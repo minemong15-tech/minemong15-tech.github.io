@@ -68,6 +68,11 @@
     font-variant-numeric:tabular-nums;
   }
   .coins svg{width:14px;height:14px}
+  .coins.vip{border-color:rgba(255,110,199,.55); background:linear-gradient(150deg,rgba(255,110,199,.26),rgba(255,209,102,.10)); color:#ffe9f7; box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 0 16px rgba(255,110,199,.35)}
+  .coins.vip b{font-size:15px; line-height:1}
+  .vip-badge{display:none; align-items:center; padding:2px 6px; border-radius:6px; font-size:8.5px; font-weight:900; letter-spacing:.12em; color:#1a0a12; background:linear-gradient(120deg,#ffd166,#ff6ec7); box-shadow:0 0 10px rgba(255,110,199,.55)}
+  .coins.vip .vip-badge{display:inline-flex}
+  .pk-free{font-size:10px; font-weight:900; color:#08160f; background:linear-gradient(120deg,#7ef7c8,#49b6ff); padding:1px 5px; border-radius:5px; letter-spacing:.02em; white-space:nowrap}
   .icon-btn{
     width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:15px;
     background:rgba(255,255,255,.06); border:1px solid var(--line); transition:.15s;
@@ -752,7 +757,7 @@
     <div><span class="t">FC LEGACY</span><small>ULTIMATE TEAM</small></div>
   </div>
   <div class="top-right">
-    <div class="coins" id="coinChip"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="url(#cg)"/><path d="M12 7v10M9.5 9.2h4.2a1.9 1.9 0 010 3.8H9.5m0 0h4.6" stroke="#7a5108" stroke-width="1.6" stroke-linecap="round"/><defs><linearGradient id="cg" x1="3" y1="3" x2="21" y2="21"><stop stop-color="#ffe9a8"/><stop offset=".55" stop-color="#f0c25c"/><stop offset="1" stop-color="#b47c17"/></linearGradient></defs></svg><b id="coinAmt">50,000</b></div>
+    <div class="coins" id="coinChip"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="url(#cg)"/><path d="M12 7v10M9.5 9.2h4.2a1.9 1.9 0 010 3.8H9.5m0 0h4.6" stroke="#7a5108" stroke-width="1.6" stroke-linecap="round"/><defs><linearGradient id="cg" x1="3" y1="3" x2="21" y2="21"><stop stop-color="#ffe9a8"/><stop offset=".55" stop-color="#f0c25c"/><stop offset="1" stop-color="#b47c17"/></linearGradient></defs></svg><b id="coinAmt">50,000</b><span class="vip-badge">VIP</span></div>
     <button class="icon-btn" id="soundBtn" title="소리" aria-label="소리 켜기/끄기">🔊</button>
   </div>
 </div>
@@ -841,6 +846,7 @@
   <!-- ============ PACKS ============ -->
   <section class="screen" id="sc-pack">
     <div class="sect" style="margin-top:4px"><h3>카드팩 상점</h3><p>등급별 연출 · 확률 공개</p></div>
+    <div class="panel" id="vipNote" style="display:none;padding:11px 13px;margin-bottom:10px;border-color:rgba(255,110,199,.45);background:linear-gradient(120deg,rgba(255,110,199,.16),rgba(255,209,102,.08));font-size:11.5px;font-weight:800;color:#ffe9f7">♾️ VIP 모드 — 모든 카드팩 무료·무제한</div>
     <div class="pack-grid" id="packGrid"></div>
     <div class="panel odds">
       <h4>등급 확률 (팩별 가중치)</h4>
@@ -1970,7 +1976,10 @@ function toast(msg, bad){
 }
 
 /* ---------------- state ---------------- */
-const KEY = "fc_legacy_s1";
+/* 유저 전용 무한 코인(VIP) 모드 — ?vip=hs2026 으로 열면 일반 계정과 저장 데이터가 분리된다 */
+const VIP = (function(){ try{ return new URLSearchParams(location.search).get("vip")==="hs2026"; }catch(e){ return false; } })();
+const VIP_MAX = 999999999;
+const KEY = VIP ? "fc_legacy_vip_v1" : "fc_legacy_s1";
 const FORMS = {
   "433": { label:"4-3-3", slots:[
     {r:"GK",x:.50,y:-.02},{r:"DF",x:.14,y:.23},{r:"DF",x:.38,y:.21},{r:"DF",x:.62,y:.21},{r:"DF",x:.86,y:.23},
@@ -1993,7 +2002,7 @@ const FORMS = {
 
 function freshState(){
   const st = {
-    v:1, coins:50000, owned:{}, squad:[], formation:"433",
+    v:1, coins:(VIP ? VIP_MAX : 50000), owned:{}, squad:[], formation:"433",
     record:{w:0,d:0,l:0,gf:0,ga:0}, packs:0, lastFree:"", recent:[],
     cup:null, club:"FC 현성", intro:true, lineupName:"",
     wc:null, wcWins:0, wcThird:0, wcBonus:{ legend:0, ult:0 }
@@ -2210,17 +2219,19 @@ document.addEventListener("click", function(e){
 });
 
 /* ---------------- coin / header ---------------- */
+function coinText(){ return VIP ? "∞" : fmt(S.coins); }
 function setCoins(n){
-  S.coins = Math.max(0, Math.round(n));
-  $("#coinAmt").textContent = fmt(S.coins);
+  S.coins = VIP ? VIP_MAX : Math.max(0, Math.round(n));
+  $("#coinAmt").textContent = coinText();
   save();
 }
 function addCoins(n, quiet){
-  setCoins(S.coins + n);
+  setCoins(VIP ? VIP_MAX : S.coins + n);
   if(!quiet){ SFX.coin(); }
 }
 function syncHeader(){
-  $("#coinAmt").textContent = fmt(S.coins);
+  $("#coinAmt").textContent = coinText();
+  $("#coinChip").classList.toggle("vip", VIP);
   $("#soundBtn").textContent = SFX.on ? "🔊" : "🔇";
   $("#soundBtn").classList.toggle("off", !SFX.on);
 }
@@ -2430,7 +2441,7 @@ function renderPackShop(){
   const today = todayStr();
   $("#packGrid").innerHTML = PACKS.map(function(p){
     const freeDone = p.free && S.lastFree===today;
-    const can = S.coins >= p.price && !freeDone;
+    const can = (VIP || S.coins >= p.price) && !freeDone;
     return '<button class="pack '+p.cls+'" data-pack="'+p.id+'" '+(can?"":"disabled")+'>'+
       '<div class="pk-art" style="background:radial-gradient(120% 80% at 70% 0%, '+p.theme+'66, transparent 60%), repeating-linear-gradient(125deg, rgba(255,255,255,.05) 0 8px, transparent 8px 18px)"></div>'+
       '<span class="pk-tag">'+(freeDone?"내일 다시":p.tag)+'</span>'+
@@ -2438,7 +2449,7 @@ function renderPackShop(){
       '<span class="pk-in">'+
         '<span class="pk-name">'+p.name+'</span>'+
         '<span class="pk-sub">'+p.sub+'</span>'+
-        '<span class="pk-price">'+(p.price? "💰 "+fmt(p.price) : "무료")+'</span>'+
+        '<span class="pk-price">'+(p.price? "💰 "+fmt(p.price) : "무료")+(VIP && p.price? ' <span class="pk-free">∞ 무료</span>' : '')+'</span>'+ 
       '</span>'+
     '</button>';
   }).join("");
@@ -2446,6 +2457,7 @@ function renderPackShop(){
     btn.style.opacity = btn.disabled ? .55 : 1;
     btn.addEventListener("click", function(){ openPack(btn.dataset.pack); });
   });
+  const vn = $("#vipNote"); if(vn){ vn.style.display = VIP ? "block" : "none"; }
   $("#oddsRows").innerHTML = oddsRowsHTML();
   const hist = (S.recent||[]).slice(0,12).map(function(id){ return BY_ID[id]; }).filter(Boolean);
   $("#packHistory").innerHTML = hist.map(function(p){ return cardHTML(p,{lite:true}); }).join("");
@@ -2466,7 +2478,7 @@ function openPack(id, opts){
   if(!pk) return;
   const today = todayStr();
   if(pk.free && S.lastFree===today){ toast("무료 팩은 내일 다시 열 수 있어", true); return; }
-  if(!opts.free && S.coins < pk.price){ toast("코인이 부족해 — 경기나 무료 팩으로 모아봐", true); return; }
+  if(!opts.free && !VIP && S.coins < pk.price){ toast("코인이 부족해 — 경기나 무료 팩으로 모아봐", true); return; }
   if(!confirmPack(pk)) return;
 
   const cards = [];
@@ -2492,7 +2504,7 @@ function openPack(id, opts){
   }
   // pay
   if(pk.free){ S.lastFree = today; }
-  else if(!opts.free){ setCoins(S.coins - pk.price); }
+  else if(!opts.free && !VIP){ setCoins(S.coins - pk.price); }
   S.packs++;
   // collect
   let refund = 0;
@@ -3753,7 +3765,7 @@ function renderAll(){
 renderAll();
 setTimeout(function(){
   if(S.intro){
-    toast("환영해! 코인 50,000으로 카드팩을 열어봐");
+    toast(VIP ? "VIP 모드 — 코인 ∞! 카드팩을 마음껏 열어봐" : "환영해! 코인 50,000으로 카드팩을 열어봐");
   }
 }, 700);
 </script>
