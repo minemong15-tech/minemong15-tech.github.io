@@ -2386,11 +2386,12 @@ function userLineup(){
     return p;
   });
 }
-function aiLineup(targetOvr, formation){
+function aiLineup(targetOvr, formation, exclude){
   const slots = FORMS[formation].slots;
   const used = {};
+  exclude = exclude || {};
   return slots.map(function(s){
-    const pool = PLAYERS.filter(function(p){ return p.pos===s.r && !used[p.id]; });
+    const pool = PLAYERS.filter(function(p){ return p.pos===s.r && !used[p.id] && !exclude[p.id]; });
     pool.sort(function(a,b){ return Math.abs(a.ovr-targetOvr)-Math.abs(b.ovr-targetOvr); });
     const cand = pool.slice(0, Math.max(4, Math.min(12, pool.length)));
     const p = cand[Math.floor(Math.random()*cand.length)] || pool[0];
@@ -2418,7 +2419,9 @@ function startMatch(opp, mode){
   const myOvr = teamOvr();
   if(!myOvr){ toast("먼저 스쿼드를 채워줘", true); go("squad"); return; }
   const homeP = userLineup();
-  const awayP = aiLineup(opp.ovr, "433");
+  const exclude = {};
+  S.squad.forEach(function(id){ if(id) exclude[id]=1; });
+  const awayP = aiLineup(opp.ovr, "433", exclude);
   M.home = mkTeam(S.club, "#49b6ff", "#eaf6ff", homeP, S.formation, true);
   M.away = mkTeam(opp.name, opp.color||"#ff5470", opp.color2||"#ffffff", awayP, "433", false);
   M.score = [0,0]; M.shots=[0,0]; M.poss=[0,0]; M.onTarget=[0,0]; M.uiT=0;
