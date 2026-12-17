@@ -1088,11 +1088,7 @@ function drawThumb(cv,inv){
   const w=ctx.measureText(main).width;
   ctx.fillStyle=T.fg;
   if(T.titleStyle.glow){ ctx.shadowColor=T.titleStyle.glow; ctx.shadowBlur=24; }
-  ctx.fillText(main,W/2,H*0.46);
-  ctx.font='600 44px '+T.fonts.body; ctx.fillStyle=T.dim;
-  const mini=(inv.title||'우리들의 약속');
-  const short=mini.length>10?mini.slice(0,10)+'…':mini;
-  ctx.fillText(short,W/2,H*0.62);
+  ctx.fillText(main,W/2,H*0.5);
   ctx.restore();
 }
 
