@@ -988,7 +988,7 @@ function drawCard(ctx,inv,nowMs){
   }
 
   /* 제목 */
-  let y=316;
+  let y=356;
   const title=fitTitle(ctx,T,(inv.title||'우리들의 약속'),CW,4);
   ctx.save();
   ctx.font=title.font; ctx.fillStyle=T.fg;
@@ -1377,7 +1377,7 @@ function showDlg(title,text,yesLabel,onYes){
 }
 function closeDlg(){ $('#dlgModal').classList.remove('on'); }
 function askDelete(inv){
-  showDlg('초대장 삭제','"'+((inv.title||'우리들의 약속').slice(0,24))+'” 초대장을 보관함에서 지울까요? 되돌릴 수 없어요.','삭제',function(){
+  showDlg('초대장 삭제','‘'+((inv.title||'우리들의 약속').slice(0,24))+'’ 초대장을 보관함에서 지울까요? 되돌릴 수 없어요.','삭제',function(){
     removeCard(inv.id); renderHome(); toast('삭제했어요');
     if(state.view==='view'){ location.href=baseUrl(); }
   });
