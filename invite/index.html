@@ -589,22 +589,33 @@ function drawSpaced(ctx,s,x,y,sp,align){
 function wrapText(ctx,text,maxW,maxLines){
   const s=String(text==null?'':text).replace(/\s+/g,' ').trim();
   if(!s) return {lines:[],truncated:false};
-  const chars=Array.from(s);
+  const words=s.split(' ');
   const lines=[]; let cur=''; let truncated=false;
-  for(let i=0;i<chars.length;i++){
-    const ch=chars[i];
-    const test=cur+ch;
-    if(cur && ctx.measureText(test).width>maxW){
-      lines.push(cur); cur=(ch===' '?'':ch);
-      if(lines.length>maxLines){ truncated=true; break; }
-    }else{
-      cur=test;
+  function flush(){ if(cur){ lines.push(cur); cur=''; } }
+  for(let wi=0;wi<words.length;wi++){
+    let w=words[wi];
+    if(lines.length>=maxLines){ truncated=true; break; }
+    if(cur && ctx.measureText(cur+' '+w).width<=maxW){ cur=cur+' '+w; continue; }
+    if(ctx.measureText(w).width<=maxW){
+      flush();
+      if(lines.length>=maxLines){ truncated=true; break; }
+      cur=w; continue;
+    }
+    flush();
+    let rest=w;
+    while(rest){
+      if(lines.length>=maxLines){ truncated=true; rest=''; break; }
+      let i=0, part='';
+      while(i<rest.length && ctx.measureText(part+rest[i]).width<=maxW){ part+=rest[i]; i++; }
+      if(!part){ part=rest[0]; i=1; }
+      lines.push(part);
+      rest=rest.slice(i);
+      if(rest && lines.length>=maxLines){ truncated=true; rest=''; }
     }
   }
-  if(cur.trim() && lines.length<maxLines) lines.push(cur);
-  else if(cur.trim()) truncated=true;
+  if(cur) lines.push(cur);
   if(lines.length>maxLines){ lines.length=maxLines; truncated=true; }
-  if(truncated&&lines.length){
+  if(truncated && lines.length){
     let last=lines[lines.length-1];
     while(last.length>1 && ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
     lines[lines.length-1]=last.replace(/\s+$/,'')+'…';
@@ -702,37 +713,21 @@ const TS={
       rr(ctx,46,46,W-92,H-92,16); ctx.fill();
       ctx.strokeStyle='rgba(58,42,28,.5)'; ctx.lineWidth=3; ctx.stroke();
       ctx.restore();
-      /* 좌우 반원 노치 */
-      ctx.save();
-      ctx.fillStyle='#e7d6b6';
-      [1180].forEach(function(yy){
-        ctx.beginPath(); ctx.arc(46,yy,34,0,6.3); ctx.fill();
-        ctx.beginPath(); ctx.arc(W-46,yy,34,0,6.3); ctx.fill();
-      });
-      ctx.strokeStyle='rgba(58,42,28,.45)'; ctx.lineWidth=2.5;
-      ctx.beginPath(); ctx.arc(46,1180,34,-1.57,1.57); ctx.stroke();
-      ctx.beginPath(); ctx.arc(W-46,1180,34,1.57,4.71); ctx.stroke();
-      ctx.restore();
-      /* 점선 */
-      ctx.save();
-      ctx.strokeStyle='rgba(58,42,28,.5)'; ctx.lineWidth=3; ctx.setLineDash([14,14]);
-      ctx.beginPath(); ctx.moveTo(90,1180); ctx.lineTo(W-90,1180); ctx.stroke();
-      ctx.restore();
       /* 바코드 */
       ctx.save();
       const rnd=rng(hashStr('barcode'));
       let bx=110;
-      ctx.fillStyle='rgba(43,29,18,.82)';
-      while(bx<W-140){
+      ctx.fillStyle='rgba(43,29,18,.8)';
+      while(bx<W-150){
         const bw=2+Math.floor(rnd()*7);
-        const bh=56+Math.floor(rnd()*22);
-        ctx.fillRect(bx,H-118-bh,bw,bh);
+        const bh=46+Math.floor(rnd()*20);
+        ctx.fillRect(bx,H-104-bh,bw,bh);
         bx+=bw+3+Math.floor(rnd()*5);
       }
       ctx.restore();
       ctx.save();
-      ctx.fillStyle='rgba(43,29,18,.55)'; ctx.font='500 24px '+DODUM; ctx.textAlign='left';
-      drawSpaced(ctx,'NO. 2026-1225  ·  ADMIT ONE',110,H-58,3);
+      ctx.fillStyle='rgba(43,29,18,.5)'; ctx.font='500 23px '+DODUM; ctx.textAlign='left';
+      drawSpaced(ctx,'NO. 2026-1225  ·  ADMIT ONE',110,H-66,3);
       ctx.restore();
     },
     badge(ctx,x,y,w,h,main){
