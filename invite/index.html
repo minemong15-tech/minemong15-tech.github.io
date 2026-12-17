@@ -1001,7 +1001,7 @@ function drawCard(ctx,inv,nowMs){
     title.lines.forEach((ln,i)=>ctx.fillText(ln,pad+8,y+i*title.lh+8));
   }
   ctx.fillStyle=T.fg;
-  if(T.titleStyle.glow){ ctx.shadowColor=T.titleStyle.glow; ctx.shadowBlur=30; }
+  if(T.titleStyle.glow){ ctx.shadowColor=T.titleStyle.glow; ctx.shadowBlur=22; }
   title.lines.forEach((ln,i)=>ctx.fillText(ln,pad,y+i*title.lh));
   ctx.restore();
   y+=title.lines.length*title.lh;
@@ -1016,7 +1016,7 @@ function drawCard(ctx,inv,nowMs){
     ctx.font='700 24px '+T.fonts.label; ctx.fillStyle=T.labelColor||T.accent;
     drawSpaced(ctx,txt,pad,y,6);
     ctx.restore();
-    y+=52;
+    y+=66;
   }
   function value(txt,size,color,weight,lines){
     ctx.save();
