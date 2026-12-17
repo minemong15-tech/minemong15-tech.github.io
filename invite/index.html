@@ -868,13 +868,13 @@ const TS={
       ctx.fillStyle='rgba(255,255,255,.94)';
       rr(ctx,64,64,W-128,H-128,52); ctx.fill();
       ctx.restore();
-      /* 하트 장식 */
+      /* 장식 */
       ctx.save();
-      ctx.font='64px '+NOTO; ctx.textAlign='left'; ctx.globalAlpha=.9;
-      ctx.fillText('♡',104,140);
-      ctx.textAlign='right'; ctx.fillText('✦',W-118,150);
-      ctx.textAlign='left'; ctx.fillText('✿',100,H-110);
-      ctx.textAlign='right'; ctx.fillText('♡',W-104,H-118);
+      ctx.font='72px '+NOTO; ctx.globalAlpha=.55; ctx.fillStyle='#d4477c';
+      ctx.textAlign='left'; ctx.fillText('♡',140,H-132);
+      ctx.textAlign='right'; ctx.fillText('✿',W-140,H-140);
+      ctx.globalAlpha=.4; ctx.font='48px '+NOTO; ctx.fillStyle='#8a7fd6';
+      ctx.textAlign='left'; ctx.fillText('✦',132,250);
       ctx.restore();
       /* 점선 */
       ctx.save(); ctx.strokeStyle='rgba(58,51,72,.18)'; ctx.lineWidth=3; ctx.setLineDash([3,12]); ctx.lineCap='round';
@@ -945,7 +945,7 @@ const TS={
 };
 
 function fitTitle(ctx,T,text,maxW,maxLines){
-  const sizes=[118,104,92,80,70,60,52,46];
+  const sizes=[118,104,92,84,76,68,60,52];
   const weight=T.titleStyle.weight||'700';
   let last=null;
   for(let i=0;i<sizes.length;i++){
@@ -955,8 +955,9 @@ function fitTitle(ctx,T,text,maxW,maxLines){
     const w=wrapText(ctx,text,maxW,maxLines);
     last={font:font,lines:w.lines,lh:Math.round(size*1.18),size:size};
     if(w.truncated) continue;
-    if(w.lines.length<=2) return last;
-    if(size<=70) return last;
+    if(size>=92){ if(w.lines.length<=1) return last; continue; }
+    if(size>=76){ if(w.lines.length<=2) return last; continue; }
+    if(w.lines.length<=3) return last;
   }
   return last;
 }
@@ -1010,13 +1011,13 @@ function drawCard(ctx,inv,nowMs){
   y+=30; T.divider(ctx,pad,W-pad,y);
 
   /* 값 블록 */
-  y+=76;
+  y+=70;
   function label(txt){
     ctx.save();
     ctx.font='700 24px '+T.fonts.label; ctx.fillStyle=T.labelColor||T.accent;
     drawSpaced(ctx,txt,pad,y,6);
     ctx.restore();
-    y+=66;
+    y+=60;
   }
   function value(txt,size,color,weight,lines){
     ctx.save();
@@ -1033,12 +1034,12 @@ function drawCard(ctx,inv,nowMs){
   ctx.font='700 60px '+T.fonts.body; ctx.fillStyle=T.fg;
   ctx.fillText(fmtDateCard(inv),pad,y);
   ctx.restore();
-  y+=68;
+  y+=64;
   ctx.save();
   ctx.font='500 44px '+T.fonts.body; ctx.fillStyle=T.dim;
   ctx.fillText(fmtTimeKO(inv)+'  ·  '+parseDT(inv).getFullYear(),pad,y);
   ctx.restore();
-  y+=54;
+  y+=50;
 
   if(inv.place){
     label(T.labels[1]);
@@ -1049,7 +1050,7 @@ function drawCard(ctx,inv,nowMs){
   const footY=H-pad-108;
   if(inv.memo){
     label(T.labels[2]);
-    const size=34, lh=Math.round(size*1.6);
+    const size=32, lh=Math.round(size*1.58);
     const maxLines=Math.max(1,Math.min(6,Math.floor((footY-40-y)/lh)));
     ctx.save();
     ctx.font='400 '+size+'px '+T.fonts.body; ctx.fillStyle=T.dim;
@@ -1331,13 +1332,7 @@ function actImage(inv){
   $('#imgDl').href=url;
   $('#imgDl').download=safeName(inv);
   $('#imgModal').classList.add('on');
-  try{
-    cv.toBlob(function(blob){
-      if(blob){
-        $('#imgDl').onclick=function(){ downloadBlob(blob,safeName(inv)); toast('이미지를 저장했어요 🖼'); };
-      }
-    },'image/png');
-  }catch(e){}
+  $('#imgDl').onclick=function(){ toast('이미지를 저장했어요 🖼'); };
 }
 async function actText(inv){
   const ok=await copyText(summaryText(inv));
