@@ -12,7 +12,7 @@
   var sz = sizes[mode] || sizes.portrait;
   var f = document.createElement('iframe');
   f.width = sz[0]; f.height = sz[1];
-  f.src = './?touch=' + (mode === 'desktop' ? '0' : '1') + '&stage=' + (q.get('stage') || '1') + '&unlock=1&v=sc1' + (q.get('extra') ? '&' + q.get('extra') : '');
+  f.src = './?touch=' + (mode === 'desktop' ? '0' : '1') + '&stage=' + (q.get('stage') || '1') + '&unlock=1&v=sc2' + (q.get('extra') ? '&' + q.get('extra') : '');
   document.body.appendChild(f);
 </script>
 </body></html>
