@@ -109,6 +109,9 @@ canvas#game{position:absolute;inset:0;display:block;width:100%;height:100%;image
   font-size:18.5px;padding:15px 20px;letter-spacing:.07em;text-shadow:0 1px 3px rgba(90,0,20,.6)}
 .btn.primary:hover{box-shadow:0 10px 34px rgba(255,70,110,.62),0 0 54px rgba(255,70,110,.35),inset 0 1px 0 rgba(255,255,255,.5)}
 .btn.small{padding:10px 16px;font-size:13.5px;border-radius:12px}
+.quality-btn{border-color:rgba(255,207,110,.48);color:#ffe9c4;letter-spacing:.06em}
+.quality-btn:hover{border-color:rgba(255,207,110,.9);box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 24px rgba(255,190,90,.22),inset 0 1px 0 rgba(255,255,255,.3)}
+.quality-btn.is-std{border-color:rgba(150,185,255,.32);color:#c8d4ee}
 .best{margin-top:16px;font-size:12px;color:#93a2c2;letter-spacing:.03em;min-height:16px}
 .best.has{color:#ffe27a;text-shadow:0 0 12px rgba(255,200,90,.5)}
 .controls-hint{margin-top:14px;font-size:11px;line-height:1.75;color:#a5b3d6;letter-spacing:.02em;text-shadow:0 1px 4px rgba(0,0,0,.9);background:rgba(4,6,18,.52);padding:8px 16px;border-radius:14px;border:1px solid rgba(120,170,255,.14);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -234,6 +237,7 @@ canvas#game{position:absolute;inset:0;display:block;width:100%;height:100%;image
         <button id="btn-start" class="btn primary" type="button">▶ 게임 시작</button>
         <button id="btn-stages" class="btn" type="button">스테이지 선택</button>
         <button id="btn-audio" class="btn small" type="button">♪ 사운드 ON</button>
+        <button id="btn-quality" class="btn small quality-btn" type="button">화질: 2080p</button>
       </div>
       <div id="best-line" class="best"></div>
       <div class="controls-hint">PC — A/D 이동 · Space 점프 · Shift 대시 · 마우스 홀드→놓기 사슬<br>모바일 — 왼쪽 스틱 이동 · 점프 · 사슬(길게 눌러 조준) · 대시</div>
@@ -259,6 +263,7 @@ canvas#game{position:absolute;inset:0;display:block;width:100%;height:100%;image
         <button id="btn-resume" class="btn primary" type="button">계속하기</button>
         <button id="btn-restart" class="btn" type="button">스테이지 다시 시작</button>
         <button id="btn-audio-pause" class="btn small" type="button">♪ 사운드 ON</button>
+        <button id="btn-quality-pause" class="btn small quality-btn" type="button">화질: 2080p</button>
         <button id="btn-pause-stages" class="btn small" type="button">스테이지 선택으로</button>
       </div>
     </div>
@@ -341,7 +346,7 @@ function rr(ctx, x, y, w, h, r) {
 /* ---------------- Save (localStorage) ---------------- */
 const SAVE_KEY = 'redchain_save_v1';
 const Save = {
-  data: { unlocked: 1, best: {}, audio: true, plays: 0 },
+  data: { unlocked: 1, best: {}, audio: true, plays: 0, quality: '2080' },
   load() {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
@@ -352,6 +357,7 @@ const Save = {
           if (s.best && typeof s.best === 'object') this.data.best = s.best;
           if (typeof s.audio === 'boolean') this.data.audio = s.audio;
           if (typeof s.plays === 'number') this.data.plays = s.plays;
+          if (s.quality === 'std' || s.quality === '2080') this.data.quality = s.quality;
         }
       }
     } catch (e) { /* ignore */ }
@@ -1208,9 +1214,26 @@ const PALETTES = [
 const BANNER_TEXTS = ['불야성', '기억', '마고', '홍련', '천공', '단죄', '야광', '연화'];
 
 const BG = {
-  cssW: 0, cssH: 0, dpr: 1, theme: -1,
+  cssW: 0, cssH: 0, dpr: 1, theme: -1, hiRes: false,
   layers: [], stars: [], drops: [], dropsFar: [], embers: [], nebulas: [], clouds: [], shafts: [],
   grainTile: null, grainPat: null, flash: 0, built: false,
+
+  /* 오프스크린 레이어 해상도: 2080p 모드에서는 세로 2080px급(≤2160) · 가로 ≤4096px로 제한, 표준 모드는 기존 dpr 그대로 */
+  layerDpr(tileW) {
+    if (!this.hiRes) return Math.max(1, this.dpr);
+    let s = Math.min(this.dpr, 4096 / Math.max(1, tileW), 2160 / Math.max(1, this.cssH));
+    return Math.max(1, s);
+  },
+  tileWFor(mult, floor, dpr) {
+    const w = this.cssW;
+    let tileW = Math.max(Math.ceil(w * mult), floor);
+    if (this.hiRes) {
+      // 가로 4096px 캡 안에 들어오도록 타일 폭을 줄여 레이어 자체를 2080p 밀도로 유지
+      const capTile = Math.floor(4096 / Math.max(1, dpr));
+      tileW = Math.max(Math.ceil(w), Math.min(tileW, capTile));
+    }
+    return tileW;
+  },
 
   makeLayer(tileW, dpr) {
     const cv = document.createElement('canvas');
@@ -1218,11 +1241,13 @@ const BG = {
     cv.height = Math.max(2, Math.round(this.cssH * dpr));
     const c = cv.getContext('2d');
     c.scale(dpr, dpr);
-    return { cv: cv, c: c };
+    return { cv: cv, c: c, dpr: dpr };
   },
 
-  build(theme, cssW, cssH, dpr) {
-    this.theme = theme; this.cssW = cssW; this.cssH = cssH; this.dpr = Math.min(dpr || 1, 2);
+  build(theme, cssW, cssH, dpr, hiRes) {
+    this.theme = theme; this.cssW = cssW; this.cssH = cssH;
+    this.hiRes = !!hiRes;
+    this.dpr = dpr || 1;
     const pal = PALETTES[theme % PALETTES.length];
     const rng = mulberry32(2001 + theme * 131);
     // stars
@@ -1284,9 +1309,10 @@ const BG = {
 
   /* ---------------- far skyline ---------------- */
   buildFar(pal, rng) {
-    const cssW = this.cssW, cssH = this.cssH, dpr = this.dpr;
-    const tileW = Math.max(Math.ceil(cssW * 1.5), 900);
-    const L = this.makeLayer(tileW, dpr), c = L.c;
+    const cssW = this.cssW, cssH = this.cssH;
+    const tileW = this.tileWFor(1.5, 900, this.dpr);
+    const ldpr = this.layerDpr(tileW);
+    const L = this.makeLayer(tileW, ldpr), c = L.c;
     const base = cssH * 0.74;
     // faint giant holo ring behind skyline
     c.strokeStyle = pal.rim; c.globalAlpha = 0.10; c.lineWidth = 2;
@@ -1405,14 +1431,15 @@ const BG = {
     hz.addColorStop(0, 'rgba(0,0,0,0)'); hz.addColorStop(0.55, pal.farHaze); hz.addColorStop(1, 'rgba(0,0,0,0)');
     c.fillStyle = hz; c.fillRect(0, base - 100, tileW, cssH);
 
-    return { cv: L.cv, w: tileW, h: cssH, par: 0.06 };
+    return { cv: L.cv, w: tileW, h: cssH, par: 0.06, dpr: ldpr };
   },
 
   /* ---------------- mid : palace hanok row + signs ---------------- */
   buildMid(pal, rng) {
-    const cssW = this.cssW, cssH = this.cssH, dpr = this.dpr;
-    const tileW = Math.max(Math.ceil(cssW * 1.55), 1000);
-    const L = this.makeLayer(tileW, dpr), c = L.c;
+    const cssW = this.cssW, cssH = this.cssH;
+    const tileW = this.tileWFor(1.55, 1000, this.dpr);
+    const ldpr = this.layerDpr(tileW);
+    const L = this.makeLayer(tileW, ldpr), c = L.c;
     const base = cssH * 0.9;
     let x = 14;
     let si = Math.floor(rng() * pal.signs.length);
@@ -1605,14 +1632,15 @@ const BG = {
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.5)');
     c.fillStyle = g; c.fillRect(0, cssH * 0.76, tileW, cssH * 0.24);
 
-    return { cv: L.cv, w: tileW, h: cssH, par: 0.16 };
+    return { cv: L.cv, w: tileW, h: cssH, par: 0.16, dpr: ldpr };
   },
 
   /* ---------------- near : huge foreground roofs + lanterns + gates ---------------- */
   buildNear(pal, rng) {
-    const cssW = this.cssW, cssH = this.cssH, dpr = this.dpr;
-    const tileW = Math.max(Math.ceil(cssW * 1.8), 1200);
-    const L = this.makeLayer(tileW, dpr), c = L.c;
+    const cssW = this.cssW, cssH = this.cssH;
+    const tileW = this.tileWFor(1.8, 1200, this.dpr);
+    const ldpr = this.layerDpr(tileW);
+    const L = this.makeLayer(tileW, ldpr), c = L.c;
     let x = -40;
     while (x < tileW - 80) {
       const w = 240 + rng() * 260;
@@ -1677,7 +1705,7 @@ const BG = {
       x += w + 30 + rng() * 90;
     }
     c.fillStyle = pal.near; c.fillRect(0, cssH - 14, tileW, 14);
-    return { cv: L.cv, w: tileW, h: cssH, par: 0.34 };
+    return { cv: L.cv, w: tileW, h: cssH, par: 0.34, dpr: ldpr };
   },
 
   /* ---------------- per-frame draw (screen space) ---------------- */
@@ -1755,13 +1783,15 @@ const BG = {
 
     // parallax layers (far + mid) — crisp device-pixel aligned blits
     const dpr = this.dpr;
+    const crisp = (L) => Math.abs((L.dpr || dpr) - dpr) < 0.01;
     for (let i = 0; i < 2; i++) {
       const L = this.layers[i];
+      const ld = L.dpr || dpr;
       const off = ((camX * L.par) % L.w + L.w) % L.w;
       let yShift = 0;
       if (typeof camY === 'number') yShift = clamp(camY * L.par * 0.22, -cssH * 0.22, cssH * 0.22);
       const y = -Math.round(yShift * dpr) / dpr;
-      ctx.imageSmoothingEnabled = false;
+      ctx.imageSmoothingEnabled = !crisp(L);
       for (let dx = -off; dx < cssW; dx += L.w) {
         const px = Math.round(dx * dpr) / dpr;
         ctx.drawImage(L.cv, 0, 0, L.cv.width, L.cv.height, px, y, L.w, L.h);
@@ -1791,7 +1821,7 @@ const BG = {
       let yShift = 0;
       if (typeof camY === 'number') yShift = clamp(camY * L.par * 0.22, -cssH * 0.22, cssH * 0.22) * 0.4;
       const ny = -Math.round(yShift * dpr) / dpr;
-      ctx.imageSmoothingEnabled = false;
+      ctx.imageSmoothingEnabled = !crisp(L);
       for (let dx = -off; dx < cssW; dx += L.w) {
         const px = Math.round(dx * dpr) / dpr;
         ctx.drawImage(L.cv, 0, 0, L.cv.width, L.cv.height, px, ny, L.w, L.h);
@@ -4561,9 +4591,12 @@ class Player {
  * ============================================================ */
 const STEP = 1 / 120;
 
+const PX2080_MAX_W = 4096;
+const PX2080_MAX_H = 2160;
+
 const Game = {
   state: 'title',
-  canvas: null, ctx: null, cssW: 0, cssH: 0, dpr: 1,
+  canvas: null, ctx: null, cssW: 0, cssH: 0, dpr: 1, quality: '2080', pixelW: 0, pixelH: 0,
   view: { w: 1280, h: 720 }, scale: 1,
   cam: { x: 600, y: 300 },
   stageIdx: 0, stage: null,
@@ -4585,6 +4618,7 @@ const Game = {
     this.canvas = document.getElementById('game');
     this.ctx = this.canvas.getContext('2d', { alpha: false });
     Save.load();
+    this.quality = Save.data.quality === 'std' ? 'std' : '2080';
     AudioSys.enabled = Save.data.audio !== false;
     Input.init({
       canvas: this.canvas,
@@ -4601,7 +4635,7 @@ const Game = {
     this.resize();
     this.player = new Player(this);
     this.state = 'title';
-    BG.build(0, this.cssW, this.cssH, this.dpr);
+    BG.build(0, this.cssW, this.cssH, this.dpr, this.quality === '2080');
     UI.showTitle();
     // optional deep link for testing: ?stage=2&unlock=1
     try {
@@ -4632,18 +4666,38 @@ const Game = {
     this.scale = w / vw;
   },
 
+  computeRenderScale() {
+    const w = this.cssW, h = this.cssH;
+    const dev = Math.min(window.devicePixelRatio || 1, 2);
+    if (this.quality !== '2080') return Math.max(1, dev);
+    // 2080p 초선명 모드: 세로 버퍼 2080px을 목표로 슈퍼샘플링 (표준 화질보다 낮아지지 않음)
+    let s = Math.max(2080 / h, dev);
+    // GPU 텍스처/메모리 안전 캡 (가로 4096, 세로 2160)
+    s = Math.min(s, PX2080_MAX_W / w, PX2080_MAX_H / h);
+    return Math.max(1, s);
+  },
   resize() {
     const w = Math.max(200, window.innerWidth), h = Math.max(200, window.innerHeight);
     this.cssW = w; this.cssH = h;
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.canvas.width = Math.round(w * this.dpr);
-    this.canvas.height = Math.round(h * this.dpr);
+    this.dpr = this.computeRenderScale();
+    this.pixelW = Math.max(2, Math.round(w * this.dpr));
+    this.pixelH = Math.max(2, Math.round(h * this.dpr));
+    this.canvas.width = this.pixelW;
+    this.canvas.height = this.pixelH;
     this.canvas.style.width = w + 'px';
     this.canvas.style.height = h + 'px';
+    try { this.canvas.dataset.px = this.pixelW + 'x' + this.pixelH; } catch (e) { /* */ }
     this.computeView();
     const theme = (this.state === 'playing' || this.state === 'paused' || this.state === 'clear') && this.stage ? this.stage.theme : 0;
-    BG.build(theme, w, h, this.dpr);
+    BG.build(theme, w, h, this.dpr, this.quality === '2080');
     if (this.stage) this.snapCamera();
+  },
+  setQuality(q) {
+    q = (q === 'std') ? 'std' : '2080';
+    this.quality = q;
+    Save.data.quality = q; Save.save();
+    this.resize();
+    if (UI && UI.updateQualityLabels) UI.updateQualityLabels();
   },
 
   /* ---------------- state changes ---------------- */
@@ -4651,7 +4705,7 @@ const Game = {
     this.state = 'title';
     this.stage = null; this.boss = null;
     this.computeView();
-    if (BG.theme !== 0) BG.build(0, this.cssW, this.cssH, this.dpr);
+    if (BG.theme !== 0 || BG.cssW !== this.cssW || BG.cssH !== this.cssH || BG.dpr !== this.dpr) BG.build(0, this.cssW, this.cssH, this.dpr, this.quality === '2080');
     AudioSys.theme = 0; if (AudioSys.ctx) AudioSys.startMusic(0);
     UI.showTitle();
   },
@@ -4659,7 +4713,7 @@ const Game = {
     this.state = 'select';
     this.stage = null; this.boss = null;
     this.computeView();
-    if (BG.theme !== 0) BG.build(0, this.cssW, this.cssH, this.dpr);
+    if (BG.theme !== 0 || BG.cssW !== this.cssW || BG.cssH !== this.cssH || BG.dpr !== this.dpr) BG.build(0, this.cssW, this.cssH, this.dpr, this.quality === '2080');
     AudioSys.theme = 0; if (AudioSys.ctx) AudioSys.startMusic(0);
     UI.showSelect();
   },
@@ -4697,7 +4751,7 @@ const Game = {
     this.time = 0; this.runTime = 0; this.timeScale = 1; this.aimSlow = false; this.hitstop = 0;
     this.shake = 0; this.flash = 0; this.combo = 0; this.comboT = 0; this.maxCombo = 0; this.kills = 0; this.coreBreaks = 0;
     this.clearRes = null; this.acc = 0; this.punch = 0; this.splashes.length = 0; this.splashT = 0;
-    if (BG.theme !== def.theme || BG.cssW !== this.cssW || BG.cssH !== this.cssH) BG.build(def.theme, this.cssW, this.cssH, this.dpr);
+    if (BG.theme !== def.theme || BG.cssW !== this.cssW || BG.cssH !== this.cssH || BG.dpr !== this.dpr) BG.build(def.theme, this.cssW, this.cssH, this.dpr, this.quality === '2080');
     this.state = 'playing';
     this.snapCamera();
     Input.consume();
@@ -5104,6 +5158,7 @@ const Game = {
     const ctx = this.ctx, W = this.cssW, H = this.cssH;
     if (!ctx) return;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
     if (this.state === 'title' || this.state === 'select') {
@@ -5832,6 +5887,7 @@ const Game = {
 const UI = {
   el: {},
   audioBtns: [],
+  qualityBtns: [],
   _timers: {},
 
   init() {
@@ -5846,6 +5902,7 @@ const UI = {
     el.toast = $('toast'); el.hint = $('hint'); el.slowTag = $('slow-tag'); el.bestLine = $('best-line');
     el.pauseBtn = $('btn-pause-top');
     this.audioBtns = [$('btn-audio'), $('btn-audio-pause')];
+    this.qualityBtns = [$('btn-quality'), $('btn-quality-pause')];
 
     const bind = (id, fn) => {
       const b = $(id); if (!b) return;
@@ -5878,7 +5935,31 @@ const UI = {
         AudioSys.unlock(); this.toggleAudio();
       });
     });
+    this.qualityBtns.forEach((b) => {
+      if (!b) return;
+      b.addEventListener('click', (e) => {
+        e.preventDefault(); try { b.blur(); } catch (er) { /* */ }
+        AudioSys.unlock(); AudioSys.sfx('ui'); this.toggleQuality();
+      });
+    });
     this.updateAudioLabels();
+    this.updateQualityLabels();
+  },
+
+  toggleQuality() {
+    const next = (Save.data.quality === 'std') ? '2080' : 'std';
+    Game.setQuality(next);
+    this.updateQualityLabels();
+  },
+  updateQualityLabels() {
+    const std = Save.data.quality === 'std';
+    const txt = std ? '화질: 표준' : '화질: 2080p';
+    this.qualityBtns.forEach((b) => {
+      if (!b) return;
+      b.textContent = txt;
+      b.classList.toggle('is-std', std);
+      try { b.dataset.q = std ? 'std' : '2080'; } catch (e) { /* */ }
+    });
   },
 
   toggleAudio() {
@@ -5904,6 +5985,7 @@ const UI = {
     this.el.touch.classList.add('hidden');
     this.refreshBest();
     this.updateAudioLabels();
+    this.updateQualityLabels();
   },
   refreshBest() {
     let bestEntry = null;
@@ -5962,6 +6044,7 @@ const UI = {
   showPause() {
     this.el.pause.classList.remove('hidden');
     this.updateAudioLabels();
+    this.updateQualityLabels();
   },
   showGame(def) {
     this.hideOverlays();
