@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>RED CHAIN verify harness (temp)</title>
+<style>
+  html,body{margin:0;height:100%;background:#15161c;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  iframe{display:block;border:1px solid #3a3c48;border-radius:6px;background:#000}
+</style></head>
+<body>
+<script>
+  var q = new URLSearchParams(location.search);
+  var mode = q.get('mode') || 'portrait';
+  var sizes = { portrait: [390, 844], landscape: [844, 390], desktop: [1280, 720], small: [360, 740] };
+  var sz = sizes[mode] || sizes.portrait;
+  var f = document.createElement('iframe');
+  f.width = sz[0]; f.height = sz[1];
+  f.src = './?touch=' + (mode === 'desktop' ? '0' : '1') + '&stage=' + (q.get('stage') || '1') + '&unlock=1&v=sc1' + (q.get('extra') ? '&' + q.get('extra') : '');
+  document.body.appendChild(f);
+</script>
+</body></html>

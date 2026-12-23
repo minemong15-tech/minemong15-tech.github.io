@@ -923,7 +923,7 @@ const STAGES = [
     hint: '사슬을 길게 눌러 조준 → 놓아서 발사 · 닻에 붙으면 점프로 솟구친다',
     par: 58, parCombo: 3,
     bounds: { x: 0, y: -560, w: 5400, h: 1600 },
-    spawn: { x: 140, y: 600 },
+    spawn: { x: 200, y: 600 },
     killY: 1010,
     solids: [
       { x: 0, y: 660, w: 760, h: 280, type: 'roof' },
@@ -972,7 +972,7 @@ const STAGES = [
     hint: '레이저는 꺼질 때 대시로 통과 · 방패 드론은 뒤에서 사슬 처형',
     par: 72, parCombo: 4,
     bounds: { x: 0, y: -480, w: 6500, h: 1580 },
-    spawn: { x: 140, y: 600 },
+    spawn: { x: 200, y: 600 },
     killY: 1060,
     solids: [
       { x: 0, y: 660, w: 620, h: 300, type: 'metal' },
@@ -1026,7 +1026,7 @@ const STAGES = [
     hint: '사슬을 위로 쏘고 점프로 이어 오르기 · 붉게 빛나는 발판은 곧 무너진다',
     par: 88, parCombo: 5,
     bounds: { x: 0, y: -3950, w: 1800, h: 4630 },
-    spawn: { x: 170, y: 380 },
+    spawn: { x: 210, y: 380 },
     killY: 670,
     solids: [
       { x: 80, y: 440, w: 620, h: 230, type: 'roof' },
@@ -1098,7 +1098,8 @@ const STAGES = [
     desc: '기계 거신 총감독관 · 빛나는 핵을 사슬로 뜯어내 3단계를 격파하라',
     hint: '빛나는 핵에 사슬을 걸어 뜯어내라 · 세 번 뜯으면 격파',
     par: 105, parCombo: 3,
-    bounds: { x: 0, y: -260, w: 1200, h: 1080 },
+    zoom: 0.85,
+    bounds: { x: 0, y: -40, w: 1200, h: 960 },
     spawn: { x: 140, y: 580 },
     killY: 880,
     solids: [
@@ -1107,7 +1108,7 @@ const STAGES = [
       { x: 850, y: 430, w: 240, h: 26, type: 'metal' }
     ],
     anchors: [
-      { x: 150, y: 150 }, { x: 600, y: 80 }, { x: 1050, y: 150 }
+      { x: 150, y: 170 }, { x: 600, y: 105 }, { x: 1050, y: 170 }
     ],
     enemies: [],
     lasers: [],
@@ -3070,7 +3071,7 @@ class Player {
     ctx.globalCompositeOperation = 'lighter';
     Glow.draw(ctx, '#4df3ff', 0, -2, 78, 0.16);
     ctx.globalCompositeOperation = 'source-over';
-    ctx.scale(this.facing, 1);
+    ctx.scale(this.facing * 1.12, 1.12);
 
     // legs
     const runAmt = this.onGround ? Math.min(1, Math.abs(this.vx) / 240) : 0;
@@ -3277,6 +3278,18 @@ const Game = {
     requestAnimationFrame(this.loopFn);
   },
 
+  computeView() {
+    const w = this.cssW, h = this.cssH;
+    const aspect = w / Math.max(1, h);
+    let vw, vh;
+    if (aspect < 0.85) { vw = 420; vh = Math.min(1150, vw / aspect); }
+    else { vh = 520; vw = 520 * aspect; }
+    const zoom = (this.stage && this.stage.zoom) || 1;
+    vw /= zoom; vh /= zoom;
+    this.view.w = vw; this.view.h = vh;
+    this.scale = w / vw;
+  },
+
   resize() {
     const w = Math.max(200, window.innerWidth), h = Math.max(200, window.innerHeight);
     this.cssW = w; this.cssH = h;
@@ -3285,12 +3298,7 @@ const Game = {
     this.canvas.height = Math.round(h * this.dpr);
     this.canvas.style.width = w + 'px';
     this.canvas.style.height = h + 'px';
-    const aspect = w / h;
-    let vw, vh;
-    if (aspect < 0.85) { vw = 420; vh = Math.min(1150, vw / aspect); }
-    else { vh = 520; vw = 520 * aspect; }
-    this.view.w = vw; this.view.h = vh;
-    this.scale = w / vw;
+    this.computeView();
     const theme = (this.state === 'playing' || this.state === 'paused' || this.state === 'clear') && this.stage ? this.stage.theme : 0;
     BG.build(theme, w, h, this.dpr);
     if (this.stage) this.snapCamera();
@@ -3300,12 +3308,15 @@ const Game = {
   showTitle() {
     this.state = 'title';
     this.stage = null; this.boss = null;
+    this.computeView();
     if (BG.theme !== 0) BG.build(0, this.cssW, this.cssH, this.dpr);
     AudioSys.theme = 0; if (AudioSys.ctx) AudioSys.startMusic(0);
     UI.showTitle();
   },
   toSelect() {
     this.state = 'select';
+    this.stage = null; this.boss = null;
+    this.computeView();
     if (BG.theme !== 0) BG.build(0, this.cssW, this.cssH, this.dpr);
     AudioSys.theme = 0; if (AudioSys.ctx) AudioSys.startMusic(0);
     UI.showSelect();
@@ -3320,6 +3331,7 @@ const Game = {
     this.stageIdx = idx;
     const def = STAGES[idx];
     this.stage = def;
+    this.computeView();
     this.solids = def.solids.map((s) => ({ x: s.x, y: s.y, w: s.w, h: s.h, type: s.type }));
     this.moves = (def.moves || []).map((m) => new MovingPlatform(m));
     this.crumbles = (def.crumbles || []).map((c) => new Crumble(c));
@@ -3383,7 +3395,9 @@ const Game = {
   },
   snapCamera() {
     if (!this.stage || !this.player) return;
-    const c = this.clampCam(this.player.x + this.player.facing * 40, this.player.y - 24);
+    let cx = this.player.x + this.player.facing * 40, cy = this.player.y - 24;
+    if (this.stage.boss) { cx = this.player.x; cy = 352; }
+    const c = this.clampCam(cx, cy);
     this.cam.x = c.x; this.cam.y = c.y;
   },
   screenToWorld(cx, cy) {
@@ -3464,6 +3478,7 @@ const Game = {
     const look = p.facing * 62 + clamp(p.vx * 0.14, -90, 90);
     let tx = p.x + look;
     let ty = p.y - 28 + clamp(p.vy * 0.06, -60, 80);
+    if (this.stage && this.stage.boss) { tx = p.x; ty = 352; }
     const c = this.clampCam(tx, ty);
     const k = 1 - Math.exp(-7.5 * h);
     this.cam.x += (c.x - this.cam.x) * k;
@@ -3764,10 +3779,14 @@ const Game = {
 
   drawSolid(ctx, s, t) {
     const x = s.x, y = s.y, w = s.w, h = s.h;
+    const fadeH = Math.min(h, s.type === 'metal' ? 290 : 270);
+    const g = ctx.createLinearGradient(0, y, 0, y + fadeH);
+    g.addColorStop(0, s.type === 'metal' ? '#1b2745' : '#171c3a');
+    g.addColorStop(0.22, s.type === 'metal' ? '#101a30' : '#0c1026');
+    g.addColorStop(0.66, s.type === 'metal' ? 'rgba(8,12,24,0.86)' : 'rgba(8,10,24,0.85)');
+    g.addColorStop(1, 'rgba(6,8,19,0)');
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, fadeH);
     if (s.type === 'metal') {
-      const g = ctx.createLinearGradient(0, y, 0, y + Math.min(h, 170));
-      g.addColorStop(0, '#1b2745'); g.addColorStop(0.22, '#101a30'); g.addColorStop(1, '#070b16');
-      ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
       ctx.fillStyle = '#27365b'; ctx.fillRect(x, y, w, 7);
       ctx.fillStyle = hexA('#4df3ff', 0.9); ctx.fillRect(x, y, w, 2.2);
       ctx.globalCompositeOperation = 'lighter';
@@ -3804,9 +3823,6 @@ const Game = {
       return;
     }
     // 'roof' — neon hanok tiles
-    const g = ctx.createLinearGradient(0, y, 0, y + Math.min(h, 190));
-    g.addColorStop(0, '#171c3a'); g.addColorStop(0.28, '#0c1026'); g.addColorStop(1, '#060813');
-    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
     // tile arcs
     ctx.strokeStyle = 'rgba(140,170,240,0.13)'; ctx.lineWidth = 1.2;
     for (let tx = x + 14; tx < x + w - 8; tx += 20) { ctx.beginPath(); ctx.arc(tx, y + 9, 8, 0, Math.PI); ctx.stroke(); }
@@ -3836,7 +3852,7 @@ const Game = {
     }
     // lit windows in deep body
     if (h > 130) {
-      const rows = Math.floor((h - 80) / 46);
+      const rows = Math.min(3, Math.floor((h - 80) / 46));
       for (let row = 0; row < rows; row++) {
         for (let wx = x + 24; wx < x + w - 34; wx += 48) {
           if (hash(wx * 0.37 + row * 7.3 + s.x) > 0.46) {
@@ -3882,25 +3898,25 @@ const Game = {
     const inRange = d <= CHAIN_RANGE;
     const col = attached ? '#ffe27a' : (inRange ? '#4df3ff' : '#3d6f96');
     // mount
-    ctx.fillStyle = '#1b2445'; ctx.fillRect(a.x - 15, a.y - 19, 30, 6);
-    ctx.fillStyle = hexA('#8fb4e8', 0.55); ctx.fillRect(a.x - 12, a.y - 16, 3, 3); ctx.fillRect(a.x + 9, a.y - 16, 3, 3);
-    ctx.strokeStyle = '#2c3a68'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(a.x, a.y - 14); ctx.lineTo(a.x, a.y - 9); ctx.stroke();
+    ctx.fillStyle = '#1b2445'; ctx.fillRect(a.x - 19, a.y - 24, 38, 7);
+    ctx.fillStyle = hexA('#8fb4e8', 0.55); ctx.fillRect(a.x - 15, a.y - 20, 3.5, 3.5); ctx.fillRect(a.x + 11.5, a.y - 20, 3.5, 3.5);
+    ctx.strokeStyle = '#2c3a68'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y - 17); ctx.lineTo(a.x, a.y - 11); ctx.stroke();
     ctx.globalCompositeOperation = 'lighter';
-    Glow.draw(ctx, col, a.x, a.y, attached ? 68 : (inRange ? 50 + 6 * Math.sin(t * 5 + a.t) : 30), attached ? 0.95 : (inRange ? 0.72 : 0.34));
+    Glow.draw(ctx, col, a.x, a.y, attached ? 84 : (inRange ? 62 + 7 * Math.sin(t * 5 + a.t) : 36), attached ? 0.95 : (inRange ? 0.72 : 0.34));
     ctx.globalCompositeOperation = 'source-over';
-    ctx.strokeStyle = col; ctx.lineWidth = 2.8;
-    ctx.beginPath(); ctx.arc(a.x, a.y, 10, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = col; ctx.lineWidth = 3.4;
+    ctx.beginPath(); ctx.arc(a.x, a.y, 13, 0, TAU); ctx.stroke();
     ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(t * 1.8 + a.t);
-    ctx.strokeStyle = hexA(col, 0.95); ctx.lineWidth = 1.8;
-    for (let i = 0; i < 4; i++) { ctx.rotate(TAU / 4); ctx.beginPath(); ctx.arc(0, 0, 15.5, -0.34, 0.34); ctx.stroke(); }
+    ctx.strokeStyle = hexA(col, 0.95); ctx.lineWidth = 2.2;
+    for (let i = 0; i < 4; i++) { ctx.rotate(TAU / 4); ctx.beginPath(); ctx.arc(0, 0, 19.5, -0.34, 0.34); ctx.stroke(); }
     ctx.restore();
     if (inRange && !attached) {
-      ctx.strokeStyle = hexA(col, 0.35); ctx.lineWidth = 1.2; ctx.setLineDash([4, 6]);
-      ctx.beginPath(); ctx.arc(a.x, a.y, 22, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = hexA(col, 0.35); ctx.lineWidth = 1.4; ctx.setLineDash([5, 7]);
+      ctx.beginPath(); ctx.arc(a.x, a.y, 27, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
     }
     ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(a.x, a.y, 3.2, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(a.x, a.y, 4, 0, TAU); ctx.fill();
   },
 
   drawExit(ctx, t) {
