@@ -126,8 +126,8 @@ canvas#game{position:absolute;inset:0;display:block;width:100%;height:100%}
 .stage-card.locked{opacity:.46;filter:saturate(.4)}
 .sc-num{font-family:"Batang","Nanum Myeongjo",serif;font-size:30px;font-weight:900;color:rgba(255,207,110,.9);min-width:52px;text-shadow:0 0 16px rgba(255,180,90,.4)}
 .sc-info{flex:1;min-width:0}
-.sc-name{font-size:15px;font-weight:800;color:#fff3da;margin-bottom:3px}
-.sc-en{font-size:9px;letter-spacing:.2em;color:#8fd9ff;font-weight:700;margin-left:4px}
+.sc-name{font-size:15px;font-weight:800;color:#fff3da;margin-bottom:3px;line-height:1.35}
+.sc-en{display:inline-block;font-size:9px;letter-spacing:.2em;color:#8fd9ff;font-weight:700;margin-left:6px;vertical-align:middle}
 .sc-desc{font-size:11.5px;color:#a4b2d2;line-height:1.45;margin-bottom:4px;word-break:keep-all}
 .sc-best{font-size:10.5px;color:#ffcf6e;letter-spacing:.03em}
 .sc-rank{font-family:"Batang","Nanum Myeongjo",serif;font-size:30px;font-weight:900;min-width:40px;text-align:center}
@@ -3915,7 +3915,9 @@ const Game = {
     let vw, vh;
     if (aspect < 0.85) { vw = 420; vh = Math.min(1150, vw / aspect); }
     else { vh = 520; vw = 520 * aspect; }
-    const zoom = (this.stage && this.stage.zoom) || 1;
+    let zoom = (this.stage && this.stage.zoom) || 1;
+    // portrait boss arena: pull the camera back so both the player and the Overseer fit
+    if (this.stage && this.stage.boss && aspect < 0.85) zoom *= 0.76;
     vw /= zoom; vh /= zoom;
     this.view.w = vw; this.view.h = vh;
     this.scale = w / vw;
@@ -4027,7 +4029,7 @@ const Game = {
   snapCamera() {
     if (!this.stage || !this.player) return;
     let cx = this.player.x + this.player.facing * 40, cy = this.player.y - 24;
-    if (this.stage.boss) { cx = this.player.x; cy = 352; }
+    if (this.stage.boss) { cx = this.boss ? (this.player.x + this.boss.x) * 0.5 : 600; cy = 352; }
     const c = this.clampCam(cx, cy);
     this.cam.x = c.x; this.cam.y = c.y;
   },
@@ -4111,7 +4113,7 @@ const Game = {
     const look = p.facing * 62 + clamp(p.vx * 0.14, -90, 90);
     let tx = p.x + look;
     let ty = p.y - 28 + clamp(p.vy * 0.06, -60, 80);
-    if (this.stage && this.stage.boss) { tx = p.x; ty = 352; }
+    if (this.stage && this.stage.boss) { tx = this.boss ? (p.x + this.boss.x) * 0.5 : 600; ty = 352; }
     const c = this.clampCam(tx, ty);
     const k = 1 - Math.exp(-7.5 * h);
     this.cam.x += (c.x - this.cam.x) * k;
