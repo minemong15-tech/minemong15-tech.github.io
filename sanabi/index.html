@@ -1131,7 +1131,7 @@ const STAGES = [
       { x: 850, y: 430, w: 240, h: 26, type: 'metal' }
     ],
     anchors: [
-      { x: 150, y: 170 }, { x: 600, y: 105 }, { x: 1050, y: 170 }
+      { x: 150, y: 170 }, { x: 330, y: 140 }, { x: 870, y: 140 }, { x: 1050, y: 170 }
     ],
     enemies: [],
     lasers: [],
@@ -1871,14 +1871,14 @@ const FX = {
   sparks(x, y, col, n, spd, life) {
     for (let i = 0; i < n; i++) {
       const a = rand(TAU), s = spd * (0.35 + rand() * 0.9);
-      this.add({ type: 'dot', x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: (life || 0.45) * (0.5 + rand() * 0.7), size: 3 + rand() * 5, col: col, drag: 2.4, grav: 240 });
+      this.add({ type: 'dot', x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: (life || 0.45) * (0.5 + rand() * 0.7), size: 3.6 + rand() * 6.5, col: col, drag: 2.4, grav: 240 });
     }
   },
   sparksDir(x, y, dx, dy, col, n, spd, spread, life) {
     const base = Math.atan2(dy, dx);
     for (let i = 0; i < n; i++) {
       const a = base + rand(-spread, spread), s = spd * (0.3 + rand() * 0.95);
-      this.add({ type: 'dot', x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: (life || 0.4) * (0.5 + rand() * 0.7), size: 3 + rand() * 5.5, col: col, drag: 2.2, grav: 170 });
+      this.add({ type: 'dot', x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: (life || 0.4) * (0.5 + rand() * 0.7), size: 3.4 + rand() * 6.5, col: col, drag: 2.2, grav: 170 });
     }
   },
   ring(x, y, col, r0, r1, life, width) {
@@ -3604,10 +3604,10 @@ class Player {
     for (let i = 0; i < this.trail.length; i++) {
       const t = this.trail[i], k = clamp(t.life / t.max, 0, 1);
       ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = 0.20 * k;
+      ctx.globalAlpha = 0.14 * k;
       ctx.fillStyle = this.chainDash ? '#ffe27a' : '#4df3ff';
-      ctx.beginPath(); ctx.ellipse(t.x, t.y, 12, 22, 0, 0, TAU); ctx.fill();
-      ctx.globalAlpha = 0.4 * k;
+      ctx.beginPath(); ctx.ellipse(t.x, t.y, 11, 21, 0, 0, TAU); ctx.fill();
+      ctx.globalAlpha = 0.32 * k;
       ctx.fillStyle = '#bff6ff';
       ctx.fillRect(t.x + t.f * 2 - 2, t.y - 27, 9, 2.6);
       ctx.globalAlpha = 1;
@@ -4270,9 +4270,9 @@ const Game = {
     this.punch = Math.max(this.punch, 1.1);
     this.flash = Math.max(this.flash, 0.34); this.flashCol = '#ffe27a';
     const f = this.player ? this.player.facing : 1;
-    FX.burst(e.x, e.y, '#ffcf6e', 46);
-    FX.slash(e.x, e.y, f > 0 ? 0.12 : Math.PI - 0.12, '#ffe27a', 60, 0.24, 11);
-    FX.slash(e.x, e.y, f > 0 ? -0.62 : Math.PI + 0.62, '#7be9ff', 48, 0.2, 7);
+    FX.burst(e.x, e.y, '#ffcf6e', 56);
+    FX.slash(e.x, e.y, f > 0 ? 0.12 : Math.PI - 0.12, '#ffe27a', 80, 0.26, 14);
+    FX.slash(e.x, e.y, f > 0 ? -0.62 : Math.PI + 0.62, '#7be9ff', 64, 0.22, 9);
     FX.text(e.x, e.y - 30, this.combo >= 2 ? ('연쇄 x' + this.combo + '!') : '처형!', this.combo >= 2 ? '#ffe27a' : '#ff8a9a', this.combo >= 5 ? 26 : 20);
     AudioSys.sfx('execute');
     if (this.combo > 0 && this.combo % 5 === 0) AudioSys.sfx('checkpoint');
